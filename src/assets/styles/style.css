@@ -527,9 +527,10 @@ body.menu-open .nav-links a.top-link:hover {
   /* dark overlay */
   z-index: 1;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse at center, rgba(4, 10, 22, 0.62) 0%, rgba(4, 10, 22, 0.74) 100%),
-    linear-gradient(180deg, rgba(4, 10, 22, 0.68) 0%, rgba(4, 10, 22, 0.48) 45%, rgba(4, 10, 22, 0.72) 100%);
+  background: linear-gradient(90deg,
+      rgba(0, 0, 0, 0.73) 0%,
+      rgba(0, 0, 0, 0.49) 50%,
+      rgba(0, 0, 0, 0.14) 100%);
 }
 
 .hero-content {
@@ -595,7 +596,6 @@ body.menu-open .nav-links a.top-link:hover {
   text-align: center;
   width: 100%;
   max-width: 1260px;
-  text-shadow: 0 4px 28px rgba(3, 8, 20, 0.75), 0 1px 6px rgba(3, 8, 20, 0.65);
 }
 
 .headline .headline-line {
@@ -619,7 +619,6 @@ body.menu-open .nav-links a.top-link:hover {
   font-size: clamp(1.2rem, 1.6vw, 1.5rem);
   line-height: 1.6;
   color: rgba(248, 250, 252, 0.95);
-  text-shadow: 0 2px 18px rgba(3, 8, 20, 0.85);
   max-width: 880px;
   margin: 0 auto 28px;
   text-align: center;
