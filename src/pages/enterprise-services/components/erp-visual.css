@@ -1,0 +1,68 @@
+.erp-vis-hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.erp-vis-3d-stage {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.erp-vis-photo-mask {
+  clip-path: polygon(0 5%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+@keyframes erpOrbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes erpOrbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes erpPulseNode {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.erp-orbit-cw {
+  transform-origin: center;
+  animation: erpOrbitSlow 28s linear infinite;
+}
+
+.erp-orbit-ccw {
+  transform-origin: center;
+  animation: erpOrbitReverse 20s linear infinite;
+}
+
+.erp-node-pulse {
+  transform-origin: center;
+  animation: erpPulseNode 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .erp-orbit-cw,
+  .erp-orbit-ccw,
+  .erp-node-pulse {
+    animation: none !important;
+  }
+}

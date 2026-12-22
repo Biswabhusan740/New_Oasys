@@ -1,0 +1,540 @@
+/* ==========================================================================
+   SLIDING OVERLAY AUTHENTICATION PAGE (MATCHING VIDEO EXACTLY)
+   ========================================================================== */
+
+.sliding-auth-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #0F2A45;
+  padding: 6.25rem 1.5rem 2rem;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  font-family: var(--font-body, Calibri, 'Calibri Web', Candara, 'Segoe UI', Arial, sans-serif);
+}
+
+/* Atmospheric 4K Background Layer with Soft Depth & Scrim */
+.sliding-auth-bg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sliding-auth-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: none;
+  transform: scale(1.01);
+}
+
+.sliding-auth-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 850px 550px at 50% 50%, rgba(15, 42, 69, 0.78) 0%, rgba(15, 42, 69, 0.45) 60%, rgba(15, 42, 69, 0.82) 100%),
+    linear-gradient(180deg, rgba(15, 42, 69, 0.55) 0%, transparent 28%, transparent 72%, rgba(15, 42, 69, 0.72) 100%);
+  pointer-events: none;
+}
+
+/* Top Navigation Bar */
+.sliding-auth-top-nav {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 30;
+}
+
+.sliding-auth-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1.35rem;
+  background: #ffffff;
+  color: #0F2A45;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sliding-auth-back-btn:hover {
+  background: #f1f5f9;
+  color: #000000;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.sliding-auth-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.15rem;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #f1f5f9;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.sliding-auth-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.9);
+}
+
+/* Job Pill Indicator */
+.sliding-auth-job-pill {
+  margin-bottom: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1.15rem;
+  background: #ffffff;
+  border: 1px solid rgba(255, 0, 43, 0.2);
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ff002b;
+  box-shadow: 0 2px 10px rgba(255, 0, 43, 0.08);
+}
+
+/* The Main Sliding Auth Container - Generous Desktop Proportions */
+.sliding-auth-card {
+  background-color: #ffffff;
+  border-radius: 32px;
+  box-shadow: 0 30px 80px -15px rgba(0, 0, 0, 0.18), 0 12px 32px -6px rgba(0, 0, 0, 0.08);
+  position: relative;
+  overflow: hidden;
+  width: 1120px;
+  max-width: 95vw;
+  min-height: 660px;
+  box-sizing: border-box;
+}
+
+/* Both Form Containers */
+.auth-form-container {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 50%;
+  transition: all 0.65s cubic-bezier(0.65, 0, 0.35, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background: #ffffff;
+}
+
+.sign-in-form-container {
+  left: 0;
+  z-index: 2;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sliding-auth-card.right-panel-active .sign-in-form-container {
+  transform: translateX(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sign-up-form-container {
+  left: 0;
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.sliding-auth-card.right-panel-active .sign-up-form-container {
+  transform: translateX(100%);
+  opacity: 1;
+  z-index: 5;
+  pointer-events: auto;
+  animation: authFadeIn 0.65s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@keyframes authFadeIn {
+  0%, 49.99% {
+    opacity: 0;
+    z-index: 1;
+  }
+  50%, 100% {
+    opacity: 1;
+    z-index: 5;
+  }
+}
+
+/* Form Layout */
+.auth-form-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 55px;
+  height: 100%;
+  width: 100%;
+  max-width: 460px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.auth-form-title {
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.025em;
+  margin: 0 0 1.25rem 0;
+}
+
+/* 4 Social Login Buttons (G, f, github, in) */
+.auth-social-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+.auth-social-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  border: 1.5px solid #e5e7eb;
+  background: #ffffff;
+  color: #374151;
+  font-size: 1.05rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.auth-social-btn:hover {
+  border-color: #0085B8;
+  color: #0085B8;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(22, 87, 255, 0.16);
+}
+
+.auth-social-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Subtitle under social buttons */
+.auth-subtitle {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #6b7280;
+  margin: 0 0 1.4rem 0;
+}
+
+/* Input Fields Matching Video */
+.auth-input-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.auth-input-field {
+  width: 100%;
+  background: #f3f4f6;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  padding: 1rem 1.35rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #111827;
+  outline: none;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.auth-input-field::placeholder {
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+.auth-input-field:focus {
+  background: #ffffff;
+  border-color: #0085B8;
+  box-shadow: 0 0 0 3px rgba(22, 87, 255, 0.14);
+}
+
+.auth-input-error {
+  font-size: 0.75rem;
+  color: #e11d48;
+  font-weight: 600;
+  text-align: left;
+  margin-top: -0.35rem;
+  margin-bottom: 0.25rem;
+  padding-left: 0.35rem;
+}
+
+/* Forgot Password Link */
+.auth-forgot-link {
+  font-size: 0.88rem;
+  color: #6b7280;
+  text-decoration: none;
+  margin: 0.5rem 0 1.5rem 0;
+  font-weight: 500;
+  transition: color 0.2s ease;
+  cursor: pointer;
+}
+
+.auth-forgot-link:hover {
+  color: #0085B8;
+  text-decoration: none;
+}
+
+/* Solid Brand Blue CTA Button */
+.auth-btn-solid {
+  background: var(--color-blue-dark, #0085B8);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 1rem 3.5rem;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 10px 24px -6px rgba(0, 133, 184, 0.45);
+}
+
+.auth-btn-solid:hover {
+  background: var(--blue-dark, #006890);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -6px rgba(0, 104, 144, 0.55);
+}
+
+.auth-btn-solid:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   SLIDING OVERLAY CONTAINER & PANELS (BRAND COLOR MATCH)
+   ========================================================================== */
+
+.auth-overlay-container {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  transition: transform 0.65s cubic-bezier(0.65, 0, 0.35, 1);
+  z-index: 100;
+  box-sizing: border-box;
+}
+
+.sliding-auth-card.right-panel-active .auth-overlay-container {
+  transform: translateX(-100%);
+}
+
+.auth-overlay {
+  background: linear-gradient(135deg, var(--color-blue-dark, #0085B8) 0%, var(--color-navy-dark, #0F2A45) 100%);
+  color: #ffffff;
+  position: relative;
+  left: -100%;
+  height: 100%;
+  width: 200%;
+  border-radius: 32px;
+  transform: translateX(0);
+  transition: transform 0.65s cubic-bezier(0.65, 0, 0.35, 1);
+  box-sizing: border-box;
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.1);
+}
+
+.sliding-auth-card.right-panel-active .auth-overlay {
+  transform: translateX(50%);
+}
+
+.auth-overlay-panel {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 0 55px;
+  text-align: center;
+  top: 0;
+  height: 100%;
+  width: 50%;
+  transform: translateX(0);
+  transition: transform 0.65s cubic-bezier(0.65, 0, 0.35, 1);
+  box-sizing: border-box;
+}
+
+/* Left Subpanel (Visible when panel slid to the left) */
+.auth-overlay-left {
+  transform: translateX(-20%);
+}
+
+.sliding-auth-card.right-panel-active .auth-overlay-left {
+  transform: translateX(0);
+}
+
+/* Right Subpanel (Visible when panel on the right) */
+.auth-overlay-right {
+  right: 0;
+  transform: translateX(0);
+}
+
+.sliding-auth-card.right-panel-active .auth-overlay-right {
+  transform: translateX(20%);
+}
+
+.auth-overlay-title {
+  font-size: 2.85rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.025em;
+  margin: 0 0 1.25rem 0;
+  line-height: 1.15;
+}
+
+.auth-overlay-desc {
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.95);
+  max-width: 360px;
+  margin: 0 0 2.25rem 0;
+}
+
+/* Ghost Outline Button on the Overlay (SIGN UP / SIGN IN) */
+.auth-btn-ghost {
+  background: transparent;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.95rem 3.5rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.auth-btn-ghost:hover {
+  background: #ffffff;
+  color: #0085B8;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.auth-btn-ghost:active {
+  transform: translateY(0);
+}
+
+/* Mobile Switch Link */
+.auth-mobile-switch-btn {
+  background: none;
+  border: none;
+  color: #0085B8;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.auth-btn-ghost:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   MOBILE & TABLET RESPONSIVENESS (< 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .sliding-auth-wrapper {
+    padding: 1rem;
+    justify-content: flex-start;
+    padding-top: 5rem;
+  }
+
+  .sliding-auth-top-nav {
+    top: 1rem;
+    left: 1rem;
+    right: 1rem;
+  }
+
+  .sliding-auth-card {
+    width: 100%;
+    min-height: auto;
+    border-radius: 22px;
+  }
+
+  .auth-overlay-container {
+    display: none;
+  }
+
+  .auth-form-container {
+    position: relative;
+    width: 100%;
+    transform: none !important;
+    opacity: 1 !important;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .sign-in-form-container,
+  .sign-up-form-container {
+    display: none;
+  }
+
+  .sliding-auth-card:not(.right-panel-active) .sign-in-form-container {
+    display: flex;
+  }
+
+  .sliding-auth-card.right-panel-active .sign-up-form-container {
+    display: flex;
+  }
+
+  .auth-mobile-switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    font-size: 0.82rem;
+    color: #6b7280;
+  }
+
+  .auth-mobile-switch-btn {
+    background: none;
+    border: none;
+    color: #ff002b;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+  }
+}

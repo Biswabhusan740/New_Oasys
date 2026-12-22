@@ -1,0 +1,6 @@
+node_modules
+large-media/
+dist
+.wrangler
+.env
+.DS_Store

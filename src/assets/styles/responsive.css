@@ -1,0 +1,156 @@
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1440px) {
+  #how-we-deliver{
+    display: none !important;
+  }
+}
+@media (min-width: 1200px) {
+
+  .h3,
+  h3 {
+    font-size: 18px !important;
+  }
+}
+@media (max-width: 991px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 130px;
+  }
+
+  .map-panel {
+    aspect-ratio: 1/0.8;
+  }
+
+  .menu-card {
+    height: 150px;
+  }
+
+  .menu-card:hover,
+  .menu-card.touch-open {
+    height: 360px;
+  }
+
+  /* Mobile / tablet nav drawer replaces the desktop mega-menu at this breakpoint */
+  .mobile-nav-drawer {
+    display: flex;
+  }
+
+  .mega-menu {
+    display: none !important;
+  }
+  .navbar-pill{
+    justify-content: space-between;
+  }
+}
+
+@media (max-width:767.98px) {
+  .newsletter-band .row {
+    text-align: center;
+  }
+
+  .newsletter-band .col-lg-5 {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.2rem;
+  }
+
+  .contact-bar {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .legal-bar {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .h3,
+  h3 {
+    font-size: 18px !important;
+  }
+   .responssive-case-studies{
+    grid-template-columns: 1fr !important;
+  }
+  .case-study-section-responssive{
+    min-height: auto !important;
+  }
+}
+@media (max-width: 576px) {
+  .headline{
+    font-size: clamp(2.5rem, 8.5vw, 3.4rem);
+  }
+  .navbar-shell {
+    padding: 16px 16px 0;
+  }
+
+  body.menu-open .navbar-shell {
+    padding: 12px 16px 0;
+  }
+
+  .hero {
+    padding: 120px 16px 60px;
+  }
+
+  .mega-body {
+    padding: 120px 16px 30px;
+  }
+  .responssive-content-card{
+        padding: 44px 30px !important;
+  }
+}
+@media (max-width: 575.98px) {
+  .mnd-nav {
+    padding-top: 116px;
+  }
+}
+
+@media (max-width: 415px) {
+  .blog-resonssive{
+        padding: 0px 30px !important;
+  }
+  .responssive-content-card{
+        padding: 44px 18px !important;
+  }
+   .responssive-content-card h3{
+    line-height: 1.4 !important;
+   }
+  /* .responssive-case-studies{
+    grid-template-columns: minmax(300px, 1fr) auto !important;
+  } */
+  .responssive-case-studies-card{
+    height: auto !important;
+    
+  }
+  .responssive-case-studies-card-first-div{
+    width: min(1100px, 100% - 35px) !important;
+  }
+  .responssive-case-studies-card-content{
+    width: min(900px, 100% - 50px) !important;
+  }
+
+  .case-study-section-responssive{
+    min-height: auto !important;
+  }
+  .responssive-orbiter-section{
+    min-height: 400px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+
+  .pulse-ring,
+  .status-chip .pulse {
+    animation: none;
+  }
+
+  .menu-card,
+  .burger-icon span {
+    transition: none;
+  }
+}

@@ -1,0 +1,272 @@
+/* ══════════════════════════════════════════════════════════════════
+   ENTERPRISE PRODUCT HERO (PURE BLUE FLOW · SOLID TYPOGRAPHY)
+   ══════════════════════════════════════════════════════════════════ */
+
+.gemini-hydrogen-hero-section {
+  position: relative;
+  width: 100%;
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fafbfc;
+  padding: clamp(5.5rem, 8.5vw, 8.5rem) clamp(1.5rem, 4vw, 3.5rem);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* ── FULL-BLEED 100% PURE BLUE WEBGL CANVAS ─────────────────────── */
+
+.gemini-hydrogen-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.gemini-hydrogen-canvas-wrap canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* ── PRISTINE CENTER READING HALO (ZERO MURKINESS / 100% CONTRAST) ─ */
+
+.hydrogen-ambient-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 65% at 50% 50%,
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(255, 255, 255, 0.38) 50%,
+      rgba(250, 251, 253, 0.1) 80%,
+      transparent 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ── CENTERED HERO CONTENT ──────────────────────────────────────── */
+
+.hydrogen-hero-centered-content {
+  position: relative;
+  z-index: 10;
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Sovereign Enterprise Badge */
+.hydrogen-eyebrow-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 1.25rem;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(22, 87, 255, 0.3);
+  border-radius: 9999px;
+  box-shadow: 0 4px 18px rgba(22, 87, 255, 0.08);
+  backdrop-filter: blur(16px);
+  font-family: var(--font-label, Arial, 'Helvetica Neue', Helvetica, sans-serif);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #1657ff;
+  /* Solid Brand Color */
+  text-transform: uppercase;
+  margin-bottom: 1.75rem;
+}
+
+.hydrogen-beacon-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1657ff;
+  box-shadow: 0 0 10px #1657ff;
+  animation: hydrogen-beacon-pulse 2.2s infinite ease-in-out;
+}
+
+@keyframes hydrogen-beacon-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.4);
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ── 100% SOLID COLOR TYPOGRAPHY (ZERO GRADIENTS ON TEXT) ──────── */
+
+.hydrogen-hero-headline {
+  font-family: var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif);
+  font-size: var(--font-hero-size, clamp(2.75rem, 5.2vw, 4.75rem));
+  font-weight: var(--font-hero-weight, 750);
+  line-height: var(--font-hero-line-height, 1.08);
+  letter-spacing: var(--font-hero-letter-spacing, -0.035em);
+  color: #0b1220;
+  /* 100% SOLID SOVEREIGN JET BLACK */
+  text-transform: uppercase;
+  margin: 0 0 1.35rem;
+  max-width: 1200px;
+}
+
+.hydrogen-headline-solid {
+  color: #0b1220;
+  /* SOLID COLOR · NO GRADIENT */
+  display: inline-block;
+  font-weight: 900;
+}
+
+/* Solid Subtitle */
+.hydrogen-hero-subtitle {
+  font-size: clamp(1.15rem, 1.45vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.55;
+  color: #1e293b;
+  /* 100% SOLID RICH SLATE 800 */
+  max-width: 720px;
+  margin: 0 auto 0.95rem;
+}
+
+/* Solid Narrative Description */
+.hydrogen-hero-narrative {
+  font-size: clamp(0.96rem, 1.15vw, 1.06rem);
+  font-weight: 450;
+  line-height: 1.65;
+  color: #475569;
+  /* 100% SOLID SLATE 600 */
+  max-width: 660px;
+  margin: 0 auto 2.5rem;
+}
+
+/* Centered CTA Cluster */
+.hydrogen-cta-cluster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+/* ── OFFICIAL PRIMARY OASYS CTA (EXACT BRAND MATCH) ─────────────── */
+
+.btn-primary-oasys {
+  background: linear-gradient(100deg, #1657ff 0%, #0b3fd6 100%);
+  color: #ffffff !important;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.96rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  box-shadow: 0 14px 28px -8px rgba(22, 87, 255, 0.55);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-primary-oasys:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px -8px rgba(22, 87, 255, 0.68);
+  color: #ffffff !important;
+}
+
+.btn-primary-oasys .circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  transition: transform 0.2s ease;
+}
+
+.btn-primary-oasys:hover .circle {
+  transform: translateX(3px);
+}
+
+/* ── OFFICIAL SECONDARY GHOST CTA ───────────────────────────────── */
+
+.btn-ghost-oasys {
+  background: rgba(255, 255, 255, 0.95);
+  color: #0b1220 !important;
+  border: 1px solid rgba(203, 213, 225, 0.95);
+  padding: 14px 28px;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.96rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(12px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-ghost-oasys:hover {
+  transform: translateY(-2px);
+  color: #1657ff !important;
+  border-color: rgba(22, 87, 255, 0.4);
+  box-shadow: 0 8px 24px rgba(22, 87, 255, 0.14);
+}
+
+.btn-ghost-oasys .circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.88rem;
+  transition: transform 0.2s ease;
+}
+
+.btn-ghost-oasys:hover .circle {
+  transform: translate(2px, -2px);
+  background: rgba(22, 87, 255, 0.12);
+  color: #1657ff;
+}
+
+/* ── RESPONSIVE ADAPTATIONS ─────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .gemini-hydrogen-hero-section {
+    padding: 4.5rem 1.25rem 3.5rem;
+    min-height: auto;
+  }
+
+  .hydrogen-hero-headline {
+    font-size: 2.4rem;
+  }
+
+  .hydrogen-cta-cluster {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-primary-oasys,
+  .btn-ghost-oasys {
+    width: 100%;
+    justify-content: center;
+  }
+}

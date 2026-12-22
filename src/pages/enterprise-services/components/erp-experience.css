@@ -1,0 +1,221 @@
+.erp-exp-section {
+  background:
+    radial-gradient(ellipse at 90% 0%, rgba(0, 133, 184, 0.16), transparent 55%),
+    radial-gradient(ellipse at 0% 100%, rgba(0, 187, 222, 0.12), transparent 55%),
+    linear-gradient(135deg, #ffffff 0%, #eef6fb 55%, #dcedf7 100%);
+  --erp-navy: var(--color-navy-dark, #0F2A45);
+  --erp-blue: var(--color-blue-dark, #0085B8);
+  --erp-orange: var(--color-orange, #F16a22);
+  font-family: var(--font-body, Calibri, "Calibri Web", Candara, "Segoe UI", Arial, sans-serif);
+}
+
+/* Backdrop */
+.erp-exp-bg-top {
+  position: absolute;
+  top: -60px;
+  right: -80px;
+  width: 520px;
+  height: 420px;
+  background: linear-gradient(160deg, rgba(0, 133, 184, 0.1), rgba(0, 133, 184, 0));
+  transform: skewX(-18deg);
+  pointer-events: none;
+}
+.erp-exp-corner-blue {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 360px;
+  height: 64px;
+  background: linear-gradient(90deg, #0085B8, #00bbde);
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+.erp-exp-corner-orange {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 360px;
+  height: 150px;
+  background: linear-gradient(135deg, #f58a4a, #F16a22);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+
+/* Header */
+.erp-exp-accent-bar {
+  display: block;
+  width: 96px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--erp-orange);
+  margin-bottom: 22px;
+}
+.erp-exp-title {
+  margin: 0;
+  font-family: var(--font-heading, "Helvetica Neue", Helvetica, Arial, sans-serif);
+  color: var(--erp-navy);
+  font-size: clamp(2.5rem, 4.4vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.erp-exp-title-blue {
+  color: var(--erp-blue);
+}
+.erp-exp-sub {
+  margin: 18px 0 0;
+  max-width: 560px;
+  color: #3f4d63;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+/* Showcase */
+.erp-exp-showcase {
+  position: relative;
+  height: 560px;
+  margin-top: -20px;
+}
+.erp-exp-swoosh {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 58%;
+  height: 90px;
+  background: linear-gradient(90deg, #ffa43c, #f58220);
+  clip-path: url(#erp-exp-swoosh-shape);
+}
+.erp-exp-image-mask {
+  position: absolute;
+  inset: 22px 0 0 0;
+  overflow: hidden;
+  clip-path: url(#erp-exp-shape);
+  background: #dfe6ef;
+}
+.erp-exp-image-mask img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.erp-exp-stats {
+  position: absolute;
+  left: 6%;
+  bottom: 4%;
+  width: 78%;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0 40px 0 44px;
+  background: linear-gradient(135deg, rgba(15, 42, 69, 0.96), rgba(0, 96, 140, 0.92));
+  color: #fff;
+  border-radius: 28px;
+  z-index: 2;
+}
+.erp-exp-stats-icon {
+  width: 42px;
+  height: 42px;
+  stroke-width: 1.5;
+  flex-shrink: 0;
+}
+.erp-exp-stats-label {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.erp-exp-stats-divider {
+  width: 1px;
+  height: 52px;
+  background: rgba(255, 255, 255, 0.3);
+}
+.erp-exp-stats-num {
+  color: var(--erp-orange);
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.erp-exp-stats-sub {
+  margin-top: 4px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Cards */
+.erp-exp-card {
+  display: grid;
+  grid-template-columns: auto 1px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  padding: 26px 28px;
+  text-align: left;
+  background: #fff;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px -14px rgba(10, 31, 61, 0.18);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.erp-exp-card:hover {
+  transform: translateX(-2px);
+}
+.erp-exp-card:focus-visible {
+  outline: 2px solid var(--erp-blue);
+  outline-offset: 2px;
+}
+.erp-exp-card.is-active {
+  background: #fff1e2;
+  border-color: #f9b06a;
+}
+.erp-exp-card-num {
+  color: var(--erp-blue);
+  font-size: 2rem;
+  font-weight: 700;
+  min-width: 44px;
+  font-variant-numeric: tabular-nums;
+}
+.is-active .erp-exp-card-num {
+  color: var(--erp-orange);
+}
+.erp-exp-card-sep {
+  align-self: stretch;
+  width: 1px;
+  background: #d9e0ea;
+}
+.erp-exp-card-title {
+  margin: 0;
+  font-family: var(--font-heading, "Helvetica Neue", Helvetica, Arial, sans-serif);
+  color: var(--erp-navy);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.erp-exp-card-body {
+  margin: 8px 0 0;
+  color: #44536a;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.erp-exp-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--erp-blue);
+  background: #dbe9fb;
+  transition: transform 0.2s;
+}
+.is-active .erp-exp-arrow {
+  color: #fff;
+  background: var(--erp-orange);
+}
+.erp-exp-card:hover .erp-exp-arrow {
+  transform: translateX(3px);
+}
+
+@media (max-width: 1023px) {
+  .erp-exp-showcase { height: 460px; margin-top: 0; }
+  .erp-exp-stats { height: 84px; padding: 0 28px; gap: 14px; }
+}

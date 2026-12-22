@@ -1,0 +1,187 @@
+.bg-ambient {
+  background:
+    radial-gradient(55% 40% at 16% 20%, rgba(37, 99, 235, 0.07), transparent 70%),
+    radial-gradient(50% 42% at 84% 74%, rgba(14, 165, 233, 0.06), transparent 70%),
+    radial-gradient(80% 55% at 50% 112%, rgba(37, 99, 235, 0.05), transparent 70%),
+    linear-gradient(180deg, #ffffff 0%, #fbfcfe 55%, #f4f8fd 100%);
+}
+
+/* animated light streaks */
+.bg-streaks {
+  overflow: hidden;
+  opacity: 0.35;
+}
+.bg-streaks::before,
+.bg-streaks::after {
+  content: "";
+  position: absolute;
+  inset: -40% -20%;
+  background: linear-gradient(
+    100deg,
+    transparent 42%,
+    rgba(37, 99, 235, 0.14) 50%,
+    transparent 58%
+  );
+  filter: blur(26px);
+  animation: streak 18s linear infinite;
+}
+.bg-streaks::after {
+  background: linear-gradient(
+    75deg,
+    transparent 44%,
+    rgba(14, 165, 233, 0.12) 50%,
+    transparent 56%
+  );
+  animation-duration: 26s;
+  animation-delay: -9s;
+}
+@keyframes streak {
+  0% {
+    transform: translate3d(-35%, -10%, 0) rotate(2deg);
+  }
+  100% {
+    transform: translate3d(35%, 10%, 0) rotate(2deg);
+  }
+}
+
+/* hero heading — outline only by default, faded; the glow layer (below)
+   fills it in with solid colour wherever a photo drifts across it */
+.heading-gradient {
+  color: rgba(37, 99, 235, 0.06);
+  -webkit-text-fill-color: rgba(37, 99, 235, 0.06);
+  -webkit-text-stroke: 1.5px rgba(37, 99, 235, 0.45);
+  text-stroke: 1.5px rgba(37, 99, 235, 0.45);
+}
+
+/* bright, solid fill revealed on a single letter — toggled per letter by
+   the rAF loop exactly while a photo card is touching that character */
+.letter-wrap {
+  position: relative;
+  display: inline-block;
+}
+.letter-fill {
+  position: absolute;
+  inset: 0;
+  color: #2563eb;
+  -webkit-text-fill-color: #2563eb;
+  text-shadow:
+    0 0 22px rgba(37, 99, 235, 0.6),
+    0 0 48px rgba(14, 165, 233, 0.4);
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* glass cards */
+.glass-card {
+  border-radius: 38px;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.42));
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  padding: 6px;
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow:
+    0 1px 1px rgba(15, 23, 42, 0.04),
+    0 8px 20px -8px rgba(15, 23, 42, 0.14),
+    0 40px 80px -40px rgba(37, 99, 235, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+/* the two founder cards (CEO / Mam) get a slightly richer frame */
+.glass-card--featured {
+  border-width: 1.5px;
+  box-shadow:
+    0 1px 1px rgba(15, 23, 42, 0.05),
+    0 10px 26px -8px rgba(15, 23, 42, 0.18),
+    0 50px 100px -40px rgba(37, 99, 235, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+.card-sheen {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0) 38%,
+    rgba(37, 99, 235, 0.06) 100%
+  );
+}
+.glass-caption {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px) saturate(150%);
+  box-shadow: 0 6px 18px -10px rgba(15, 23, 42, 0.35);
+}
+
+/* premium liquid-glass lightbox backdrop: frosted, page-toned pane with
+   slow-drifting colour blobs underneath — no flat dark overlay */
+.lightbox-backdrop {
+  overflow: hidden;
+  background-color: rgba(248, 250, 252, 0.82); /* --background, translucent */
+  backdrop-filter: blur(46px) saturate(165%);
+  -webkit-backdrop-filter: blur(46px) saturate(165%);
+}
+.lightbox-blob {
+  position: absolute;
+  width: 46vw;
+  height: 46vw;
+  min-width: 320px;
+  min-height: 320px;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+  animation: blob-float 20s ease-in-out infinite;
+}
+.lightbox-blob--a {
+  top: -12%;
+  left: -10%;
+  background: #7c3aed;
+  animation-duration: 19s;
+}
+.lightbox-blob--b {
+  bottom: -16%;
+  right: -8%;
+  background: #2563eb;
+  animation-duration: 24s;
+  animation-delay: -7s;
+}
+.lightbox-blob--c {
+  top: 28%;
+  left: 54%;
+  background: #0ea5e9;
+  animation-duration: 21s;
+  animation-delay: -12s;
+}
+@keyframes blob-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(4%, -6%, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-5%, 5%, 0) scale(0.94);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lightbox-blob {
+    animation: none;
+  }
+}
+
+.lightbox-aura {
+  position: absolute;
+  inset: -4px;
+  z-index: -1;
+  border-radius: 40px;
+  background: conic-gradient(from 0deg, #7c3aed, #2563eb, #0ea5e9, #7c3aed);
+  filter: blur(24px) saturate(140%);
+  opacity: 0.7;
+  animation: aura-spin 7s linear infinite;
+}
+.bg-background {
+    background-color: #fcf8f9;
+}
+.font-display{
+  font-family: var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif) !important;
+  margin-bottom: 0;
+  /* font-size: 0px; */
+  font-size: clamp(3.5rem, 17vw, 17rem);
+}

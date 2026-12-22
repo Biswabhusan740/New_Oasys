@@ -1,0 +1,74 @@
+.people-o-hero-seamless {
+  position: relative;
+  background-color: #e8f3f9;
+  isolation: isolate;
+}
+
+/* Seamless atmospheric background fade into white (never blurs content or laptop) */
+.people-o-hero-seamless::after {
+  content: "";
+  position: absolute;
+  inset-x: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(
+    to bottom,
+    rgba(232, 243, 249, 0) 0%,
+    rgba(241, 248, 252, 0.55) 45%,
+    #ffffff 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (max-width: 767px) {
+  .people-o-hero-seamless::after {
+    height: 92px;
+  }
+}
+
+.people-o-showcase {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+}
+
+.people-o-laptop-img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Narrow contact shadow directly beneath the laptop base */
+.people-o-showcase::after {
+  content: "";
+  position: absolute;
+  bottom: -0.5%;
+  left: 9%;
+  width: 82%;
+  height: 2.8%;
+  background: rgba(16, 24, 39, 0.3);
+  filter: blur(5px);
+  border-radius: 50%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Soft ambient shadow around the laptop base */
+.people-o-showcase::before {
+  content: "";
+  position: absolute;
+  bottom: -3%;
+  left: 6%;
+  width: 88%;
+  height: 7%;
+  background: rgba(16, 24, 39, 0.12);
+  filter: blur(18px);
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+}

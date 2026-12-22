@@ -1,0 +1,332 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Play } from "lucide-react";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { webinarsContent } from "../../data/resourceCenter";
+import { SectionIntro } from "../../components/Editorial";
+import ResourceLayout from "../../components/ResourceChrome";
+import WebinarParticleHero from "../../components/WebinarParticleHero";
+import useSiena from "../../common/customHooks/useSiena";
+
+const TOPICS = [
+  "All",
+  "AI",
+  "Digital Services",
+  "Infrastructure",
+  "Security",
+  "GIS",
+  "Enterprise"
+];
+
+export default function WebinarsPage() {
+  const archiveRef = useRef(null);
+  const upcomingRef = useRef(null);
+  const { layer } = useSiena();
+  const [showArchive, setShowArchive] = useState(false);
+  const [topic, setTopic] = useState("All");
+  const [upcomingSlide, setUpcomingSlide] = useState(0);
+
+  const { scrollYProgress: upcomingScroll } = useScroll({
+    target: upcomingRef,
+    offset: ["start end", "end start"]
+  });
+  const smoothUpcoming = useSpring(upcomingScroll, {
+    stiffness: 90,
+    damping: 24,
+    mass: 0.5
+  });
+  const upcomingImgY = useTransform(smoothUpcoming, [0, 1], ["-6%", "6%"]);
+
+  const filteredUpcoming = useMemo(
+    () =>
+      topic === "All"
+        ? webinarsContent.upcoming
+        : webinarsContent.upcoming.filter((event) => event.topic === topic),
+    [topic]
+  );
+
+  const filteredPast = useMemo(
+    () =>
+      topic === "All"
+        ? webinarsContent.past
+        : webinarsContent.past.filter((event) => event.topic === topic),
+    [topic]
+  );
+
+  useEffect(() => {
+    setUpcomingSlide(0);
+  }, [topic, filteredUpcoming.length]);
+
+  const hasMultipleUpcoming = filteredUpcoming.length > 1;
+  const activeUpcomingIndex =
+    filteredUpcoming.length > 0 ? upcomingSlide % filteredUpcoming.length : 0;
+  const activeUpcoming = filteredUpcoming[activeUpcomingIndex] || null;
+
+  const handlePrevUpcoming = () => {
+    if (!hasMultipleUpcoming) return;
+    setUpcomingSlide((prev) =>
+      prev === 0 ? filteredUpcoming.length - 1 : prev - 1
+    );
+  };
+
+  const handleNextUpcoming = () => {
+    if (!hasMultipleUpcoming) return;
+    setUpcomingSlide((prev) => (prev + 1) % filteredUpcoming.length);
+  };
+
+  return (
+    <ResourceLayout>
+      {/* ── Hero Section (Untouched) ── */}
+      <WebinarParticleHero
+        activeTopic={topic}
+        title="Webinars for what comes next."
+        topics={TOPICS}
+        onTopicChange={(selectedTopic) => setTopic(selectedTopic)}
+      />
+
+      {/* ── 1. Upcoming Events (Single card or Slider for N events) ── */}
+      <section
+        ref={upcomingRef}
+        className="resource-block publication-width upcoming-events-section"
+        id="upcoming-events"
+      >
+        <SectionIntro
+          title="Upcoming Events"
+          subtitle="Join live sessions, system walkthroughs, and Q&A with our engineering team."
+        />
+
+        {activeUpcoming ? (
+          <div className="stories-carousel-wrapper !mb-0">
+            <div className="stories-carousel-container !mb-0">
+              <div
+                className="stories-carousel-track flex transition-transform duration-500 ease-out"
+                style={{
+                  transform: `translateX(-${activeUpcomingIndex * 100}%)`
+                }}
+              >
+                {filteredUpcoming.map((event) => {
+                  const date = new Date(event.startsAt);
+                  const formattedDate = date.toLocaleDateString("en", {
+                    month: "long",
+                    day: "numeric",
+                    year: "numeric",
+                    timeZone: "Asia/Kolkata"
+                  });
+                  const formattedTime = date.toLocaleTimeString("en", {
+                    hour: "numeric",
+                    minute: "2-digit",
+                    timeZone: "Asia/Kolkata"
+                  });
+
+                  return (
+                    <div
+                      key={event.id || event.title}
+                      className="stories-slide relative shrink-0 w-full min-h-[420px] sm:min-h-[460px] overflow-hidden"
+                    >
+                      <motion.img
+                        src={event.image.src}
+                        alt={event.image.alt}
+                        style={{ y: upcomingImgY, scale: 1.14 }}
+                        className="absolute inset-0 h-full w-full object-cover will-change-transform"
+                      />
+                      <div className="stories-slide-overlay">
+                        <div className="stories-slide-content" style={layer(6)}>
+                          <h3 className="stories-slide-title">{event.title}</h3>
+                          <p className="max-w-2xl text-sm sm:text-base text-white/85 mb-4 leading-relaxed">
+                            {event.description}
+                          </p>
+                          <div className="flex flex-wrap items-center justify-between gap-4">
+                            <div className="stories-slide-date">
+                              {formattedDate} · {formattedTime} IST · {event.duration} · Hosted by{" "}
+                              {event.speaker.name}
+                            </div>
+                            <a
+                              className="oasys-cta oasys-cta--primary !min-h-0 !py-2.5 !px-5 !text-sm"
+                              href={`mailto:info@oasystspl.com?subject=${encodeURIComponent(
+                                `Webinar registration: ${event.title}`
+                              )}`}
+                            >
+                              <span>Register for Live Session</span>
+                              <ArrowUpRight className="h-3.5 w-3.5" />
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {hasMultipleUpcoming && (
+                <div className="carousel-indicators" aria-label="Upcoming event slides">
+                  {filteredUpcoming.map((event, idx) => (
+                    <button
+                      key={event.id || event.title}
+                      type="button"
+                      className={
+                        idx === activeUpcomingIndex
+                          ? "carousel-dot active"
+                          : "carousel-dot"
+                      }
+                      aria-label={`Show upcoming webinar ${idx + 1}: ${event.title}`}
+                      onClick={() => setUpcomingSlide(idx)}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {hasMultipleUpcoming && (
+              <>
+                <button
+                  type="button"
+                  className="carousel-nav-btn carousel-nav-prev"
+                  aria-label="Previous upcoming webinar"
+                  onClick={handlePrevUpcoming}
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  className="carousel-nav-btn carousel-nav-next"
+                  aria-label="Next upcoming webinar"
+                  onClick={handleNextUpcoming}
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </>
+            )}
+          </div>
+        ) : (
+          <div className="rounded-2xl border border-slate-200/80 bg-white/70 p-8 text-center">
+            <p className="text-base text-slate-600 mb-4">
+              No upcoming webinars in {topic} right now. Browse recorded sessions below or view all topics.
+            </p>
+            <button
+              type="button"
+              onClick={() => setTopic("All")}
+              className="oasys-cta oasys-cta--primary !min-h-0 !py-2.5 !px-5 !text-sm"
+            >
+              <span>Show all topics</span>
+            </button>
+          </div>
+        )}
+      </section>
+
+      {/* ── 2. Past Events (Supports N recorded webinars) ── */}
+      <section className="webinar-archive" id="past-events">
+        <div className="publication-width">
+          <div className="archive-heading">
+            <SectionIntro
+              title="Past Events"
+              subtitle="Watch recorded sessions on demand and review key takeaways."
+            />
+            {!showArchive && filteredPast.length > 1 && (
+              <div className="archive-controls">
+                <button
+                  type="button"
+                  onClick={() =>
+                    archiveRef.current?.scrollBy({ left: -520, behavior: "smooth" })
+                  }
+                >
+                  ← Previous
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    archiveRef.current?.scrollBy({ left: 520, behavior: "smooth" })
+                  }
+                >
+                  Next →
+                </button>
+              </div>
+            )}
+          </div>
+
+          {filteredPast.length > 0 ? (
+            <>
+              <div
+                ref={archiveRef}
+                className={
+                  showArchive
+                    ? "past-event-theater-grid show-all"
+                    : "past-event-theater-grid"
+                }
+              >
+                {filteredPast.map((event, index) => {
+                  const pastIndex = webinarsContent.past.indexOf(event);
+                  const detailIndex = pastIndex >= 0 ? pastIndex + 1 : index + 1;
+                  return (
+                    <article
+                      key={event.id || event.title}
+                      className="past-event-video-card"
+                    >
+                      <div className="past-video-stage">
+                        <img src={event.image.src} alt={event.image.alt} />
+                      </div>
+
+                      <div className="past-video-body">
+                        <div className="past-video-meta">
+                          <span className="past-video-date">
+                            {new Date(event.startsAt).toLocaleDateString("en", {
+                              month: "short",
+                              year: "numeric",
+                              timeZone: "Asia/Kolkata"
+                            })}
+                          </span>
+                        </div>
+
+                        <h3>{event.title}</h3>
+                        <p>{event.description}</p>
+
+                        <div className="past-video-speaker">
+                          <span>Led by:</span>
+                          <b>
+                            {event.speaker.name} · {event.speaker.role}
+                          </b>
+                        </div>
+
+                        <div className="past-video-actions">
+                          <a
+                            href={`/webinars/${detailIndex}#watch`}
+                            className="oasys-cta oasys-cta--primary !min-h-0 !py-2.5 !px-5 !text-sm flex-1 !justify-center"
+                          >
+                            <Play className="h-3.5 w-3.5 fill-current" />
+                            <span>Watch Recording</span>
+                          </a>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+
+              {filteredPast.length > 2 && (
+                <button
+                  type="button"
+                  className="view-archive-button"
+                  onClick={() => setShowArchive(!showArchive)}
+                >
+                  {showArchive ? "Return to carousel" : "See all past events"}
+                  <span>{showArchive ? "\u2191" : "\u2193"}</span>
+                </button>
+              )}
+            </>
+          ) : (
+            <div className="rounded-2xl border border-slate-200/80 bg-white/70 p-8 text-center">
+              <p className="text-base text-slate-600 mb-4">
+                No past webinars in {topic} yet.
+              </p>
+              <button
+                type="button"
+                onClick={() => setTopic("All")}
+                className="oasys-cta oasys-cta--primary !min-h-0 !py-2.5 !px-5 !text-sm"
+              >
+                <span>Show all topics</span>
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+    </ResourceLayout>
+  );
+}

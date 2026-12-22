@@ -1,0 +1,289 @@
+/* ══════════════════════════════════════════════════════════════════
+   3D PARTICLE OCEAN HERO STAGE (EXACT REPLICATION FROM VIDEO)
+   ══════════════════════════════════════════════════════════════════ */
+
+.ocean-3d-stage {
+  position: relative;
+  width: 100%;
+  min-height: 520px;
+  height: 68vh;
+  max-height: 700px;
+  background-color: #060709;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ocean-3d-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ocean-3d-canvas canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* ── HERO CONTENT OVERLAY (CENTERED PARALLAX ARCHITECTURE) ────── */
+
+.ocean-3d-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: clamp(3.5rem, 5vw, 5rem) 1.5rem 2.5rem;
+  pointer-events: auto;
+}
+
+.ocean-3d-inner {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.ocean-3d-eyebrow {
+  font-family: var(--font-label, Arial, 'Helvetica Neue', Helvetica, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #38bdf8;
+  margin-bottom: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.35rem 0.95rem;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 9999px;
+  backdrop-filter: blur(10px);
+}
+
+.ocean-3d-beacon-cyan {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00d2ff;
+  box-shadow: 0 0 10px #00d2ff;
+  animation: ocean-pulse-cyan 2.4s infinite ease-in-out;
+}
+
+@keyframes ocean-pulse-cyan {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.4);
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.ocean-3d-title {
+  font-family: var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif);
+  font-size: var(--font-hero-size, clamp(2.75rem, 5.2vw, 4.75rem));
+  font-weight: var(--font-hero-weight, 750);
+  line-height: var(--font-hero-line-height, 1.08);
+  letter-spacing: var(--font-hero-letter-spacing, -0.035em);
+  color: #ffffff;
+  margin: 0;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* OASYS Official Brand Gradient Accent */
+.ocean-accent-brand {
+  background: linear-gradient(135deg, #60a5fa 0%, #1657ff 45%, #00d2ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+  font-weight: 800;
+  filter: drop-shadow(0 0 24px rgba(22, 87, 255, 0.35));
+}
+
+.ocean-accent-gold {
+  background: linear-gradient(135deg, #f59e0b 0%, #fb923c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.ocean-3d-tagline {
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.65;
+  color: #94a3b8;
+  max-width: 680px;
+  margin: 1.6rem auto 0;
+  text-align: center;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+/* ── ACTION BUTTONS ─────────────────────────────────────────────── */
+
+.ocean-3d-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.btn-ocean-primary {
+  background: #ffffff;
+  color: #0b0f19;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 13px 28px;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 18px rgba(255, 255, 255, 0.18);
+}
+
+.btn-ocean-primary:hover {
+  background: #f1f5f9;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.28);
+}
+
+.btn-ocean-secondary {
+  background: transparent;
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 13px 18px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-ocean-secondary:hover {
+  color: #f59e0b;
+  transform: translateX(3px);
+}
+
+.ocean-arrow {
+  font-size: 1.1rem;
+  transition: transform 0.2s ease;
+}
+
+.btn-ocean-secondary:hover .ocean-arrow {
+  transform: translateX(4px);
+}
+
+
+
+/* ── RESPONSIVE ADAPTATIONS ─────────────────────────────────────── */
+
+@media (max-width: 960px) {
+  .ocean-3d-stage {
+    min-height: 760px;
+    height: auto;
+  }
+
+  .ocean-3d-dock-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .ocean-3d-title {
+    font-size: 2.8rem;
+  }
+
+  .ocean-3d-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ocean-3d-dock-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+/* ── SEARCH BAR STYLING INSIDE OCEAN HERO ───────────────────────── */
+.ocean-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  width: 100%;
+  max-width: 580px;
+  margin-top: 0.5rem;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  transition: all 0.2s ease;
+}
+
+.ocean-search-bar:focus-within {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #f59e0b;
+  box-shadow: 0 4px 24px rgba(245, 158, 11, 0.25);
+}
+
+.ocean-search-icon {
+  color: rgba(255, 255, 255, 0.6);
+  flex-shrink: 0;
+}
+
+.ocean-search-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: #ffffff;
+}
+
+.ocean-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.ocean-search-clear {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.2rem 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ocean-search-clear:hover {
+  color: #ffffff;
+}
