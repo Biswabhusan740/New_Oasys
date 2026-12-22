@@ -84,7 +84,7 @@
 }
 @media (max-width: 576px) {
   .headline{
-    font-size: clamp(2.5rem, 8.5vw, 3.4rem);
+    font-size: var(--font-hero-size);
   }
   .navbar-shell {
     padding: 16px 16px 0;

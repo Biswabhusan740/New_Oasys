@@ -118,7 +118,7 @@ export default function CyberSecurityPage() {
             className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[90px] font-black tracking-normal leading-[1.05] text-white max-w-[1550px] mx-auto mb-8 text-center"
             style={{
               fontFamily: "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)",
-              fontSize: "var(--font-hero-size, clamp(2.75rem, 5.2vw, 4.75rem))",
+              fontSize: "var(--font-hero-size, clamp(2rem, 1.35rem + 2.9vw, 3.5rem))",
               fontWeight: "var(--font-hero-weight, 750)",
               lineHeight: "var(--font-hero-line-height, 1.08)",
               letterSpacing: "var(--font-hero-letter-spacing, -0.035em)",

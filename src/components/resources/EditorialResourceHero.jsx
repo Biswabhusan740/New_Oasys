@@ -68,7 +68,8 @@ export default function EditorialResourceHero({
 
         {/* Seamless Bottom Fade Into Pure White Content */}
         <div
-          className="absolute inset-x-0 bottom-0 h-28 sm:h-36"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 -bottom-[2px] h-28 sm:h-36"
           style={{
             background:
               "linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.78) 65%, #ffffff 100%)",
@@ -108,7 +109,7 @@ export default function EditorialResourceHero({
             style={{
               fontFamily:
                 "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)",
-              fontSize: "clamp(2.4rem, 4.6vw, 4rem)",
+              fontSize: "var(--font-hero-size, clamp(2rem, 1.35rem + 2.9vw, 3.5rem))",
               lineHeight: 1.09,
               letterSpacing: "-0.025em",
               textWrap: "balance",

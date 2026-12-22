@@ -1096,7 +1096,7 @@ export default function TechnologyPage() {
             style={{
               y: heroTitleY,
               fontFamily: "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)",
-              fontSize: "var(--font-hero-size, clamp(2.75rem, 5.2vw, 4.75rem))",
+              fontSize: "var(--font-hero-size, clamp(2rem, 1.35rem + 2.9vw, 3.5rem))",
               fontWeight: "var(--font-hero-weight, 750)",
               letterSpacing: "var(--font-hero-letter-spacing, -0.035em)",
               lineHeight: "var(--font-hero-line-height, 1.08)",
@@ -1165,19 +1165,17 @@ export default function TechnologyPage() {
           </AnimatePresence>
         </BackgroundGradientAnimation>
 
-        {/* Soft Blurry Atmospheric Transition into 3D Field — Eliminates any partition */}
+        {/* Smooth Seam-Free Atmospheric Transition into 3D Field */}
         <div
+          aria-hidden="true"
           style={{
             position: "absolute",
-            bottom: -1,
+            bottom: -2,
             left: 0,
             right: 0,
             height: 140,
-            background: "linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(237, 245, 253, 0.45) 50%, #edf5fd 100%)",
-            backdropFilter: "blur(20px)",
-            WebkitBackdropFilter: "blur(20px)",
-            maskImage: "linear-gradient(to bottom, transparent 0%, black 70%)",
-            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 70%)",
+            background:
+              "linear-gradient(to bottom, rgba(237, 245, 253, 0) 0%, rgba(237, 245, 253, 0.58) 58%, #edf5fd 100%)",
             pointerEvents: "none",
             zIndex: 15,
           }}

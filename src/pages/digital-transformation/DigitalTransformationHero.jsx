@@ -594,7 +594,7 @@ export default function DigitalTransformationHero() {
           paddingRight: "1.5rem",
           position: "relative",
           zIndex: 5,
-          fontSize: "var(--font-hero-size, clamp(3.25rem, 6.2vw, 5.75rem))",
+          fontSize: "var(--font-hero-size, clamp(2rem, 1.35rem + 2.9vw, 3.5rem))",
           fontWeight: "var(--font-hero-weight, 800)",
           color: "white",
           fontFamily: "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)",

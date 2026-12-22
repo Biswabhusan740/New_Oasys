@@ -607,7 +607,7 @@ export default function CareersPage() {
                 style={{
                   fontFamily:
                     "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)",
-                  fontSize: "clamp(2.4rem, 4.4vw, 3.85rem)",
+                  fontSize: "var(--font-hero-size, clamp(2rem, 1.35rem + 2.9vw, 3.5rem))",
                   fontWeight: 800,
                   lineHeight: 1.08,
                   letterSpacing: "-0.03em",

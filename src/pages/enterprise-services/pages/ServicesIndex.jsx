@@ -15,7 +15,7 @@ export function ServicesIndex() {
   />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0b1d16]/90 via-[#0b1d16]/55 to-transparent" />
         <div className="shell relative flex min-h-[820px] flex-col justify-end pb-20 md:pb-28">
-          <h1 className="max-w-5xl text-[clamp(3.5rem,8vw,8.3rem)] font-medium leading-[.88] tracking-[-.055em]">
+          <h1 className="max-w-5xl text-[clamp(2rem,1.35rem+2.9vw,3.5rem)] font-semibold leading-[1.12] tracking-[-.03em]">
             Connected systems.
             <br />
             Clearer operations.

@@ -288,6 +288,19 @@ export default function LiquidGlassHero({
         justifyContent: "space-between",
       }}
     >
+      {/* ─── Subtle Top-Center Readability Scrim (keeps text crisp over bright liquid waves) ─── */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          background:
+            "radial-gradient(ellipse at 50% 34%, rgba(5, 11, 22, 0.72) 0%, rgba(5, 11, 22, 0.36) 52%, transparent 80%)",
+          pointerEvents: "none",
+          zIndex: 5,
+        }}
+      />
+
       {/* ─── Top Center Editorial Typography (Clean, Minimal, Premium Layout) ─── */}
       <div
         style={{
@@ -314,7 +327,7 @@ export default function LiquidGlassHero({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
           style={{
-            fontSize: "var(--font-hero-size, clamp(2.75rem, 5.2vw, 4.75rem))",
+            fontSize: "var(--font-hero-size, clamp(2rem, 1.35rem + 2.9vw, 3.5rem))",
             fontWeight: "var(--font-hero-weight, 750)",
             letterSpacing: "var(--font-hero-letter-spacing, -0.035em)",
             lineHeight: "var(--font-hero-line-height, 1.08)",

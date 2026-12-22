@@ -56,7 +56,7 @@ function ContactHero({
               style={{
                 fontFamily: "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)",
                 fontWeight: 700,
-                fontSize: 'var(--font-hero-size, clamp(2.75rem, 5.2vw, 4.75rem))',
+                fontSize: 'var(--font-hero-size, clamp(2rem, 1.35rem + 2.9vw, 3.5rem))',
                 lineHeight: 'var(--font-hero-line-height, 1.08)',
                 letterSpacing: 'var(--font-hero-letter-spacing, -0.035em)',
                 textShadow: '0 2px 24px rgba(0,0,0,0.40)'

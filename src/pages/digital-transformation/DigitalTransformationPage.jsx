@@ -578,7 +578,7 @@ export default function DigitalTransformationPage() {
                 style={{
                   fontFamily:
                     "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)",
-                  fontSize: "var(--font-hero-size, clamp(3.25rem, 6.2vw, 5.75rem))",
+                  fontSize: "var(--font-hero-size, clamp(2rem, 1.35rem + 2.9vw, 3.5rem))",
                   fontWeight: "var(--font-hero-weight, 800)",
                   lineHeight: "var(--font-hero-line-height, 1.05)",
                   letterSpacing: "var(--font-hero-letter-spacing, -0.035em)",

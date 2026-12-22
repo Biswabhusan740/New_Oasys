@@ -126,7 +126,7 @@ export function CubertoHero() {
                 <SplitLines as="h1" delay={0.1}
           lines={["Complex challenges,", "carefully engineered."]}
           className="m-0 font-bold text-white"
-          style={{ fontFamily: "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)", fontSize: "var(--font-hero-size, clamp(3.25rem, 6.2vw, 5.75rem))", fontWeight: "var(--font-hero-weight, 800)", lineHeight: "var(--font-hero-line-height, 1.05)", letterSpacing: "var(--font-hero-letter-spacing, -0.035em)" }} />
+          style={{ fontFamily: "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)", fontSize: "var(--font-hero-size, clamp(2rem, 1.35rem + 2.9vw, 3.5rem))", fontWeight: "var(--font-hero-weight, 800)", lineHeight: "var(--font-hero-line-height, 1.05)", letterSpacing: "var(--font-hero-letter-spacing, -0.035em)" }} />
         <div className="mt-12 flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
           <motion.p {...fade(0.55)} className="m-0 max-w-md text-base leading-relaxed text-slate-300 sm:text-lg">
             See how OASYS builds reliable software and infrastructure for government departments, hospitals, cities, and enterprises.

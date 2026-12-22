@@ -15,35 +15,28 @@ export default function OasysBrandFadeCard({
 
   return (
     <article
-      className={`group flex h-full flex-col overflow-hidden rounded-2xl border transition-all duration-300 ${
+      className={`group flex h-full flex-col overflow-hidden rounded-2xl border transition-[transform,border-color,box-shadow] duration-300 ease-out transform-gpu [backface-visibility:hidden] ${
         dark
           ? "border-white/15 hover:border-[#00bbde]/70 shadow-lg hover:-translate-y-1 hover:shadow-[0_18px_42px_-12px_rgba(0,187,222,0.38)]"
-          : "border-[#DCE3EB] hover:border-[#0085B5]/70 shadow-[0_6px_22px_-10px_rgba(11,32,57,0.12)] hover:-translate-y-1 hover:shadow-[0_20px_44px_-12px_rgba(0,133,181,0.28),0_0_0_1px_rgba(0,133,181,0.12)]"
+          : "border-[#DCE3EB] hover:border-[#0085B5]/70 shadow-[0_6px_22px_-10px_rgba(11,32,57,0.12)] hover:-translate-y-1 hover:shadow-[0_20px_44px_-12px_rgba(0,133,181,0.28)]"
       }`}
       style={{ backgroundColor: surfaceBg }}
     >
-      {/* Top Visual Image with Smooth Fade-Blur into Card Surface */}
+      {/* Top Visual Image with Smooth Seam-Free Fade into Card Surface */}
       {image && (
-        <div className={`relative w-full ${imageHeight} overflow-hidden shrink-0`}>
+        <div
+          className={`relative w-full ${imageHeight} overflow-hidden shrink-0 [isolation:isolate]`}
+          style={{ backgroundColor: surfaceBg }}
+        >
           <img
             src={image}
             alt={alt || title}
             loading="lazy"
-            className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+            className="block h-full w-full object-cover object-center transition-transform duration-500 ease-out transform-gpu [backface-visibility:hidden] group-hover:scale-105"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 backdrop-blur-[2px]"
-            style={{
-              background: fadeGradient,
-              maskImage: "linear-gradient(to bottom, transparent 0%, black 70%)",
-              WebkitMaskImage:
-                "linear-gradient(to bottom, transparent 0%, black 70%)",
-            }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-16"
+            className="pointer-events-none absolute inset-x-0 -bottom-[2px] h-24"
             style={{ background: fadeGradient }}
           />
         </div>

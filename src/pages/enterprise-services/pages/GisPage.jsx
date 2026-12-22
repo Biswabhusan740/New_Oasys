@@ -23,7 +23,43 @@ import dashImg from "../../../assets/images/journey/journey-dashboard.jpg";
 import govImg from "../../../assets/images/journey/journey-government.jpg";
 import cloudImg from "../../../assets/images/journey/journey-cloud.jpg";
 import officeImg from "../../../assets/images/journey/journey-office.jpg";
+import gisBento01 from "../../../assets/images/gis-bento/gis-01.webp";
+import gisBento02 from "../../../assets/images/gis-bento/gis-02.webp";
+import gisBento03 from "../../../assets/images/gis-bento/gis-03.webp";
+import gisBento04 from "../../../assets/images/gis-bento/gis-04.webp";
+import gisBento05 from "../../../assets/images/gis-bento/gis-05.webp";
+import gisBento06 from "../../../assets/images/gis-bento/gis-06.webp";
+import gisBento07 from "../../../assets/images/gis-bento/gis-07.webp";
+import gisBento08 from "../../../assets/images/gis-bento/gis-08.webp";
+import gisBento09 from "../../../assets/images/gis-bento/gis-09.webp";
+import gisBento10 from "../../../assets/images/gis-bento/gis-10.webp";
 import "../enterprise.css";
+
+const GIS_BENTO_IMAGES = [
+  gisBento01,
+  gisBento02,
+  gisBento03,
+  gisBento04,
+  gisBento05,
+  gisBento06,
+  gisBento07,
+  gisBento08,
+  gisBento09,
+  gisBento10,
+];
+
+const GIS_BENTO_SPANS = [
+  "md:col-span-2 lg:col-span-7 lg:row-span-2", // 01 BIG
+  "lg:col-span-5", // 02
+  "lg:col-span-5", // 03
+  "lg:col-span-4", // 04
+  "lg:col-span-4", // 05
+  "lg:col-span-4", // 06
+  "lg:col-span-5", // 07
+  "md:col-span-2 lg:col-span-7 lg:row-span-2", // 08 BIG
+  "lg:col-span-5", // 09
+  "md:col-span-2 lg:col-span-12", // 10 WIDE
+];
 
 /* Same design system as the AI page: alternating light surfaces, ink headings,
    slate body copy, bordered photographic windows with parallax, sticky-photo + index lists.
@@ -230,7 +266,7 @@ ${form.get("requirements")}`
     window.location.href = `mailto:info@oasystspl.com?subject=${subject}&body=${body}`;
   };
 
-  const serviceItems = gisServices.map((s, i) => ({ ...s, image: serviceImages[i] }));
+  const serviceItems = gisServices.map((s, i) => ({ ...s, image: GIS_BENTO_IMAGES[i] }));
   const stepItems = gisWorkflows.map((w, i) => ({
     ...w,
     title: w.title.replace(/^\d+\.\s*/, ""),
@@ -246,15 +282,10 @@ ${form.get("requirements")}`
       {/* ── 01 HERO: Cinematic Orbital Earth Satellite Experience ── */}
       <GisOrbitalHero />
 
-      {/* ── 02 SERVICES: consistent 2-column geospatial fade-blur cards ── */}
+      {/* ── 02 SERVICES: consistent 2-column geospatial fade cards ── */}
       <section
         id="services"
-        className="relative border-b border-[#DCE3EB] bg-[#F5F8FC] py-20 lg:py-24"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, rgba(0, 133, 181, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 133, 181, 0.04) 1px, transparent 1px)",
-          backgroundSize: "56px 56px",
-        }}
+        className="relative bg-[#F5F8FC] py-20 lg:py-24 overflow-x-clip"
       >
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <ScrollReveal className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14">
@@ -275,24 +306,103 @@ ${form.get("requirements")}`
             </a>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-            {serviceItems.map((s, idx) => (
-              <ScrollReveal key={s.title} delay={(idx % 2) * 0.05} className="h-full">
-                <OasysBrandFadeCard
-                  image={s.image}
-                  alt={s.title}
-                  title={s.title}
-                  description={s.body}
-                  imageHeight="h-44 sm:h-48"
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 auto-rows-[280px] sm:auto-rows-[300px] gap-5">
+            {serviceItems.map((s, idx) => {
+              const isBig = idx === 0 || idx === 7;
+              const isWide = idx === 9;
+              return (
+                <ScrollReveal
+                  key={s.title}
+                  delay={(idx % 3) * 0.05}
+                  className={GIS_BENTO_SPANS[idx]}
                 >
-                  {s.meta && (
-                    <div className="mt-auto pt-4 border-t border-[#E1E8EF] text-xs font-semibold text-[#0085B5] leading-relaxed">
-                      {s.meta}
+                  <article className="group relative h-full w-full overflow-hidden rounded-[24px] bg-[#071324] shadow-[0_18px_48px_-18px_rgba(11,32,57,0.38)] ring-1 ring-inset ring-white/20 transition-[transform,box-shadow,ring-color] duration-500 ease-out transform-gpu [backface-visibility:hidden] hover:-translate-y-1 hover:shadow-[0_28px_64px_-16px_rgba(0,133,181,0.42)] hover:ring-[#38bdf8]/60 isolate">
+                    {/* Full-bleed 4K Gemini Image */}
+                    <img
+                      src={s.image}
+                      alt={s.title}
+                      loading="lazy"
+                      className="block h-full w-full object-cover object-center transition-transform duration-700 ease-out transform-gpu [backface-visibility:hidden] group-hover:scale-105"
+                    />
+
+                    {/* Deep Contrast Gradient Scrim */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0"
+                      style={{
+                        background:
+                          isWide
+                            ? "linear-gradient(90deg, rgba(4, 12, 24, 0.90) 0%, rgba(4, 12, 24, 0.62) 48%, rgba(4, 12, 24, 0.20) 100%)"
+                            : "linear-gradient(180deg, rgba(4, 12, 24, 0.14) 0%, rgba(4, 12, 24, 0.34) 40%, rgba(4, 12, 24, 0.92) 100%)",
+                      }}
+                    />
+
+                    {/* Glossy Glass Specular Top Edge & Hover Sheen */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 opacity-75 transition-opacity duration-500 group-hover:opacity-100"
+                      style={{
+                        background:
+                          "linear-gradient(135deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.06) 24%, transparent 50%)",
+                      }}
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent"
+                    />
+
+                    {/* Content Overlay */}
+                    <div
+                      className={`absolute inset-0 flex flex-col ${
+                        isWide
+                          ? "justify-center p-7 sm:p-10 max-w-2xl"
+                          : isBig
+                          ? "justify-end p-7 sm:p-9"
+                          : "justify-end p-6"
+                      }`}
+                    >
+                      <span
+                        className="mb-2.5 inline-flex w-fit items-center rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-[#bae6fd] backdrop-blur-md"
+                      >
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+
+                      <h3
+                        className={`m-0 text-white tracking-tight ${
+                          isBig || isWide
+                            ? "text-2xl sm:text-3xl lg:text-[32px] leading-tight"
+                            : "text-lg sm:text-xl leading-snug"
+                        }`}
+                        style={{
+                          fontFamily: "var(--font-heading)",
+                          fontWeight: 600,
+                          textShadow: "0 2px 14px rgba(0, 0, 0, 0.55)",
+                        }}
+                      >
+                        {s.title}
+                      </h3>
+
+                      <p
+                        className={`m-0 mt-2 text-slate-200/95 leading-relaxed ${
+                          isBig || isWide
+                            ? "text-sm sm:text-[15.5px] max-w-xl"
+                            : "text-[13px] sm:text-sm line-clamp-2"
+                        }`}
+                        style={{ textShadow: "0 1px 10px rgba(0, 0, 0, 0.55)" }}
+                      >
+                        {s.body}
+                      </p>
+
+                      {s.meta && (isBig || isWide) && (
+                        <p className="m-0 mt-4 text-xs font-medium text-[#7dd3fc] leading-relaxed">
+                          {s.meta}
+                        </p>
+                      )}
                     </div>
-                  )}
-                </OasysBrandFadeCard>
-              </ScrollReveal>
-            ))}
+                  </article>
+                </ScrollReveal>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -328,7 +438,7 @@ ${form.get("requirements")}`
       </section>
 
       {/* ── 04 SECTORS: organized 3×4 geospatial visual card grid ── */}
-      <section className="border-b border-[#DCE3EB] bg-white py-20 lg:py-24">
+      <section className="bg-white py-20 lg:py-24 overflow-x-clip">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <ScrollReveal className="max-w-2xl mb-12">
             <h2
@@ -358,7 +468,7 @@ ${form.get("requirements")}`
       </section>
 
       {/* ── 05 FORMATS & STANDARDS ── */}
-      <section className="border-b border-[#DCE3EB] bg-[#F5F8FC] py-20 lg:py-24">
+      <section className="bg-[#F5F8FC] py-20 lg:py-24 overflow-x-clip">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <ScrollReveal className="max-w-2xl mb-12">
             <h2

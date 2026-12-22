@@ -214,6 +214,9 @@ export default function MegaMenu({ open, onClose }) {
     <div
       className={`mega-menu${open ? " open" : ""}`}
       id="megaMenu"
+      data-lenis-prevent
+      data-lenis-prevent-wheel
+      data-lenis-prevent-touch
       onClick={handleBackdropClick}
     >
       {/* Background Architectural Stipple Texture Layer */}

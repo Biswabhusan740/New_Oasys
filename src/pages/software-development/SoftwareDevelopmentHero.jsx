@@ -196,7 +196,7 @@ export default function SoftwareDevelopmentHero() {
           width: "900px",
           height: "500px",
           background:
-            "radial-gradient(ellipse at center, rgba(5, 9, 23, 0.62) 0%, rgba(5, 9, 23, 0.28) 55%, transparent 78%)",
+            "radial-gradient(ellipse at center, rgba(5, 9, 23, 0.78) 0%, rgba(5, 9, 23, 0.44) 58%, transparent 80%)",
           filter: "blur(40px)",
           pointerEvents: "none",
           zIndex: 3,
@@ -233,7 +233,7 @@ export default function SoftwareDevelopmentHero() {
           <span
             className="sdh-word"
             style={{
-              fontSize: "var(--font-hero-size, clamp(2.75rem, 5.2vw, 4.75rem))",
+              fontSize: "var(--font-hero-size, clamp(2rem, 1.35rem + 2.9vw, 3.5rem))",
               fontWeight: "var(--font-hero-weight, 750)",
               fontFamily: "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)",
               color: "#ffffff",
@@ -247,7 +247,7 @@ export default function SoftwareDevelopmentHero() {
           <span
             className="sdh-word"
             style={{
-              fontSize: "var(--font-hero-size, clamp(2.75rem, 5.2vw, 4.75rem))",
+              fontSize: "var(--font-hero-size, clamp(2rem, 1.35rem + 2.9vw, 3.5rem))",
               fontWeight: "var(--font-hero-weight, 750)",
               fontFamily: "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)",
               color: "#ffffff",
@@ -266,7 +266,7 @@ export default function SoftwareDevelopmentHero() {
           className="sdh-sub"
           style={{
             fontSize: "clamp(1.02rem, 1.25vw, 1.18rem)",
-            color: "rgba(224, 231, 255, 0.92)",
+            color: "rgba(241, 245, 249, 0.95)",
             lineHeight: 1.7,
             maxWidth: "46rem",
             margin: "0 auto 2rem",

@@ -124,10 +124,10 @@ export default function ProductHero({
               style={{
                 fontFamily:
                   "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)",
-                fontSize: "clamp(2.25rem, 4.2vw, 3.75rem)",
+                fontSize: "var(--font-hero-size, clamp(2rem, 1.35rem + 2.9vw, 3.5rem))",
                 fontWeight: 700,
                 lineHeight: 1.12,
-                letterSpacing: "-1.5px",
+                letterSpacing: "-0.03em",
                 textWrap: "balance",
               }}
             >
@@ -137,11 +137,12 @@ export default function ProductHero({
             </h1>
 
             <p
-              className="mt-6 mb-0 max-w-[500px] text-[17px] sm:text-[18px] text-[#475569] font-normal"
+              className="mb-0 max-w-[500px] text-[17px] sm:text-[18px] text-[#475569] font-normal"
               style={{
                 fontFamily:
                   "var(--font-body, Calibri, 'Calibri Web', Candara, 'Segoe UI', Arial, sans-serif)",
                 lineHeight: 1.65,
+                marginTop: "1.75rem",
               }}
             >
               {description}
@@ -275,6 +276,10 @@ export default function ProductHero({
                   style={{
                     fontFamily:
                       "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)",
+                    fontSize: "clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem)",
+                    fontWeight: 600,
+                    lineHeight: 1.3,
+                    letterSpacing: "-0.01em",
                   }}
                 >
                   {item.title}
@@ -284,6 +289,7 @@ export default function ProductHero({
                   style={{
                     fontFamily:
                       "var(--font-body, Calibri, 'Calibri Web', Candara, 'Segoe UI', Arial, sans-serif)",
+                    fontSize: "0.9375rem",
                   }}
                 >
                   {item.desc}

@@ -112,13 +112,14 @@
 
 .hydrogen-hero-headline {
   font-family: var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif);
-  font-size: var(--font-hero-size, clamp(2.75rem, 5.2vw, 4.75rem));
-  font-weight: var(--font-hero-weight, 750);
+  font-size: var(--font-hero-size, clamp(2rem, 1.35rem + 2.9vw, 3.5rem));
+  font-weight: var(--font-hero-weight, 600);
   line-height: var(--font-hero-line-height, 1.08);
   letter-spacing: var(--font-hero-letter-spacing, -0.035em);
   color: #0b1220;
   /* 100% SOLID SOVEREIGN JET BLACK */
-  text-transform: uppercase;
+  text-transform: none;
+  text-wrap: balance;
   margin: 0 0 1.35rem;
   max-width: 1200px;
 }
@@ -127,7 +128,7 @@
   color: #0b1220;
   /* SOLID COLOR · NO GRADIENT */
   display: inline-block;
-  font-weight: 900;
+  font-weight: 600;
 }
 
 /* Solid Subtitle */
@@ -269,4 +270,8 @@
     width: 100%;
     justify-content: center;
   }
+}
+@media (max-width: 640px) {
+  /* keep the title clear of the floating navbar on phones */
+  .hydrogen-hero-headline { margin-top: 3.25rem; }
 }

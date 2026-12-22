@@ -21,9 +21,9 @@ export default function InteractiveSlatProductHero() {
     /* Grand Display Headline (100% SOLID JET BLACK · NO GRADIENTS) */
   }
         <h1 className="hydrogen-hero-headline">
-          <span style={{ display: "block" }}>SOVEREIGN ENTERPRISE PRODUCT SUITE</span>
+          <span style={{ display: "block" }}>Sovereign Enterprise Product Suite</span>
           <span className="hydrogen-headline-solid" style={{ display: "block", color: "var(--brand-blue, #0085B8)" }}>
-            ENGINEERED FOR INSTITUTIONAL SCALE
+            Engineered for Institutional Scale
           </span>
         </h1>
 

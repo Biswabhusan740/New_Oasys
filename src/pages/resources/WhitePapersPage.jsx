@@ -12,8 +12,8 @@ export default function WhitePapersPage() {
         style={{ fontFamily: "var(--font-body, Calibri, sans-serif)" }}
       >
         <h1
-          className="max-w-3xl text-4xl font-semibold leading-[1.1] tracking-[-0.03em] text-[#0F2A45] sm:text-6xl"
-          style={{ fontFamily: "var(--font-heading, 'Helvetica Neue', sans-serif)" }}
+          className="max-w-3xl font-semibold text-[#0F2A45]"
+          style={{ fontFamily: "var(--font-heading, 'Helvetica Neue', sans-serif)", fontSize: "var(--font-hero-size)", lineHeight: "var(--font-hero-line-height)", letterSpacing: "var(--font-hero-letter-spacing)" }}
         >
           White Papers
         </h1>

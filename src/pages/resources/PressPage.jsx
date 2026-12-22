@@ -308,11 +308,11 @@ export default function PressPage() {
                       src={item.image.src}
                       alt={item.image.alt}
                       loading="lazy"
-                      className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                      className="block h-full w-full object-cover object-center transition-transform duration-500 ease-out transform-gpu [backface-visibility:hidden] group-hover:scale-105"
                     />
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-14"
+                      className="pointer-events-none absolute inset-x-0 -bottom-[2px] h-16"
                       style={{
                         background:
                           "linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.85) 75%, #ffffff 100%)",

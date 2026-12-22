@@ -593,7 +593,7 @@ export default function AwardsPage() {
               className="text-slate-900 mb-6"
               style={{
                 fontFamily: "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)",
-                fontSize: "var(--font-hero-size, clamp(2.75rem, 5.2vw, 4.75rem))",
+                fontSize: "var(--font-hero-size, clamp(2rem, 1.35rem + 2.9vw, 3.5rem))",
                 fontWeight: "var(--font-hero-weight, 750)",
                 lineHeight: "var(--font-hero-line-height, 1.08)",
                 letterSpacing: "var(--font-hero-letter-spacing, -0.035em)",

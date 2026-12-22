@@ -95,7 +95,7 @@ export default function ErpPlatformTemplate({
               className="font-bold text-white"
               style={{
                 fontFamily: "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)",
-                fontSize: "var(--font-hero-size, clamp(2.75rem, 5.2vw, 4.75rem))",
+                fontSize: "var(--font-hero-size, clamp(2rem, 1.35rem + 2.9vw, 3.5rem))",
                 lineHeight: 1.08,
                 letterSpacing: "-0.015em"
               }}

@@ -211,8 +211,8 @@ export default function CloudHeroSection() {
           position: "absolute",
           inset: 0,
           background: `
-            radial-gradient(ellipse at center, rgba(3, 7, 19, 0.45) 0%, rgba(3, 7, 19, 0.72) 75%, #030713 100%),
-            linear-gradient(to bottom, rgba(3, 7, 19, 0.55) 0%, transparent 35%, rgba(3, 7, 19, 0.65) 75%, #030713 100%)
+            radial-gradient(ellipse at center, rgba(3, 7, 19, 0.62) 0%, rgba(3, 7, 19, 0.80) 75%, #030713 100%),
+            linear-gradient(to bottom, rgba(3, 7, 19, 0.68) 0%, rgba(3, 7, 19, 0.48) 38%, rgba(3, 7, 19, 0.72) 78%, #030713 100%)
           `,
           pointerEvents: "none",
           zIndex: 1,
@@ -243,7 +243,7 @@ export default function CloudHeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           style={{
-            fontSize: "var(--font-hero-size, clamp(2.75rem, 5.2vw, 4.75rem))",
+            fontSize: "var(--font-hero-size, clamp(2rem, 1.35rem + 2.9vw, 3.5rem))",
             fontWeight: "var(--font-hero-weight, 750)",
             color: "#ffffff",
             letterSpacing: "var(--font-hero-letter-spacing, -0.035em)",
@@ -258,12 +258,12 @@ export default function CloudHeroSection() {
           <span style={{ display: "block" }}>Scale Confidently in the Cloud</span>
           <span
             style={{
-              background: "linear-gradient(135deg, #4fd1ff 0%, #38bdf8 45%, #1657ff 100%)",
+              background: "linear-gradient(135deg, #e0f2fe 0%, #7dd3fc 50%, #38bdf8 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
               display: "block",
               marginTop: "0.25rem",
-              filter: "drop-shadow(0 0 35px rgba(79, 209, 255, 0.45))",
+              filter: "drop-shadow(0 4px 20px rgba(0, 0, 0, 0.75))",
             }}
           >
             Fast, Reliable, and Built to Grow

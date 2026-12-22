@@ -159,7 +159,7 @@ export default function ProductEngineeringHero() {
                     transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
                     style={{
                         fontFamily: "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)",
-                        fontSize: "var(--font-hero-size, clamp(2.75rem, 5.2vw, 4.75rem))",
+                        fontSize: "var(--font-hero-size, clamp(2rem, 1.35rem + 2.9vw, 3.5rem))",
                         fontWeight: "var(--font-hero-weight, 750)",
                         lineHeight: "var(--font-hero-line-height, 1.08)",
                         letterSpacing: "var(--font-hero-letter-spacing, -0.035em)",
@@ -176,8 +176,8 @@ export default function ProductEngineeringHero() {
                         style={{
                             display: "block",
                             marginTop: "0.25rem",
-                            color: "#38bdf8",
-                            backgroundImage: "linear-gradient(180deg, #ffffff 0%, #a5f3fc 35%, #38bdf8 70%, #0284c7 100%)",
+                            color: "#7dd3fc",
+                            backgroundImage: "linear-gradient(180deg, #ffffff 0%, #bae6fd 40%, #7dd3fc 75%, #38bdf8 100%)",
                             WebkitBackgroundClip: "text",
                             WebkitTextFillColor: "transparent",
                         }}
@@ -195,7 +195,7 @@ export default function ProductEngineeringHero() {
                         fontFamily: "'Plus Jakarta Sans', sans-serif",
                         fontSize: "clamp(0.98rem, 1.28vw, 1.15rem)",
                         lineHeight: 1.7,
-                        color: "rgba(224, 238, 255, 0.9)",
+                        color: "rgba(241, 245, 249, 0.94)",
                         maxWidth: "40rem",
                         margin: "0 0 2.4rem 0",
                         fontWeight: 500,

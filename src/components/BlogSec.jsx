@@ -93,11 +93,11 @@ const BlogSec = ({data}) => {
                   cursor: "pointer",
                 }}>
                 {/* Image */}
-                <div style={{ height: "186px", overflow: "hidden", position: "relative" }}>
+                <div style={{ height: "186px", overflow: "hidden", position: "relative", isolation: "isolate", backgroundColor: "#ffffff" }}>
                   <img src={art?.image} alt={art?.title}
-                    style={{ width: "100%", height: "100%", objectFit: "cover", transform: isH ? "scale(1.07)" : "scale(1.01)", filter: "brightness(0.86) saturate(1.1)", transition: "transform 0.55s ease" }} />
-                  {/* Image gradient fade */}
-                  <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(255,255,255,0) 55%, rgba(255,255,255,0.96) 100%)" }} />
+                    style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", transform: isH ? "scale(1.07) translateZ(0)" : "scale(1.01) translateZ(0)", backfaceVisibility: "hidden", filter: "brightness(0.86) saturate(1.1)", transition: "transform 0.55s ease" }} />
+                  {/* Image gradient fade (extended past bottom edge to avoid 1px seam glitch) */}
+                  <div style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: "-2px", pointerEvents: "none", background: "linear-gradient(to bottom, rgba(255,255,255,0) 52%, rgba(255,255,255,0.92) 88%, #ffffff 100%)" }} />
                   {/* Category pill */}
                   {/* <span style={{ position: "absolute", top: "14px", left: "14px", fontFamily: "var(--font-label, Arial, 'Helvetica Neue', Helvetica, sans-serif)", fontSize: "9px", fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: "#fff", background: `${art.color}b0`, padding: "4px 12px", borderRadius: "100px", backdropFilter: "blur(8px)", border: `1px solid ${art.color}50` }}>{art.category}</span> */}
                 </div>

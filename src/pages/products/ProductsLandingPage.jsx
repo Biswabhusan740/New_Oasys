@@ -84,7 +84,7 @@ export default function ProductsLandingPage() {
             className="font-extrabold tracking-tight text-[#0F2A45] leading-[1.08] max-w-4xl mx-auto"
             style={{
               fontFamily: "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)",
-              fontSize: "var(--font-hero-size, clamp(2.5rem, 4.8vw, 4.4rem))",
+              fontSize: "var(--font-hero-size, clamp(2rem, 1.35rem + 2.9vw, 3.5rem))",
               letterSpacing: "-0.03em",
             }}
           >

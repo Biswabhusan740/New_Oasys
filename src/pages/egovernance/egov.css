@@ -111,11 +111,10 @@ body {
 .egov-hero-wash {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg,
-      rgba(5, 9, 18, 0.74) 0%,
-      rgba(5, 9, 18, 0.34) 48%,
-      rgba(5, 9, 18, 0.12) 100%);
-  box-shadow: inset 0 -8rem 8rem -7rem rgba(5, 9, 18, 0.72);
+  background:
+    radial-gradient(ellipse at center, rgba(5, 9, 18, 0.62) 0%, rgba(5, 9, 18, 0.76) 100%),
+    linear-gradient(180deg, rgba(5, 9, 18, 0.72) 0%, rgba(5, 9, 18, 0.52) 45%, rgba(5, 9, 18, 0.74) 100%);
+  box-shadow: inset 0 -8rem 8rem -7rem rgba(5, 9, 18, 0.78);
 }
 
 .egov-hero-wash::before {
@@ -133,7 +132,7 @@ body {
 }
 
 .egov-hero-title {
-  font-size: clamp(2.1rem, 4vw, 3.6rem);
+  font-size: var(--font-hero-size, clamp(2rem, 1.35rem + 2.9vw, 3.5rem));
   font-weight: 600;
   line-height: 1.18;
   letter-spacing: -0.025em;
