@@ -898,3 +898,54 @@
 }
 .cf-glass > .cf-content,
 .cf-glass > .frw-section { position: relative; z-index: 2; }
+
+/* ══════════════════════════════════════════════════════════════════
+   Premium glossy pass — flicker-free, fits one viewport
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Richer, deeper backdrop: sky-to-sand with soft luminous blooms */
+.oasys-coastal-footer {
+  background:
+    radial-gradient(60% 55% at 8% 0%, rgba(120, 190, 235, 0.55) 0%, rgba(120, 190, 235, 0) 70%),
+    radial-gradient(55% 60% at 96% 100%, rgba(247, 160, 90, 0.55) 0%, rgba(247, 160, 90, 0) 70%),
+    radial-gradient(50% 50% at 55% 110%, rgba(0, 133, 181, 0.35) 0%, rgba(0, 133, 181, 0) 70%),
+    linear-gradient(160deg, #9ccbe8 0%, #c3dff0 38%, #e4eef4 70%, #f1dcc8 100%);
+}
+/* Grain: plain blend (blend modes over a live canvas cause flicker) */
+.oasys-coastal-footer::before { mix-blend-mode: normal; opacity: 0.05; }
+.oasys-coastal-footer::after { display: none; }
+
+/* Glass card: no backdrop-filter (re-blurs every frame under the WebGL canvas → flicker) */
+.cf-glass {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transform: translateZ(0);
+  padding: clamp(22px, 3.4vh, 36px) 40px clamp(14px, 2.2vh, 26px);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 34%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(232, 244, 252, 0.62) 50%, rgba(214, 234, 247, 0.58) 100%);
+  border: 0;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -14px 28px -18px rgba(255, 255, 255, 0.7),
+    0 30px 70px -24px rgba(7, 42, 70, 0.34),
+    0 2px 10px rgba(7, 42, 70, 0.1);
+}
+
+/* Glossy gradient outline (replaces the old grain layer) */
+.cf-glass::after {
+  inset: 0;
+  z-index: 6;
+  padding: 1.5px;
+  opacity: 1;
+  mix-blend-mode: normal;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.35) 28%, rgba(150, 205, 235, 0.55) 62%, rgba(255, 196, 150, 0.95) 100%);
+  background-size: auto;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.cf-glass .cf-link-list { gap: clamp(6px, 1.1vh, 9px); }
+.frw-canvas { transform: translateZ(0); backface-visibility: hidden; }

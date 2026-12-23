@@ -245,7 +245,7 @@ const DISPLAY_FRAGMENT = `
 
     // Soft perimeter feather so the artwork blends seamlessly into the footer gradient
     float edgeX = smoothstep(0.0, 0.075, vUv.x) * smoothstep(0.0, 0.075, 1.0 - vUv.x);
-    float edgeY = smoothstep(0.0, 0.18, vUv.y) * smoothstep(0.0, 0.22, 1.0 - vUv.y);
+    float edgeY = smoothstep(0.0, 0.05, vUv.y) * smoothstep(0.0, 0.06, 1.0 - vUv.y);
     float alpha = edgeX * edgeY * letterMask;
 
     gl_FragColor = vec4(finalColor, alpha);
@@ -519,6 +519,7 @@ export default function FooterRippleWordmark({ label = "OASYS" }) {
         displayUniforms.uLens.value.set(lens.x, lens.y);
         displayUniforms.uLensAmt.value = lens.amt;
         displayUniforms.uAspect.value = wrap.clientWidth / Math.max(wrap.clientHeight, 1);
+        if (!revealing && wrap.getBoundingClientRect().top < window.innerHeight * 0.96) revealing = true; // mist lifts once the wordmark is on screen
         if (revealing) mist += (0 - mist) * 0.028;
         displayUniforms.uMist.value = mist;
         displayUniforms.uTime.value = clock.getElapsedTime();
@@ -553,14 +554,13 @@ export default function FooterRippleWordmark({ label = "OASYS" }) {
         if (isVisible) {
           if (!hasPlayedWelcome) {
             hasPlayedWelcome = true;
-            revealing = true; // mist lifts as the footer scrolls into view
           }
           startLoop();
         } else {
           stopLoop();
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0, rootMargin: "240px 0px 240px 0px" }
     );
     io.observe(wrap);
 

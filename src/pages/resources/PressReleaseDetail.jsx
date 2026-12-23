@@ -13,6 +13,8 @@ import {
 } from "lucide-react";
 import ResourceLayout from "../../components/ResourceChrome";
 import darkSummitThumb from "../../assets/images/egov/governance-summit-thumb.webp";
+import GovernanceVideoShowcase from "../egovernance/sections/GovernanceVideoShowcase/GovernanceVideoShowcase";
+import summitAudience from "../../assets/images/egov/summit-audience.jpg";
 import { MEDIA_CONTACT, PRESS_RELEASES } from "../../data/pressReleases";
 
 function formatPressDate(isoDate) {
@@ -36,7 +38,11 @@ function getEditorialKeyword(slug = "") {
   return "milestone";
 }
 
+// Pages that show only hero + cinematic showcase (no article body / recent releases)
+const SHOWCASE_ONLY_SLUGS = new Set(["oasys-partners-with-osrtc-for-ai-portal"]);
+
 export default function PressReleaseDetail({ release, allReleases }) {
+  const showcaseOnly = SHOWCASE_ONLY_SLUGS.has(release.slug);
   const thumbRef = useRef(null);
   const { scrollYProgress } = useScroll();
   const displayKeyword = getEditorialKeyword(release.slug);
@@ -237,6 +243,30 @@ export default function PressReleaseDetail({ release, allReleases }) {
               </div>
             </div>
           </motion.figure>
+        </div>
+
+        {/* ── Second section: cinematic video showcase ── */}
+        <GovernanceVideoShowcase
+          topWord={displayKeyword}
+          rightWord={showcaseOnly ? "odisha" : "oasys"}
+          lines={
+            showcaseOnly
+              ? [
+                  ["Modernising", "Mobility."],
+                  ["Connecting", "Odisha."],
+                ]
+              : [
+                  ["Engineering", "Momentum."],
+                  ["Delivering", "Impact."],
+                ]
+          }
+          posterSrc={showcaseOnly ? summitAudience : undefined}
+          posterAlt={release.image?.alt || release.title}
+          playLabel="Play OASYS showcase video"
+        />
+
+        {!showcaseOnly && (
+        <div className="mx-auto max-w-6xl px-6 lg:px-8">
 
           {/* ── Independent Box-Free Editorial Reading Layout ── */}
           <div className="mt-14 sm:mt-16 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
@@ -327,9 +357,10 @@ export default function PressReleaseDetail({ release, allReleases }) {
             </div>
           </div>
         </div>
+        )}
 
         {/* ── 3 Recent Press Releases Above Footer (Clean SPA Rerouting) ── */}
-        {recentReleases.length > 0 && (
+        {!showcaseOnly && recentReleases.length > 0 && (
           <section
             aria-labelledby="recent-press-heading"
             className="mx-auto mt-24 sm:mt-28 max-w-7xl px-6 lg:px-8"

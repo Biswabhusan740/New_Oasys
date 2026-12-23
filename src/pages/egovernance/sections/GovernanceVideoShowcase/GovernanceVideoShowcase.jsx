@@ -11,7 +11,19 @@ gsap.registerPlugin(ScrollTrigger);
 const POSTER_SRC = summitPoster;
 const VIDEO_SRC = "/egov/videos/egovernance-hero.mp4";
 
-export default function GovernanceVideoShowcase() {
+export default function GovernanceVideoShowcase({
+  topWord = "empowering",
+  rightWord = "citizens",
+  lines = [
+    ["Transforming", "Services."],
+    ["Empowering", "Citizens."],
+  ],
+  videoSrc = VIDEO_SRC,
+  posterSrc = POSTER_SRC,
+  posterAlt = "Crowded public governance summit keynote audience",
+  playLabel = "Play E-Governance showcase video",
+} = {}) {
+  const modalTitle = lines.map((l) => l.join(" ")).join(" ");
   const sectionRef = useRef(null);
   const playBtnRef = useRef(null);
 
@@ -310,7 +322,7 @@ export default function GovernanceVideoShowcase() {
               ref={topWordRef}
               className="gvs-outline-word gvs-outline-word--top"
             >
-              empowering
+              {topWord}
             </span>
           </div>
 
@@ -323,7 +335,7 @@ export default function GovernanceVideoShowcase() {
               ref={rightWordRef}
               className="gvs-outline-word gvs-outline-word--right"
             >
-              citizens
+              {rightWord}
             </span>
           </div>
 
@@ -332,8 +344,8 @@ export default function GovernanceVideoShowcase() {
             <div ref={videoCardRef} className="gvs-video-card">
               <img
                 ref={posterRef}
-                src={POSTER_SRC}
-                alt="Crowded public governance summit keynote audience"
+                src={posterSrc}
+                alt={posterAlt}
                 className="gvs-poster-img"
                 loading="lazy"
               />
@@ -344,18 +356,13 @@ export default function GovernanceVideoShowcase() {
               {/* Layer 5: Foreground heading inside bottom-left of video */}
               <div ref={headingRef} className="gvs-heading-wrap">
                 <h2 id="gvs-heading" className="gvs-heading">
-                  <span className="gvs-heading-line-mask">
-                    <span className="gvs-heading-line">
-                      Transforming{" "}
-                      <span className="gvs-accent">Services.</span>
+                  {lines.map(([plain, accent]) => (
+                    <span key={plain} className="gvs-heading-line-mask">
+                      <span className="gvs-heading-line">
+                        {plain} <span className="gvs-accent">{accent}</span>
+                      </span>
                     </span>
-                  </span>
-                  <span className="gvs-heading-line-mask">
-                    <span className="gvs-heading-line">
-                      Empowering{" "}
-                      <span className="gvs-accent">Citizens.</span>
-                    </span>
-                  </span>
+                  ))}
                 </h2>
               </div>
 
@@ -365,7 +372,7 @@ export default function GovernanceVideoShowcase() {
                 type="button"
                 className="gvs-play-btn"
                 onClick={() => setIsModalOpen(true)}
-                aria-label="Play E-Governance showcase video"
+                aria-label={playLabel}
               >
                 <span className="gvs-play-inner">
                   <Play className="gvs-play-icon" aria-hidden="true" />
@@ -376,7 +383,7 @@ export default function GovernanceVideoShowcase() {
 
           {/* Mobile horizontal fallback outlined word */}
           <span className="gvs-outline-mobile-bottom" aria-hidden="true">
-            citizens
+            {rightWord}
           </span>
         </div>
       </div>
@@ -385,9 +392,9 @@ export default function GovernanceVideoShowcase() {
       <GovernanceVideoModal
         isOpen={isModalOpen}
         onClose={handleCloseModal}
-        videoSrc={VIDEO_SRC}
-        posterSrc={POSTER_SRC}
-        title="Transforming Services. Empowering Citizens."
+        videoSrc={videoSrc}
+        posterSrc={posterSrc}
+        title={modalTitle}
       />
     </section>
   );
