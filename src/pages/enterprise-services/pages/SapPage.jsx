@@ -23,6 +23,7 @@ import {
 import { ImagePanel, Reveal } from "../components/ui";
 import { images } from "../data/site";
 import OasysBrandFadeCard from "../../../components/common/OasysBrandFadeCard";
+import SAPHero from "../components/sap-hero/SAPHero";
 import discoverImg from "../../../assets/images/deployment/discover.jpg";
 import architectImg from "../../../assets/images/deployment/architect.jpg";
 import buildImg from "../../../assets/images/deployment/build.jpg";
@@ -236,18 +237,8 @@ const faqs = [
 ];
 
 export function SapPage() {
-  const heroRef = useRef(null);
   const { layer } = useSiena();
   const [activeFaq, setActiveFaq] = useState(0);
-
-  const { scrollYProgress: heroScroll } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"]
-  });
-  const smoothHero = useSpring(heroScroll, { stiffness: 90, damping: 24, mass: 0.5 });
-  const heroMediaY = useTransform(smoothHero, [0, 1], ["0%", "20%"]);
-  const heroTextY = useTransform(smoothHero, [0, 1], ["0px", "-32px"]);
-  const heroOpacity = useTransform(smoothHero, [0, 0.75], [1, 0.2]);
 
   const submitEnquiry = (event) => {
     event.preventDefault();
@@ -262,71 +253,8 @@ export function SapPage() {
 
   return (
     <>
-      {/* ── 1. HERO SECTION WITH SMOOTH PARALLAX ── */}
-      <section
-        ref={heroRef}
-        className="relative flex min-h-[82vh] w-full items-center justify-center overflow-hidden bg-[#070e18] px-6 pt-32 pb-20 text-center text-white sm:pt-36 sm:pb-24"
-      >
-        <motion.img
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35 will-change-transform"
-          src={images.factory}
-          alt="Modern manufacturing and enterprise SAP operations"
-          style={{ y: heroMediaY, scale: 1.12 }}
-        />
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 75% 60% at 50% 35%, rgba(0, 133, 184, 0.26) 0%, rgba(7, 14, 24, 0.78) 55%, #070e18 100%)"
-          }}
-          aria-hidden="true"
-        />
-
-        <motion.div
-          style={{ y: heroTextY, opacity: heroOpacity }}
-          className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center text-center"
-        >
-          <div style={layer(8)}>
-            <h1
-              className="font-bold text-white"
-              style={{
-                fontFamily: "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)",
-                fontSize: "var(--font-hero-size, clamp(2rem, 1.35rem + 2.9vw, 3.5rem))",
-                lineHeight: 1.08,
-                letterSpacing: "-0.015em"
-              }}
-            >
-              <span className="block">Enterprise</span>
-              <span className="block mt-1" style={{ color: "#38bdf8" }}>
-                SAP ERP Solutions
-              </span>
-            </h1>
-
-            <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg font-medium leading-relaxed text-slate-200">
-              We plan, set up, and manage SAP ERP systems that connect finance,
-              purchasing, supply chain, and daily operations into one reliable system.
-            </p>
-          </div>
-
-          <div
-            style={layer(12)}
-            className="mt-9 flex flex-wrap items-center justify-center gap-4"
-          >
-            <a href="#contact" className="oasys-cta oasys-cta--primary">
-              <span>Schedule SAP Consultation</span>
-              <ArrowRight className="h-4 w-4" />
-            </a>
-
-            <Link
-              to="/services/sap-solutions/s4hana"
-              className="oasys-cta oasys-cta--secondary !border-white/25 !bg-white/10 !text-white hover:!bg-white/20"
-            >
-              <span>Explore S/4HANA Practice</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </motion.div>
-      </section>
+      {/* ── 1. HERO SECTION: Enterprise Orchestration ── */}
+      <SAPHero />
 
       {/* ── 2. OVERVIEW ── */}
       <section id="overview" className="shell py-20 lg:py-28">

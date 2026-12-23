@@ -160,7 +160,6 @@ const CREDENTIALS = [
 const SUCCESS_JOURNEY = [
   {
     year: "2012 — 2014",
-    era: "FOUNDATION",
     title: "Structured Software Delivery",
     description:
       "Founded with a strong focus on engineering quality—introducing structured code reviews, automated testing, and reliable public-sector architecture.",
@@ -171,7 +170,6 @@ const SUCCESS_JOURNEY = [
   },
   {
     year: "2015 — 2018",
-    era: "QUALITY STANDARD (ISO 9001)",
     title: "ISO 9001 Certification & Scale",
     description:
       "Earned ISO 9001:2015 certification for quality management. Expanded citizen grievance portals and administrative platforms across multiple state departments.",
@@ -182,7 +180,6 @@ const SUCCESS_JOURNEY = [
   },
   {
     year: "2019 — 2021",
-    era: "SECURITY STANDARD (ISO 27001)",
     title: "Enterprise Security & Private Cloud",
     description:
       "Achieved ISO/IEC 27001:2022 certification. Built zero-trust access controls, 24/7 security monitoring, and encrypted data storage for statewide academic and civic records.",
@@ -193,7 +190,6 @@ const SUCCESS_JOURNEY = [
   },
   {
     year: "2022 — PRESENT",
-    era: "HIGHEST MATURITY (CMMI LEVEL 5)",
     title: "CMMI Level 5 & Applied AI",
     description:
       "Appraised at CMMI Maturity Level 5—the highest global engineering tier. Deployed practical AI assistants, document verification, and automated workflows serving over 450,000 citizens.",
@@ -207,7 +203,6 @@ const SUCCESS_JOURNEY = [
 // Honors & Impact Citations
 const CITATIONS = [
   {
-    category: "Public Sector Impact",
     title: "Statewide Grievance Portal Recognition",
     org: "State Department of Public Grievance Redressal",
     summary:
@@ -216,7 +211,6 @@ const CITATIONS = [
     highlight: "18-Second Routing",
   },
   {
-    category: "Higher Education Tech",
     title: "Academic Record Verification Citation",
     org: "State University & 75 Affiliated Colleges",
     summary:
@@ -225,7 +219,6 @@ const CITATIONS = [
     highlight: "Zero Breaches",
   },
   {
-    category: "Enterprise Reliability",
     title: "High-Availability Architecture Award",
     org: "Enterprise Technology Consortium",
     summary:
@@ -290,13 +283,8 @@ function LightHolographicPedestal({ cred, isHero = false }) {
       <div className="absolute inset-2.5 border border-slate-200/70 rounded-2xl pointer-events-none" />
       <div className="absolute inset-3.5 border border-dashed border-slate-200/50 rounded-xl pointer-events-none" />
 
-      {/* Header Pill & Live Verification Stamp */}
-      <div className="flex items-center justify-between mb-4 relative z-10">
-        <span
-          className={`text-[10px] font-bold tracking-[0.2em] uppercase px-3 py-1 rounded-full border ${cred.theme.bgPill}`}
-        >
-          {cred.artLabel}
-        </span>
+      {/* Live Verification Stamp */}
+      <div className="flex items-center justify-end mb-4 relative z-10">
         <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 bg-emerald-50/80 px-2.5 py-0.5 rounded-full border border-emerald-200/80 font-mono">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
           VERIFIED AUDIT
@@ -448,15 +436,6 @@ function CredentialModal({ cred, onClose }) {
           {/* Header */}
           <div className="flex justify-between items-start gap-4 mb-6">
             <div>
-              <div
-                className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider mb-3 border ${cred.theme.bgPill}`}
-              >
-                <span
-                  className="w-1.5 h-1.5 rounded-full"
-                  style={{ backgroundColor: cred.theme.accent }}
-                />
-                Institutional Accreditation Details
-              </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
                 {cred.title}
                 <span
@@ -833,14 +812,8 @@ export default function AwardsPage() {
                     >
                       {m.year}
                     </span>
-                    <span className="text-xs font-mono font-bold text-slate-400">
-                      STEP 0{idx + 1}
-                    </span>
                   </div>
 
-                  <div className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1">
-                    {m.era}
-                  </div>
                   <h3 className="text-lg font-extrabold text-slate-900 mb-3 leading-snug">
                     {m.title}
                   </h3>
@@ -893,10 +866,7 @@ export default function AwardsPage() {
                 className="p-7 rounded-3xl bg-white border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-[11px] font-bold text-blue-700 uppercase tracking-wider font-mono">
-                      {c.category}
-                    </span>
+                  <div className="flex items-center justify-end mb-3">
                     <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-[10px] font-bold text-slate-600">
                       {c.highlight}
                     </span>

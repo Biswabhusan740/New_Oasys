@@ -163,7 +163,7 @@ ${form.get("requirements")}`
     /* ── 6 SERVICE ROWS ── */
   }
       <section id="services" className="shell section-space">
-        <SectionHeading label="Core practices" title="6 Strategic IoT Engineering Capabilities" />
+        <SectionHeading title="6 Strategic IoT Engineering Capabilities" />
         <div className="mt-16"><NumberedRows items={iotServices} /></div>
       </section>
 
@@ -172,11 +172,10 @@ ${form.get("requirements")}`
   }
       <section className="bg-[#0b140b] py-28 text-white md:py-36">
         <div className="shell">
-          <SectionHeading label="Why Oasys" title="Engineered for Relentless Field Reliability" light />
+          <SectionHeading title="Engineered for Relentless Field Reliability" light />
           <div className="mt-16 grid gap-8 md:grid-cols-2">
             {iotWhyPoints.map((w, idx) => <div key={w.title} className="border border-white/10 bg-white/[0.03] p-10">
-                <span className="font-mono text-xs text-[#16a34a]">ADVANTAGE 0{idx + 1}</span>
-                <h3 className="mt-4 text-2xl font-medium text-white">{w.title}</h3>
+                <h3 className="text-2xl font-medium text-white">{w.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-white/60">{w.desc}</p>
               </div>)}
           </div>
@@ -188,7 +187,7 @@ ${form.get("requirements")}`
   }
       <section id="cases" className="bg-[#080f08] py-28 text-white md:py-36 border-t border-white/10">
         <div className="shell">
-          <SectionHeading label="Proven deployments" title="Documented Public Sector IoT Case Studies" light />
+          <SectionHeading title="Documented Public Sector IoT Case Studies" light />
           <div className="mt-16 grid gap-8 md:grid-cols-3">
             {iotCaseStudies.map((c) => <div key={c.title} className="flex flex-col justify-between border border-white/10 bg-white/[0.02] p-8">
                 <div>
@@ -207,7 +206,7 @@ ${form.get("requirements")}`
     /* ── 7 INDUSTRIES ── */
   }
       <section className="shell section-space border-t border-black/10">
-        <SectionHeading label="Sectors" title="7 Strategic Sectors Powered by Oasys IoT" />
+        <SectionHeading title="7 Strategic Sectors Powered by Oasys IoT" />
         <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
           {iotIndustries.map((ind) => <div key={ind} className="border border-black/10 bg-white p-6 text-center shadow-xs">
               <span className="block text-xs font-semibold text-[#0f1a0f]">{ind}</span>
@@ -219,7 +218,7 @@ ${form.get("requirements")}`
     /* ── 6-STEP DELIVERY TIMELINE ── */
   }
       <section className="shell section-space border-t border-black/10">
-        <SectionHeading label="Lifecycle" title="Structured 6-Step IoT Hardware & Cloud Delivery" />
+        <SectionHeading title="Structured 6-Step IoT Hardware & Cloud Delivery" />
         <div className="mt-16"><NumberedRows items={iotTimeline} /></div>
       </section>
 
@@ -254,7 +253,7 @@ ${form.get("requirements")}`
       <section id="contact" className="shell section-space border-t border-black/10">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div>
-            <SectionHeading label="Get in touch" title="Discuss Your IoT & Remote Monitoring Project" />
+            <SectionHeading title="Discuss Your IoT & Remote Monitoring Project" />
             <p className="mt-6 max-w-xl text-base leading-7 text-black/60">
               Want to add remote pump monitoring, smart city sensors, or factory SCADA tracking? Talk with our IoT hardware and software engineers.
             </p>

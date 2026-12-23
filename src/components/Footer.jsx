@@ -3,7 +3,9 @@ import { motion } from 'motion/react';
 import { useSelector } from "react-redux";
 import { getMenuItemsByLocation, resolveMenuItemUrl } from "../utils/menuUtils";
 import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import BookStrategyCall from '../form/BookStrategyCall';
+import FooterCoastal from './FooterCoastal';
 
 function MetalCard({ children, className = '', style = {} }) {
   return (
@@ -54,6 +56,7 @@ function MetalCard({ children, className = '', style = {} }) {
 
 /* ─── Footer Component ──────────────────────────────────────────────────── */
 export default function Footer() {
+  const { pathname } = useLocation();
   const [openStrategyForm, setOpenStrategyForm] = useState(false)
   const handleOpenStrategyForm=()=>{
     setOpenStrategyForm(!openStrategyForm)
@@ -157,6 +160,23 @@ const socialsList = footerSettingsDetails?.footer_socials
       { title: "Contact Us", url: "/contact" },
       { title: "Careers", url: "/contact/careers" },
     ];
+  }
+
+  // Mount the new Cinematic Coastal Footer on the Home page first for preview
+  if (pathname === "/") {
+    return (
+      <FooterCoastal
+        companyDesc={companyDesc?.[0]?.name}
+        certsList={certsList}
+        socialsList={socialsList}
+        contactEmail={contactEmail?.[0]?.name}
+        contactPhone={contactPhone?.[0]?.name}
+        ctaText={ctaText}
+        copyrightText={copyrightText}
+        privacyUrl={privacyUrl}
+        termsUrl={termsUrl}
+      />
+    );
   }
 
   return (

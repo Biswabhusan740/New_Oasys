@@ -1058,36 +1058,6 @@ function JourneyStoryCard({
               p-[27px]
             "
           >
-            {/* META */}
-
-            <motion.div
-              initial={{
-                opacity: 0,
-              }}
-              animate={{
-                opacity: 1,
-              }}
-              transition={{
-                duration: 0.24,
-                delay: 0.03,
-              }}
-            >
-              <span
-                className="
-                  block
-                  text-[7px]
-                  font-semibold
-                  uppercase
-                  tracking-[0.19em]
-                  text-white/38
-                "
-              >
-                DELIVERY FRAMEWORK
-              </span>
-
-              
-            </motion.div>
-
             {/* MAIN INFORMATION */}
 
             <motion.div

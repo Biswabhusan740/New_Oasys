@@ -18,7 +18,6 @@ const phases = [
     description:
       "Identify, analyze, and prioritize security risks across your digital landscape.",
     image: phase1Img,
-    badge: "THREAT MODELING",
     includes: [
       "External & Internal Attack Surface Discovery",
       "Adversary Threat Vector & Kill-Chain Modeling",
@@ -42,7 +41,6 @@ const phases = [
     description:
       "Validate defenses through VAPT, vulnerability analysis, and controlled simulations.",
     image: phase2Img,
-    badge: "PENETRATION TESTING",
     includes: [
       "Black-Box, Gray-Box & White-Box Penetration Testing",
       "OWASP Top 10 & API Security Vulnerability Testing",
@@ -66,7 +64,6 @@ const phases = [
     description:
       "Deploy, configure, and strengthen systems with zero-trust security controls.",
     image: phase3Img,
-    badge: "ZERO-TRUST SECURITY",
     includes: [
       "Zero-Trust Architecture & Micro-Segmentation Setup",
       "IAM, PAM & Multi-Factor Authentication Lockdown",
@@ -90,7 +87,6 @@ const phases = [
     description:
       "24/7 threat monitoring, real-time detection, and rapid containment.",
     image: phase4Img,
-    badge: "24/7/365 SOC MONITORING",
     includes: [
       "24/7/365 Security Operations Center (SOC) Vigilance",
       "Cloud-Native SIEM & XDR Alert Monitoring",
@@ -113,7 +109,6 @@ const phases = [
     title: "Compliance & Governance",
     description:
       "Ensure regulatory compliance, security audits, and continuous governance.",
-    badge: "GOVERNANCE & AUDIT",
     /* Rendered with realistic Compliance Audit Checklist */
     isComplianceDoc: true,
     includes: [
@@ -331,19 +326,6 @@ function PhaseDetailModal({ phase, phaseIndex, totalPhases, onClose, onPrev, onN
           }}
         >
           <div>
-            <div
-              style={{
-                fontSize: "0.68rem",
-                fontWeight: 600,
-                color: "#38bdf8",
-                letterSpacing: "0.16em",
-                fontFamily: "monospace",
-                textTransform: "uppercase",
-                marginBottom: "0.25rem",
-              }}
-            >
-              PHASE {phase.num} // {phase.badge}
-            </div>
             <h3
               style={{
                 fontSize: "1.65rem",

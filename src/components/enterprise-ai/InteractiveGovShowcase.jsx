@@ -423,10 +423,7 @@ export default function InteractiveGovShowcase() {
                                 : "border-[#E2E8F0] bg-[#F8FAFC] text-[#334155] hover:border-[#CBD5E1]"
                             }`}
                           >
-                            <div className="flex items-center justify-between">
-                              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#2563EB]">
-                                SAMPLE 0{idx + 1}
-                              </span>
+                            <div className="flex items-center justify-end">
                               <span className="font-mono text-[10px] text-slate-500">
                                 {item.duration}
                               </span>

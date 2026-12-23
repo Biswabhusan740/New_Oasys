@@ -27,8 +27,6 @@ export const DEPLOYMENT_STAGES = [
 
     title: "Discover",
 
-    eyebrow: "Understand the opportunity",
-
     description:
       "We uncover business objectives, user needs, operational realities and the opportunities that matter most.",
 
@@ -59,8 +57,6 @@ export const DEPLOYMENT_STAGES = [
     number: "02",
 
     title: "Assess",
-
-    eyebrow: "Map the current ecosystem",
 
     description:
       "We evaluate existing systems, processes, infrastructure and data to establish the right transformation path.",
@@ -93,8 +89,6 @@ export const DEPLOYMENT_STAGES = [
 
     title: "Architect",
 
-    eyebrow: "Design the foundation",
-
     description:
       "We translate requirements into scalable architecture, integration models and implementation plans.",
 
@@ -125,8 +119,6 @@ export const DEPLOYMENT_STAGES = [
     number: "04",
 
     title: "Build",
-
-    eyebrow: "Engineer the solution",
 
     description:
       "Our teams turn the architecture into secure, scalable and production-ready digital systems.",
@@ -159,8 +151,6 @@ export const DEPLOYMENT_STAGES = [
 
     title: "Integrate",
 
-    eyebrow: "Connect the ecosystem",
-
     description:
       "Platforms, services, data and enterprise systems are connected into one coherent operating environment.",
 
@@ -192,8 +182,6 @@ export const DEPLOYMENT_STAGES = [
 
     title: "Validate",
 
-    eyebrow: "Prove performance",
-
     description:
       "We test functionality, security, interoperability and performance before production deployment.",
 
@@ -224,8 +212,6 @@ export const DEPLOYMENT_STAGES = [
     number: "07",
 
     title: "Deploy",
-
-    eyebrow: "Move into production",
 
     description:
       "The solution transitions into production through controlled rollout, operational readiness and continuity planning.",
@@ -264,8 +250,6 @@ export const DEPLOYMENT_STAGES = [
 
     title: "Optimize",
 
-    eyebrow: "Evolve continuously",
-
     description:
       "Performance, adoption and operational intelligence drive continuous improvement after deployment.",
 
@@ -294,8 +278,6 @@ export const DEPLOYMENT_STAGES = [
 export const DEPLOYMENT_SECTION_CONTENT = {
   index: "05",
 
-  eyebrow: "HOW WE DELIVER",
-
     title: "From complexity to",
     subtitle:"measurable impact.",
 
@@ -304,9 +286,6 @@ export const DEPLOYMENT_SECTION_CONTENT = {
 
   scrollHint:
     "Scroll to explore the journey",
-
-  completionEyebrow:
-    "CONTINUOUS EVOLUTION",
 
   completionTitle:
     "Deployment is only the beginning.",

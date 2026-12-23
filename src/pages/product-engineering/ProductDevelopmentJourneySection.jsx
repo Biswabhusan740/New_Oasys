@@ -308,9 +308,6 @@ export default function ProductDevelopmentJourneySection() {
                   </div>
 
                   <div className="pdj-content">
-                    <p className="pdj-step">
-                      {stage.step} / {String(TOTAL).padStart(2, "0")}
-                    </p>
                     <h3 className="pdj-title">{stage.title}</h3>
                     <p className="pdj-desc">{stage.description}</p>
                     <div

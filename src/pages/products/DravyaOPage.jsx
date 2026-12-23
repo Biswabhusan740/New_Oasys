@@ -304,9 +304,6 @@ export default function DravyaOPage() {
           }
           <SectionReveal className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-xl flex flex-col justify-between">
             <div>
-              <div className="inline-block px-3 py-1 rounded-md bg-emerald-50 text-[#059669] text-xs font-bold uppercase tracking-wider mb-4">
-                Live Stock View
-              </div>
               <h3 className="text-2xl sm:text-3xl font-extrabold text-[#070c18] mb-4">
                 Centralized Inventory Control
               </h3>
@@ -340,9 +337,6 @@ export default function DravyaOPage() {
           }
           <SectionReveal className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-xl flex flex-col justify-between">
             <div>
-              <div className="inline-block px-3 py-1 rounded-md bg-emerald-50 text-[#059669] text-xs font-bold uppercase tracking-wider mb-4">
-                Smart Restocking
-              </div>
               <h3 className="text-2xl sm:text-3xl font-extrabold text-[#070c18] mb-4">
                 Intelligent Stock Planning
               </h3>
@@ -377,9 +371,6 @@ export default function DravyaOPage() {
         }
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <SectionReveal delay={0.05} className="p-8 rounded-3xl bg-white border border-slate-200 shadow-md hover:border-[#059669] transition-all">
-            <div className="inline-block px-3 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-bold uppercase tracking-wider mb-3">
-              Procurement
-            </div>
             <h4 className="text-xl font-bold text-[#070c18] mb-3">
               Purchase & Supplier Management
             </h4>
@@ -389,9 +380,6 @@ export default function DravyaOPage() {
           </SectionReveal>
 
           <SectionReveal delay={0.1} className="p-8 rounded-3xl bg-white border border-slate-200 shadow-md hover:border-[#059669] transition-all">
-            <div className="inline-block px-3 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-bold uppercase tracking-wider mb-3">
-              Logistics & Dispatch
-            </div>
             <h4 className="text-xl font-bold text-[#070c18] mb-3">
               Stock Movement & Material Issues
             </h4>
@@ -401,9 +389,6 @@ export default function DravyaOPage() {
           </SectionReveal>
 
           <SectionReveal delay={0.15} className="p-8 rounded-3xl bg-white border border-slate-200 shadow-md hover:border-[#059669] transition-all">
-            <div className="inline-block px-3 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-bold uppercase tracking-wider mb-3">
-              Loss Prevention
-            </div>
             <h4 className="text-xl font-bold text-[#070c18] mb-3">
               Expiry Tracking & Stock Alerts
             </h4>
@@ -501,9 +486,6 @@ export default function DravyaOPage() {
             className="p-8 rounded-3xl bg-white border border-slate-200 shadow-md hover:border-[#059669] hover:shadow-xl transition-all flex flex-col justify-between"
           >
             <div>
-              <div className="inline-block px-3 py-1 rounded-md bg-emerald-50 text-[#059669] text-xs font-bold uppercase tracking-wider mb-4">
-                {item.badge}
-              </div>
               <h3 className="text-xl font-bold text-[#070c18] mb-3">
                 {item.title}
               </h3>

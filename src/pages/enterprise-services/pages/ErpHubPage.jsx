@@ -27,9 +27,7 @@ export function NumberedRows({ items, light = false }) {
 }
 const hubPlatforms = [
   {
-    num: "01",
     name: "SAP S/4HANA & ECC",
-    badge: "SAP GOLD PARTNER",
     color: "#0070f3",
     desc: "Fast real-time accounting, modern Fiori apps, and RISE/GROW cloud upgrades for enterprises and public agencies.",
     path: "/services/sap-solutions",
@@ -37,9 +35,7 @@ const hubPlatforms = [
     subLabel: "S/4HANA Migration"
   },
   {
-    num: "02",
     name: "Oracle Fusion ERP & NetSuite",
-    badge: "ORACLE CLOUD PRACTICE",
     color: "#c74634",
     desc: "Multi-company financial management, intercompany accounting, automated purchasing, and Oracle E-Business Suite upgrades.",
     path: "/services/erp-solutions/oracle-erp",
@@ -47,9 +43,7 @@ const hubPlatforms = [
     subLabel: "Oracle Practice"
   },
   {
-    num: "03",
     name: "Microsoft Dynamics 365",
-    badge: "MICROSOFT CLOUD ECOSYSTEM",
     color: "#0078d4",
     desc: "Dynamics 365 Finance & Supply Chain, Business Central, and Power Platform workflows built to work with Microsoft 365.",
     path: "/services/erp-solutions/microsoft-dynamics",
@@ -57,9 +51,7 @@ const hubPlatforms = [
     subLabel: "Dynamics Practice"
   },
   {
-    num: "04",
     name: "Odoo Enterprise & Community",
-    badge: "AGILE MODULAR ERP",
     color: "#875A7B",
     desc: "Flexible, cost-effective modular business apps uniting inventory, manufacturing, accounting, POS, and CRM.",
     path: "/services/erp-solutions/odoo-erp",
@@ -67,9 +59,7 @@ const hubPlatforms = [
     subLabel: "Odoo Practice"
   },
   {
-    num: "05",
     name: "Zoho One & Zoho Finance",
-    badge: "CLOUD CLUSTER",
     color: "#E42527",
     desc: "Connected cloud apps for finance, inventory, sales, and HR designed for quick setup and easy daily use.",
     path: "/services/erp-solutions/zoho-erp",
@@ -77,9 +67,7 @@ const hubPlatforms = [
     subLabel: "Zoho Practice"
   },
   {
-    num: "06",
     name: "Salesforce & CRM Integration",
-    badge: "ENTERPRISE CRM",
     color: "#00A1E0",
     desc: "Connect sales pipelines, customer support, and billing directly to your core ERP system.",
     path: "/services/erp-solutions/salesforce",
@@ -187,23 +175,14 @@ ${form.get("requirements")}`
     /* ── 6 PLATFORM CARDS ── */
   }
       <section id="platforms" className="shell section-space">
-        <SectionHeading label="Practice areas" title="Our 6 Enterprise ERP Practices" />
+        <SectionHeading title="Our 6 Enterprise ERP Practices" />
         <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {hubPlatforms.map((p) => <div
     key={p.name}
     className="flex flex-col justify-between border border-black/10 bg-white p-8 transition-shadow hover:shadow-xl"
   >
               <div>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-black/35">{p.num}</span>
-                  <span
-    className="rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider"
-    style={{ background: `${p.color}15`, color: p.color }}
-  >
-                    {p.badge}
-                  </span>
-                </div>
-                <h3 className="mt-5 text-2xl font-medium tracking-tight text-[#171a18]">{p.name}</h3>
+                <h3 className="text-2xl font-medium tracking-tight text-[#171a18]">{p.name}</h3>
                 <p className="mt-3 text-sm leading-7 text-black/65">{p.desc}</p>
               </div>
               <div className="mt-8 border-t border-black/10 pt-6">
@@ -223,7 +202,7 @@ ${form.get("requirements")}`
   }
       <section className="bg-[#121915] py-28 text-white md:py-36">
         <div className="shell">
-          <SectionHeading label="The advantage" title="The Multi-Platform Advantage" light />
+          <SectionHeading title="The Multi-Platform Advantage" light />
           <div className="mt-20"><NumberedRows items={hubAdvantages} light /></div>
         </div>
       </section>
@@ -234,7 +213,7 @@ ${form.get("requirements")}`
       <section id="matrix" className="shell section-space border-t border-black/10">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div>
-            <SectionHeading label="Selection framework" title="Choosing the Right ERP Platform" />
+            <SectionHeading title="Choosing the Right ERP Platform" />
             <p className="mt-6 text-base leading-7 text-black/60">
               Every organization works differently. We compare your workflows and requirements to help you pick the platform with the best return and smoothest rollout.
             </p>
@@ -257,7 +236,7 @@ ${form.get("requirements")}`
       <section id="contact" className="shell section-space border-t border-black/10">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div>
-            <SectionHeading label="Get in touch" title="Schedule an Enterprise ERP Consultation" />
+            <SectionHeading title="Schedule an Enterprise ERP Consultation" />
             <p className="mt-6 max-w-xl text-base leading-7 text-black/60">
               Talk with Oasys ERP specialists to review your workflows, compare platforms, and plan your ERP upgrade.
             </p>

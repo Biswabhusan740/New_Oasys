@@ -12,6 +12,7 @@ import {
 import { EditorialImage, Reveal, TextLink } from "../../components/Editorial";
 import ResourceLayout from "../../components/ResourceChrome";
 import BlogArticleDetail from "./BlogArticleDetail";
+import PressReleaseDetail from "./PressReleaseDetail";
 export default function ResourceDetailPage({
   kind,
   slug: providedSlug
@@ -32,9 +33,13 @@ export default function ResourceDetailPage({
   const title = article?.title ?? study?.title ?? release?.title ?? job?.title ?? webinar?.title ?? "Resource";
   const summary = article?.excerpt ?? study?.summary ?? release?.summary ?? job?.summary ?? webinar?.description ?? "";
   const image = article?.image ?? study?.image ?? release?.image ?? webinar?.image ?? careersContent.heroImage;
-  const label = article?.category ?? study?.sector ?? release?.category ?? job?.department ?? webinar?.format ?? "OASYS Resource Center";
   if (article) {
     return <BlogArticleDetail article={article} />;
+  }
+  if (release) {
+    return (
+      <PressReleaseDetail release={release} allReleases={pressContent.items} />
+    );
   }
   if (job) {
     return <ResourceLayout>

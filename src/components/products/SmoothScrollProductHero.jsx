@@ -148,10 +148,6 @@ const CenterImage = ({ containerRef }) => {
         className="relative z-10 text-center max-w-3xl px-6 pointer-events-none"
         style={{ opacity: badgeOpacity }}
       >
-        <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#60a5fa] font-mono text-xs uppercase tracking-widest font-semibold mb-4">
-          <span className="w-2 h-2 rounded-full bg-[#3b82f6] animate-pulse" />
-          SOVEREIGN ENTERPRISE ARCHITECTURE
-        </span>
         <h2 className="text-3xl md:text-6xl font-extrabold text-white tracking-tight leading-tight text-balance">
           The Sovereign Product Stack.
         </h2>

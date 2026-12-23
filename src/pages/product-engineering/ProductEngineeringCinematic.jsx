@@ -783,19 +783,6 @@ function StageDetailPanel({ stage, onClose, onNext }) {
           }}
         >
           <div>
-            <div
-              style={{
-                fontSize: "0.62rem",
-                fontWeight: 800,
-                letterSpacing: "0.22em",
-                textTransform: "uppercase",
-                color: stage.color,
-                marginBottom: "0.35rem",
-                fontFamily: "'Space Grotesk', sans-serif",
-              }}
-            >
-              Stage 0{stage.id + 1} of 05
-            </div>
             <h3
               style={{
                 fontSize: "clamp(1.4rem, 2.2vw, 1.8rem)",
@@ -1340,31 +1327,6 @@ export default function ProductEngineeringCinematic() {
           transform: activeStage === null ? "translateY(0)" : "translateY(-10px)",
         }}
       >
-        <div
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "0.55rem",
-            fontSize: "0.68rem",
-            fontWeight: 700,
-            letterSpacing: "0.22em",
-            textTransform: "uppercase",
-            color: "rgba(56, 189, 248, 0.9)",
-            marginBottom: "0.8rem",
-            fontFamily: "'Space Grotesk', sans-serif",
-          }}
-        >
-          <span
-            style={{
-              width: 26,
-              height: 2,
-              background: "#1657ff",
-              borderRadius: 999,
-              display: "block",
-            }}
-          />
-          PRODUCT ENGINEERING · END-TO-END JOURNEY
-        </div>
 
         <h1
           style={{

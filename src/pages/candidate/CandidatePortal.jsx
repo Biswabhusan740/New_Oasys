@@ -211,9 +211,6 @@ export default function CandidatePortal() {
            ================================================================= */}
         <header className="pb-8 border-b border-slate-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-1.5">
-            <span className="text-[11px] font-black uppercase tracking-widest text-[#0085B8]">
-              OASYS Careers • Candidate Portal
-            </span>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0F2A45] tracking-tight">
               Welcome, {currentUser.fullName}
             </h1>
@@ -434,11 +431,6 @@ export default function CandidatePortal() {
                     {/* Header Row */}
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
                       <div className="space-y-1">
-                        <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-widest text-slate-400">
-                          <span>REQ #{app.id}</span>
-                          <span>•</span>
-                          <span className="text-blue-600 font-bold">{app.department}</span>
-                        </div>
                         <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight">
                           {app.jobTitle}
                         </h2>
@@ -560,9 +552,6 @@ export default function CandidatePortal() {
                 <div key={idx} className="pb-10 border-b border-slate-200/80 space-y-6">
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
                     <div className="space-y-1">
-                      <span className="text-[11px] font-bold text-[#0085B8] uppercase tracking-widest">
-                        {iv.type}
-                      </span>
                       <h2 className="text-2xl font-extrabold text-slate-950 tracking-tight">{iv.jobTitle}</h2>
                       <p className="text-sm text-slate-500 font-medium">
                         Scheduled for: <strong className="text-slate-900">{iv.date} at {iv.time}</strong> • Interviewer: {iv.interviewer}

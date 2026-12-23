@@ -3,7 +3,6 @@ export default function OasysBrandFadeCard({
   alt = "",
   title,
   description,
-  eyebrow,
   dark = false,
   imageHeight = "h-44 sm:h-48",
   children,
@@ -48,15 +47,6 @@ export default function OasysBrandFadeCard({
           image ? "-mt-3 relative z-10 pt-0" : "pt-6"
         }`}
       >
-        {eyebrow && (
-          <span
-            className="mb-1.5 inline-block text-[11px] font-bold uppercase tracking-wider"
-            style={{ color: dark ? "#00bbde" : "#0085B8" }}
-          >
-            {eyebrow}
-          </span>
-        )}
-
         <h3
           className="m-0 mb-2.5 text-lg sm:text-xl font-bold leading-snug"
           style={{

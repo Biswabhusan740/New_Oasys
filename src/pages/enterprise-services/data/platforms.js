@@ -2,7 +2,6 @@ import { images } from "./site";
 const item = (title, body, meta) => ({ title, body, meta });
 export const oracleData = {
   name: "Oracle ERP",
-  eyebrow: "Oracle ERP \xB7 Consulting \xB7 Implementation \xB7 Migration \xB7 Support",
   title: "Oracle ERP Consulting, Implementation, Migration & Support Services",
   intro: "At Oasys, we shape Oracle ERP around how your business actually works. From planning and setup to daily support, we help you manage finance, purchasing, and projects with clear data and less manual work.",
   image: images.finance,
@@ -99,7 +98,6 @@ export const oracleData = {
 };
 export const microsoftData = {
   name: "Microsoft Dynamics 365 ERP",
-  eyebrow: "Microsoft Dynamics 365 \xB7 ERP",
   title: "Microsoft Dynamics 365 ERP Consulting, Implementation, Migration & Support Services",
   intro: "Bring finance, purchasing, inventory, and operations together with Microsoft Dynamics 365 ERP. We help you pick the right apps, set up clear workflows, migrate your data, and train your team so everyone can work with confidence.",
   image: images.operations,
@@ -192,7 +190,6 @@ export const microsoftData = {
 
 export const zohoData = {
   name: "Zoho ERP",
-  eyebrow: "Zoho ERP \xB7 Zoho One \xB7 Implementation \xB7 Integration \xB7 Support",
   title: "Zoho ERP Consulting, Implementation, Integration & Support Services",
   intro: "Oasys configures and connects Zoho Finance, Inventory, CRM, People, and Analytics into a unified cloud ERP tailored to how your teams work.",
   image: images.office,

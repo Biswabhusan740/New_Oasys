@@ -62,14 +62,13 @@ ${form.get("requirements")}`
       </section>
 
       <section className="shell section-space">
-        <SectionHeading label="The advantage" title={`The ${data.name} Advantage`} />
+        <SectionHeading title={`The ${data.name} Advantage`} />
         <div className="mt-20"><NumberedRows items={data.advantages} /></div>
       </section>
 
       {data.platforms && <section className="bg-[#dedbd2] py-28 md:py-40">
           <div className="shell">
             <SectionHeading
-    label="Platform architecture"
     title={`${data.name} Platforms & Deployment Options`}
     intro="We help you compare the available options against your current systems, reporting needs and plans for growth."
   />
@@ -79,7 +78,6 @@ ${form.get("requirements")}`
 
       <section className="shell section-space">
         <SectionHeading
-    label="Business challenge"
     title="Business Challenges We Help Solve"
     intro="When teams spend more time checking figures than acting on them, it is time to review how your systems work together."
   />
@@ -93,14 +91,14 @@ ${form.get("requirements")}`
 
       <section id="services" className="bg-[#15231d] py-28 text-white md:py-40">
         <div className="shell">
-          <SectionHeading light label="Core services" title={`Our ${data.name} Services`} />
+          <SectionHeading light title={`Our ${data.name} Services`} />
           <div className="mt-20"><NumberedRows items={data.services} light /></div>
           <div className="mt-10"><ArrowLink to="#contact" light>Request an ERP Consultation</ArrowLink></div>
         </div>
       </section>
 
       <section className="shell section-space">
-        <SectionHeading label="Modules and capabilities" title={`${data.name} Modules & Business Capabilities`} />
+        <SectionHeading title={`${data.name} Modules & Business Capabilities`} />
         <div className="mt-20"><NumberedRows items={data.capabilities} /></div>
         {data.analytics && <Reveal className="mt-16 bg-[#dce6df] p-8 md:p-14">
             <h3 className="text-3xl font-medium">{data.analytics.title}</h3>
@@ -134,13 +132,13 @@ ${form.get("requirements")}`
 
       <section className="bg-[#e6e2d9] py-28 md:py-40">
         <div className="shell">
-          <SectionHeading label="Implementation journey" title={`Our ${data.name} Implementation Approach`} />
+          <SectionHeading title={`Our ${data.name} Implementation Approach`} />
           <div className="mt-20"><NumberedRows items={data.approach} /></div>
         </div>
       </section>
 
       <section className="shell section-space">
-        <SectionHeading label="Industries" title={`${data.name} for Your Industry`} />
+        <SectionHeading title={`${data.name} for Your Industry`} />
         <div className="mt-20 grid gap-x-12 md:grid-cols-2">
           {data.industries.map((item) => <Reveal key={item.title} className="border-t border-black/15 py-7">
               <h3 className="text-xl font-medium">{item.title}</h3>
@@ -151,7 +149,7 @@ ${form.get("requirements")}`
 
       <section className="bg-[#103629] py-28 text-white md:py-40">
         <div className="shell">
-          <SectionHeading light label="Why Oasys" title="The Oasys Advantage" />
+          <SectionHeading light title="The Oasys Advantage" />
           <div className="mt-20"><NumberedRows items={data.reasons} light /></div>
         </div>
       </section>

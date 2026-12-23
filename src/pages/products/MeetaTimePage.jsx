@@ -364,10 +364,6 @@ export default function MeetaTimePage() {
                   /* Left Column: Narrative Details */
                 }
                 <div className="lg:col-span-6">
-                  <div className="inline-block px-3 py-1 rounded-md bg-indigo-50 text-[#4f46e5] text-xs font-bold uppercase tracking-wider mb-3">
-                    {feat.badge}
-                  </div>
-
                   <h3 className="text-2xl sm:text-3xl font-extrabold text-[#070c18] mb-4">
                     {feat.title}
                   </h3>
@@ -502,7 +498,6 @@ export default function MeetaTimePage() {
                 <OasysBrandFadeCard
                   image={MEETATIME_MODULE_IMAGES[i % MEETATIME_MODULE_IMAGES.length]}
                   alt={mod.title}
-                  eyebrow={`${String(i + 1).padStart(2, "0")} · ${mod.badge}`}
                   title={mod.title}
                   description={mod.desc}
                   imageHeight="h-44 sm:h-48"

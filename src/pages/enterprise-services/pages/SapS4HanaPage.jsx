@@ -182,7 +182,7 @@ ${form.get("requirements")}`
 
       {/* ── ADVANTAGE ── */}
       <section id="advantages" className="shell section-space">
-        <SectionHeading label="The advantage" title="The S/4HANA Architectural Advantage" />
+        <SectionHeading title="The S/4HANA Architectural Advantage" />
         <div className="mt-20"><NumberedRows items={s4HanaAdvantages} /></div>
       </section>
 
@@ -190,7 +190,7 @@ ${form.get("requirements")}`
       <section id="pathways" className="shell section-space border-t border-black/10">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_.9fr] lg:gap-20">
           <div>
-            <SectionHeading label="Transformation pathways" title="Choose the Right S/4HANA Pathway" />
+            <SectionHeading title="Choose the Right S/4HANA Pathway" />
             <div className="mt-20"><NumberedRows items={s4HanaDeployments} /></div>
           </div>
           <ImagePanel
@@ -203,12 +203,11 @@ ${form.get("requirements")}`
 
       {/* ── CHALLENGES ── */}
       <section id="challenges" className="shell section-space border-t border-black/10">
-        <SectionHeading label="The challenges" title="Overcoming S/4HANA Transition Hurdles" />
+        <SectionHeading title="Overcoming S/4HANA Transition Hurdles" />
         <div className="mt-20 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {s4HanaChallenges.map((c, i) => (
             <Reveal key={c.title} className="border-t border-black/15 pt-6">
-              <span className="text-xs text-black/35">0{i + 1}</span>
-              <h3 className="mt-4 text-xl font-medium">{c.title}</h3>
+              <h3 className="text-xl font-medium">{c.title}</h3>
               <p className="mt-3 text-sm leading-7 text-black/60">{c.body}</p>
             </Reveal>
           ))}
@@ -218,7 +217,7 @@ ${form.get("requirements")}`
       {/* ── SERVICES ── */}
       <section id="services" className="bg-[#0b1520] py-28 text-white md:py-36">
         <div className="shell">
-          <SectionHeading label="Services" title="Our Complete SAP S/4HANA Services" light />
+          <SectionHeading title="Our Complete SAP S/4HANA Services" light />
           <div className="mt-20"><NumberedRows items={s4HanaServices} light /></div>
         </div>
       </section>
@@ -227,11 +226,11 @@ ${form.get("requirements")}`
       <section id="outcomes" className="shell section-space border-t border-black/10">
         <div className="grid gap-16 lg:grid-cols-2">
           <div>
-            <SectionHeading label="Business outcomes" title="Proven Value Delivery" />
+            <SectionHeading title="Proven Value Delivery" />
             <div className="mt-10"><NumberedRows items={s4HanaOutcomes} /></div>
           </div>
           <div>
-            <SectionHeading label="SAP Activate" title="Proven Implementation Methodology" />
+            <SectionHeading title="Proven Implementation Methodology" />
             <div className="mt-10"><NumberedRows items={s4HanaApproach} /></div>
           </div>
         </div>
@@ -250,7 +249,7 @@ ${form.get("requirements")}`
       <section id="contact" className="shell section-space border-t border-black/10">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div>
-            <SectionHeading label="Get in touch" title="Request an S/4HANA Readiness Assessment" />
+            <SectionHeading title="Request an S/4HANA Readiness Assessment" />
             <p className="mt-6 max-w-xl text-base leading-7 text-black/60">
               Talk with our SAP Gold Partner specialists to review your current system, estimate upgrade costs, and choose the best path to S/4HANA.
             </p>

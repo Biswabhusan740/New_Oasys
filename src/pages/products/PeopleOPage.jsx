@@ -437,10 +437,6 @@ export default function PeopleOPage() {
                   /* Left Column: Narrative Details */
                 }
                 <div className="lg:col-span-6">
-                  <div className="inline-block px-3 py-1 rounded-md bg-blue-50 text-[#0085B8] text-xs font-bold uppercase tracking-wider mb-3">
-                    {feat.badge}
-                  </div>
-
                   <h3 className="text-2xl sm:text-3xl font-extrabold text-[#070c18] mb-4">
                     {feat.title}
                   </h3>
@@ -581,7 +577,6 @@ export default function PeopleOPage() {
                 <OasysBrandFadeCard
                   image={PEOPLE_MODULE_IMAGES[i % PEOPLE_MODULE_IMAGES.length]}
                   alt={mod.title}
-                  eyebrow={`${String(i + 1).padStart(2, "0")} · ${mod.badge}`}
                   title={mod.title}
                   description={mod.desc}
                   imageHeight="h-40 sm:h-44"

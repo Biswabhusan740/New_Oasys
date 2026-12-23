@@ -3,7 +3,6 @@ import { useState, useMemo, useRef, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { CandidateService } from "../../services/candidateService";
 import {
-  CAREER_DOMAINS,
   JOB_OPENINGS
 } from "../../data/careersData";
 import {
@@ -413,7 +412,6 @@ export default function CareersPage() {
     }, 600);
   };
   if (selectedJobDetail) {
-    const jobDomain = CAREER_DOMAINS.find((d) => d.id === selectedJobDetail.domainId) || CAREER_DOMAINS[0];
     return <div className="contact-careers-shell">
       <div className="careers-page-wrapper">
         {
@@ -505,7 +503,6 @@ export default function CareersPage() {
                 alt="OASYS Engineering Team"
               />
               <div className="domain-banner-scrim">
-                <span className="domain-banner-badge">{jobDomain.badge} PRACTICE</span>
                 <h3>{selectedJobDetail.title}</h3>
                 <p>Work directly with our engineering leads and product teams in {selectedJobDetail.location}</p>
               </div>
@@ -1085,10 +1082,6 @@ export default function CareersPage() {
       <section className="oasys-social-strip">
         <div className="oasys-social-strip-inner">
           <div className="oasys-social-strip-info">
-            <div className="oasys-social-strip-tag">
-              <span className="oasys-social-strip-dot" />
-              <span>TEAM STORIES & CULTURE</span>
-            </div>
             <h3 className="oasys-social-strip-title">
               Follow our journey on <span className="oasys-social-hashtag">#LifeAtOASYS</span>
             </h3>

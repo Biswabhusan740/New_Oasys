@@ -334,19 +334,6 @@ export function ProductMouseShowcase({
           }}
         >
           <div>
-            <p
-              style={{
-                fontSize: "0.68rem",
-                fontWeight: 700,
-                letterSpacing: "0.24em",
-                textTransform: "uppercase",
-                color: CYAN,
-                marginBottom: "0.85rem",
-                fontFamily: "monospace",
-              }}
-            >
-              SECTION 02 // OASYS PROPRIETARY PRODUCT ENGINES
-            </p>
             <h2
               style={{
                 fontSize: "clamp(2.2rem,4.2vw,4.4rem)",

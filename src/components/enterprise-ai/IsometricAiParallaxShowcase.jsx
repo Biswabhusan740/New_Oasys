@@ -3,7 +3,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
 import {
-  Sparkles,
   ArrowUpRight,
   Clock,
   Lock,
@@ -248,13 +247,7 @@ export default function IsometricAiParallaxShowcase() {
       {/* ── Top Editorial Header (Clean & Centered, No Option Switchers) ── */}
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-purple-500/30 bg-purple-950/40 px-3.5 py-1 text-xs font-bold text-purple-300 backdrop-blur-md">
-            <Sparkles className="h-3.5 w-3.5 text-purple-400" />
-            <span className="font-mono uppercase tracking-wider">
-              DEPLOYED PLATFORMS // EDITORIAL STUDIO
-            </span>
-          </div>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-5xl lg:leading-[1.12]">
+          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-5xl lg:leading-[1.12]">
             Engineered for Real-World Production Environments
           </h2>
           <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-400 max-w-2xl">

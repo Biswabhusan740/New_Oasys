@@ -66,7 +66,6 @@ const HOTSPOTS_DATA = [
   {
     id: 0,
     title: "Edge AI Silicon Architecture",
-    category: "Neural Compute Subsystem",
     icon: <Cpu size={18} color="#38bdf8" />,
     color: "#38bdf8",
     specs: [
@@ -80,7 +79,6 @@ const HOTSPOTS_DATA = [
   {
     id: 1,
     title: "Passive Vapor Chamber Cooling",
-    category: "Thermal & Mechanical Mechanics",
     icon: <Flame size={18} color="#fb923c" />,
     color: "#fb923c",
     specs: [
@@ -94,7 +92,6 @@ const HOTSPOTS_DATA = [
   {
     id: 2,
     title: "Industrial Subsystems & I/O",
-    category: "Connectivity & Telemetry",
     icon: <Network size={18} color="#34d399" />,
     color: "#34d399",
     specs: [
@@ -108,7 +105,6 @@ const HOTSPOTS_DATA = [
   {
     id: 3,
     title: "6061-T6 CNC Aluminum Chassis",
-    category: "Precision Manufacturing",
     icon: <ShieldCheck size={18} color="#a78bfa" />,
     color: "#a78bfa",
     specs: [
@@ -798,18 +794,6 @@ export default function InteractiveProductHero3D() {
                   {HOTSPOTS_DATA[activeHotspot].icon}
                 </div>
                 <div>
-                  <div
-                    style={{
-                      fontSize: "0.62rem",
-                      fontWeight: 700,
-                      letterSpacing: "0.18em",
-                      textTransform: "uppercase",
-                      color: HOTSPOTS_DATA[activeHotspot].color,
-                      fontFamily: "'Space Grotesk', sans-serif",
-                    }}
-                  >
-                    {HOTSPOTS_DATA[activeHotspot].category}
-                  </div>
                   <h4
                     style={{
                       fontSize: "1.1rem",

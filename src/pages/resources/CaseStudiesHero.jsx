@@ -49,10 +49,7 @@ export default function CaseStudiesHero() {
           }} />
 
         <div className="relative z-10 mx-auto max-w-3xl text-center">
-          <motion.span {...item(0)} className="inline-block rounded-full border border-white/20 px-4 py-1.5 text-[13px] font-semibold text-[#7FD4EE]">
-            Case Studies
-          </motion.span>
-          <motion.h1 {...item(1)} className="m-0 mt-6 font-bold text-white"
+          <motion.h1 {...item(1)} className="m-0 font-bold text-white"
             style={{ fontFamily: "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)", fontSize: "clamp(2.2rem, 4.4vw, 3.6rem)", lineHeight: 1.1, letterSpacing: "-0.025em", textWrap: "balance" }}>
             Complex Challenges. <span style={{ color: "#38BDF8" }}>Carefully Engineered.</span>
           </motion.h1>

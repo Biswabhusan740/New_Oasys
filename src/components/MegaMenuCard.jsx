@@ -31,15 +31,6 @@ export default function MegaMenuCard({
     }
   };
 
-  const handleExploreClick = (e) => {
-    e.stopPropagation();
-    const target = card.href || card.submenu?.[0]?.href;
-    if (target && isInternalHref(target)) {
-      e.preventDefault();
-      goTo(target);
-    }
-  };
-
   const handleSubmenuClick = (e, href) => {
     e.stopPropagation();
     if (href && isInternalHref(href)) {
@@ -60,13 +51,6 @@ export default function MegaMenuCard({
         <div className="card-content">
           <div className="card-title">{card.title}</div>
           <div className="card-desc">{card.desc}</div>
-          <a
-            href={card.href || "#"}
-            className="card-explore"
-            onClick={handleExploreClick}
-          >
-            Explore →
-          </a>
 
           <div className="card-submenu-wrapper">
             <div className="card-submenu">

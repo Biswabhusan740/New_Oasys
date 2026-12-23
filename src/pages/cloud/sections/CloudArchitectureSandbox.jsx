@@ -13,7 +13,6 @@ export default function CloudArchitectureSandbox() {
     {
       id: "multicloud",
       name: "Multi-Cloud Setup",
-      badge: "AWS + AZURE + GCP",
       tagline: "Run apps across multiple clouds so you never depend on a single provider.",
       description:
         "Deploy and manage workloads across AWS, Microsoft Azure, and Google Cloud using shared access controls, Terraform templates, and automatic failover.",
@@ -32,7 +31,6 @@ export default function CloudArchitectureSandbox() {
     {
       id: "hybrid",
       name: "Hybrid Cloud",
-      badge: "ON-PREM + CLOUD DIRECT CONNECT",
       tagline: "Connect your existing office servers smoothly with the public cloud.",
       description:
         "Keep sensitive databases on your own servers while running web apps and analytics in the cloud over a fast, encrypted 10Gbps private link.",
@@ -51,7 +49,6 @@ export default function CloudArchitectureSandbox() {
     {
       id: "sovereign",
       name: "Private Government Cloud",
-      badge: "INDIA DATA RESIDENCY & MEITY",
       tagline: "Keep all data inside India with strict privacy and government compliance.",
       description:
         "Isolated private cloud servers hosted strictly within India. Includes hardware encryption keys, strict access controls, and full CERT-In compliance.",
@@ -70,7 +67,6 @@ export default function CloudArchitectureSandbox() {
     {
       id: "serverless",
       name: "Serverless & Containers",
-      badge: "KUBERNETES & MICROSERVICES",
       tagline: "Scale automatically with traffic without managing physical servers.",
       description:
         "Break older apps into flexible microservices using Kubernetes and serverless functions so they scale up or down instantly with demand.",
@@ -263,25 +259,6 @@ export default function CloudArchitectureSandbox() {
 
             {/* Left: Strategic Architecture Overview */}
             <div style={{ position: "relative", zIndex: 1 }}>
-              <div
-                style={{
-                  display: "inline-block",
-                  padding: "0.3rem 0.85rem",
-                  borderRadius: "6px",
-                  background: "rgba(56, 189, 248, 0.12)",
-                  border: "1px solid rgba(56, 189, 248, 0.3)",
-                  fontSize: "0.68rem",
-                  fontWeight: 800,
-                  letterSpacing: "0.14em",
-                  color: "#38bdf8",
-                  fontFamily: "monospace",
-                  textTransform: "uppercase",
-                  marginBottom: "1rem",
-                }}
-              >
-                {current.badge}
-              </div>
-
               <h3
                 style={{
                   fontSize: "clamp(1.75rem, 2.5vw, 2.3rem)",

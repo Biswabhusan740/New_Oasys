@@ -31,19 +31,12 @@ export function EditorialImage({
     </motion.div>;
 }
 export function EditorialHero({
-  index,
-  label,
   title,
   intro,
   image,
   imageAlt
 }) {
-  const hasEyebrow = Boolean(index || label);
   return <section className="publication-hero">
-      {hasEyebrow && <div className="publication-hero-meta">
-        <span>{index}</span>
-        <span>{label}</span>
-      </div>}
       <motion.h1
     initial={{ y: "105%" }}
     animate={{ y: 0 }}
@@ -69,17 +62,10 @@ export function EditorialHero({
     </section>;
 }
 export function SectionIntro({
-  number,
-  label,
   title,
   subtitle
 }) {
-  const hasEyebrow = Boolean(number || label);
-  return <Reveal className={`editorial-section-head${hasEyebrow ? "" : " editorial-section-head--no-eyebrow"}`}>
-      {hasEyebrow && <div className="section-intro-eyebrow">
-        <span>{number}</span>
-        <span>{label}</span>
-      </div>}
+  return <Reveal className="editorial-section-head editorial-section-head--no-eyebrow">
       <div className="section-intro-content">
         <h2>{title}</h2>
         {subtitle && <p className="section-intro-sub">{subtitle}</p>}

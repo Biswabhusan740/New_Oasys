@@ -413,12 +413,6 @@ export default function ErpPlatformTemplate({
                   key={item.title}
                   className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm"
                 >
-                  <span
-                    className="inline-block text-xs font-bold px-2.5 py-1 rounded-full mb-2.5"
-                    style={{ backgroundColor: "rgba(0, 133, 184, 0.1)", color: BLUE }}
-                  >
-                    Step {String(idx + 1).padStart(2, "0")}
-                  </span>
                   <h3
                     className="text-lg font-bold text-[#0b1324] mb-1.5"
                     style={{ fontFamily: "var(--font-heading)" }}

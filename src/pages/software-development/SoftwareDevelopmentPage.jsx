@@ -572,35 +572,6 @@ export default function SoftwareDevelopmentPage() {
 
         <Shell style={{ position: "relative", zIndex: 1, textAlign: "center" }}>
           <motion.div style={{ y: ctaGlowY }}>
-            <motion.div
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.5rem",
-                padding: "0.4rem 1.1rem",
-                borderRadius: 999,
-                background: "rgba(124,58,237,0.12)",
-                border: "1px solid rgba(124,58,237,0.3)",
-                marginBottom: "1.5rem",
-              }}
-              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-              animate={ctaInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5 }}
-            >
-              <span style={{ width: 7, height: 7, borderRadius: "50%", background: VIOLET }} />
-              <span
-                style={{
-                  fontSize: "0.65rem",
-                  fontWeight: 800,
-                  letterSpacing: "0.18em",
-                  textTransform: "uppercase",
-                  color: "#a78bfa",
-                }}
-              >
-                Get Started
-              </span>
-            </motion.div>
-
             <motion.h2
               style={{
                 fontSize: "clamp(2.4rem, 5.5vw, 4.5rem)",

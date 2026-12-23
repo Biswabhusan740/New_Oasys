@@ -126,11 +126,7 @@ function CubertoCaseCard({ study, index }) {
 
         {/* Minimal Editorial Caption Below Frame (No Card Box) */}
         <div className="mt-5 sm:mt-6 px-1">
-          <div className="flex items-center justify-between gap-4">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0085B8]">
-              {study.sector}
-              {study.client ? ` · ${study.client}` : ""}
-            </span>
+          <div className="flex items-center justify-end gap-4">
             <ArrowUpRight className="h-4 w-4 text-[#64748B] transition-all duration-300 group-hover:text-[#F16a22] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
           </div>
 

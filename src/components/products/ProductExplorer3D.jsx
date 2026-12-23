@@ -212,9 +212,6 @@ export function ProductExplorer3D() {
   }
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#1657ff] mb-3">
-              SECTION 03 // 3D PRODUCT EXPLORER
-            </p>
             <h2 className="text-[clamp(2.2rem,4.4vw,4.2rem)] font-extrabold tracking-tight text-[#111111] leading-tight">
               Interactive Product Orbit.
             </h2>

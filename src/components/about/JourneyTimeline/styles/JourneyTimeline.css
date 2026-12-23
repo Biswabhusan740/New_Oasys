@@ -34,15 +34,6 @@
 .journey__header {
   max-width: 520px;
 }
-.journey__eyebrow {
-  display: block;
-  font-size: 0.78rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  font-weight: 600;
-  color: var(--journey-primary);
-  margin-bottom: 18px;
-}
 .journey__title {
   font-size: clamp(2rem, 4.2vw, 3.1rem);
   line-height: 1.1;

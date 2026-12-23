@@ -135,17 +135,6 @@
   background: var(--rc-paper);
 }
 
-.publication-hero-meta {
-  display: flex;
-  grid-column: 1 / -1;
-  justify-content: space-between;
-  align-self: start;
-  color: var(--rc-gray);
-  font-size: 0.62rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
 .publication-hero h1 {
   position: relative;
   z-index: 2;
@@ -219,29 +208,6 @@
   font-size: 0.65rem;
   letter-spacing: 0.11em;
   text-transform: uppercase;
-}
-
-.section-intro-eyebrow {
-  display: inline-flex !important;
-  align-items: center;
-  gap: 0.75rem !important;
-  padding: 0.45rem 1rem !important;
-  background: rgba(22, 87, 255, 0.06);
-  border: 1px solid rgba(22, 87, 255, 0.16);
-  border-radius: 9999px;
-  width: fit-content;
-  color: #1657ff !important;
-  font-size: 0.72rem !important;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.section-intro-eyebrow span:first-child {
-  font-weight: 800;
-  color: #0b44d8;
-  padding-right: 0.35rem;
-  border-right: 1px solid rgba(22, 87, 255, 0.25);
 }
 
 .section-intro-content {
@@ -455,25 +421,6 @@
   align-items: center;
   text-align: center;
   gap: 1.5rem;
-}
-
-.journal-header-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #1657ff;
-}
-
-.journal-header-eyebrow .live-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #1657ff;
-  box-shadow: 0 0 8px rgba(22, 87, 255, 0.8);
 }
 
 .journal-header-area h1 {
@@ -1653,24 +1600,6 @@
 }
 
 /* ── Modern Tech Eyebrow ── */
-.wph-tech-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.45rem 1.15rem;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(17, 18, 16, 0.1);
-  border-radius: 9999px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
-  margin-bottom: 2rem;
-  font-family: var(--font-label, Arial, 'Helvetica Neue', Helvetica, sans-serif);
-  font-size: clamp(0.7rem, 0.95vw, 0.78rem);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .wph-tech-beacon {
   position: relative;
   width: 8px;
@@ -3421,17 +3350,6 @@
   color: #94a3b8 !important;
 }
 
-.webinar-archive .section-intro-eyebrow {
-  background: rgba(99, 102, 241, 0.15) !important;
-  border-color: rgba(99, 102, 241, 0.35) !important;
-  color: #a5b4fc !important;
-}
-
-.webinar-archive .section-intro-eyebrow span:first-child {
-  color: #c7d2fe !important;
-  border-right-color: rgba(99, 102, 241, 0.4) !important;
-}
-
 .archive-heading {
   position: relative;
   margin-bottom: 2.5rem;
@@ -5133,18 +5051,6 @@
   padding: clamp(2rem, 4vw, 3.5rem);
 }
 
-.resources-cover-eyebrow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #c44026;
-  margin-bottom: 1.25rem;
-}
-
 .resources-cover-title {
   font-size: clamp(1.8rem, 2.7vw, 2.6rem);
   font-weight: 600;
@@ -5922,8 +5828,6 @@ body.resources-page-active [id*="chat"],
 .cs-hero { display: block; color: #101820; }
 .cs-hero__back { display: inline-block; margin-bottom: 1.5rem; color: #475569; font-size: 0.85rem; text-decoration: none; }
 .cs-hero__back:hover { color: #0085B8; }
-.cs-hero__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-bottom: 1.25rem; color: #475569; font-size: 0.9rem; }
-.cs-hero__tag { padding: 0.3rem 0.85rem; border: 1px solid #0085B8; border-radius: 999px; color: #0085B8; font-weight: 600; }
 .cs-hero__title { max-width: 940px; margin: 0; color: #101820; font-family: var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif); font-size: var(--font-hero-size, clamp(2rem, 1.35rem + 2.9vw, 3.5rem)); font-weight: 600; line-height: 1.12; letter-spacing: -0.03em; text-wrap: balance; }
 .cs-hero__desc { max-width: 720px; margin: 1.25rem 0 0; color: #475569; font-size: clamp(1.02rem, 1.4vw, 1.2rem); line-height: 1.65; }
 .cs-hero__image { position: relative; width: 100%; margin-top: 2.25rem; aspect-ratio: 21 / 9; overflow: hidden; border-radius: 12px; background: #E2E8F0; }

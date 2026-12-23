@@ -3,6 +3,7 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import EgovHeroSection from "./sections/EgovHeroSection";
 import EgovInteractionFrameworkSection from "./sections/EgovInteractionFrameworkSection";
+import GovernanceVideoShowcase from "./sections/GovernanceVideoShowcase/GovernanceVideoShowcase";
 import EgovPortfolioSection from "./sections/EgovPortfolioSection";
 import EgovChallengeSection from "./sections/EgovChallengeSection";
 import EgovProcessSection from "./sections/EgovProcessSection";
@@ -52,6 +53,7 @@ export default function EGovernancePage() {
     <div className="egov-page min-h-screen bg-[var(--egov-mist)] text-[var(--egov-ink)]">
       <EgovHeroSection />
       <EgovInteractionFrameworkSection />
+      <GovernanceVideoShowcase />
       <EgovPortfolioSection />
       <EgovChallengeSection />
       <EgovProcessSection />

@@ -94,17 +94,6 @@ export default function BlogArticleDetail({ article }) {
               <span>Back to Blog</span>
             </Link>
 
-            <div className="flex flex-wrap items-center gap-3 mb-4">
-              <span className="inline-flex items-center rounded-md bg-[#0085B5]/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.1em] text-[#0085B5]">
-                {article.category}
-              </span>
-              {article.tag && (
-                <span className="text-xs font-medium uppercase tracking-[0.08em] text-[#64748B]">
-                  {article.tag}
-                </span>
-              )}
-            </div>
-
             <h1
               className="m-0 text-[#0B2039] tracking-tight"
               style={{

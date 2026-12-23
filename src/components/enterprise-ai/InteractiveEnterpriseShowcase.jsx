@@ -411,12 +411,6 @@ export default function InteractiveEnterpriseShowcase() {
                                   }
                             }
                           >
-                            <span
-                              className="font-mono text-[9px] font-bold uppercase tracking-wider block"
-                              style={{ color: S.accent }}
-                            >
-                              SCENARIO 0{idx + 1}
-                            </span>
                             <h4
                               className="mt-1 text-xs font-bold leading-tight line-clamp-2"
                               style={{ color: S.ink }}

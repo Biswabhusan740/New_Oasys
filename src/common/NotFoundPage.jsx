@@ -242,14 +242,6 @@ export default function NotFoundPage() {
           50% { opacity: 0.85; }
         }
 
-        .eyebrow {
-          font-family: var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif);
-          font-size: 0.72rem;
-          letter-spacing: 0.26em;
-          text-transform: uppercase;
-          color: var(--gold);
-        }
-
         h1.numeral {
           font-family: var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif);
           font-weight: 700;
@@ -408,7 +400,6 @@ export default function NotFoundPage() {
           ))}
         </svg>
 
-        <p className="eyebrow fade-up" style={{ animationDelay: "0.12s" }}>Error 404</p>
         <h1 className="numeral" style={{ animationDelay: "0.18s" }}>404</h1>
         <h2 className="headline fade-up" style={{ animationDelay: "0.3s" }}>You've wandered off the map.</h2>
         <p className="subtitle fade-up" style={{ animationDelay: "0.4s" }}>

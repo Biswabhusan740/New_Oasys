@@ -217,8 +217,6 @@ function Scene({ mouseX, mouseY, mouseSpeed }) {
    MAIN COMPONENT EXPORT
    ───────────────────────────────────────────────────────────────────────────── */
 export default function LiquidGlassHero({
-  eyebrow = "Artificial Intelligence Solutions & Services",
-  badge,
   headline,
   title,
   description,
@@ -229,7 +227,6 @@ export default function LiquidGlassHero({
   ],
   height = "100vh",
 }) {
-  const resolvedEyebrow = eyebrow || badge;
   const resolvedHeadline = headline || title || "AI Solutions for Smarter Government and Enterprise Operations";
   const resolvedDescription = description || subtitle;
   const sectionRef = useRef(null);

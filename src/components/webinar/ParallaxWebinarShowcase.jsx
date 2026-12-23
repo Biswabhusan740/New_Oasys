@@ -96,15 +96,8 @@ export default function ParallaxWebinarShowcase() {
            ───────────────────────────────────────────────────────────── */}
         <div className="sticky top-20 z-20 pb-8 pt-4 bg-[#F7F5F1]/95 backdrop-blur-sm">
           <div className="max-w-3xl mx-auto text-center">
-            <span
-              className="font-mono text-xs font-bold uppercase tracking-[0.25em]"
-              style={{ color: C.muted }}
-            >
-              STUDIO HIGHLIGHTS // TECHNICAL SESSIONS
-            </span>
-
             <h2
-              className="mt-3 text-3xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-[#141414] leading-[1.12]"
+              className="text-3xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-[#141414] leading-[1.12]"
               style={{ letterSpacing: "-0.04em" }}
             >
               Designed for creativity and collaboration
@@ -273,11 +266,7 @@ export default function ParallaxWebinarShowcase() {
 
               {!registeredSuccess ? (
                 <div>
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#1657ff]">
-                    UPCOMING LIVE MASTERCLASS
-                  </span>
-
-                  <h3 className="mt-2 text-2xl font-bold tracking-tight text-[#141414]">
+                  <h3 className="text-2xl font-bold tracking-tight text-[#141414]">
                     Reserve Seat for Session
                   </h3>
                   <p className="mt-1 text-sm font-medium text-[#4A4038]">

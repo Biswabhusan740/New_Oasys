@@ -979,10 +979,7 @@ export default function CareersJobsPage() {
             >
               <div className="px-6 sm:px-8 py-5 border-b border-slate-200 flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-blue-600 font-bold">
-                    {selectedJobForModal.domain || "Technology"} • {selectedJobForModal.employmentType || "Full-time"}
-                  </span>
-                  <h3 className="text-xl font-black text-slate-950 mt-0.5">
+                  <h3 className="text-xl font-black text-slate-950">
                     {selectedJobForModal.title}
                   </h3>
                   <p className="text-xs text-slate-500">

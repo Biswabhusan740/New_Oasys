@@ -519,21 +519,10 @@ function TechnologyDetailModal({ card, onClose }) {
               style={{
                 display: "flex",
                 alignItems: "center",
-                justifyContent: "space-between",
+                justifyContent: "flex-end",
                 marginBottom: 16,
               }}
             >
-              <span
-                style={{
-                  fontSize: "0.68rem",
-                  fontWeight: 800,
-                  letterSpacing: "0.2em",
-                  textTransform: "uppercase",
-                  color: BLUE,
-                }}
-              >
-                Why OASYS Uses {card.label}
-              </span>
               <button
                 onClick={onClose}
                 aria-label="Close"

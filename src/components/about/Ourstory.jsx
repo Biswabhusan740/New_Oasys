@@ -204,14 +204,6 @@ const VIDEO_CARDS = [
       <SectionBackground parallaxY={parallaxY} />
 
       <div className="wwa-container">
-        <motion.div
-          className="wwa-label-row"
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={revealViewport}
-        ></motion.div>
-
         <motion.h2
           className="wwa-heading"
           variants={fadeUp}

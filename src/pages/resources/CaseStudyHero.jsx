@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 
 /**
  * Reusable hero for every case study detail page.
- * Timeline: metadata -> masked heading lines -> image mask expansion -> description -> project info.
+ * Timeline: masked heading lines -> image mask expansion -> description -> project info.
  * All copy and imagery come from the study data; nothing is hardcoded per project.
  */
 export default function CaseStudyHero({ slug, title, summary, client, sector, image, backHref = "/case-studies" }) {
@@ -45,15 +45,13 @@ export default function CaseStudyHero({ slug, title, summary, client, sector, im
         // Wait for the site preloader so the entrance is actually seen (fallback: 3s).
         const ready = () => window.__oasysPreloaderDone === true;
 
-        gsap.set(q("[data-meta]"), { opacity: 0, y: 12 });
         gsap.set(q("[data-desc]"), { opacity: 0, y: 16 });
         gsap.set(q("[data-info]"), { opacity: 0, y: 16 });
         gsap.set(q("[data-img-mask]"), { opacity: 0, y: 24, clipPath: "inset(7% 12% 7% 12% round 12px)" });
         gsap.set(q("[data-img]"), { scale: 1.07 });
 
         const tl = gsap.timeline({ paused: !ready() });
-        tl.to(q("[data-meta]"), { opacity: 1, y: 0, duration: 0.6 * k, stagger: 0.08, ease: "power2.out" }, 0)
-          .to(q("[data-img-mask]"), { opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0% round 12px)", duration: 1.3 * k, ease: "power4.out" }, 0.4)
+        tl.to(q("[data-img-mask]"), { opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0% round 12px)", duration: 1.3 * k, ease: "power4.out" }, 0.4)
           .to(q("[data-img]"), { scale: 1, duration: 1.6 * k, ease: "power3.out" }, 0.4)
           .to(q("[data-desc]"), { opacity: 1, y: 0, duration: 0.7 * k, ease: "power2.out" }, 0.5)
           .to(q("[data-info]"), { opacity: 1, y: 0, duration: 0.7 * k, stagger: 0.08, ease: "power2.out" }, 1.2);
@@ -119,10 +117,6 @@ export default function CaseStudyHero({ slug, title, summary, client, sector, im
   return (
     <header ref={root} className="cs-hero">
       <a className="cs-hero__back" href={backHref}>{"\u2190 All case studies"}</a>
-      <div className="cs-hero__meta">
-        {category && <span data-meta className="cs-hero__tag">{category}</span>}
-        {sector && <span data-meta>{sector}</span>}
-      </div>
       <h1 className="cs-hero__title">{title}</h1>
       {summary && <p data-desc className="cs-hero__desc">{summary}</p>}
       <div data-img-mask className="cs-hero__image">

@@ -1,0 +1,77 @@
+/* ══════════════════════════════════════════════════════════════════
+   OASYS — Photographic Wordmark Ripple Reveal (Footer-Exclusive)
+   Spans ~94% of the footer width maintaining natural aspect ratio.
+   Neutral matte frosted layer clears locally with circular water ripples.
+   ══════════════════════════════════════════════════════════════════ */
+
+.frw-section {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: clamp(4px, 0.8vw, 12px) 0 clamp(6px, 1vw, 14px);
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.frw-stage {
+  position: relative;
+  width: 58%;
+  max-width: 900px;
+  aspect-ratio: 1344 / 416;
+  overflow: hidden;
+  cursor: default;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.frw-fallback-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 1;
+  transition: opacity 0.45s ease;
+  mix-blend-mode: multiply;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 18%, #000 80%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 18%, #000 80%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.frw-stage.is-gl-ready .frw-fallback-img {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.frw-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .frw-stage {
+    width: 84%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frw-canvas {
+    display: none;
+  }
+
+  .frw-stage.is-gl-ready .frw-fallback-img {
+    opacity: 1;
+  }
+}

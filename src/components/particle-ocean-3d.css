@@ -57,24 +57,6 @@
   text-align: center;
 }
 
-.ocean-3d-eyebrow {
-  font-family: var(--font-label, Arial, 'Helvetica Neue', Helvetica, sans-serif);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: #38bdf8;
-  margin-bottom: 1.35rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.35rem 0.95rem;
-  background: rgba(56, 189, 248, 0.08);
-  border: 1px solid rgba(56, 189, 248, 0.22);
-  border-radius: 9999px;
-  backdrop-filter: blur(10px);
-}
-
 .ocean-3d-beacon-cyan {
   width: 7px;
   height: 7px;

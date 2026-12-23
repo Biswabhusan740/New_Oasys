@@ -1,0 +1,185 @@
+/* ══════════════════════════════════════════════════════════════════
+   OASYS SAP HERO — PhotonBeam WebGL Background
+   Dark Cinematic · High-Contrast Typography · Smooth Bottom Fade
+   ══════════════════════════════════════════════════════════════════ */
+
+.sap-eo-hero {
+  --sap-cyan: #00d9ff;
+  --sap-blue: #38bdf8;
+  --sap-bg: #080808;
+
+  position: relative;
+  width: 100%;
+  min-height: 760px;
+  height: clamp(760px, 90vh, 880px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: #080808;
+  color: #ffffff;
+  overflow: hidden;
+  padding-top: 96px;
+  padding-bottom: 64px;
+  box-sizing: border-box;
+}
+
+/* Balanced left-weighted dark scrim for effortless WCAG contrast over bright beams */
+.sap-photon-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      95deg,
+      rgba(8, 8, 8, 0.86) 0%,
+      rgba(8, 8, 8, 0.62) 42%,
+      rgba(8, 8, 8, 0.18) 78%,
+      rgba(8, 8, 8, 0.35) 100%
+    ),
+    radial-gradient(
+      ellipse 70% 60% at 24% 48%,
+      rgba(8, 8, 8, 0.45) 0%,
+      rgba(8, 8, 8, 0) 70%
+    );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Soft bottom vignette fading seamlessly into the section below */
+.sap-eo-bottom-fade {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -2px;
+  height: 110px;
+  background: linear-gradient(
+    to bottom,
+    rgba(8, 8, 8, 0) 0%,
+    rgba(8, 8, 8, 0.72) 60%,
+    #080808 100%
+  );
+  pointer-events: none;
+  z-index: 4;
+}
+
+.sap-eo-inner {
+  position: relative;
+  z-index: 10;
+  width: min(100% - 3rem, 1180px);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+}
+
+.sap-hero-content {
+  position: relative;
+  max-width: 640px;
+  z-index: 12;
+}
+
+.sap-hero-heading {
+  margin: 0;
+  font-family: var(--font-heading, "Helvetica Neue", Helvetica, Arial, sans-serif);
+  font-size: clamp(2.6rem, 4.6vw, 4.4rem);
+  font-weight: 600;
+  line-height: 1.07;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.sap-hero-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.sap-hero-line {
+  display: block;
+  will-change: transform, opacity;
+}
+
+.sap-hero-line--primary {
+  color: #ffffff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+}
+
+.sap-hero-line--accent {
+  color: var(--sap-cyan);
+  text-shadow: 0 0 28px rgba(0, 217, 255, 0.25);
+}
+
+.sap-hero-description {
+  margin: 1.5rem 0 0;
+  max-width: 520px;
+  font-family: var(--font-body, Calibri, -apple-system, BlinkMacSystemFont, sans-serif);
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  line-height: 1.64;
+  color: #d7e5ee;
+  font-weight: 400;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+}
+
+.sap-hero-actions {
+  margin-top: 2.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.sap-hero-cta {
+  font-size: 0.96875rem;
+  min-height: 46px;
+}
+
+.sap-hero-cta--secondary {
+  border-color: rgba(255, 255, 255, 0.34) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+  backdrop-filter: blur(6px);
+}
+
+.sap-hero-cta--secondary:hover {
+  border-color: var(--sap-cyan) !important;
+  background: rgba(0, 217, 255, 0.14) !important;
+  color: #ffffff !important;
+}
+
+/* ── Tablet (≤ 1024px) ── */
+@media (max-width: 1024px) {
+  .sap-eo-hero {
+    min-height: 660px;
+    height: auto;
+    padding-top: 120px;
+    padding-bottom: 84px;
+  }
+
+  .sap-hero-heading {
+    font-size: clamp(2.35rem, 4.8vw, 3.4rem);
+  }
+}
+
+/* ── Mobile (≤ 768px) ── */
+@media (max-width: 768px) {
+  .sap-eo-hero {
+    min-height: 580px;
+    height: auto;
+    padding-top: 112px;
+    padding-bottom: 72px;
+  }
+
+  .sap-eo-inner {
+    width: min(100% - 2rem, 1180px);
+  }
+
+  .sap-hero-heading {
+    font-size: clamp(2rem, 8.2vw, 2.65rem);
+  }
+
+  .sap-hero-description {
+    margin-top: 1.15rem;
+    font-size: 1rem;
+  }
+
+  .sap-hero-actions {
+    margin-top: 1.6rem;
+  }
+}

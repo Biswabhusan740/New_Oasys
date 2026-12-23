@@ -3,12 +3,12 @@
  * Company announcements: project wins, government partnerships, certification milestones, leadership appointments.
  */
 
-import govImg from "../assets/images/journey/journey-government.jpg";
-import flagImg from "../assets/images/journey/journey-flag.jpg";
-import cloudImg from "../assets/images/journey/journey-cloud.jpg";
-import dashImg from "../assets/images/journey/journey-dashboard.jpg";
-import officeImg from "../assets/images/journey/journey-office.jpg";
-import socImg from "../assets/images/cybersecurity/security-operations-center.jpg";
+import govImg from "../assets/images/press-news/pr-odisha-gov.webp";
+import socImg from "../assets/images/press-news/pr-02.webp";
+import dashImg from "../assets/images/press-news/pr-odisha-transit.webp";
+import flagImg from "../assets/images/cybersecurity/oasys-building-original.jpg";
+import cloudImg from "../assets/images/press-news/pr-05.webp";
+import officeImg from "../assets/images/press-news/pr-06.webp";
 
 export const PRESS_RELEASES = [
   {

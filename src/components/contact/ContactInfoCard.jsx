@@ -58,10 +58,6 @@ function ContactInfoCard({contactData}) {
         </div>
 
         <div className="relative mb-8" style={{ zIndex: 1 }}>
-          <p className="text-[10px] font-bold uppercase tracking-[0.24em] mb-3"
-            style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: 'rgba(79,209,255,0.65)' }}>
-            Get in Touch
-          </p>
           <h3 className="text-xl font-bold text-white mb-3 leading-tight"
             >
             {/* Let&apos;s start a conversation */}{contactData?.subcopy}

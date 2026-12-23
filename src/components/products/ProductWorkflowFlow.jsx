@@ -9,7 +9,6 @@ export default function ProductWorkflowFlow({
   activeStep = 0,
   onSelectStep,
   accentColor = "#0085B8",
-  hideStepLabel = false,
 }) {
   const safeIndex = Math.min(Math.max(activeStep, 0), Math.max(steps.length - 1, 0));
   const current = steps[safeIndex] || {};
@@ -79,19 +78,6 @@ export default function ProductWorkflowFlow({
             exit={{ opacity: 0, x: -40, filter: "blur(12px)" }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
-          <div className="flex items-center gap-3 mb-3">
-            <span
-              className="inline-block w-2.5 h-2.5 rounded-full"
-              style={{ backgroundColor: accentColor }}
-            />
-            {!hideStepLabel && (
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Step {current.num || String(safeIndex + 1).padStart(2, "0")} of{" "}
-              {String(steps.length).padStart(2, "0")}
-            </span>
-            )}
-          </div>
-
           <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-3">
             {current.title}
           </h3>

@@ -5,7 +5,6 @@ const item = (title, body) => ({ title, body });
 
 const odooData = {
   name: "Odoo ERP",
-  eyebrow: "Odoo ERP \xB7 Community & Enterprise \xB7 Implementation \xB7 Support",
   title: "Odoo ERP Implementation, Customization & Support Services",
   intro:
     "Oasys sets up, customizes, and integrates Odoo Community and Enterprise apps for accounting, inventory, manufacturing, sales, and HR in one connected workspace.",

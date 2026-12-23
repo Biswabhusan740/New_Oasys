@@ -384,12 +384,6 @@ export default function ErpVisualTemplate({
               Where most teams get slowed down—and how structured ERP workflows clear the bottleneck.
             </p>
             <div className="mt-6 rounded-2xl bg-[#F4F7FC] border border-[#E1E8EF] p-5">
-              <div
-                className="text-[11px] font-bold uppercase tracking-wider mb-1.5"
-                style={{ color: ORANGE }}
-              >
-                0{activeChallenge + 1} · Focus Area
-              </div>
               <AnimatePresence mode="wait">
                 <motion.div
                   key={data.challenges[activeChallenge]?.title}
@@ -552,12 +546,6 @@ export default function ErpVisualTemplate({
                       </div>
                       <div className="flex-1 px-6 sm:px-7 pb-6 pt-2 flex flex-col justify-between">
                         <div>
-                          <div
-                            className="text-[11px] font-bold uppercase tracking-wider mb-1.5"
-                            style={{ color: ORANGE }}
-                          >
-                            0{idx + 1} · {data.name}
-                          </div>
                           <h3
                             className="m-0 text-xl sm:text-2xl font-bold text-white mb-2"
                             style={{ fontFamily: "var(--font-heading)" }}
@@ -726,9 +714,6 @@ export default function ErpVisualTemplate({
                     }}
                   />
                   <figcaption className="absolute left-0 right-0 bottom-0 p-6 sm:p-7">
-                    <span className="block text-xs font-semibold tracking-wide text-[#F16a22] mb-1.5">
-                      {String(activeAi + 1).padStart(2, "0")} / {String(data.ai.items.length).padStart(2, "0")}
-                    </span>
                     <span
                       className="block text-xl sm:text-2xl font-bold text-white leading-snug"
                       style={{ fontFamily: "var(--font-heading)" }}
@@ -910,12 +895,6 @@ export default function ErpVisualTemplate({
                       exit={{ opacity: 0, y: -8 }}
                       transition={{ duration: 0.25 }}
                     >
-                      <div
-                        className="text-xs font-semibold tracking-wide mb-1.5"
-                        style={{ color: ORANGE }}
-                      >
-                        {String(activeReason + 1).padStart(2, "0")} / {String(data.reasons.length).padStart(2, "0")}
-                      </div>
                       <div
                         className="text-lg sm:text-xl font-bold text-white leading-snug"
                         style={{ fontFamily: "var(--font-heading)" }}

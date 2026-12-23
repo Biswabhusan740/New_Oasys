@@ -391,29 +391,6 @@ export default function ProductLifecycleServicesSection() {
                     />
                   </div>
 
-                  {/* Number & Icon Pill Badge: e.g. [ ✏️ 01 ] */}
-                  <div style={{ marginBottom: "0.75rem" }}>
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "0.35rem",
-                        padding: "0.22rem 0.65rem",
-                        borderRadius: 999,
-                        background: stage.badgeBg,
-                        border: `1px solid ${stage.badgeBorder}`,
-                        color: stage.color,
-                        fontSize: "0.74rem",
-                        fontWeight: 800,
-                        fontFamily: "'Space Grotesk', monospace",
-                        letterSpacing: "0.04em",
-                      }}
-                    >
-                      {stage.icon}
-                      <span>{stage.num}</span>
-                    </span>
-                  </div>
-
                   {/* Card Title */}
                   <h3
                     style={{

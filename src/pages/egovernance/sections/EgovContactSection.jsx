@@ -141,7 +141,6 @@ function CometBackground() {
 }
 
 export default function EgovContactSection({
-  eyebrow = "Download the brochure",
   title = "Discover what better public services can look like.",
   description = "Enter your details to access the Oasys E-Governance brochure and explore our approach, capabilities and delivery model.",
   brochureUrl = "/Oasys-E-Governance-Brochure.pdf",

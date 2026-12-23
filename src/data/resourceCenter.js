@@ -21,7 +21,6 @@ const toBlogArticle = (post) => ({
   image: toImage(post.image, post.title)
 });
 export const blogContent = {
-  eyebrow: "OASYS / RESOURCE CENTER / JOURNAL",
   title: "Engineering knowledge built through real projects.",
   intro: "Field notes and practical perspectives on the systems, decisions, and engineering practices behind digital services.",
   featured: toBlogArticle(featuredPost),
@@ -102,14 +101,12 @@ const toWebinarSession = (webinar) => ({
   } : {}
 });
 export const webinarsContent = {
-  eyebrow: "OASYS / RESOURCE CENTER / WEBINARS",
   title: "Learn from real enterprise projects.",
   intro: "Focused conversations on architecture, delivery, and operations\u2014grounded in the questions technology teams encounter in practice.",
   upcoming: currentWebinars.filter((webinar) => webinar.status === "upcoming").map(toWebinarSession),
   past: currentWebinars.filter((webinar) => webinar.status === "recorded").map(toWebinarSession)
 };
 export const careersContent = {
-  eyebrow: "OASYS / CAREERS",
   title: "Build technology that powers essential services.",
   intro: "Explore the people, disciplines, and public-service contexts behind OASYS technology work.",
   heroImage: toImage(
@@ -169,7 +166,6 @@ if (currentCaseStudies.length === 0) {
   throw new Error("The resource center requires at least one case study.");
 }
 export const caseStudiesContent = {
-  eyebrow: "OASYS / RESOURCE CENTER / CASE STUDIES",
   title: "Complex challenges, carefully engineered.",
   intro: "Explore how digital platforms and connected systems can be shaped around practical service and operational needs.",
   categories: SECTORS.filter((sector) => sector !== "All"),
@@ -178,7 +174,6 @@ export const caseStudiesContent = {
 };
 const currentPressReleases = PRESS_RELEASES;
 export const pressContent = {
-  eyebrow: "OASYS / RESOURCE CENTER / NEWSROOM",
   title: "Company announcements and updates.",
   intro: "A considered record of OASYS announcements, project milestones, and company information.",
   categories: [...new Set(currentPressReleases.map((release) => release.category))],

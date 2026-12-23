@@ -104,7 +104,6 @@ export function EGovPage() {
 
       <section className="shell section-space">
         <SectionHeading
-    label="Governance Capabilities"
     title="Digital solutions built for accountable public administration."
     intro="From G2C service portals to inter-ministerial data exchange, we modernize public sector operations with scalable, citizen-friendly architectures."
   />
@@ -115,7 +114,6 @@ export function EGovPage() {
 
       <section className="shell section-space border-t border-black/10">
         <SectionHeading
-    label="Compliance & Standards"
     title="Security, accessibility, and sovereign data governance."
   />
         <div className="mt-16 grid gap-8 md:grid-cols-2">

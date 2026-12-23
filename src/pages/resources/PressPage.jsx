@@ -2,7 +2,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
+  ArrowUpRight,
   Calendar,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Clock,
@@ -15,7 +17,8 @@ import {
 import { PRESS_RELEASES, MEDIA_CONTACT } from "../../data/pressReleases";
 import { pressContent } from "../../data/resourceCenter";
 import ResourceLayout from "../../components/ResourceChrome";
-import EditorialResourceHero from "../../components/resources/EditorialResourceHero";
+import PressMarqueeHero from "../../components/resources/PressMarqueeHero";
+import MediaCoverageBanner from "../../components/resources/MediaCoverageBanner";
 
 const ITEMS_PER_PAGE = 6;
 
@@ -36,7 +39,6 @@ export default function PressPage() {
   const [query, setQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
 
-  // Merge pressContent metadata with readTime & year from PRESS_RELEASES (read-only)
   const allItems = useMemo(() => {
     const metaBySlug = new Map(PRESS_RELEASES.map((r) => [r.slug, r]));
     return pressContent.items.map((item) => {
@@ -65,8 +67,7 @@ export default function PressPage() {
       const matchesQuery =
         !q ||
         item.title.toLowerCase().includes(q) ||
-        item.summary.toLowerCase().includes(q) ||
-        item.category.toLowerCase().includes(q);
+        item.summary.toLowerCase().includes(q);
       return matchesCat && matchesYear && matchesQuery;
     });
   }, [allItems, category, year, query]);
@@ -105,177 +106,214 @@ export default function PressPage() {
 
   return (
     <ResourceLayout>
-      {/* ── Existing Approved Editorial Hero ── */}
-      <EditorialResourceHero
-        titlePrimary={pressContent.title}
-        titleAccent="News & Announcements."
-        description={pressContent.intro}
-        imageSrc="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=2000&auto=format&fit=crop&q=85"
-        imageAlt="Modern corporate press briefing and team collaboration"
-        ctaLabel="View Announcements"
+      {/* ── Full-Bleed 3D Marquee Hero (100% Local OASYS & Gemini News Assets) ── */}
+      <PressMarqueeHero
+        titlePrimary="Press & Media"
+        titleAccent="Newsroom."
+        description="Official OASYS announcements, milestones, and industry coverage."
+        ctaLabel="Read Latest Updates"
         ctaTarget="#press-feed"
-        accentColor="#0085B5"
       />
 
-      {/* ── Redesigned Newsroom Feed (Fixes Left-Edge Clipping) ── */}
+      {/* ── Diagonal Broadcast Media Coverage Banner (Real Official OASYS Logo) ── */}
+      <MediaCoverageBanner
+        title="Media Coverage"
+        description="Explore how Oasys is featured across leading publications and industry platforms."
+        ctaLabel="View Coverage"
+        ctaTarget="#press-feed"
+      />
+
+      {/* ── Press Releases Section (Clean Surface · Zero Horizontal Lines) ── */}
       <section
         id="press-feed"
         ref={listRef}
-        className="w-full bg-[#F5F8FC] py-16 sm:py-20 lg:py-24 overflow-x-clip"
+        className="w-full bg-[#F6F9FC] pt-10 pb-24 sm:pt-12 sm:pb-28"
       >
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          {/* Header & Filter Bar */}
-          <div className="mb-10 sm:mb-12 rounded-2xl border border-[#DCE3EB] bg-white p-5 sm:p-6 shadow-[0_8px_28px_-14px_rgba(11,32,57,0.12)]">
-            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-              {/* Category + Year Pills */}
-              <div className="flex flex-wrap items-center gap-2">
-                {["All", ...pressContent.categories].map((item) => {
-                  const active = category === item;
-                  return (
-                    <button
-                      type="button"
-                      key={item}
-                      onClick={() => setCategory(item)}
-                      className={`rounded-lg px-4 py-2 text-xs font-semibold tracking-wide transition-all cursor-pointer border ${
-                        active
-                          ? "bg-[#0085B5] text-white border-[#0085B5]"
-                          : "bg-[#F7F9FC] text-[#475569] border-[#DCE3EB] hover:border-[#0085B5] hover:text-[#0B2039]"
-                      }`}
-                    >
-                      {item}
-                    </button>
-                  );
-                })}
+          {/* Clean Brand Filter Controls — Proper Pill Radius & Generous Padding */}
+          <div className="mb-12 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-wrap items-center gap-3">
+              {["All", ...pressContent.categories].map((item) => {
+                const active = category === item;
+                return (
+                  <button
+                    type="button"
+                    key={item}
+                    onClick={() => setCategory(item)}
+                    className={`inline-flex min-h-[44px] items-center justify-center rounded-full px-6 py-2.5 text-sm font-semibold transition-all duration-200 cursor-pointer border-0 ${
+                      active
+                        ? "bg-[#0085B8] text-white shadow-[0_10px_24px_-8px_rgba(0,133,184,0.55)]"
+                        : "bg-white text-[#0F2A45] shadow-[0_4px_14px_-6px_rgba(15,42,69,0.12)] hover:bg-[#EAF5FA] hover:text-[#0085B8]"
+                    }`}
+                    style={{ fontFamily: "var(--font-heading)" }}
+                  >
+                    {item === "PRESS RELEASE" ? "Press Releases" : item}
+                  </button>
+                );
+              })}
+            </div>
 
-                <span
-                  aria-hidden="true"
-                  className="hidden sm:inline-block mx-1 h-5 w-px bg-[#DCE3EB]"
-                />
-
-                {availableYears.map((yr) => {
-                  const active = year === yr;
-                  return (
-                    <button
-                      type="button"
-                      key={yr}
-                      onClick={() => setYear(yr)}
-                      className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer border ${
-                        active
-                          ? "bg-[#0B2039] text-white border-[#0B2039]"
-                          : "bg-white text-[#475569] border-[#DCE3EB] hover:border-[#0B2039] hover:text-[#0B2039]"
-                      }`}
-                    >
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              {/* Properly Padded Pill Year Selector */}
+              <div className="relative">
+                <select
+                  aria-label="Filter by year"
+                  value={year}
+                  onChange={(e) => setYear(e.target.value)}
+                  className="min-h-[44px] w-full sm:w-auto appearance-none rounded-full border-0 bg-white pl-5 pr-11 py-2.5 text-sm font-semibold text-[#0F2A45] shadow-[0_4px_14px_-6px_rgba(15,42,69,0.12)] outline-none transition hover:text-[#0085B8] focus:ring-2 focus:ring-[#0085B8]/35 cursor-pointer"
+                >
+                  {availableYears.map((yr) => (
+                    <option key={yr} value={yr}>
                       {yr === "All" ? "All Years" : yr}
-                    </button>
-                  );
-                })}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0085B8]"
+                />
               </div>
 
-              {/* Inline Search */}
-              <div className="relative w-full lg:w-72 shrink-0">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#64748B]" />
+              {/* Clean Pill Search Input */}
+              <div className="relative w-full sm:w-72">
+                <Search
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0085B8]"
+                />
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search announcements..."
-                  className="w-full rounded-lg border border-[#DCE3EB] bg-[#F7F9FC] pl-10 pr-9 py-2.5 text-sm text-[#0B2039] placeholder:text-[#64748B] outline-none transition focus:border-[#0085B5] focus:bg-white"
+                  className="min-h-[44px] w-full rounded-full border-0 bg-white pl-11 pr-10 py-2.5 text-sm text-[#0F2A45] placeholder:text-[#64748B] shadow-[0_4px_14px_-6px_rgba(15,42,69,0.12)] outline-none transition focus:ring-2 focus:ring-[#0085B8]/35"
                 />
                 {query && (
                   <button
                     type="button"
                     aria-label="Clear search"
                     onClick={() => setQuery("")}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#0B2039] cursor-pointer"
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#64748B] transition hover:bg-[#F1F5F9] hover:text-[#0F2A45] cursor-pointer border-0 bg-transparent"
                   >
                     <X className="h-4 w-4" />
                   </button>
                 )}
               </div>
             </div>
-
-            <div className="mt-4 flex items-center justify-between border-t border-[#E8EEF5] pt-3 text-xs text-[#64748B]">
-              <span>
-                Showing <strong className="text-[#0B2039]">{filteredItems.length}</strong>{" "}
-                {filteredItems.length === 1 ? "announcement" : "announcements"}
-              </span>
-              {(category !== "All" || year !== "All" || query.trim()) && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setCategory("All");
-                    setYear("All");
-                    setQuery("");
-                  }}
-                  className="font-semibold text-[#0085B5] hover:text-[#F58220] transition-colors cursor-pointer"
-                >
-                  Reset filters
-                </button>
-              )}
-            </div>
           </div>
 
-          {/* Featured Spotlight Announcement */}
+          {/* ── Featured Lead Story (Premium Faded Glow Card · Zero Eyebrows · No Drop Cap) ── */}
           {spotlightItem && (
-            <article className="group mb-10 sm:mb-12 grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-2xl border border-[#DCE3EB] bg-white shadow-[0_12px_36px_-18px_rgba(11,32,57,0.16)] transition-all duration-300 hover:border-[#0085B5]/60">
-              <div className="relative lg:col-span-6 aspect-[16/10] lg:aspect-auto lg:min-h-[360px] overflow-hidden bg-[#E5EDF8]">
-                <img
-                  src={spotlightItem.image.src}
-                  alt={spotlightItem.image.alt}
-                  className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                />
-                <span className="absolute left-5 top-5 rounded-md bg-[#0B2039]/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm">
-                  Featured
-                </span>
-              </div>
+            <article className="group relative mb-14 overflow-hidden rounded-[26px] bg-white shadow-[0_14px_40px_-16px_rgba(15,42,69,0.14)] ring-1 ring-[#0085B8]/10 transition-all duration-300 ease-out transform-gpu [backface-visibility:hidden] hover:-translate-y-1 hover:ring-[#0085B8]/40 hover:shadow-[0_28px_64px_-16px_rgba(0,133,184,0.3)] isolate">
+              {/* Subtle ambient top glow on hover */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#0085B8]/0 blur-3xl transition-all duration-500 group-hover:bg-[#0085B8]/12"
+              />
 
-              <div className="lg:col-span-6 flex flex-col justify-center p-7 sm:p-10 lg:p-12">
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium text-[#64748B]">
-                  <span className="font-bold uppercase tracking-[0.12em] text-[#0085B5]">
-                    {spotlightItem.category}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Calendar className="h-3.5 w-3.5 text-[#0085B5]" />
-                    {formatPressDate(spotlightItem.publishedAt)}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Clock className="h-3.5 w-3.5 text-[#F58220]" />
-                    {spotlightItem.readTime}
-                  </span>
-                </div>
-
-                <h2
-                  className="m-0 mt-4 text-2xl sm:text-3xl font-bold text-[#0B2039] leading-tight tracking-tight"
-                  style={{ fontFamily: "var(--font-heading)" }}
+              <div className="grid grid-cols-1 lg:grid-cols-12">
+                <Link
+                  to={`/press/${spotlightItem.slug}`}
+                  className="relative block lg:col-span-7 aspect-[16/10] lg:aspect-auto lg:min-h-[390px] overflow-hidden bg-white [isolation:isolate]"
                 >
-                  {spotlightItem.title}
-                </h2>
+                  <img
+                    src={spotlightItem.image.src}
+                    alt={spotlightItem.image.alt}
+                    className="block h-full w-full object-cover object-center transition-transform duration-700 ease-out transform-gpu [backface-visibility:hidden] group-hover:scale-105"
+                  />
+                  {/* Smooth brand-fade gradient seamlessly into white content panel (desktop right edge + mobile bottom edge) */}
+                  <div
+                    aria-hidden="true"
+                    className="hidden lg:block pointer-events-none absolute inset-y-0 -right-[2px] w-32"
+                    style={{
+                      background:
+                        "linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.72) 60%, #ffffff 100%)",
+                    }}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="block lg:hidden pointer-events-none absolute inset-x-0 -bottom-[2px] h-24"
+                    style={{
+                      background:
+                        "linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.72) 60%, #ffffff 100%)",
+                    }}
+                  />
+                </Link>
 
-                <p className="m-0 mt-4 text-[15px] sm:text-base text-[#475569] leading-relaxed">
-                  {spotlightItem.summary}
-                </p>
+                <div className="relative z-10 lg:col-span-5 flex flex-col justify-center p-8 sm:p-10 lg:p-12">
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#64748B]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Calendar className="h-3.5 w-3.5 text-[#0085B8]" />
+                      {formatPressDate(spotlightItem.publishedAt)}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock className="h-3.5 w-3.5 text-[#F16a22]" />
+                      {spotlightItem.readTime}
+                    </span>
+                  </div>
 
-                <div className="mt-7">
-                  <Link
-                    to={`/press/${spotlightItem.slug}`}
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#0085B5] px-6 py-3 text-sm font-semibold text-white no-underline transition-colors hover:bg-[#006F98]"
+                  <h2
+                    className="m-0 mt-4 text-2xl sm:text-3xl lg:text-[32px] font-semibold text-[#0F2A45] leading-[1.2] tracking-tight transition-colors duration-200 group-hover:text-[#0085B8]"
+                    style={{
+                      fontFamily:
+                        "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)",
+                    }}
                   >
-                    <span>{spotlightItem.readLabel}</span>
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                  </Link>
+                    <Link
+                      to={`/press/${spotlightItem.slug}`}
+                      className="text-inherit no-underline"
+                    >
+                      {spotlightItem.title}
+                    </Link>
+                  </h2>
+
+                  <p className="m-0 mt-4 text-[15px] sm:text-base text-[#475569] leading-[1.68]">
+                    {spotlightItem.summary}
+                  </p>
+
+                  <div className="mt-8">
+                    <Link
+                      to={`/press/${spotlightItem.slug}`}
+                      className="inline-flex items-center gap-2.5 rounded-full bg-[#0085B8] px-7 py-3.5 text-sm font-semibold text-white no-underline shadow-[0_12px_26px_-10px_rgba(0,133,184,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#006f9a]"
+                    >
+                      <span>{spotlightItem.readLabel}</span>
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                    </Link>
+                  </div>
                 </div>
               </div>
             </article>
           )}
 
+          {/* Section Heading (Zero Eyebrows, Zero Horizontal Lines) */}
+          {paginatedItems.length > 0 && (
+            <div className="mb-8 flex items-end justify-between gap-4">
+              <h2
+                className="m-0 text-2xl sm:text-3xl font-semibold text-[#0F2A45] tracking-tight"
+                style={{
+                  fontFamily:
+                    "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)",
+                }}
+              >
+                Latest Dispatches
+              </h2>
+              <span className="text-sm font-medium text-[#64748B]">
+                {filteredItems.length}{" "}
+                {filteredItems.length === 1 ? "report" : "reports"}
+              </span>
+            </div>
+          )}
+
           {/* Empty State */}
           {filteredItems.length === 0 && (
-            <div className="rounded-2xl border border-[#DCE3EB] bg-white px-6 py-16 text-center">
-              <p className="m-0 text-lg font-semibold text-[#0B2039]">
+            <div className="rounded-[24px] bg-white px-6 py-20 text-center shadow-[0_12px_36px_-16px_rgba(15,42,69,0.1)]">
+              <p
+                className="m-0 text-xl font-semibold text-[#0F2A45]"
+                style={{ fontFamily: "var(--font-heading)" }}
+              >
                 No announcements match your filters.
               </p>
               <p className="m-0 mt-2 text-sm text-[#64748B]">
-                Try clearing your search or selecting a different year.
+                Try clearing your search or selecting another year.
               </p>
               <button
                 type="button"
@@ -284,82 +322,83 @@ export default function PressPage() {
                   setYear("All");
                   setQuery("");
                 }}
-                className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#0085B5] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#006F98] cursor-pointer"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#0085B8] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#006f9a] cursor-pointer border-0"
               >
-                <span>View all announcements</span>
+                <span>View all releases</span>
                 <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           )}
 
-          {/* Press Releases Grid */}
+          {/* ── Premium Faded Glow Cards Grid (Zero Eyebrows · Zero Horizontal Lines) ── */}
           {paginatedItems.length > 0 && (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
               {paginatedItems.map((item) => (
                 <article
                   key={item.slug}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#DCE3EB] bg-white shadow-[0_6px_22px_-12px_rgba(11,32,57,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-[#0085B5]/65 hover:shadow-[0_20px_42px_-14px_rgba(0,133,181,0.22)]"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_10px_30px_-14px_rgba(15,42,69,0.14)] ring-1 ring-[#0085B8]/10 transition-all duration-300 ease-out transform-gpu [backface-visibility:hidden] hover:-translate-y-1.5 hover:ring-[#0085B8]/50 hover:shadow-[0_26px_54px_-14px_rgba(0,133,184,0.34)] isolate"
                 >
+                  {/* Seam-free top image with smooth faded gradient into white surface */}
                   <Link
                     to={`/press/${item.slug}`}
-                    className="relative block aspect-[16/10] w-full overflow-hidden bg-[#E5EDF8] shrink-0"
+                    className="relative block h-52 sm:h-56 w-full overflow-hidden bg-white shrink-0 [isolation:isolate]"
                   >
                     <img
                       src={item.image.src}
                       alt={item.image.alt}
                       loading="lazy"
-                      className="block h-full w-full object-cover object-center transition-transform duration-500 ease-out transform-gpu [backface-visibility:hidden] group-hover:scale-105"
+                      className="block h-full w-full object-cover object-center transition-transform duration-700 ease-out transform-gpu [backface-visibility:hidden] group-hover:scale-105"
                     />
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 -bottom-[2px] h-16"
+                      className="pointer-events-none absolute inset-x-0 -bottom-[2px] h-28"
                       style={{
                         background:
-                          "linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.85) 75%, #ffffff 100%)",
+                          "linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.72) 56%, #ffffff 100%)",
                       }}
                     />
                   </Link>
 
-                  <div className="flex flex-1 flex-col px-6 pb-6 pt-1">
-                    <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
-                      <span className="uppercase tracking-[0.12em] text-[#0085B5]">
-                        {item.category}
-                      </span>
-                      <span className="text-[#64748B]">
-                        {formatPressDate(item.publishedAt)}
-                      </span>
-                    </div>
-
+                  {/* Content overlapping cleanly into the soft faded edge */}
+                  <div className="relative z-10 -mt-5 flex flex-1 flex-col px-6 pb-6 sm:px-7 sm:pb-7">
                     <h3
-                      className="m-0 mt-3 text-lg sm:text-[19px] font-bold text-[#0B2039] leading-snug line-clamp-3"
-                      style={{ fontFamily: "var(--font-heading)" }}
+                      className="m-0 text-xl font-semibold text-[#0F2A45] leading-[1.3] tracking-tight transition-colors duration-200 group-hover:text-[#0085B8] line-clamp-2"
+                      style={{
+                        fontFamily:
+                          "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)",
+                      }}
                     >
                       <Link
                         to={`/press/${item.slug}`}
-                        className="text-[#0B2039] no-underline transition-colors group-hover:text-[#0085B5]"
+                        className="text-inherit no-underline"
                       >
                         {item.title}
                       </Link>
                     </h3>
 
-                    <p className="m-0 mt-2.5 text-sm text-[#475569] leading-relaxed line-clamp-3">
+                    <p className="m-0 mt-3 text-[14.5px] text-[#475569] leading-[1.65] line-clamp-3">
                       {item.summary}
                     </p>
 
-                    <div className="mt-auto pt-5">
-                      <div className="flex items-center justify-between border-t border-[#E8EEF5] pt-4">
-                        <span className="inline-flex items-center gap-1.5 text-xs text-[#64748B]">
-                          <Clock className="h-3.5 w-3.5 text-[#F58220]" />
+                    <div className="mt-auto pt-6 flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3.5 text-xs font-medium text-[#64748B]">
+                        <span className="inline-flex items-center gap-1.5">
+                          <Calendar className="h-3.5 w-3.5 text-[#0085B8]" />
+                          {formatPressDate(item.publishedAt)}
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <Clock className="h-3.5 w-3.5 text-[#F16a22]" />
                           {item.readTime}
                         </span>
-                        <Link
-                          to={`/press/${item.slug}`}
-                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0085B5] no-underline transition-colors hover:text-[#F58220]"
-                        >
-                          <span>{item.readLabel}</span>
-                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                        </Link>
                       </div>
+
+                      <Link
+                        to={`/press/${item.slug}`}
+                        aria-label={`Read ${item.title}`}
+                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF5FA] text-[#0085B8] no-underline transition-all duration-300 group-hover:bg-[#0085B8] group-hover:text-white group-hover:shadow-[0_8px_18px_-6px_rgba(0,133,184,0.6)]"
+                      >
+                        <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </Link>
                     </div>
                   </div>
                 </article>
@@ -367,20 +406,20 @@ export default function PressPage() {
             </div>
           )}
 
-          {/* Pagination */}
+          {/* Pagination (Proper Pill Buttons · Zero Horizontal Lines) */}
           {totalPages > 1 && (
-            <div className="mt-14 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#DCE3EB] pt-8">
-              <span className="text-xs sm:text-sm text-[#64748B]">
-                Page <strong className="text-[#0B2039]">{currentPage}</strong> of{" "}
-                <strong className="text-[#0B2039]">{totalPages}</strong>
+            <div className="mt-16 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <span className="text-sm text-[#64748B]">
+                Page <strong className="text-[#0F2A45]">{currentPage}</strong> of{" "}
+                <strong className="text-[#0F2A45]">{totalPages}</strong>
               </span>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2.5">
                 <button
                   type="button"
                   disabled={currentPage === 1}
                   onClick={() => handlePageChange(currentPage - 1)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#DCE3EB] bg-white px-4 py-2 text-xs font-semibold text-[#0B2039] transition hover:border-[#0085B5] disabled:opacity-40 cursor-pointer"
+                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-white px-5 py-2 text-xs font-semibold text-[#0F2A45] shadow-[0_4px_14px_-6px_rgba(15,42,69,0.12)] transition hover:text-[#0085B8] disabled:opacity-40 cursor-pointer border-0"
                 >
                   <ChevronLeft className="h-4 w-4" />
                   <span>Previous</span>
@@ -392,10 +431,10 @@ export default function PressPage() {
                       type="button"
                       key={num}
                       onClick={() => handlePageChange(num)}
-                      className={`h-9 w-9 rounded-lg text-xs font-bold transition cursor-pointer ${
+                      className={`h-10 w-10 rounded-full text-xs font-bold transition cursor-pointer border-0 ${
                         currentPage === num
-                          ? "bg-[#0085B5] text-white"
-                          : "border border-[#DCE3EB] bg-white text-[#475569] hover:border-[#0085B5]"
+                          ? "bg-[#0085B8] text-white shadow-[0_8px_18px_-6px_rgba(0,133,184,0.5)]"
+                          : "bg-white text-[#475569] shadow-[0_4px_14px_-6px_rgba(15,42,69,0.1)] hover:text-[#0085B8]"
                       }`}
                     >
                       {num}
@@ -407,7 +446,7 @@ export default function PressPage() {
                   type="button"
                   disabled={currentPage === totalPages}
                   onClick={() => handlePageChange(currentPage + 1)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#DCE3EB] bg-white px-4 py-2 text-xs font-semibold text-[#0B2039] transition hover:border-[#0085B5] disabled:opacity-40 cursor-pointer"
+                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-white px-5 py-2 text-xs font-semibold text-[#0F2A45] shadow-[0_4px_14px_-6px_rgba(15,42,69,0.12)] transition hover:text-[#0085B8] disabled:opacity-40 cursor-pointer border-0"
                 >
                   <span>Next</span>
                   <ChevronRight className="h-4 w-4" />
@@ -416,15 +455,20 @@ export default function PressPage() {
             </div>
           )}
 
-          {/* Media & Communications Contact Band */}
-          <div className="mt-16 sm:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-8 rounded-2xl bg-[#0B2039] p-8 sm:p-10 lg:p-12 text-white">
-            <div className="lg:col-span-5">
-              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#00B4D8]">
-                {MEDIA_CONTACT.office}
-              </span>
+          {/* Media Inquiries & Press Kit Band (Zero Eyebrows · Zero Divider Lines) */}
+          <div className="relative mt-20 sm:mt-24 grid grid-cols-1 lg:grid-cols-12 gap-10 overflow-hidden rounded-[28px] bg-[#0F2A45] p-8 sm:p-12 lg:p-14 text-white shadow-[0_24px_60px_-22px_rgba(15,42,69,0.38)]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-[#0085B8]/25 blur-3xl"
+            />
+
+            <div className="relative z-10 lg:col-span-5">
               <h3
-                className="m-0 mt-2.5 text-2xl font-bold text-white leading-snug"
-                style={{ fontFamily: "var(--font-heading)" }}
+                className="m-0 text-2xl sm:text-3xl font-semibold text-white leading-snug"
+                style={{
+                  fontFamily:
+                    "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)",
+                }}
               >
                 Media Inquiries &amp; Press Kit
               </h3>
@@ -432,33 +476,30 @@ export default function PressPage() {
                 {MEDIA_CONTACT.name} — {MEDIA_CONTACT.title}
               </p>
 
-              <div className="mt-6 space-y-3 text-sm text-slate-200">
+              <div className="mt-7 space-y-3.5 text-sm text-slate-200">
                 <a
                   href={`mailto:${MEDIA_CONTACT.email}`}
-                  className="flex items-center gap-2.5 text-slate-200 no-underline transition hover:text-[#F58220]"
+                  className="flex items-center gap-2.5 text-slate-200 no-underline transition hover:text-[#F16a22]"
                 >
-                  <Mail className="h-4 w-4 text-[#00B4D8] shrink-0" />
+                  <Mail className="h-4 w-4 text-[#38bdf8] shrink-0" />
                   <span>{MEDIA_CONTACT.email}</span>
                 </a>
                 <a
                   href={`tel:${MEDIA_CONTACT.phone.replace(/[^+\d]/g, "")}`}
-                  className="flex items-center gap-2.5 text-slate-200 no-underline transition hover:text-[#F58220]"
+                  className="flex items-center gap-2.5 text-slate-200 no-underline transition hover:text-[#F16a22]"
                 >
-                  <Phone className="h-4 w-4 text-[#00B4D8] shrink-0" />
+                  <Phone className="h-4 w-4 text-[#38bdf8] shrink-0" />
                   <span>{MEDIA_CONTACT.phone}</span>
                 </a>
                 <div className="flex items-start gap-2.5 text-slate-300">
-                  <MapPin className="h-4 w-4 text-[#F58220] shrink-0 mt-0.5" />
+                  <MapPin className="h-4 w-4 text-[#F16a22] shrink-0 mt-0.5" />
                   <span>{MEDIA_CONTACT.address}</span>
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-7 lg:border-l lg:border-white/15 lg:pl-10 flex flex-col justify-center">
-              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#F58220]">
-                About OASYS
-              </span>
-              <div className="mt-3 space-y-3 text-sm sm:text-[15px] text-slate-300 leading-relaxed">
+            <div className="relative z-10 lg:col-span-7 flex flex-col justify-center">
+              <div className="space-y-3.5 text-sm sm:text-[15px] text-slate-200 leading-relaxed">
                 {MEDIA_CONTACT.boilerplate.map((paragraph, i) => (
                   <p key={i} className="m-0">
                     {paragraph}

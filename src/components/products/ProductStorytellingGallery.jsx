@@ -178,9 +178,6 @@ export function ProductStorytellingGallery({
       <div className="relative z-10 mx-auto max-w-[1480px] px-5 pb-8 pt-24 sm:px-8 sm:pt-24 lg:px-10 lg:pb-12 lg:pt-28">
         <header className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[620px]">
-            <p className="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-[#3655ff] sm:text-xs">
-              SECTION 02 // STORYTELLING GALLERY
-            </p>
             <h2
     id="storytelling-gallery-title"
     className="text-[clamp(2.4rem,5vw,4.7rem)] font-extrabold leading-[0.96] tracking-[-0.055em] text-[#10183a]"

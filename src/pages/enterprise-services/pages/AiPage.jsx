@@ -892,7 +892,7 @@ export default function AiPage() {
             transition={{ duration: 0.6 }}
             className="lg:col-span-7"
           >
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#111420] sm:text-5xl lg:leading-[1.12]">
+            <h2 className="text-3xl font-bold tracking-tight text-[#111420] sm:text-5xl lg:leading-[1.12]">
               From AI Possibilities to Operational Impact
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-[#475569]">
@@ -982,7 +982,7 @@ export default function AiPage() {
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <ScrollReveal className="max-w-3xl">
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#111420] sm:text-5xl">
+          <h2 className="text-3xl font-bold tracking-tight text-[#111420] sm:text-5xl">
             Our AI Services
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-[#475569]">
@@ -1219,7 +1219,7 @@ export default function AiPage() {
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="max-w-3xl">
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#111420] sm:text-4xl">
+          <h2 className="text-3xl font-bold tracking-tight text-[#111420] sm:text-4xl">
             Industries We Serve
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-[#475569]">
@@ -1301,7 +1301,7 @@ export default function AiPage() {
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <ScrollReveal className="max-w-3xl">
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#111420] sm:text-4xl">
+          <h2 className="text-3xl font-bold tracking-tight text-[#111420] sm:text-4xl">
             Our AI Delivery Process: From Pilot to Production
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-[#475569]">
@@ -1374,7 +1374,7 @@ export default function AiPage() {
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="max-w-3xl">
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#111420] sm:text-4xl">
+          <h2 className="text-3xl font-bold tracking-tight text-[#111420] sm:text-4xl">
             Responsible, Secure and Governed AI
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-[#475569]">
@@ -1455,7 +1455,7 @@ export default function AiPage() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
         <ScrollReveal className="max-w-3xl">
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.1]">
+          <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.1]">
             Why Organizations <br className="hidden sm:inline" />
             <span className="bg-gradient-to-r from-white via-purple-100 to-purple-400 bg-clip-text text-transparent">
               Choose Oasys
@@ -1518,7 +1518,7 @@ export default function AiPage() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <ScrollReveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#111420] sm:text-5xl">
+            <h2 className="text-3xl font-bold tracking-tight text-[#111420] sm:text-5xl">
               Deployed AI Case Studies
             </h2>
           </div>
@@ -1652,7 +1652,7 @@ export default function AiPage() {
       className="py-24 lg:py-32"
     >
       <ScrollReveal className="mx-auto max-w-5xl px-6 text-center lg:px-8">
-        <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#111420] sm:text-5xl">
+        <h2 className="text-3xl font-bold tracking-tight text-[#111420] sm:text-5xl">
           Ready to Build Operational AI for Your Organization?
         </h2>
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-[#475569]">

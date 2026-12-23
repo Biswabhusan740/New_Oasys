@@ -251,18 +251,6 @@ export default function MegaMenu({ open, onClose }) {
         {/* MEGA FOOTER */}
         <div className="mega-footer">
           <div className="footer-actions">
-            <Link to="/contact" onClick={onClose} className="btn-outline-dark-oasys">
-              <span className="text-base">📞</span>
-              <span>Contact Sales</span>
-            </Link>
-            <Link to="/contact/careers" onClick={onClose} className="btn-outline-dark-oasys">
-              <span className="text-base">💼</span>
-              <span>Careers</span>
-            </Link>
-            <Link to="/contact" onClick={onClose} className="btn-outline-dark-oasys">
-              <span className="text-base">🖥</span>
-              <span>Request Demo</span>
-            </Link>
             <span onClick={handleOpenStrategyForm}>
             <a className="btn-solid-blue oasys-cta oasys-cta--primary" style={{cursor:"pointer"}}>
               Book Strategy Call ↗

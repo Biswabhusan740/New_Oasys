@@ -66,13 +66,6 @@ body {
   font-family: var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif);
 }
 
-.egov-eyebrow {
-  font-size: 0.73rem;
-  font-weight: 800;
-  letter-spacing: 0.19em;
-  text-transform: uppercase;
-}
-
 /* ─── Scroll reveal ───────────────────────────────────────────────── */
 .egov-reveal {
   opacity: 0;
@@ -643,14 +636,6 @@ body {
   justify-content: space-between;
   gap: 2rem;
   margin-bottom: 2.25rem;
-}
-
-.egov-portfolio-eyebrow {
-  color: var(--egov-blue);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .egov-portfolio-heading {

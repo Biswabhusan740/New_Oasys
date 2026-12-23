@@ -165,7 +165,7 @@ ${form.get("requirements")}`
     /* ── 6 SERVICE ROWS ── */
   }
       <section id="services" className="shell section-space">
-        <SectionHeading label="Core practices" title="6 Pillars of Modern Enterprise Infrastructure" />
+        <SectionHeading title="6 Pillars of Modern Enterprise Infrastructure" />
         <div className="mt-16"><NumberedRows items={infraServices} /></div>
       </section>
 
@@ -173,7 +173,7 @@ ${form.get("requirements")}`
     /* ── 6-STEP ALTERNATING TIMELINE ── */
   }
       <section className="shell section-space border-t border-black/10">
-        <SectionHeading label="Execution lifecycle" title="Structured 6-Step Infrastructure Transformation" />
+        <SectionHeading title="Structured 6-Step Infrastructure Transformation" />
         <div className="mt-16"><NumberedRows items={infraTimeline} /></div>
       </section>
 
@@ -182,11 +182,10 @@ ${form.get("requirements")}`
   }
       <section className="bg-[#0e1422] py-28 text-white md:py-36">
         <div className="shell">
-          <SectionHeading label="Why Oasys" title="Built for Non-Stop Operations" light />
+          <SectionHeading title="Built for Non-Stop Operations" light />
           <div className="mt-16 grid gap-8 md:grid-cols-2">
             {whyPoints.map((w, idx) => <div key={w.title} className="border border-white/10 bg-white/[0.03] p-10">
-                <span className="font-mono text-xs text-[#0ea5e9]">PILLAR 0{idx + 1}</span>
-                <h3 className="mt-4 text-2xl font-medium text-white">{w.title}</h3>
+                <h3 className="text-2xl font-medium text-white">{w.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-white/60">{w.desc}</p>
               </div>)}
           </div>
@@ -198,7 +197,7 @@ ${form.get("requirements")}`
   }
       <section id="cases" className="bg-[#090d16] py-28 text-white md:py-36 border-t border-white/10">
         <div className="shell">
-          <SectionHeading label="Proven execution" title="Featured Infrastructure Case Studies" light />
+          <SectionHeading title="Featured Infrastructure Case Studies" light />
           <div className="mt-16 grid gap-8 md:grid-cols-3">
             {infraCases.map((c) => <div key={c.title} className="flex flex-col justify-between border border-white/10 bg-white/[0.02] p-8">
                 <div>
@@ -217,7 +216,7 @@ ${form.get("requirements")}`
     /* ── 7-INDUSTRY MOSAIC ── */
   }
       <section className="shell section-space border-t border-black/10">
-        <SectionHeading label="Sectors" title="Industries Relying on Oasys Infrastructure" />
+        <SectionHeading title="Industries Relying on Oasys Infrastructure" />
         <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
           {infraIndustries.map((ind) => <div key={ind} className="border border-black/10 bg-white p-6 text-center shadow-xs">
               <span className="block text-xs font-semibold text-[#111827]">{ind}</span>
@@ -256,7 +255,7 @@ ${form.get("requirements")}`
       <section id="contact" className="shell section-space border-t border-black/10">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div>
-            <SectionHeading label="Get in touch" title="Request an Infrastructure Architecture Review" />
+            <SectionHeading title="Request an Infrastructure Architecture Review" />
             <p className="mt-6 max-w-xl text-base leading-7 text-black/60">
               Planning a cloud migration, datacenter upgrade, or 24/7 NOC/SRE support? Talk with our infrastructure specialists today.
             </p>
