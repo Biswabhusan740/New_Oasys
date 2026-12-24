@@ -50,7 +50,9 @@ const CandidateProfileWizard = lazy(() => import("../pages/candidate/CandidatePr
 const CaseStudiesPage = lazy(() => import("../pages/resources/CaseStudiesPage"));
 const PressPage = lazy(() => import("../pages/resources/PressPage"));
 const WhitePapersPage = lazy(() => import("../pages/resources/WhitePapersPage"));
+const WhitePaperDetailPage = lazy(() => import("../pages/resources/WhitePaperDetailPage"));
 const ResourceDetailPage = lazy(() => import("../pages/resources/ResourceDetailPage"));
+const CsrPage = lazy(() => import("../pages/csr/CsrPage"));
 
 function RedirectToContactCareers({ subpath = "" }) {
   const { search } = useLocation();
@@ -71,6 +73,14 @@ const AppRouter = [
       {
         path: "about",
         element: <Overview />,
+      },
+      {
+        path: "csr",
+        element: <CsrPage />,
+      },
+      {
+        path: "corporate-social-responsibility",
+        element: <CsrPage />,
       },
       /* ── Contact & Careers Section ────────────────────────────────── */
       {
@@ -568,8 +578,16 @@ const AppRouter = [
         element: <WhitePapersPage />,
       },
       {
+        path: "white-papers/:slug",
+        element: <WhitePaperDetailPage />,
+      },
+      {
         path: "whitepapers",
         element: <Navigate to="/white-papers" replace />,
+      },
+      {
+        path: "whitepapers/:slug",
+        element: <WhitePaperDetailPage />,
       },
       {
         path: "press/:slug",

@@ -58,7 +58,9 @@ const [navScrolled, setNavScrolled] = useState(false);
 const [navState, setNavState] = useState("top");
 const lastScroll = useRef(0);
 useEffect(() => {
-  const handleScroll = () => {
+  let ticking = false;
+  const run = () => {
+    ticking = false;
     const current = window.scrollY;
 
     if (current < 80) {
@@ -71,8 +73,13 @@ useEffect(() => {
 
     lastScroll.current = current;
   };
+  const handleScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(run);
+  };
 
-  window.addEventListener("scroll", handleScroll);
+  window.addEventListener("scroll", handleScroll, { passive: true });
 
   return () => window.removeEventListener("scroll", handleScroll);
 }, []);

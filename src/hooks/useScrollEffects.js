@@ -12,13 +12,20 @@ export default function useScrollEffects(heroRef) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
       const heroHeight = heroRef.current ? heroRef.current.offsetHeight : 0;
       setShowScrollTop(window.scrollY > heroHeight);
       setScrolled(window.scrollY > 20);
     };
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
 
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [heroRef]);
 

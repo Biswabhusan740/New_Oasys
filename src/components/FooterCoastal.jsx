@@ -98,7 +98,7 @@ const NAV_COLUMNS = [
     links: [
       { label: "About Oasys", to: "/about" },
       { label: "Leadership", to: "/leadership-management" },
-      { label: "Corporate Social Responsibility", to: "/about" },
+      { label: "Corporate Social Responsibility", to: "/csr" },
       { label: "Resources", to: "/resources" },
       { label: "Careers", to: "/contact/careers" },
       { label: "Contact Us", to: "/contact" },
