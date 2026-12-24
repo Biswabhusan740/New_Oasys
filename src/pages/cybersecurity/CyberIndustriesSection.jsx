@@ -17,12 +17,12 @@ const INDUSTRY_MUI_ICONS = {
 };
 
 /* ── 4K Photorealistic Enterprise Cybersecurity Images ──────── */
-import govImg from "@/assets/images/cybersecurity/industries/industry-government.jpg";
-import bankImg from "@/assets/images/cybersecurity/industries/industry-banking.jpg";
-import healthImg from "@/assets/images/cybersecurity/industries/industry-healthcare.jpg";
-import mfgImg from "@/assets/images/cybersecurity/industries/industry-manufacturing.jpg";
-import eduImg from "@/assets/images/cybersecurity/industries/industry-education.jpg";
-import itImg from "@/assets/images/cybersecurity/industries/industry-software.jpg";
+import govImg from "@/assets/images/cybersecurity/industries/industry-government.webp";
+import bankImg from "@/assets/images/cybersecurity/industries/industry-banking.webp";
+import healthImg from "@/assets/images/cybersecurity/industries/industry-healthcare.webp";
+import mfgImg from "@/assets/images/cybersecurity/industries/industry-manufacturing.webp";
+import eduImg from "@/assets/images/cybersecurity/industries/industry-education.webp";
+import itImg from "@/assets/images/cybersecurity/industries/industry-software.webp";
 
 /* ── Shell Container ────────────────────────────────────────── */
 function Shell({ children, style = {} }) {

@@ -11,15 +11,15 @@ import {
 } from "lucide-react";
 
 // Verified Photorealistic Assets
-import caseStudyHeroImg from "../../assets/images/ai-case-studies-preview.jpg";
+import caseStudyHeroImg from "../../assets/images/ai-case-studies-preview.webp";
 import commandCenterImg from "../../assets/images/contact/office-command-center.jpg";
-import aiTopologyImg from "../../assets/images/ai-architecture-topology.jpg";
-import aiDeliveryImg from "../../assets/images/ai-delivery-lifecycle.jpg";
-import aiGovernanceImg from "../../assets/images/ai-governance-audit.jpg";
+import aiTopologyImg from "../../assets/images/ai-architecture-topology.webp";
+import aiDeliveryImg from "../../assets/images/ai-delivery-lifecycle.webp";
+import aiGovernanceImg from "../../assets/images/ai-governance-audit.webp";
 import dashImg from "../../assets/images/journey/journey-dashboard.jpg";
-import smartGovImg from "../../assets/images/customer-success/smart-government.jpg";
+import smartGovImg from "../../assets/images/customer-success/smart-government.webp";
 import socImg from "../../assets/images/cybersecurity/security-operations-center.jpg";
-import mfgImg from "../../assets/images/customer-success/manufacturing.jpg";
+import mfgImg from "../../assets/images/customer-success/manufacturing.webp";
 
 gsap.registerPlugin(ScrollTrigger);
 

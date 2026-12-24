@@ -52,7 +52,7 @@ export default function ProductEngineeringHero() {
                 muted
                 playsInline
                 preload="auto"
-                poster="/product-engineering/hero_robotic_arm.jpg"
+                poster="/product-engineering/hero_robotic_arm.webp"
                 onLoadedData={() => setVideoLoaded(true)}
                 style={{
                     position: "absolute",

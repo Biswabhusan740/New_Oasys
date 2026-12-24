@@ -19,7 +19,7 @@ const SECTORS = [
     color: "#2563EB",        // Royal Blue
     colorLight: "#93C5FD",
     colorGlow: "rgba(37, 99, 235, 0.65)",
-    image: "/assets/images/enterprise/government-command-india.jpg",
+    image: "/assets/images/enterprise/government-command-india.webp",
     imgBounds: { x: 145, y: -45, width: 640, height: 360 },
   },
   {
@@ -55,7 +55,7 @@ const SECTORS = [
     color: "#E11D48",        // Radiant Crimson
     colorLight: "#FDA4AF",
     colorGlow: "rgba(225, 29, 72, 0.65)",
-    image: "/assets/images/enterprise/hospital-healthcare-command-center.jpg",
+    image: "/assets/images/enterprise/hospital-healthcare-command-center.webp",
     imgBounds: { x: 480, y: 265, width: 710, height: 400 },
   },
   {
@@ -73,7 +73,7 @@ const SECTORS = [
     color: "#D97706",        // Amber Gold
     colorLight: "#FDE68A",
     colorGlow: "rgba(217, 119, 6, 0.65)",
-    image: "/assets/images/enterprise/urban-services-smart-city.jpg",
+    image: "/assets/images/enterprise/urban-services-smart-city.webp",
     imgBounds: { x: 355, y: 504, width: 684, height: 385 },
   },
   {
@@ -91,7 +91,7 @@ const SECTORS = [
     color: "#0284C7",        // Deep Sky Blue
     colorLight: "#7DD3FC",
     colorGlow: "rgba(2, 132, 199, 0.65)",
-    image: "/assets/images/enterprise/cloud-datacenter-racks.jpg",
+    image: "/assets/images/enterprise/cloud-datacenter-racks.webp",
     imgBounds: { x: 200, y: 635, width: 530, height: 298 },
   },
   {
@@ -109,7 +109,7 @@ const SECTORS = [
     color: "#06B6D4",        // Electric Cyan
     colorLight: "#67E8F9",
     colorGlow: "rgba(6, 182, 212, 0.65)",
-    image: "/assets/images/enterprise/cybersecurity-soc-center.jpg",
+    image: "/assets/images/enterprise/cybersecurity-soc-center.webp",
     imgBounds: { x: -97, y: 517, width: 660, height: 371 },
   },
   {
@@ -127,7 +127,7 @@ const SECTORS = [
     color: "#EA580C",        // Industrial Orange
     colorLight: "#FDBA74",
     colorGlow: "rgba(234, 88, 12, 0.65)",
-    image: "/assets/images/enterprise/manufacturing-smart-factory.jpg",
+    image: "/assets/images/enterprise/manufacturing-smart-factory.webp",
     imgBounds: { x: -30, y: 265, width: 710, height: 400 },
   },
   {
@@ -145,7 +145,7 @@ const SECTORS = [
     color: "#7C3AED",        // Royal Violet
     colorLight: "#C4B5FD",
     colorGlow: "rgba(124, 58, 237, 0.65)",
-    image: "/assets/images/enterprise/india-command-control-center.jpg",
+    image: "/assets/images/enterprise/india-command-control-center.webp",
     imgBounds: { x: -80, y: 55, width: 620, height: 348 },
   },
 ];
@@ -611,7 +611,7 @@ export default function EgovChallengeSection() {
                   {/* Lady Justice Centerpiece with Blurry Bluish Background */}
                   <g clipPath="url(#clip-lady-justice)">
                     <image
-                      href="/egov/images/lady-justice-blue-blur.png"
+                      href="/egov/images/lady-justice-blue-blur.webp"
                       x={CX - LADY_R}
                       y={CY - LADY_R}
                       width={LADY_R * 2}

@@ -7,7 +7,7 @@ const INDUSTRY_STORIES = [
     headline: "High-Speed Hardware & Micro-Electronics",
     description:
       "Multi-layer PCBs, FPGA/ASIC bring-up, and embedded firmware built for low latency and reliable enterprise performance.",
-    image: "/product-engineering/journey_02_architecture.jpg"
+    image: "/product-engineering/journey_02_architecture.webp"
   },
   {
     id: "manufacturing-industrial",
@@ -15,7 +15,7 @@ const INDUSTRY_STORIES = [
     headline: "Industrial Hardware & Equipment",
     description:
       "Heavy-duty machinery, automated test benches, and ruggedized enclosures built to handle demanding factory environments.",
-    image: "/product-engineering/industry_02_manufacturing.jpg"
+    image: "/product-engineering/industry_02_manufacturing.webp"
   },
   {
     id: "consumer-products",
@@ -23,7 +23,7 @@ const INDUSTRY_STORIES = [
     headline: "Smart Connected Devices",
     description:
       "Turning product ideas into sleek, manufacturable devices with low power usage and reliable cloud connectivity.",
-    image: "/product-engineering/industry_05_consumer.jpg"
+    image: "/product-engineering/industry_05_consumer.webp"
   },
   {
     id: "embedded-connected",
@@ -31,7 +31,7 @@ const INDUSTRY_STORIES = [
     headline: "Edge Computing & IoT Platforms",
     description:
       "Connected device platforms with edge AI, BLE/Wi-Fi/Cellular/LoRaWAN wireless links, and encrypted cloud telemetry.",
-    image: "/product-engineering/journey_01_discovery.jpg"
+    image: "/product-engineering/journey_01_discovery.webp"
   },
   {
     id: "engineering-product-dev",
@@ -39,7 +39,7 @@ const INDUSTRY_STORIES = [
     headline: "Multidisciplinary R&D & Prototyping",
     description:
       "3D CAD mechanical modeling, electrical schematics, firmware, rapid prototyping, and regulatory compliance testing.",
-    image: "/product-engineering/journey_04_testing.jpg"
+    image: "/product-engineering/journey_04_testing.webp"
   },
   {
     id: "automation-industrial-solutions",
@@ -47,7 +47,7 @@ const INDUSTRY_STORIES = [
     headline: "Smart Factory & Robotic Controls",
     description:
       "Custom automation, robotic control systems, PLC integration, vision inspection, and real-time plant telemetry.",
-    image: "/product-engineering/hero_robotic_arm.jpg"
+    image: "/product-engineering/hero_robotic_arm.webp"
   },
   {
     id: "new-products",
@@ -55,7 +55,7 @@ const INDUSTRY_STORIES = [
     headline: "From Concept to Market Reality",
     description:
       "Helping teams turn new ideas into working prototypes, pilot runs, and certified production hardware.",
-    image: "/product-engineering/journey_03_prototyping.jpg"
+    image: "/product-engineering/journey_03_prototyping.webp"
   },
   {
     id: "modernizing-products",
@@ -63,7 +63,7 @@ const INDUSTRY_STORIES = [
     headline: "Value Engineering & IoT Upgrades",
     description:
       "Upgrading legacy hardware with modern controllers, cloud connectivity, and lower bill-of-materials cost.",
-    image: "/product-engineering/lifecycle_05_plm.jpg"
+    image: "/product-engineering/lifecycle_05_plm.webp"
   }
 ];
 

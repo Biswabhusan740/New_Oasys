@@ -7,7 +7,7 @@ import cloudImg from "@/assets/images/journey/journey-cloud.jpg";
 import secImg from "@/assets/images/cybersecurity/cloud-security.jpg";
 import commandImg from "@/assets/images/contact/office-command-center.jpg";
 import labImg from "@/assets/images/contact/office-innovation-lab.jpg";
-import racksImg from "@/assets/images/cybersecurity/lifecycle-03-hardening.jpg";
+import racksImg from "@/assets/images/cybersecurity/lifecycle-03-hardening.webp";
 import socImg from "@/assets/images/cybersecurity/security-operations-center.jpg";
 
 /* ══════════════════════════════════════════════════════════════════

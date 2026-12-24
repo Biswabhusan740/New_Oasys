@@ -1,11 +1,11 @@
-import aiImg from "../assets/images/blog/sovereign-ai-center.jpg";
+import aiImg from "../assets/images/blog/sovereign-ai-center.webp";
 import cloudImg from "../assets/images/cybersecurity/cloud-security.jpg";
-import erpImg from "../assets/images/customer-success/manufacturing.jpg";
+import erpImg from "../assets/images/customer-success/manufacturing.webp";
 import feImg from "../assets/images/contact/office-innovation-lab.jpg";
 import secImg from "../assets/images/cybersecurity/security-operations-center.jpg";
-import gisImg from "../assets/images/customer-success/gis-intelligence.jpg";
+import gisImg from "../assets/images/customer-success/gis-intelligence.webp";
 import iotImg from "../assets/images/contact/office-command-center.jpg";
-import govImg from "../assets/images/customer-success/smart-government.jpg";
+import govImg from "../assets/images/customer-success/smart-government.webp";
 export const CAREER_DOMAINS = [
   {
     id: "ai-data-science",

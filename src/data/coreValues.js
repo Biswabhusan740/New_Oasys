@@ -1,8 +1,8 @@
 import innovation from "../assets/images/core-values/Innovation.jpg";
-import engineeringExcellence from "../assets/images/core-values/Engineering_Excellence.jpg";
-import customerSuccess from "../assets/images/core-values/Customer_Success.jpg";
-import integrity from "../assets/images/core-values/Integrity.jpg";
-import continuousGrowth from "../assets/images/core-values/Continuous_Growth.jpg";
+import engineeringExcellence from "../assets/images/core-values/Engineering_Excellence.webp";
+import customerSuccess from "../assets/images/core-values/Customer_Success.webp";
+import integrity from "../assets/images/core-values/Integrity.webp";
+import continuousGrowth from "../assets/images/core-values/Continuous_Growth.webp";
 
 export const CoreValues = [
   {

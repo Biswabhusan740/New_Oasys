@@ -3,12 +3,12 @@
  * Technical practitioner sessions: live deep dives and on-demand recordings.
  */
 
-import aiImg from "../assets/images/ai-architecture-topology.jpg";
-import cityImg from "../assets/images/customer-success/gis-intelligence.jpg";
+import aiImg from "../assets/images/ai-architecture-topology.webp";
+import cityImg from "../assets/images/customer-success/gis-intelligence.webp";
 import cloudImg from "../assets/images/cybersecurity/cloud-security.jpg";
 import socImg from "../assets/images/cybersecurity/ai-threat-defense.jpg";
-import mfgImg from "../assets/images/customer-success/manufacturing.jpg";
-import smartGovImg from "../assets/images/customer-success/smart-government.jpg";
+import mfgImg from "../assets/images/customer-success/manufacturing.webp";
+import smartGovImg from "../assets/images/customer-success/smart-government.webp";
 
 export const WEBINAR_CATEGORIES = [
   "All Categories",

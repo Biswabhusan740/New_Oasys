@@ -41,16 +41,16 @@ import {
 } from "lucide-react";
 import LiquidGlassHero from "../../../components/enterprise-ai/LiquidGlassHero";
 import OasysFaqSection from "../../../components/common/OasysFaqSection";
-import aiDeliveryImg from "../../../assets/images/ai-delivery-lifecycle.jpg";
-import aiTopologyImg from "../../../assets/images/ai-architecture-topology.jpg";
-import aiGovernanceImg from "../../../assets/images/ai-governance-audit.jpg";
-import caseStudyHeroImg from "../../../assets/images/ai-case-studies-preview.jpg";
+import aiDeliveryImg from "../../../assets/images/ai-delivery-lifecycle.webp";
+import aiTopologyImg from "../../../assets/images/ai-architecture-topology.webp";
+import aiGovernanceImg from "../../../assets/images/ai-governance-audit.webp";
+import caseStudyHeroImg from "../../../assets/images/ai-case-studies-preview.webp";
 import commandCenterImg from "../../../assets/images/contact/office-command-center.jpg";
-import smartGovImg from "../../../assets/images/customer-success/smart-government.jpg";
-import mfgImg from "../../../assets/images/customer-success/manufacturing.jpg";
-import eduImg from "../../../assets/images/cybersecurity/industries/industry-education.jpg";
+import smartGovImg from "../../../assets/images/customer-success/smart-government.webp";
+import mfgImg from "../../../assets/images/customer-success/manufacturing.webp";
+import eduImg from "../../../assets/images/cybersecurity/industries/industry-education.webp";
 import officeHqImg from "../../../assets/images/contact/office-glass-hq.jpg";
-import gisImg from "../../../assets/images/customer-success/gis-intelligence.jpg";
+import gisImg from "../../../assets/images/customer-success/gis-intelligence.webp";
 import socImg from "../../../assets/images/cybersecurity/security-operations-center.jpg";
 import defenseImg from "../../../assets/images/cybersecurity/ai-threat-defense.jpg";
 import cityImg from "../../../assets/images/journey/journey-city.jpg";
@@ -58,7 +58,7 @@ import dashImg from "../../../assets/images/journey/journey-dashboard.jpg";
 import govImg from "../../../assets/images/journey/journey-government.jpg";
 import aiImg from "../../../assets/images/journey/journey-ai.jpg";
 import cloudImg from "../../../assets/images/journey/journey-cloud.jpg";
-import whyChooseAiBg from "../../../assets/images/why-choose-oasys-ai-bg.jpg";
+import whyChooseAiBg from "../../../assets/images/why-choose-oasys-ai-bg.webp";
 const C = {
   bgWhite: "#ffffff",
   bgIvory: "#fbf9f5",

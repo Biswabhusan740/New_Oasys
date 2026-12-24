@@ -27,7 +27,7 @@ const LIFECYCLE_STAGES = [
     badgeBorder: "rgba(56, 189, 248, 0.4)",
     glowColor: "#0284c7",
     icon: <Edit3 size={13} />,
-    image: "/product-engineering/lifecycle_01_concept.jpg",
+    image: "/product-engineering/lifecycle_01_concept.webp",
     fallbackImage: "/assets/images/concept-to-production/thumb_01_concept.jpg",
   },
   {
@@ -40,7 +40,7 @@ const LIFECYCLE_STAGES = [
     badgeBorder: "rgba(6, 182, 212, 0.4)",
     glowColor: "#0891b2",
     icon: <Cpu size={13} />,
-    image: "/product-engineering/lifecycle_02_engineering.jpg",
+    image: "/product-engineering/lifecycle_02_engineering.webp",
     fallbackImage: "/assets/images/concept-to-production/thumb_02_engineering.jpg",
   },
   {
@@ -53,7 +53,7 @@ const LIFECYCLE_STAGES = [
     badgeBorder: "rgba(168, 85, 247, 0.4)",
     glowColor: "#9333ea",
     icon: <Layers size={13} />,
-    image: "/product-engineering/lifecycle_03_testing.jpg",
+    image: "/product-engineering/lifecycle_03_testing.webp",
     fallbackImage: "/assets/images/concept-to-production/thumb_03_testing.jpg",
   },
   {
@@ -66,7 +66,7 @@ const LIFECYCLE_STAGES = [
     badgeBorder: "rgba(251, 146, 60, 0.4)",
     glowColor: "#ea580c",
     icon: <Factory size={13} />,
-    image: "/product-engineering/lifecycle_04_manufacturing.jpg",
+    image: "/product-engineering/lifecycle_04_manufacturing.webp",
     fallbackImage: "/assets/images/concept-to-production/thumb_04_manufacturing.jpg",
   },
   {
@@ -79,7 +79,7 @@ const LIFECYCLE_STAGES = [
     badgeBorder: "rgba(45, 212, 191, 0.4)",
     glowColor: "#0d9488",
     icon: <RotateCw size={13} />,
-    image: "/product-engineering/lifecycle_05_plm.jpg",
+    image: "/product-engineering/lifecycle_05_plm.webp",
     fallbackImage: "/assets/images/concept-to-production/thumb_05_scale.jpg",
   },
 ];

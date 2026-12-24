@@ -94,7 +94,7 @@ export const processSteps = [
     duration: "2–4 weeks",
     description: "Map stakeholders, existing systems, policy mandates, data flows and procurement constraints to build a clear picture of the current landscape.",
     deliverables: ["Stakeholder map", "As-is system audit", "Policy alignment report"],
-    image: "/egov/images/egovernance-hero-poster.jpg",
+    image: "/egov/images/egovernance-hero-poster.webp",
   },
   {
     number: "02",

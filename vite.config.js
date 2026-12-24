@@ -19,11 +19,16 @@ export default defineConfig({
     chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {
-        manualChunks: {
-          "vendor-react": ["react", "react-dom", "react-router-dom", "react-redux", "@reduxjs/toolkit"],
-          "vendor-mui": ["@mui/material", "@emotion/react", "@emotion/styled"],
-          "vendor-motion": ["motion", "gsap", "lenis"],
-          "vendor-three": ["three", "@react-three/fiber", "@react-three/drei"],
+        manualChunks(id) {
+          // keep Vite's runtime helpers in the always-loaded chunk, not the three.js one
+          if (id.includes("vite/preload-helper") || id.includes("vite/modulepreload-polyfill") || id.includes("commonjsHelpers")) return "vendor-react";
+          if (!id.includes("node_modules")) return;
+          const m = (pkgs) => pkgs.some((p) => id.includes(`/node_modules/${p}/`));
+          if (m(["react", "react-dom", "react-router-dom", "react-router", "react-redux", "@reduxjs/toolkit", "scheduler"])) return "vendor-react";
+          if (m(["@mui/material", "@emotion/react", "@emotion/styled"])) return "vendor-mui";
+          if (m(["motion", "framer-motion", "motion-dom", "motion-utils", "gsap", "lenis"])) return "vendor-motion";
+          // three.js stack stays in its own chunk and is only fetched by routes that need it
+          if (m(["three", "@react-three", "three-stdlib", "postprocessing", "maath", "@react-spring"])) return "vendor-three";
         },
       },
     },

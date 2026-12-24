@@ -34,11 +34,11 @@ import {
   Bookmark,
   Star
 } from "lucide-react";
-import heroTeamBgImg from "../../assets/images/careers/hero-sovereign-team-wide.jpg";
-import careersHeroGlossy from "../../assets/images/careers/careers-hero-glossy.jpg";
+import heroTeamBgImg from "../../assets/images/careers/hero-sovereign-team-wide.webp";
+import careersHeroGlossy from "../../assets/images/careers/careers-hero-glossy.webp";
 import teamPhotoImg from "../../assets/images/careers/oasys-team-collaboration.jpg";
-import heroGemini from "../../assets/images/careers/hero-gemini-4k.jpg";
-import heroCampus from "../../assets/images/contact/hero-campus-4k.jpg";
+import heroGemini from "../../assets/images/careers/hero-gemini-4k.webp";
+import heroCampus from "../../assets/images/contact/hero-campus-4k.webp";
 import leader1 from "../../assets/images/leaders/leader-1.jpg";
 import leader2 from "../../assets/images/leaders/leader-2.jpg";
 import leader3 from "../../assets/images/leaders/leader-3.jpg";

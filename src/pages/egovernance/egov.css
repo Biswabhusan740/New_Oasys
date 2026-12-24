@@ -1252,7 +1252,7 @@ body {
   }
 
   .egov-hero-photo {
-    background: url("/egov/images/egovernance-hero-poster.jpg") center / cover no-repeat;
+    background: url("/egov/images/egovernance-hero-poster.webp") center / cover no-repeat;
   }
 }
 

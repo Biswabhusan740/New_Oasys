@@ -28,7 +28,7 @@ export default function Lion({ activeIndex, mouseX, mouseY, reduceMotion }) {
           <img
             alt="OASYS CORE Digital Governance Platform Monument"
             className="w-full h-auto object-contain filter drop-shadow(0 20px 32px rgba(0,0,0,0.18))"
-            src="/egov/images/oasys-core-centerpiece.png"
+            src="/egov/images/oasys-core-centerpiece.webp"
           />
         </motion.div>
       </motion.div>

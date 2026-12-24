@@ -3,16 +3,16 @@
  * Technical thinking, field observations and documented outcomes from Oasys practitioners.
  */
 
-import sovereignAiImg from "../assets/images/blog/sovereign-ai-center.jpg";
+import sovereignAiImg from "../assets/images/blog/sovereign-ai-center.webp";
 import socImg from "../assets/images/cybersecurity/security-operations-center.jpg";
-import gisImg from "../assets/images/customer-success/gis-intelligence.jpg";
-import ocrAiImg from "../assets/images/ai-architecture-topology.jpg";
+import gisImg from "../assets/images/customer-success/gis-intelligence.webp";
+import ocrAiImg from "../assets/images/ai-architecture-topology.webp";
 import iotCloudImg from "../assets/images/cybersecurity/cloud-security.jpg";
-import smartGovImg from "../assets/images/customer-success/smart-government.jpg";
-import mfgImg from "../assets/images/customer-success/manufacturing.jpg";
-import threatAnalystImg from "../assets/images/cybersecurity/why-threat-analyst.jpg";
-import aiGovImg from "../assets/images/ai-governance-audit.jpg";
-import deliveryLifecycleImg from "../assets/images/ai-delivery-lifecycle.jpg";
+import smartGovImg from "../assets/images/customer-success/smart-government.webp";
+import mfgImg from "../assets/images/customer-success/manufacturing.webp";
+import threatAnalystImg from "../assets/images/cybersecurity/why-threat-analyst.webp";
+import aiGovImg from "../assets/images/ai-governance-audit.webp";
+import deliveryLifecycleImg from "../assets/images/ai-delivery-lifecycle.webp";
 
 export const BLOG_POSTS = [
   {

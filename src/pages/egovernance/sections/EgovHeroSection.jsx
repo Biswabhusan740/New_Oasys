@@ -47,7 +47,7 @@ export default function EgovHeroSection() {
           loop
           muted
           playsInline
-          poster="/egov/images/egovernance-hero-poster.jpg"
+          poster="/egov/images/egovernance-hero-poster.webp"
           preload="metadata"
           ref={(el) => {
             if (el) {

@@ -6,12 +6,12 @@ import cyclone1 from "../assets/images/csr/samples/cyclone-1.svg";
 import cyclone2 from "../assets/images/csr/samples/cyclone-2.svg";
 import cyclone3 from "../assets/images/csr/samples/cyclone-3.svg";
 import cyclone4 from "../assets/images/csr/samples/cyclone-4.svg";
-import blanket01 from "../assets/images/csr/csr-blanket-01.jpg";
-import blanket02 from "../assets/images/csr/csr-blanket-02.jpg";
-import blanket03 from "../assets/images/csr/csr-blanket-03.jpg";
-import blanket04 from "../assets/images/csr/csr-blanket-04.jpg";
-import blanket05 from "../assets/images/csr/csr-blanket-05.jpg";
-import blanket06 from "../assets/images/csr/csr-blanket-06.jpg";
+import blanket01 from "../assets/images/csr/csr-blanket-01.webp";
+import blanket02 from "../assets/images/csr/csr-blanket-02.webp";
+import blanket03 from "../assets/images/csr/csr-blanket-03.webp";
+import blanket04 from "../assets/images/csr/csr-blanket-04.webp";
+import blanket05 from "../assets/images/csr/csr-blanket-05.webp";
+import blanket06 from "../assets/images/csr/csr-blanket-06.webp";
 
 // Drop photographs into these folders and they appear on the page automatically
 // (sorted by file name, first = lead photo). No code change needed.

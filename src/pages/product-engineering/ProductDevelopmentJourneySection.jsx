@@ -19,8 +19,8 @@ const JOURNEY_STAGES = [
     description:
       "Deep dive into product vision, architectural requirements, feasibility studies, regulatory compliance roadmap, and commercial viability.",
     deliverables: ["Product Requirements (PRD)", "Feasibility Analysis", "Target BOM Estimation"],
-    image: "/product-engineering/journey_01_discovery.jpg",
-    fallbackImage: "/product-engineering/lifecycle_01_concept.jpg",
+    image: "/product-engineering/journey_01_discovery.webp",
+    fallbackImage: "/product-engineering/lifecycle_01_concept.webp",
   },
   {
     step: "02",
@@ -28,8 +28,8 @@ const JOURNEY_STAGES = [
     description:
       "Multi-layer PCB schematics, precision CAD mechanical housings, component selection, thermal modeling, and low-level firmware architecture.",
     deliverables: ["Schematics & Routing", "3D CAD Enclosure", "Embedded Firmware Architecture"],
-    image: "/product-engineering/journey_02_architecture.jpg",
-    fallbackImage: "/product-engineering/lifecycle_02_engineering.jpg",
+    image: "/product-engineering/journey_02_architecture.webp",
+    fallbackImage: "/product-engineering/lifecycle_02_engineering.webp",
   },
   {
     step: "03",
@@ -37,8 +37,8 @@ const JOURNEY_STAGES = [
     description:
       "Rapid iterative fabrication of functional PCBA prototypes, SLA 3D printed mechanical enclosures, board bring-up, and functional validation.",
     deliverables: ["Working Prototypes", "PCBA Bring-Up", "Thermal & Power Profiling"],
-    image: "/product-engineering/journey_03_prototyping.jpg",
-    fallbackImage: "/product-engineering/lifecycle_03_testing.jpg",
+    image: "/product-engineering/journey_03_prototyping.webp",
+    fallbackImage: "/product-engineering/lifecycle_03_testing.webp",
   },
   {
     step: "04",
@@ -46,8 +46,8 @@ const JOURNEY_STAGES = [
     description:
       "Comprehensive stress screening (HALT/HASS), environmental chamber testing, and pre-compliance for FCC, CE, UL, and RoHS standards.",
     deliverables: ["Environmental Testing", "FCC / CE Certification Prep", "Reliability Benchmark"],
-    image: "/product-engineering/journey_04_testing.jpg",
-    fallbackImage: "/product-engineering/lifecycle_03_testing.jpg",
+    image: "/product-engineering/journey_04_testing.webp",
+    fallbackImage: "/product-engineering/lifecycle_03_testing.webp",
   },
   {
     step: "05",
@@ -55,8 +55,8 @@ const JOURNEY_STAGES = [
     description:
       "Design for Manufacturing (DFM), custom automated test jigs, supplier qualification, yield optimization, and full-scale factory pilot runs.",
     deliverables: ["DFM / DFT Optimization", "Custom Automated Test Jigs", "Pilot Production Run"],
-    image: "/product-engineering/journey_05_manufacturing.jpg",
-    fallbackImage: "/product-engineering/lifecycle_04_manufacturing.jpg",
+    image: "/product-engineering/journey_05_manufacturing.webp",
+    fallbackImage: "/product-engineering/lifecycle_04_manufacturing.webp",
   },
   {
     step: "06",
@@ -64,8 +64,8 @@ const JOURNEY_STAGES = [
     description:
       "Continuous IoT device telemetry monitoring, secure over-the-air (OTA) firmware fleet updates, and long-term component lifecycle management.",
     deliverables: ["OTA Fleet Updates", "Cloud Telemetry Dashboards", "Lifecycle Obsolescence Mgmt"],
-    image: "/product-engineering/journey_06_deployment.jpg",
-    fallbackImage: "/product-engineering/lifecycle_05_plm.jpg",
+    image: "/product-engineering/journey_06_deployment.webp",
+    fallbackImage: "/product-engineering/lifecycle_05_plm.webp",
   },
 ];
 

@@ -21,7 +21,7 @@ const SERVICES_DATA = [
     label: "Web Application Development",
     title: "Web Application Development.",
     desc: "Building fast, custom web apps designed around your daily workflows and customer needs.",
-    image: "/services/web-development-terminal.jpg",
+    image: "/services/web-development-terminal.webp",
     alt: "Developer workstation displaying React code terminal and Vite development server",
     railModes: [
       { id: "react", label: "React & Next.js", title: "Modular Component Code", icon: "react" },
@@ -37,7 +37,7 @@ const SERVICES_DATA = [
     label: "Mobile Application Development",
     title: "Mobile Application Development.",
     desc: "Building fast, easy-to-use iOS and Android apps that work reliably anywhere.",
-    image: "/services/mobile-development-iphone.jpg",
+    image: "/services/mobile-development-iphone.webp",
     alt: "Natural Titanium iPhone displaying a modern iOS mobile app",
     railModes: [
       { id: "ios", label: "Native iOS / Swift", title: "Clean iOS Design", icon: "apple" },
@@ -53,7 +53,7 @@ const SERVICES_DATA = [
     label: "API Development & Integration",
     title: "API Development & Integration.",
     desc: "Building secure APIs so your apps, websites, and business tools share data automatically.",
-    image: "/services/api-gateway-terminal.jpg",
+    image: "/services/api-gateway-terminal.webp",
     alt: "API gateway terminal with JSON data and network monitoring",
     railModes: [
       { id: "rest", label: "RESTful Gateway", title: "OpenAPI Standard", icon: "network" },
@@ -69,7 +69,7 @@ const SERVICES_DATA = [
     label: "Cloud-Based Development",
     title: "Cloud-Based Development.",
     desc: "Using AWS, Azure, and Google Cloud to build reliable software that scales with your demand.",
-    image: "/services/cloud-infrastructure.jpg",
+    image: "/services/cloud-infrastructure.webp",
     alt: "Cloud computing data center server infrastructure",
     railModes: [
       { id: "aws", label: "Multi-Cloud Setup", title: "AWS, Azure & Google Cloud", icon: "cloud" },
@@ -85,7 +85,7 @@ const SERVICES_DATA = [
     label: "Legacy System Modernization",
     title: "Legacy System Modernization.",
     desc: "Upgrading outdated software to improve speed, security, and compatibility with modern tools.",
-    image: "/services/legacy-modernization.jpg",
+    image: "/services/legacy-modernization.webp",
     alt: "Upgrade from older computer mainframe to modern cloud servers",
     railModes: [
       { id: "strangler", label: "Phased Rollout", title: "Zero-Downtime Migration", icon: "network" },
@@ -101,7 +101,7 @@ const SERVICES_DATA = [
     label: "Software Maintenance & Support",
     title: "Software Maintenance & Support.",
     desc: "Providing ongoing support, updates, and monitoring to keep your software fast and secure.",
-    image: "/services/sre-maintenance-support.jpg",
+    image: "/services/sre-maintenance-support.webp",
     alt: "24/7 support operations center with monitoring screens",
     railModes: [
       { id: "uptime", label: "99.999% SLA Uptime", title: "Guaranteed High Uptime", icon: "heartbeat" },

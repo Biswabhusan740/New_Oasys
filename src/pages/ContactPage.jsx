@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import ContactHero from "../components/contact/ContactHero";
-import heroImage from '../assets/images/contact/image-16.png';
+import heroImage from '../assets/images/contact/image-16.webp';
 import ContactSection from "../components/contact/ContactSection";
 import { GlobeSection } from "../components/contact/GlobeSection";
 import { getContactPage } from "../store/website/websiteThunk";

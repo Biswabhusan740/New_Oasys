@@ -6,10 +6,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 
 import { LiquidWaveBackground } from "./LiquidWaveBackground";
-// import smartGovernmentImage from "../../assets/images/customer-success/smart-government.jpg";
-// import healthcareImage from "../../assets/images/customer-success/healthcare-ai.jpg";
-// import gisImage from "../../assets/images/customer-success/gis-intelligence.jpg";
-// import manufacturingImage from "../../assets/images/customer-success/manufacturing.jpg";
+// import smartGovernmentImage from "../../assets/images/customer-success/smart-government.webp";
+// import healthcareImage from "../../assets/images/customer-success/healthcare-ai.webp";
+// import gisImage from "../../assets/images/customer-success/gis-intelligence.webp";
+// import manufacturingImage from "../../assets/images/customer-success/manufacturing.webp";
 import { HoverBorderGradient } from "../../common/HoverBorderGradient";
 
 gsap.registerPlugin(ScrollTrigger);

@@ -18,7 +18,7 @@ const CHALLENGE_ITEMS = [
     link: "#sd-services",
   },
   {
-    image: "/services/challenge-cloud-tech-stack.jpg",
+    image: "/services/challenge-cloud-tech-stack.webp",
     label: "02. Design & Plan",
     alt: "Cloud setup and database planning diagrams",
     link: "/cloud-computing",
@@ -36,7 +36,7 @@ const CHALLENGE_ITEMS = [
     link: "#why-choose-oasys",
   },
   {
-    image: "/services/challenge-maintenance-hub.jpg",
+    image: "/services/challenge-maintenance-hub.webp",
     label: "05. Launch & Maintain",
     alt: "24/7 support and live system monitoring center",
     link: "/contact",

@@ -3,7 +3,7 @@ import { useMemo, useState, useEffect, useRef } from "react";
 import { blogContent } from "../../data/resourceCenter";
 import ResourceLayout from "../../components/ResourceChrome";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import archImg from "../../assets/images/blog/architecture-lens.jpg";
+import archImg from "../../assets/images/blog/architecture-lens.webp";
 
 const formatDate = (date) =>
   new Date(date).toLocaleDateString("en", {

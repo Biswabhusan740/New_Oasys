@@ -24,19 +24,19 @@ import { ImagePanel, Reveal } from "../components/ui";
 import { images } from "../data/site";
 import OasysBrandFadeCard from "../../../components/common/OasysBrandFadeCard";
 import SAPHero from "../components/sap-hero/SAPHero";
-import discoverImg from "../../../assets/images/deployment/discover.jpg";
-import architectImg from "../../../assets/images/deployment/architect.jpg";
-import buildImg from "../../../assets/images/deployment/build.jpg";
-import validateImg from "../../../assets/images/deployment/validate.jpg";
-import deployImg from "../../../assets/images/deployment/deploy.jpg";
-import optimizeImg from "../../../assets/images/deployment/optimize.jpg";
-import integrateImg from "../../../assets/images/deployment/integrate.jpg";
-import smartGovImg from "../../../assets/images/customer-success/smart-government.jpg";
-import mfgImg from "../../../assets/images/customer-success/manufacturing.jpg";
-import healthcareImg from "../../../assets/images/customer-success/healthcare-ai.jpg";
-import gisImg from "../../../assets/images/customer-success/gis-intelligence.jpg";
-import eduImg from "../../../assets/images/cybersecurity/industries/industry-education.jpg";
-import whyOasysHqImg from "../../../assets/images/cybersecurity/why-oasys-hq.jpg";
+import discoverImg from "../../../assets/images/deployment/discover.webp";
+import architectImg from "../../../assets/images/deployment/architect.webp";
+import buildImg from "../../../assets/images/deployment/build.webp";
+import validateImg from "../../../assets/images/deployment/validate.webp";
+import deployImg from "../../../assets/images/deployment/deploy.webp";
+import optimizeImg from "../../../assets/images/deployment/optimize.webp";
+import integrateImg from "../../../assets/images/deployment/integrate.webp";
+import smartGovImg from "../../../assets/images/customer-success/smart-government.webp";
+import mfgImg from "../../../assets/images/customer-success/manufacturing.webp";
+import healthcareImg from "../../../assets/images/customer-success/healthcare-ai.webp";
+import gisImg from "../../../assets/images/customer-success/gis-intelligence.webp";
+import eduImg from "../../../assets/images/cybersecurity/industries/industry-education.webp";
+import whyOasysHqImg from "../../../assets/images/cybersecurity/why-oasys-hq.webp";
 
 const SAP_SERVICE_IMAGES = [
   discoverImg,

@@ -110,7 +110,7 @@ export const careersContent = {
   title: "Build technology that powers essential services.",
   intro: "Explore the people, disciplines, and public-service contexts behind OASYS technology work.",
   heroImage: toImage(
-    "/images/oasys-ai-operations.png",
+    "/images/oasys-ai-operations.webp",
     "OASYS team reviewing digital operations in a bright workplace"
   ),
   culture: [
@@ -118,7 +118,7 @@ export const careersContent = {
       title: "Engineering with context",
       description: "Understand the users, operating constraints, and service responsibilities behind the systems you build.",
       image: toImage(
-        "/images/oasys-ai-operations.png",
+        "/images/oasys-ai-operations.webp",
         "Technology team collaborating around an operations display"
       )
     },

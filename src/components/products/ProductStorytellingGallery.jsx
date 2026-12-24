@@ -274,7 +274,7 @@ export function ProductStorytellingGallery({
     }}
   /> : <div className="relative w-full">
                     <img
-    src="/images/products/product-device-mockup.png"
+    src="/images/products/product-device-mockup.webp"
     alt=""
     aria-hidden="true"
     draggable={false}

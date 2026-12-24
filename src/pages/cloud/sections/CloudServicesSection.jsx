@@ -2,11 +2,11 @@ import { useState, useRef } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { useNavigate } from "react-router-dom";
 import cloudImg from "../../../assets/images/journey/journey-cloud.jpg";
-import deployImg from "../../../assets/images/deployment/deploy.jpg";
+import deployImg from "../../../assets/images/deployment/deploy.webp";
 import dashImg from "../../../assets/images/journey/journey-dashboard.jpg";
-import archImg from "../../../assets/images/blog/architecture-lens.jpg";
+import archImg from "../../../assets/images/blog/architecture-lens.webp";
 import secImg from "../../../assets/images/cybersecurity/cloud-security.jpg";
-import opsImg from "../../../assets/images/blog/sovereign-ai-center.jpg";
+import opsImg from "../../../assets/images/blog/sovereign-ai-center.webp";
 
 /* ── Spotlight Card with Full-Bleed Top Visual & Floating Icon ──────── */
 function SpotlightCard({ service, index, inView, reduceMotion }) {

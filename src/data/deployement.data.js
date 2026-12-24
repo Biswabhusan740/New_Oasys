@@ -1,11 +1,11 @@
-import discoverImg from "../assets/images/deployment/discover.jpg";
-import assessImg from "../assets/images/deployment/assess.jpg";
-import architectImg from "../assets/images/deployment/architect.jpg";
-import buildImg from "../assets/images/deployment/build.jpg";
-import integrateImg from "../assets/images/deployment/integrate.jpg";
-import validateImg from "../assets/images/deployment/validate.jpg";
-import deployImg from "../assets/images/deployment/deploy.jpg";
-import optimizeImg from "../assets/images/deployment/optimize.jpg";
+import discoverImg from "../assets/images/deployment/discover.webp";
+import assessImg from "../assets/images/deployment/assess.webp";
+import architectImg from "../assets/images/deployment/architect.webp";
+import buildImg from "../assets/images/deployment/build.webp";
+import integrateImg from "../assets/images/deployment/integrate.webp";
+import validateImg from "../assets/images/deployment/validate.webp";
+import deployImg from "../assets/images/deployment/deploy.webp";
+import optimizeImg from "../assets/images/deployment/optimize.webp";
 /* =========================================================
    OASYS — DEPLOYMENT JOURNEY DATA
    ========================================================= */

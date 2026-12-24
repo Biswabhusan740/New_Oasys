@@ -1,9 +1,9 @@
-import wpHero from "../assets/images/whitepapers/wp-hero.jpg";
-import wpGis from "../assets/images/whitepapers/wp-gis.jpg";
-import wpAi from "../assets/images/whitepapers/wp-ai.jpg";
-import wpIoT from "../assets/images/whitepapers/wp-iot.jpg";
-import wpCloud from "../assets/images/whitepapers/wp-cloud.jpg";
-import wpErp from "../assets/images/whitepapers/wp-erp.jpg";
+import wpHero from "../assets/images/whitepapers/wp-hero.webp";
+import wpGis from "../assets/images/whitepapers/wp-gis.webp";
+import wpAi from "../assets/images/whitepapers/wp-ai.webp";
+import wpIoT from "../assets/images/whitepapers/wp-iot.webp";
+import wpCloud from "../assets/images/whitepapers/wp-cloud.webp";
+import wpErp from "../assets/images/whitepapers/wp-erp.webp";
 import wpCyber from "../assets/images/cybersecurity/security-operations-center.jpg";
 
 export const WHITE_PAPER_HERO_IMAGE = wpHero;

@@ -16,7 +16,7 @@ const PRODUCT_CARD_LAYOUT = "w-full aspect-[16/9] sm:w-7/12";
 
 const PRODUCT_CARDS = [
   {
-    src: "/images/products/parallax-people-o.jpg",
+    src: "/images/products/parallax-people-o.webp",
     alt: "People-O splash screen and dashboard",
     start: -160,
     end: 160,
@@ -26,7 +26,7 @@ const PRODUCT_CARDS = [
     href: "/products/people-o",
   },
   {
-    src: "/images/products/parallax-dravya-o.jpg",
+    src: "/images/products/parallax-dravya-o.webp",
     alt: "Dravya-O procurement and supply chain ERP",
     start: 160,
     end: -200,
@@ -36,7 +36,7 @@ const PRODUCT_CARDS = [
     href: "/products/dravya-o",
   },
   {
-    src: "/images/products/parallax-sales-o.jpg",
+    src: "/images/products/parallax-sales-o.webp",
     alt: "Sales-O field CRM and beat tracking",
     start: -150,
     end: 150,
@@ -46,7 +46,7 @@ const PRODUCT_CARDS = [
     href: "/products/sales-o",
   },
   {
-    src: "/images/products/parallax-ino-o.jpg",
+    src: "/images/products/parallax-ino-o.webp",
     alt: "Ino-O startup incubation platform",
     start: 0,
     end: -220,
@@ -66,7 +66,7 @@ const PRODUCT_CARDS = [
     href: "/products/task-o",
   },
   {
-    src: "/egov/images/egovernance-hero-poster.jpg",
+    src: "/egov/images/egovernance-hero-poster.webp",
     alt: "MeetaTime scheduling and governance platform",
     start: -140,
     end: 180,
@@ -133,7 +133,7 @@ const CenterImage = ({ containerRef }) => {
           style={{
             backgroundSize,
             filter: backgroundFilter,
-            backgroundImage: "url(/images/products/product-parallax-center.jpg)",
+            backgroundImage: "url(/images/products/product-parallax-center.webp)",
             backgroundPosition: "center",
             backgroundRepeat: "no-repeat",
           }}

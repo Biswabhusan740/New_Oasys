@@ -4,7 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, Mail, Phone } from "lucide-react";
 import oasysLogo from "../assets/images/brand_logo.png";
-import FooterRippleWordmark from "./FooterRippleWordmark";
+import LazyFooterWordmark from "./LazyFooterWordmark";
 import BookStrategyCall from "../form/BookStrategyCall";
 import "./FooterCoastal.css";
 
@@ -376,7 +376,7 @@ export default function FooterCoastal({
       </div>
 
       {/* ── Photographic OASYS wordmark with interactive water-ripple reveal ── */}
-      <FooterRippleWordmark label="OASYS" />
+      <LazyFooterWordmark label="OASYS" />
 
       {/* ── Copyright & Legal Row (positioned at the very bottom) ── */}
       <div className="cf-legal-row cf-legal-row--bottom cf-anim-extra">

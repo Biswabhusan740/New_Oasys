@@ -6,7 +6,7 @@
 import govImg from "../assets/images/press-news/pr-odisha-gov.webp";
 import socImg from "../assets/images/press-news/pr-02.webp";
 import dashImg from "../assets/images/press-news/pr-odisha-transit.webp";
-import flagImg from "../assets/images/cybersecurity/oasys-building-original.jpg";
+import flagImg from "../assets/images/cybersecurity/oasys-building-original.webp";
 import cloudImg from "../assets/images/press-news/pr-05.webp";
 import officeImg from "../assets/images/press-news/pr-06.webp";
 

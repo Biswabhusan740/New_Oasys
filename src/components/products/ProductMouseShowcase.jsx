@@ -84,7 +84,7 @@ export const PRODUCTS = [
     tagline: "Citizen grievance protocols, VIP appointment governance & high-security scheduling",
     href: "/products/meetatime",
     accent: "#0891b2",
-    image: "/egov/images/egovernance-hero-poster.jpg",
+    image: "/egov/images/egovernance-hero-poster.webp",
   },
   {
     id: "vims-o",

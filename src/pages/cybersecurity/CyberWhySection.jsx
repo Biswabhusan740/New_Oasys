@@ -2,8 +2,8 @@ import { useRef, useEffect } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 
 /* ── 4K Photorealistic Generated Enterprise Assets ──────────── */
-import analystImg from "@/assets/images/cybersecurity/why-threat-analyst.jpg";
-import buildingImg from "@/assets/images/cybersecurity/why-oasys-hq.jpg";
+import analystImg from "@/assets/images/cybersecurity/why-threat-analyst.webp";
+import buildingImg from "@/assets/images/cybersecurity/why-oasys-hq.webp";
 
 /* ── Bottom Dotted Wave Mesh for Left Card ─────────────────── */
 function CardDottedWaveCanvas({ reduceMotion }) {

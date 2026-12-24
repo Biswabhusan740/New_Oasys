@@ -15,9 +15,9 @@ import ProductWorkflowFlow from "../../../components/products/ProductWorkflowFlo
 import GisOrbitalHero from "../components/GisDotGlobeHero";
 import { Reveal, SectionHeading } from "../components/ui";
 import { images } from "../data/site";
-import gisImg from "../../../assets/images/customer-success/gis-intelligence.jpg";
-import smartGovImg from "../../../assets/images/customer-success/smart-government.jpg";
-import mfgImg from "../../../assets/images/customer-success/manufacturing.jpg";
+import gisImg from "../../../assets/images/customer-success/gis-intelligence.webp";
+import smartGovImg from "../../../assets/images/customer-success/smart-government.webp";
+import mfgImg from "../../../assets/images/customer-success/manufacturing.webp";
 import cityImg from "../../../assets/images/journey/journey-city.jpg";
 import dashImg from "../../../assets/images/journey/journey-dashboard.jpg";
 import govImg from "../../../assets/images/journey/journey-government.jpg";

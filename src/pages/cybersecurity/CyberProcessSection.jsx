@@ -3,11 +3,11 @@ import { motion, AnimatePresence, useInView, useReducedMotion } from "motion/rea
 import { useNavigate } from "react-router-dom";
 
 /* ── 4K Photorealistic Lifecycle Phase Images ────────────────── */
-import phase1Img from "@/assets/images/cybersecurity/lifecycle-01-assessment.jpg";
-import phase2Img from "@/assets/images/cybersecurity/lifecycle-02-testing.jpg";
-import phase3Img from "@/assets/images/cybersecurity/lifecycle-03-hardening.jpg";
-import phase4Img from "@/assets/images/cybersecurity/lifecycle-04-monitoring.jpg";
-import buildingCornerImg from "@/assets/images/cybersecurity/why-oasys-hq.jpg";
+import phase1Img from "@/assets/images/cybersecurity/lifecycle-01-assessment.webp";
+import phase2Img from "@/assets/images/cybersecurity/lifecycle-02-testing.webp";
+import phase3Img from "@/assets/images/cybersecurity/lifecycle-03-hardening.webp";
+import phase4Img from "@/assets/images/cybersecurity/lifecycle-04-monitoring.webp";
+import buildingCornerImg from "@/assets/images/cybersecurity/why-oasys-hq.webp";
 
 /* ── 5-Stage Delivery Methodology Intelligence ──────────────── */
 const phases = [

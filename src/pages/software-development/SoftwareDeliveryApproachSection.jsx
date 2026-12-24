@@ -48,14 +48,14 @@ const STEPS = [
     num: "04",
     title: "Deploy",
     desc: "Launch smoothly with minimal downtime and zero disruption.",
-    image: "/services/cloud-infrastructure.jpg",
+    image: "/services/cloud-infrastructure.webp",
     alt: "Automated cloud launch with zero downtime",
   },
   {
     num: "05",
     title: "Maintain & Support",
     desc: "Keep your software secure, updated, and running around the clock.",
-    image: "/services/challenge-maintenance-hub.jpg",
+    image: "/services/challenge-maintenance-hub.webp",
     alt: "24/7 support dashboard with live uptime monitoring",
   },
 ];

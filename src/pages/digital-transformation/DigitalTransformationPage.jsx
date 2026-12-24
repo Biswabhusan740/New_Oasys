@@ -5,12 +5,12 @@ import { ArrowRight } from "lucide-react";
 import CrystalizedBall from "../../components/CrystalizedBall";
 import AccordionGallery from "../../components/AccordionGallery";
 import OasysFaqSection from "../../components/common/OasysFaqSection";
-import bankImg from "../../assets/images/cybersecurity/industries/industry-banking.jpg";
-import healthImg from "../../assets/images/cybersecurity/industries/industry-healthcare.jpg";
-import mfgImg from "../../assets/images/cybersecurity/industries/industry-manufacturing.jpg";
-import itImg from "../../assets/images/cybersecurity/industries/industry-software.jpg";
-import govImg from "../../assets/images/cybersecurity/industries/industry-government.jpg";
-import eduImg from "../../assets/images/cybersecurity/industries/industry-education.jpg";
+import bankImg from "../../assets/images/cybersecurity/industries/industry-banking.webp";
+import healthImg from "../../assets/images/cybersecurity/industries/industry-healthcare.webp";
+import mfgImg from "../../assets/images/cybersecurity/industries/industry-manufacturing.webp";
+import itImg from "../../assets/images/cybersecurity/industries/industry-software.webp";
+import govImg from "../../assets/images/cybersecurity/industries/industry-government.webp";
+import eduImg from "../../assets/images/cybersecurity/industries/industry-education.webp";
 
 const BRAND_NAVY = "#0F2A45";
 const BRAND_BLUE = "#0085B8";
@@ -26,8 +26,8 @@ const TRANSFORMATION_CHALLENGES = [
     title: "Fragmented Data & Tools",
     description:
       "Departments rely on separate spreadsheets and disconnected tools, hiding real-time visibility when decisions matter.",
-    image: "/digital-transformation/bento_data_silos_v2.jpg",
-    backupImage: "/digital-transformation/bento_data_silos.jpg",
+    image: "/digital-transformation/bento_data_silos_v2.webp",
+    backupImage: "/digital-transformation/bento_data_silos.webp",
   },
   {
     id: "legacy-systems",
@@ -36,7 +36,7 @@ const TRANSFORMATION_CHALLENGES = [
     description:
       "Legacy software slows daily work, blocks integrations with modern partners, and becomes costlier to maintain every year.",
     image: "/digital-transformation/card_legacy.png",
-    backupImage: "/digital-transformation/bento_legacy.jpg",
+    backupImage: "/digital-transformation/bento_legacy.webp",
   },
   {
     id: "security-gaps",
@@ -44,7 +44,7 @@ const TRANSFORMATION_CHALLENGES = [
     title: "Security & Compliance Gaps",
     description:
       "Adding new cloud tools without unified access control and audit trails exposes sensitive organizational records.",
-    image: "/digital-transformation/bento_security.jpg",
+    image: "/digital-transformation/bento_security.webp",
     backupImage: "/digital-transformation/card_security.png",
   },
   {
@@ -53,8 +53,8 @@ const TRANSFORMATION_CHALLENGES = [
     title: "Team Adoption Friction",
     description:
       "Even strong software fails when new workflows disrupt how teams work instead of making daily tasks simpler.",
-    image: "/digital-transformation/bento_resistance_v2.jpg",
-    backupImage: "/digital-transformation/bento_resistance.jpg",
+    image: "/digital-transformation/bento_resistance_v2.webp",
+    backupImage: "/digital-transformation/bento_resistance.webp",
   },
 ];
 
@@ -65,7 +65,7 @@ const TRANSFORMATION_PILLARS = [
     title: "Connect Systems & Data",
     description:
       "Bring isolated databases, ERPs, and field applications together into a single, reliable source of operational truth.",
-    image: "/digital-transformation/solution_data_analysis.jpg",
+    image: "/digital-transformation/solution_data_analysis.webp",
   },
   {
     id: "automate-workflows",
@@ -73,7 +73,7 @@ const TRANSFORMATION_PILLARS = [
     title: "Automate Daily Workflows",
     description:
       "Replace manual reconciliations and slow approvals with resilient automation, connected IoT telemetry, and clean APIs.",
-    image: "/digital-transformation/solution_hero_advanced_tech.jpg",
+    image: "/digital-transformation/solution_hero_advanced_tech.webp",
   },
   {
     id: "actionable-clarity",
@@ -81,7 +81,7 @@ const TRANSFORMATION_PILLARS = [
     title: "Turn Data Into Decisions",
     description:
       "Equip leadership and operations teams with clear real-time dashboards that reveal trends early and guide confident action.",
-    image: "/digital-transformation/solution_business_intelligence.jpg",
+    image: "/digital-transformation/solution_business_intelligence.webp",
   },
 ];
 

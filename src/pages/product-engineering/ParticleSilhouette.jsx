@@ -23,7 +23,7 @@ export default function ParticleSilhouette({ style, className }) {
 
     // 1. Load & Process Silhouette into Premium Titanium Gray with alpha cutoff
     const silImg = new Image();
-    silImg.src = "/assets/images/product-engineering/light-silhouette.png";
+    silImg.src = "/assets/images/product-engineering/light-silhouette.webp";
     silImg.onload = () => {
       const offscreen = document.createElement("canvas");
       offscreen.width = silImg.naturalWidth;
@@ -70,7 +70,7 @@ export default function ParticleSilhouette({ style, className }) {
 
     // 2. Load & Process Photorealistic Hardware Product (Strip background to pure transparency)
     const prodImg = new Image();
-    prodImg.src = "/assets/images/product-engineering/realistic-ai-module.png";
+    prodImg.src = "/assets/images/product-engineering/realistic-ai-module.webp";
     prodImg.onload = () => {
       const offscreen = document.createElement("canvas");
       offscreen.width = prodImg.naturalWidth;
