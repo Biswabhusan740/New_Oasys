@@ -1371,6 +1371,7 @@ export function NewOfferingSection({data}) {
                     fill="rgba(47,128,237,0.04)"
                     stroke="rgba(11,92,173,0.3)"
                     strokeWidth="0.45"
+                    initial={{ r: 15.5 }}
                     animate={{
                       r: [
                         15.5,
