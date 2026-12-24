@@ -110,9 +110,6 @@ export default function PressPage() {
       <PressMarqueeHero
         titlePrimary="Press & Media"
         titleAccent="Newsroom."
-        description="Official OASYS announcements, milestones, and industry coverage."
-        ctaLabel="Read Latest Updates"
-        ctaTarget="#press-feed"
       />
 
       {/* ── Diagonal Broadcast Media Coverage Banner (Real Official OASYS Logo) ── */}

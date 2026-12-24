@@ -26,10 +26,10 @@ import gis04 from "../../assets/images/gis-bento/gis-04.webp";
 import gis05 from "../../assets/images/gis-bento/gis-05.webp";
 import gis06 from "../../assets/images/gis-bento/gis-06.webp";
 
-import depDiscover from "../../assets/images/deployment/discover.jpg";
-import depArchitect from "../../assets/images/deployment/architect.jpg";
-import depBuild from "../../assets/images/deployment/build.jpg";
-import depDeploy from "../../assets/images/deployment/deploy.jpg";
+import depDiscover from "../../assets/images/deployment/discover.webp";
+import depArchitect from "../../assets/images/deployment/architect.webp";
+import depBuild from "../../assets/images/deployment/build.webp";
+import depDeploy from "../../assets/images/deployment/deploy.webp";
 
 // 100% local OASYS images led by the 4 Gemini IT News & Press Release editorial photos
 const OASYS_PRESS_IMAGES = [
@@ -42,8 +42,8 @@ const OASYS_PRESS_IMAGES = [
 export default function PressMarqueeHero({
   titlePrimary = "Press & Media",
   titleAccent = "Newsroom.",
-  description = "Official OASYS announcements, milestones, and industry coverage.",
-  ctaLabel = "Read Today's Edition",
+  description = "",
+  ctaLabel = "",
   ctaTarget = "#press-feed",
 }) {
   return (
@@ -96,12 +96,14 @@ export default function PressMarqueeHero({
           </p>
         )}
 
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-          <a href={ctaTarget} className="oasys-cta oasys-cta--primary">
-            <span>{ctaLabel}</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-        </div>
+        {ctaLabel && (
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+            <a href={ctaTarget} className="oasys-cta oasys-cta--primary">
+              <span>{ctaLabel}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );

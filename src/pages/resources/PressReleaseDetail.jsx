@@ -13,8 +13,6 @@ import {
 } from "lucide-react";
 import ResourceLayout from "../../components/ResourceChrome";
 import darkSummitThumb from "../../assets/images/egov/governance-summit-thumb.webp";
-import GovernanceVideoShowcase from "../egovernance/sections/GovernanceVideoShowcase/GovernanceVideoShowcase";
-import summitAudience from "../../assets/images/egov/summit-audience.jpg";
 import { MEDIA_CONTACT, PRESS_RELEASES } from "../../data/pressReleases";
 
 function formatPressDate(isoDate) {
@@ -39,7 +37,8 @@ function getEditorialKeyword(slug = "") {
 }
 
 // Pages that show only hero + cinematic showcase (no article body / recent releases)
-const SHOWCASE_ONLY_SLUGS = new Set(["oasys-partners-with-osrtc-for-ai-portal"]);
+// Showcase-only mode retired: every release now renders its full article.
+const SHOWCASE_ONLY_SLUGS = new Set([]);
 
 export default function PressReleaseDetail({ release, allReleases }) {
   const showcaseOnly = SHOWCASE_ONLY_SLUGS.has(release.slug);
@@ -245,26 +244,6 @@ export default function PressReleaseDetail({ release, allReleases }) {
           </motion.figure>
         </div>
 
-        {/* ── Second section: cinematic video showcase ── */}
-        <GovernanceVideoShowcase
-          topWord={displayKeyword}
-          rightWord={showcaseOnly ? "odisha" : "oasys"}
-          lines={
-            showcaseOnly
-              ? [
-                  ["Modernising", "Mobility."],
-                  ["Connecting", "Odisha."],
-                ]
-              : [
-                  ["Engineering", "Momentum."],
-                  ["Delivering", "Impact."],
-                ]
-          }
-          posterSrc={showcaseOnly ? summitAudience : undefined}
-          posterAlt={release.image?.alt || release.title}
-          playLabel="Play OASYS showcase video"
-        />
-
         {!showcaseOnly && (
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
 
@@ -439,9 +418,9 @@ export default function PressReleaseDetail({ release, allReleases }) {
                       <Link
                         to={`/press/${item.slug}`}
                         aria-label={`Read ${item.title}`}
-                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF5FA] text-[#0085B8] no-underline transition-all duration-300 group-hover:bg-[#0085B8] group-hover:text-white"
+                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF5FA] text-[#0085B8] no-underline transition-all duration-300 group-hover:bg-[#0F2A45] group-hover:!text-[#F58220] hover:!text-[#F58220]"
                       >
-                        <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        <ArrowUpRight className="h-4 w-4 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:!text-[#F58220]" />
                       </Link>
                     </div>
                   </div>
