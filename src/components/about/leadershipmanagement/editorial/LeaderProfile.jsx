@@ -1,60 +1,76 @@
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { gsap, Flip, prefersReduced } from "./motion";
 
-/** Editorial side panel (not a promotional modal). Esc / backdrop / button close it. */
-export default function LeaderProfile({ leader, onClose }) {
-  const panelRef = useRef(null);
-  const closeRef = useRef(null);
+/**
+ * Portrait-to-profile expansion. The dialog's portrait is fitted onto the selected
+ * thumbnail with GSAP Flip, then released to its full editorial position.
+ */
+export default function LeaderProfile({ profile, onClose }) {
+  const root = useRef(null);
+  const photo = useRef(null);
+  const closeBtn = useRef(null);
+  const closing = useRef(false);
+  const leader = profile?.leader;
+  const origin = profile?.origin;
+
+  useLayoutEffect(() => {
+    if (!leader) return;
+    closing.current = false;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.__oasysLenis?.stop?.();
+    closeBtn.current?.focus({ preventScroll: true });
+
+    if (!prefersReduced() && origin?.isConnected) {
+      Flip.fit(photo.current, origin, { scale: true, duration: 0 });
+      gsap.to(photo.current, { x: 0, y: 0, scaleX: 1, scaleY: 1, duration: 0.8, ease: "power3.inOut", clearProps: "transform" });
+      gsap.fromTo(root.current, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" });
+      gsap.fromTo(".pf-info > *", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, delay: 0.35, ease: "power3.out" });
+    }
+    return () => {
+      document.body.style.overflow = prev;
+      window.__oasysLenis?.start?.();
+    };
+  }, [leader, origin]);
+
+  const close = () => {
+    if (closing.current) return;
+    closing.current = true;
+    if (prefersReduced() || !origin?.isConnected) return onClose();
+    gsap.to(".pf-info > *", { opacity: 0, duration: 0.2 });
+    Flip.fit(photo.current, origin, { scale: true, duration: 0.6, ease: "power3.inOut", onComplete: onClose });
+    gsap.to(root.current, { opacity: 0, duration: 0.3, delay: 0.3 });
+  };
 
   useEffect(() => {
     if (!leader) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.__oasysLenis?.stop?.();
-    closeRef.current?.focus();
-
     const onKey = (e) => {
-      if (e.key === "Escape") onClose();
-      if (e.key === "Tab" && panelRef.current) {
-        const f = panelRef.current.querySelectorAll("a[href], button");
+      if (e.key === "Escape") close();
+      if (e.key === "Tab") {
+        const f = root.current.querySelectorAll("a[href], button");
         if (!f.length) return;
-        const first = f[0], last = f[f.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        const a = f[0], z = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+        else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
       }
     };
     document.addEventListener("keydown", onKey);
-
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      gsap.fromTo(panelRef.current, { xPercent: 6, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.6, ease: "power3.out" });
-      gsap.fromTo(".lp-profile__bd", { opacity: 0 }, { opacity: 1, duration: 0.4 });
-    }
-
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
-      window.__oasysLenis?.start?.();
-    };
-  }, [leader, onClose]);
+    return () => document.removeEventListener("keydown", onKey);
+  });
 
   if (!leader) return null;
-
   return (
-    <div className="lp-profile" role="dialog" aria-modal="true" aria-labelledby="lp-profile-name">
-      <div className="lp-profile__bd" onClick={onClose} />
-      <aside ref={panelRef} className="lp-profile__panel" data-lenis-prevent>
-        <button ref={closeRef} type="button" className="lp-profile__close" onClick={onClose}>
-          Close
-        </button>
-        <img className="lp-profile__img" src={leader.image} alt={leader.imageAlt} width="800" height="800" />
-        <h3 id="lp-profile-name" className="lp-profile__name">{leader.name}</h3>
-        <p className="lp-profile__role">{leader.designation}</p>
-        {leader.biography && <p className="lp-profile__text">{leader.biography}</p>}
-        {leader.background && <p className="lp-profile__text lp-profile__text--muted">{leader.background}</p>}
-        {leader.linkedin && (
-          <a className="lp-profile__link" href={leader.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        )}
-      </aside>
+    <div ref={root} className="pf" role="dialog" aria-modal="true" aria-labelledby="pf-name" data-lenis-prevent>
+      <button ref={closeBtn} type="button" className="pf-close" onClick={close}>Close</button>
+      <div className="pf-grid">
+        <div className="pf-photo" ref={photo}><img src={leader.image} alt={leader.imageAlt} width="1026" height="1333" /></div>
+        <div className="pf-info">
+          <h2 id="pf-name">{leader.name}</h2>
+          <p className="pf-role">{leader.designation}</p>
+          {leader.biography && <p className="pf-bio">{leader.biography}</p>}
+          {leader.linkedin && <a className="pf-link" href={leader.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>}
+        </div>
+      </div>
     </div>
   );
 }

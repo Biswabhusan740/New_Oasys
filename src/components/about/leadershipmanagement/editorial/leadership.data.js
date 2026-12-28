@@ -4,90 +4,122 @@ import p3 from "../../../../assets/images/leaders/leader-3.webp";
 import p4 from "../../../../assets/images/leaders/leader-4.webp";
 import p5 from "../../../../assets/images/leaders/leader-5.webp";
 import p6 from "../../../../assets/images/leaders/leader-6.webp";
-import p7 from "../../../../assets/images/leaders/leader-7.webp";
-import p8 from "../../../../assets/images/leaders/leader-8.webp";
+import valIntegrity from "../../../../assets/images/leaders/core-integrity.jpg";
+import valExcellence from "../../../../assets/images/careers/hero-sovereign-team-wide.webp";
+import valClientFocus from "../../../../assets/images/whitepapers/wp-hero.webp";
+import valPublicService from "../../../../assets/images/csr/csr-blanket-01.webp";
+import valTeamwork from "../../../../assets/images/contact/office-innovation-lab.jpg";
 
 /**
- * PLACEHOLDER CONTENT — replace with approved OASYS leadership data.
- * Shapes:
- *   Leader          { id, name, designation, image, imageAlt, biography?, background?, linkedin? }
- *   LeadershipGroup { id, title, members: Leader[] }
+ * Leader shape (API / CMS compatible):
+ *   { id, name, designation, category, image, imageAlt, biography?, order, linkedin? }
+ * category: "founder" | "mentor" | "executive" | "management"
  */
-const PLACEHOLDER_BIO =
-  "Placeholder biography. Actual leadership information will be integrated after design approval.";
-const PLACEHOLDER_BACKGROUND =
-  "Placeholder professional background. Replace with approved career highlights.";
+export const CATEGORIES = ["founder", "mentor", "executive", "management"];
 
-const make = (n, image, designation) => ({
-  id: `leader-${n}`,
-  name: `Leader Name ${n}`,
-  designation,
-  image,
-  imageAlt: `Portrait of Leader Name ${n}, ${designation}`,
-  biography: PLACEHOLDER_BIO,
-  background: PLACEHOLDER_BACKGROUND,
-});
+/* The two founders, as confirmed for this project. Everyone else is placed by
+ * category (if the CMS provides one) or by the designation rule below. */
+const FOUNDER_NAMES = [/pradeepta/i, /manini/i];
+/* Designations treated as executive leadership. Anything else → management.
+ * This is a presentation rule, easy to replace once the CMS carries a category. */
+const EXECUTIVE_ROLE = /\b(director|vp|avp|head|general manager)\b/i;
 
-export const leadershipHero = {
-  heading: "The people behind OASYS.",
-  intro: "Placeholder introduction. Final copy will follow once the experience is approved.",
-};
+export const founderPlaceholderBio =
+  "Founder biography will be added here once the approved profile copy is provided.";
 
-export const leadershipGroups = [
-  {
-    id: "board-executive",
-    title: "Board & Executive Team",
-    members: [
-      make(1, p1, "Chief Executive Officer"),
-      make(2, p2, "Managing Director"),
-      make(3, p3, "Chief Operating Officer"),
-      make(4, p4, "Chief Financial Officer"),
-    ],
-  },
-  {
-    id: "business-leadership",
-    title: "Business Leadership",
-    members: [
-      make(5, p5, "Head of Enterprise Solutions"),
-      make(6, p6, "Head of Government Business"),
-      make(7, p7, "Head of Customer Success"),
-      make(8, p8, "Head of Partnerships"),
-      make(9, p3, "Head of Delivery"),
-      make(10, p1, "Head of People"),
-    ],
-  },
-  {
-    id: "technology-leadership",
-    title: "Technology Leadership",
-    members: [
-      make(11, p4, "Chief Technology Officer"),
-      make(12, p2, "Head of Cloud & Infrastructure"),
-      make(13, p6, "Head of Cybersecurity"),
-      make(14, p7, "Head of Product Engineering"),
-    ],
-  },
-];
-
-/** Six portraits for the hero composition, drawn from the directory data. */
-export const heroPortraits = leadershipGroups
-  .flatMap((g) => g.members)
-  .slice(0, 6);
+export function categorize(c) {
+  const declared = String(c.category || "").toLowerCase();
+  if (CATEGORIES.includes(declared)) return declared;
+  if (FOUNDER_NAMES.some((rx) => rx.test(c.name || ""))) return "founder";
+  if (EXECUTIVE_ROLE.test(c.role || c.designation || "")) return "executive";
+  return "management";
+}
 
 /** Map a CMS LEADER_CARD component to the Leader shape. */
-export const leaderFromCms = (c) => {
-  const role = String(c.role || "").trim();
+export const leaderFromCms = (c, i = 0) => {
+  const designation = String(c.role || c.designation || "").trim();
+  const category = categorize(c);
   return {
-    id: `cms-${c.id ?? c.name}`,
-    name: c.name,
-    designation: role,
+    id: `cms-${c.id ?? i}`,
+    name: String(c.name).trim(),
+    designation,
+    category,
     image: c.image || c.imageUrl,
-    imageAlt: `Portrait of ${c.name}, ${role}`,
+    imageAlt: `Portrait of ${String(c.name).trim()}, ${designation}`,
     biography: c.biography || c.description || undefined,
-    background: c.background || undefined,
+    order: c.displayOrder ?? i,
     linkedin: c.linkedin || undefined,
   };
 };
 
-/** PLACEHOLDER founder copy — replace with approved biography. */
-export const founderPlaceholderBio =
-  "Placeholder biography. Approved founder profile copy will be integrated in the next iteration.";
+/** Placeholder fallback — only used when the CMS returns nothing. */
+const ph = (n, name, designation, category, image) => ({
+  id: `placeholder-${n}`, name, designation, category, image,
+  imageAlt: `Portrait of ${name}, ${designation}`, order: n,
+});
+export const placeholderLeaders = [
+  ph(1, "Founder Name", "Founder & Managing Director", "founder", p1),
+  ph(2, "Co-Founder Name", "Co-Founder & Director", "founder", p2),
+  ph(3, "Executive Name 1", "Director", "executive", p3),
+  ph(4, "Executive Name 2", "Head of Operations", "executive", p4),
+  ph(5, "Team Member 1", "Manager", "management", p5),
+  ph(6, "Team Member 2", "Manager", "management", p6),
+];
+
+/** Small (360px) thumbnail for decorative strips/walls; falls back to the full image. */
+export const thumbOf = (src) =>
+  typeof src === "string" && src.includes("/assets/cms/") && !src.includes("/thumbs/")
+    ? src.replace("/assets/cms/", "/assets/cms/thumbs/")
+    : src;
+
+/** Approved CMS copy → the shape the story chapters render. Missing sections simply don't render. */
+const clean = (t) => (typeof t === "string" ? t.replace(/^[\s"“”]+/, "").trim() : "");
+export function buildContent(about, lead) {
+  const a = about || {}, l = lead || {};
+  const items = (s) => (s?.components || []).filter((c) => c && c.status !== 0).sort((x, y) => (x.displayOrder || 0) - (y.displayOrder || 0));
+  const vis = (a.ourStory?.components || []).find((c) => /vision/i.test(c?.title || ""));
+  return {
+    hero: { headline: l.hero?.headline || "Leadership", statement: a.hero?.subcopy || l.hero?.subcopy || "" },
+    story: a.ourStory?.paragraph ? { title: a.ourStory.title, paragraph: clean(a.ourStory.paragraph) } : null,
+    vision: vis?.description ? { title: vis.title, text: clean(vis.description) } : null,
+    mission: undefined, // no approved Mission statement exists yet
+    values: a.coreValues ? {
+      heading: a.coreValues.heading, sub: clean(a.coreValues.subcopy),
+      items: items(a.coreValues).map((c, i) => ({ n: c.number || String(i + 1).padStart(2, "0"), title: c.title, desc: clean(c.description), image: VALUE_IMAGE[c.title] || c.image })),
+    } : null,
+    think: l.howWeThink ? {
+      title: `${l.howWeThink.title} ${l.howWeThink.blueTitle}`.trim(), sub: clean(l.howWeThink.subTitle),
+      items: items(l.howWeThink).map((c) => ({ title: c.title, sub: c.sub, text: clean(c.text) })),
+    } : null,
+    flow: l.decisionFramework ? {
+      title: `${l.decisionFramework.title} ${l.decisionFramework.blueTitle}`.trim(), sub: clean(l.decisionFramework.subTitle),
+      steps: items(l.decisionFramework).map((c) => ({ label: c.label, desc: c.desc })),
+    } : null,
+    closing: l.finalCta ? {
+      title: l.finalCta.title, blue: l.finalCta.blueTitle, text: clean(l.finalCta.subTitle),
+      link: l.finalCta.buttonLink, button: l.finalCta.buttonText,
+    } : null,
+  };
+}
+
+/**
+ * Optional documentary background per founder (key = lowercase first name).
+ * Drop authentic event photographs (2560×1440 WebP, no text baked in) in /public/leadership/scenes/
+ * and register them here, e.g.  pradeepta: "/leadership/scenes/pradeepta.webp".
+ * Until a photo exists the hero uses the real team portraits as the "crowd".
+ */
+/**
+ * The CMS attaches one approved image to each core value, but their order does not follow the titles
+ * (e.g. the handshake sits on "Excellence"). This pairs the same approved CMS assets by meaning;
+ * unlisted titles fall back to the CMS-assigned image.
+ */
+const VALUE_IMAGE = {
+  "Integrity & Trust": valIntegrity,
+  "Excellence & Innovation": valExcellence,
+  "Client Focus": valClientFocus,
+  "Public Service": valPublicService,
+  "Teamwork & Collaboration": valTeamwork,
+};
+
+export const FOUNDER_SCENES = {};
+export const sceneOf = (f) => FOUNDER_SCENES[(f?.name || "").split(" ")[0].toLowerCase()];

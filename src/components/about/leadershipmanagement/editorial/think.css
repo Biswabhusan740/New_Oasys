@@ -1,0 +1,53 @@
+/* How We Think — the curve itself rolls out and expands into its card on hover; leaving closes it */
+.tk { padding: clamp(44px, 5.5vw, 72px) var(--pad, 5vw) clamp(48px, 6vw, 76px); background: linear-gradient(180deg, #e9f4fb 0%, #e1effa 100%); color: #102c40; overflow-x: clip; }
+.tk__in { max-width: 1240px; margin: 0 auto; }
+.tk__head { margin-bottom: clamp(24px, 3vw, 40px); text-align: center; }
+.tk__title { margin: 0 auto; text-align: center; font-size: clamp(34px, 4.4vw, 56px) !important; font-weight: 600; line-height: 1.06; letter-spacing: -0.035em; color: #102c40; }
+.tk__sub { margin: 18px 0 0; max-width: 56ch; font-size: 17px; line-height: 1.65; color: #4a6076; }
+
+.tk-row { --ease: cubic-bezier(0.65, 0, 0.2, 1); display: flex; gap: clamp(8px, 1.6vw, 22px); height: clamp(340px, 36vw, 440px); }
+
+.tk-leaf {
+  position: relative; flex: 1 1 0; min-width: 0; display: block; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: #fff; text-align: left;
+  filter: drop-shadow(0 16px 22px rgba(16, 44, 64, 0.16));
+  transition: flex-grow 0.95s var(--ease), filter 0.6s;
+}
+.tk-leaf.is-on { flex-grow: 4.6; z-index: 2; filter: drop-shadow(0 26px 34px rgba(16, 44, 64, 0.26)); }
+.tk-leaf:focus-visible { outline: 3px solid #0085b5; outline-offset: 4px; border-radius: 24px; }
+
+/* the morphing outline: curve → card, same element, same gradient */
+.tk-shape {
+  position: absolute; inset: 0; display: block; background: linear-gradient(90deg, var(--c0), var(--c1) 50%, var(--c2));
+  clip-path: var(--tk-leaf); -webkit-clip-path: var(--tk-leaf);
+  transition: clip-path 0.95s var(--ease), -webkit-clip-path 0.95s var(--ease);
+}
+.tk-leaf.is-on .tk-shape { clip-path: var(--tk-card); -webkit-clip-path: var(--tk-card); }
+
+/* closed face: number + label on the bulb */
+.tk-closed { position: absolute; left: 6%; right: 26%; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; text-align: center; transition: opacity 0.3s; }
+.tk-closed__n { font-size: clamp(30px, 4vw, 58px); font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+.tk-closed__l { margin-top: 8px; font-size: clamp(12px, 1.2vw, 18px); font-weight: 500; line-height: 1.2; }
+.tk-leaf.is-on .tk-closed { opacity: 0; }
+.tk-row.has-on .tk-leaf:not(.is-on) .tk-closed__l { font-size: clamp(11px, 1vw, 14px); }
+
+/* opened face: appears once the card has mostly grown */
+.tk-open { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: clamp(24px, 3vw, 48px); overflow: hidden; opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity 0.25s, transform 0.25s; }
+.tk-leaf.is-on .tk-open { opacity: 1; transform: none; transition: opacity 0.55s 0.55s, transform 0.55s 0.55s var(--ease); }
+.tk-open__top { display: flex; align-items: baseline; gap: 16px; }
+.tk-open__n { font-size: clamp(40px, 4.6vw, 64px); font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+.tk-open__sub { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.85; }
+.tk-open__t { display: block; font-size: clamp(26px, 3vw, 42px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; }
+.tk-open__x { display: block; max-width: 46ch; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.65; opacity: 0.95; }
+
+@media (max-width: 860px) {
+  .tk-row { flex-direction: column; height: auto; }
+  .tk-leaf { flex: none; height: 92px; filter: none; transition: height 0.8s var(--ease); }
+  .tk-leaf.is-on { height: 330px; filter: none; }
+  .tk-shape, .tk-leaf.is-on .tk-shape { clip-path: none; -webkit-clip-path: none; border-radius: 24px; }
+  .tk-closed { left: 24px; right: 24px; top: 50%; flex-direction: row; justify-content: flex-start; gap: 16px; align-items: baseline; }
+  .tk-closed__n { font-size: 30px; }
+  .tk-closed__l { margin: 0; font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tk-leaf, .tk-shape, .tk-open { transition: none !important; }
+}
