@@ -47,7 +47,7 @@ function Thread({ item, next, onNext, reduce }) {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.5, ease: EASE }}
         className="ml-auto max-w-[88%] origin-bottom-right px-6 py-4 text-white sm:max-w-[78%]"
-        style={{ borderRadius: "26px 26px 6px 26px", background: "linear-gradient(135deg,#0096C8 0%,#0085B5 55%,#0F2A45 130%)", boxShadow: "0 18px 36px -20px rgba(0,133,181,0.75)" }}
+        style={{ borderRadius: "26px 26px 6px 26px", background: "linear-gradient(115deg,#2D87B8 0%,#1E6D99 58%,#10496E 100%)", boxShadow: "0 18px 36px -20px rgba(16,73,110,0.65)" }}
       >
         <div role="heading" aria-level={3} className="text-[18px] font-semibold leading-snug sm:text-[20px]" style={HEADING}>
           {item.question}
@@ -63,8 +63,8 @@ function Thread({ item, next, onNext, reduce }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9 }}
             transition={{ duration: 0.3, ease: EASE }}
-            className="flex w-fit items-center gap-1.5 bg-white px-5 py-4"
-            style={{ borderRadius: "26px 26px 26px 6px", boxShadow: "0 14px 32px -20px rgba(15,42,69,0.45)" }}
+            className="flex w-fit items-center gap-1.5 px-5 py-4"
+            style={{ borderRadius: "26px 26px 26px 6px", background: "linear-gradient(145deg, rgba(235,234,233,0.92) 0%, rgba(244,233,224,0.92) 100%)", boxShadow: "0 14px 32px -20px rgba(15,42,69,0.35)" }}
             aria-label="Oasys is typing"
           >
             {[0, 1, 2].map((d) => (
@@ -77,10 +77,10 @@ function Thread({ item, next, onNext, reduce }) {
             initial={reduce ? false : { opacity: 0, y: 14, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.55, ease: EASE }}
-            className="max-w-[94%] origin-bottom-left bg-white px-6 py-5 sm:max-w-[86%] sm:px-7 sm:py-6"
-            style={{ borderRadius: "26px 26px 26px 6px", boxShadow: "0 22px 44px -26px rgba(15,42,69,0.5)" }}
+            className="max-w-[94%] origin-bottom-left px-6 py-5 sm:max-w-[86%] sm:px-7 sm:py-6"
+            style={{ borderRadius: "26px 26px 26px 6px", background: "linear-gradient(145deg, rgba(235,234,233,0.94) 0%, rgba(245,234,225,0.92) 100%)", boxShadow: "0 20px 42px -24px rgba(15,42,69,0.38)" }}
           >
-            {item.answer && <p className="m-0 text-[17px] leading-[1.7] text-[#334155]" style={{ margin: 0 }}>{item.answer}</p>}
+            {item.answer && <p className="m-0 text-[17px] leading-[1.7] text-[#263547]" style={{ margin: 0 }}>{item.answer}</p>}
             {item.points && item.points.length > 0 && (
               <ul className="m-0 mt-4 grid list-none gap-2.5 p-0">
                 {item.points.map((pt, k) => (
@@ -222,7 +222,7 @@ export default function OasysFaqPremium({
              <div className="lg:sticky lg:top-28">
               <div
                 className="min-h-[480px] p-8 xl:p-10"
-                style={{ borderRadius: 32, background: "linear-gradient(160deg,#EAF3FA 0%,#F5F9FD 60%,#FFF8F2 140%)", boxShadow: "inset 0 0 0 1px rgba(15,42,69,0.06)" }}
+                style={{ borderRadius: 32, background: "linear-gradient(148deg,#CBE1F5 0%,#E6EFF8 42%,#F6EFEA 76%,#F3D9C3 100%)", boxShadow: "inset 0 0 0 1px rgba(15,42,69,0.08)" }}
               >
                 <Thread key={active} item={cur} next={nextItem} onNext={goNext} reduce={reduce} />
               </div>

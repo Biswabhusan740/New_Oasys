@@ -341,7 +341,7 @@ function DarkConsultation({ id, services, submitLabel, subjectPrefix, recipientE
             </button>
           </div>
           <div className="ocd-foot" role="status" aria-live="polite">
-            {submitted ? <span>Submitted. Your email app is opening to send it.</span> : <a href={`mailto:${recipientEmail}`}>{recipientEmail}</a>}
+            {submitted ? <span>Our expert will reach you soon</span> : <a href={`mailto:${recipientEmail}`}>{recipientEmail}</a>}
           </div>
         </form>
       </div>
