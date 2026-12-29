@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { Accordion, Reveal, SectionHeading } from "../components/ui";
 import { images } from "../data/site";
 import OasysFaqSection from "../../../components/common/OasysFaqSection";
+import OasysConsultationSection from "../../../components/common/OasysConsultationSection";
 const egovServices = [
   [
     "Citizen-Centric Portals (G2C)",
@@ -138,42 +139,15 @@ export function EGovPage() {
 
       <OasysFaqSection faqs={faqs} />
 
-      <section id="contact" className="bg-[#c4d8cf] py-28 md:py-40">
-        <div className="shell grid gap-16 lg:grid-cols-2">
-          <Reveal>
-            <h2 className="text-[clamp(3.2rem,6vw,6.5rem)] font-medium leading-[.92] tracking-[-.055em]">
-              Initiate a departmental project.
-            </h2>
-          </Reveal>
-          <form className="grid gap-5" onSubmit={submitEnquiry}>
-            <label className="field">
-              <span>Department / Public Sector Undertaking*</span>
-              <input name="department" required placeholder="e.g. Directorate of Urban Development" />
-            </label>
-            <div className="grid gap-5 md:grid-cols-2">
-              <label className="field">
-                <span>Contact Officer Name*</span>
-                <input name="officerName" required />
-              </label>
-              <label className="field">
-                <span>Designation</span>
-                <input name="designation" placeholder="e.g. Joint Secretary / Director IT" />
-              </label>
-            </div>
-            <label className="field">
-              <span>Official Government Email*</span>
-              <input name="email" type="email" required placeholder="name@nic.in / name@gov.in" />
-            </label>
-            <label className="field">
-              <span>Contact Number*</span>
-              <input name="phone" type="tel" required />
-            </label>
-            <button className="button-dark oasys-cta oasys-cta--primary mt-3 w-fit" type="submit">
-              Request Public Sector Consultation
-            </button>
-          </form>
-        </div>
-      </section>
+      <OasysConsultationSection
+        id="contact"
+        theme="dark"
+        title="Initiate a departmental project."
+        description="Let’s Talk to an Expert"
+        services={["Citizen-Centric Portals (G2C)", "Government-to-Government Integration (G2G)", "E-Procurement & Tender Management", "Public Sector Advisory"]}
+        submitLabel="Request Public Sector Consultation"
+        subjectPrefix="E-Governance enquiry"
+      />
     </>;
 }
 export default EGovPage;

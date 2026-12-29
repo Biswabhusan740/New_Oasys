@@ -26,6 +26,7 @@ import {
   Workflow,
 } from "lucide-react";
 import OasysFaqSection from "../../../components/common/OasysFaqSection";
+import OasysConsultationSection from "../../../components/common/OasysConsultationSection";
 import iotHeroImg from "../../../assets/images/iot/iot-hero.jpg";
 import iotIrrigationImg from "../../../assets/images/iot/iot-irrigation.jpg";
 import iotSmartCityImg from "../../../assets/images/iot/iot-smart-city.jpg";
@@ -826,68 +827,34 @@ function Credentials() {
   );
 }
 
-function Contact() {
-  const submit = (e) => {
-    e.preventDefault();
-    const form = new FormData(e.currentTarget);
-    const subject = encodeURIComponent("IoT enquiry from the Oasys website");
-    const body = encodeURIComponent(
-      `Name: ${form.get("name")}
-Organization: ${form.get("company")}
-Email: ${form.get("email")}
-Phone: ${form.get("phone")}
-
-Details:
-${form.get("details")}`
-    );
-    window.location.href = `mailto:info@oasystspl.com?subject=${subject}&body=${body}`;
-  };
-  const field = "border-b border-white/25 bg-transparent py-3 text-sm text-white outline-none transition placeholder:text-slate-400 focus:border-[#38bdf8]";
+/* Glossy glass enquiry card on a black field with deep-blue diagonal light beams */
+function GlassField({ label, children }) {
   return (
-    <section id="contact" className="relative overflow-hidden bg-[#071324] py-24 text-white lg:py-28">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(50% 60% at 15% 0%, rgba(0,133,181,0.32), transparent 70%), radial-gradient(40% 50% at 100% 100%, rgba(245,130,32,0.14), transparent 70%)" }} />
-      <div className="relative mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-[1fr_1.1fr] lg:gap-20 lg:px-8">
-        <div>
-          <SectionTitle light mb={24}>
-            Let&rsquo;s Connect <span className="text-[#38bdf8]">Your Operations</span>
-          </SectionTitle>
-          <ScrollReveal delay={0.08}>
-            <p className="m-0 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Turn distributed equipment and field operations into a centrally monitored, data-driven environment with Oasys IoT solutions.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a href="#contact-form" className="oasys-cta oasys-cta--primary">
-                <span>Talk to Our IoT Team</span>
-                <ArrowRight className="h-4 w-4" />
-              </a>
-              <a
-                href={`mailto:info@oasystspl.com?subject=${encodeURIComponent("Request a Consultation: Oasys IoT")}`}
-                className="oasys-cta oasys-cta--secondary !border-white/30 !bg-white/5 !text-white hover:!bg-white/15"
-              >
-                Request a Consultation
-              </a>
-            </div>
-          </ScrollReveal>
-        </div>
-        <ScrollReveal delay={0.1}>
-          <form id="contact-form" onSubmit={submit} className="grid scroll-mt-28 gap-6">
-            <div className="grid gap-6 md:grid-cols-2">
-              <input name="name" required placeholder="Name *" className={field} />
-              <input name="company" required placeholder="Organization *" className={field} />
-            </div>
-            <div className="grid gap-6 md:grid-cols-2">
-              <input name="email" type="email" required placeholder="Email *" className={field} />
-              <input name="phone" placeholder="Phone" className={field} />
-            </div>
-            <textarea name="details" rows={4} required placeholder="Details *" className={`${field} resize-y`} />
-            <button type="submit" className="oasys-cta oasys-cta--primary mt-2 self-start">
-              <span>Talk to Our IoT Team</span>
-              <span className="circle">→</span>
-            </button>
-          </form>
-        </ScrollReveal>
-      </div>
-    </section>
+    <label
+      className="iot-glass-field relative block px-8 pb-3 pt-3.5"
+      style={{
+        borderRadius: 9999,
+        background: "linear-gradient(180deg, rgba(150,160,200,0.30) 0%, rgba(40,46,90,0.55) 45%, rgba(10,14,40,0.78) 100%)",
+        boxShadow: "inset 0 1px 0 rgba(255,255,255,0.45), inset 0 0 0 1px rgba(255,255,255,0.16), 0 10px 24px -14px rgba(0,0,0,0.9)",
+      }}
+    >
+      <span className="block text-[13px] font-medium leading-none text-slate-300/80">{label}</span>
+      {children}
+    </label>
+  );
+}
+
+function Contact() {
+  return (
+    <OasysConsultationSection
+      id="contact"
+      theme="dark"
+      title="Let’s Connect Your Operations"
+      description="Let’s Talk to an Expert"
+      services={["Smart City IoT", "Industrial SCADA", "Smart Irrigation", "Edge Gateways & Telemetry", "Fleet & Asset Tracking"]}
+      submitLabel="Talk to Our IoT Team"
+      subjectPrefix="IoT enquiry"
+    />
   );
 }
 
@@ -920,6 +887,10 @@ export function IotPage() {
   return (
     <div style={{ backgroundColor: "#fbf9f5", color: "#111420" }} className="relative min-h-screen">
       <style>{`
+        .iot-glass-field { transition: box-shadow .35s ease, transform .35s cubic-bezier(.22,1,.36,1); }
+        .iot-glass-field:focus-within { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), inset 0 0 0 1px rgba(120,190,255,0.7), 0 0 28px -4px rgba(60,140,255,0.6) !important; }
+        .iot-send { transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease; }
+        .iot-send:hover { transform: scale(1.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 0 0 1px rgba(160,220,255,0.5), 0 0 46px 10px rgba(80,175,255,0.85) !important; }
         @keyframes iot-flow { to { stroke-dashoffset: -22; } }
         .iot-flow { animation: iot-flow 1.6s linear infinite; }
         @keyframes iot-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }

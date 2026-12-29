@@ -4,13 +4,20 @@ import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 
-function getCurvePoint(t, curveLength, straightLength, curvePower, spreadY, spreadZ, waveOffset, waveSpeed, waveHeight, time) {
+const smooth01 = (a, b, v) => {
+  const k = Math.min(1, Math.max(0, (v - a) / (b - a)));
+  return k * k * (3 - 2 * k);
+};
+
+function getCurvePoint(t, curveLength, straightLength, curvePower, spreadY, spreadZ, waveOffset, waveSpeed, waveHeight, time, fanStart = 1) {
   const totalLen = curveLength + straightLength;
   const x = t * totalLen - totalLen * 0.5;
   const u = Math.min(1, Math.max(0, t));
   const curvePart = Math.pow(Math.max(0, (u - 0.35) / 0.65), curvePower);
-  const yBase = spreadY * (0.28 + curvePart * 0.72);
-  const wave = Math.sin(u * 6.0 + time * waveSpeed + waveOffset) * waveHeight * (0.4 + curvePart * 1.6);
+  // lines start close together on the left and fan out as they travel right
+  const fan = fanStart + (1 - fanStart) * smooth01(0.04, 0.82, u);
+  const yBase = spreadY * (0.28 + curvePart * 0.72) * fan;
+  const wave = Math.sin(u * 6.0 + time * waveSpeed + waveOffset) * waveHeight * (0.4 + curvePart * 1.6) * (0.35 + 0.65 * fan);
   const z = spreadZ * (u - 0.5);
   return new THREE.Vector3(x, yBase + wave, z);
 }
@@ -31,6 +38,7 @@ export default function PhotonBeam({
   curvePower = 0.8265,
   waveSpeed = 2.48,
   waveHeight = 0.145,
+  fanStart = 1,
   lineOpacity = 0.557,
   signalCount = 94,
   speedGlobal = 0.345,
@@ -93,8 +101,9 @@ export default function PhotonBeam({
     scene.add(lineGroup);
 
     const baseLineColor = new THREE.Color(colorLine);
+    const coreLineColor = new THREE.Color(colorSignal).lerp(new THREE.Color("#ffffff"), 0.12);
     const lineMat = new THREE.LineBasicMaterial({
-      color: baseLineColor,
+      vertexColors: true,
       transparent: true,
       opacity: lineOpacity,
       blending: THREE.AdditiveBlending,
@@ -108,9 +117,14 @@ export default function PhotonBeam({
       const waveOffset = i * 0.31;
 
       const positions = new Float32Array((segments + 1) * 3);
+      const lcolors = new Float32Array((segments + 1) * 3);
+      const edge = Math.abs(ratio) * 2; // 0 centre -> 1 outer
+      const lineTint = baseLineColor.clone().lerp(coreLineColor, Math.pow(1 - edge, 2) * 0.55);
+      const lineLevel = 0.28 + 0.72 * Math.pow(1 - edge, 1.35);
       for (let s = 0; s <= segments; s++) {
+        const u = s / segments;
         const pt = getCurvePoint(
-          s / segments,
+          u,
           curveLength,
           straightLength,
           curvePower,
@@ -119,15 +133,21 @@ export default function PhotonBeam({
           waveOffset,
           waveSpeed,
           waveHeight,
-          0
+          0,
+          fanStart
         );
         positions[s * 3] = pt.x;
         positions[s * 3 + 1] = pt.y;
         positions[s * 3 + 2] = pt.z;
+        const k = lineLevel * smooth01(0.0, 0.22, u) * (1 - 0.8 * smooth01(0.62, 0.98, u));
+        lcolors[s * 3] = lineTint.r * k;
+        lcolors[s * 3 + 1] = lineTint.g * k;
+        lcolors[s * 3 + 2] = lineTint.b * k;
       }
 
       const geo = new THREE.BufferGeometry();
       geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      geo.setAttribute("color", new THREE.BufferAttribute(lcolors, 3));
       const line = new THREE.Line(geo, lineMat);
       lineGroup.add(line);
       lineMeta.push({ geo, spreadY, spreadZ, waveOffset });
@@ -214,7 +234,8 @@ export default function PhotonBeam({
             m.waveOffset,
             waveSpeed,
             waveHeight,
-            t
+            t,
+            fanStart
           );
           attr.setXYZ(s, pt.x, pt.y, pt.z);
         }
@@ -243,7 +264,8 @@ export default function PhotonBeam({
             m.waveOffset,
             waveSpeed,
             waveHeight,
-            t
+            t,
+            fanStart
           );
           attr.setXYZ(s, pt.x, pt.y, pt.z + 0.05);
         }
@@ -333,6 +355,7 @@ export default function PhotonBeam({
     curvePower,
     waveSpeed,
     waveHeight,
+    fanStart,
     lineOpacity,
     signalCount,
     speedGlobal,

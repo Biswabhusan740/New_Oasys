@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { Accordion, ArrowLink, ImagePanel, Reveal, SectionHeading } from "./ui";
 import OasysFaqSection from "../../../components/common/OasysFaqSection";
+import OasysConsultationSection from "../../../components/common/OasysConsultationSection";
 function NumberedRows({ items, light = false }) {
   return <div className={`border-t ${light ? "border-white/20" : "border-black/15"}`}>
       {items.map((item, index) => <Reveal
@@ -156,19 +157,15 @@ ${form.get("requirements")}`
 
       <OasysFaqSection faqs={data.faqs} background="#ffffff" />
 
-      <section id="contact" className="bg-[#c4d8cf] py-28 md:py-40">
-        <div className="shell grid gap-16 lg:grid-cols-2">
-          <div><h2 className="section-title">{data.contactTitle}</h2><p className="mt-7 text-lg leading-8 text-black/60">{data.contactBody}</p></div>
-          <form onSubmit={submit} className="grid gap-5">
-            <label className="field"><span>Full Name*</span><input name="name" required /></label>
-            <label className="field"><span>Work Email*</span><input name="email" type="email" required /></label>
-            <div className="grid gap-5 md:grid-cols-2"><label className="field"><span>Company Name*</span><input name="company" required /></label><label className="field"><span>Phone Number</span><input name="phone" type="tel" /></label></div>
-            <label className="field"><span>Service Required*</span><select name="service" required defaultValue=""><option value="" disabled>Select a service</option><option>Consulting & Assessment</option><option>Implementation</option><option>Migration</option><option>Integration</option><option>Support & Optimization</option></select></label>
-            <label className="field"><span>Your Requirements*</span><textarea name="requirements" rows={4} required /></label>
-            <button type="submit" className="button-dark oasys-cta oasys-cta--primary mt-3 w-fit">Submit Your Enquiry</button>
-          </form>
-        </div>
-      </section>
+      <OasysConsultationSection
+        id="contact"
+        theme="dark"
+        title={data.contactTitle}
+        description="Let’s Talk to an Expert"
+        services={["Consulting & Assessment", "Implementation", "Migration", "Integration", "Support & Optimization"]}
+        submitLabel="Submit Your Enquiry"
+        subjectPrefix={data.contactTitle || "Platform enquiry"}
+      />
     </>;
 }
 export default PlatformPage;

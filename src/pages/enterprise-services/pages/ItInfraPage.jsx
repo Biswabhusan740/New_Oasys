@@ -19,6 +19,7 @@ import "swiper/css/pagination";
 import "swiper/css/navigation";
 import "swiper/css/autoplay";
 import OasysFaqSection from "../../../components/common/OasysFaqSection";
+import OasysConsultationSection from "../../../components/common/OasysConsultationSection";
 import OasysBrandFadeCard from "../../../components/common/OasysBrandFadeCard";
 import infraHeroImg from "../../../assets/images/infra/infra-hero.jpg";
 import infraCloudImg from "../../../assets/images/infra/infra-cloud.jpg";
@@ -1013,78 +1014,16 @@ function ServiceDropdown({ selected, setSelected, invalid }) {
 }
 
 function Contact() {
-  const [selected, setSelected] = useState([]);
-  const [invalid, setInvalid] = useState(false);
-
-  const submit = (e) => {
-    e.preventDefault();
-    if (!selected.length) {
-      setInvalid(true);
-      return;
-    }
-    const form = new FormData(e.currentTarget);
-    const subject = encodeURIComponent(`IT Infrastructure enquiry: ${selected.join(", ")}`);
-    const body = encodeURIComponent(
-      `Name: ${form.get("name")}
-Organization: ${form.get("company")}
-Official email: ${form.get("email")}
-Phone: ${form.get("phone")}
-Required service: ${selected.join(", ")}
-
-Brief requirement:
-${form.get("requirements")}`
-    );
-    window.location.href = `mailto:info@oasystspl.com?subject=${subject}&body=${body}`;
-  };
-
-  const field = "border-b border-black/20 bg-transparent py-3 text-sm outline-none transition focus:border-black";
   return (
-    <section id="contact" className="relative overflow-x-clip bg-[#F5F8FC] py-24 lg:py-32">
-      <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-[1fr_1.1fr] lg:gap-20 lg:px-8">
-        <div>
-          <SectionTitle mb={24}>Planning an IT Infrastructure Project?</SectionTitle>
-          <ScrollReveal delay={0.08}>
-            <p className="m-0 max-w-xl text-base leading-relaxed text-[#475569] sm:text-lg">
-              Whether you are connecting multiple locations, modernizing infrastructure or implementing surveillance and IoT systems, Oasys can help define and deliver the right solution.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a href="#contact-form" className="oasys-cta oasys-cta--primary">
-                <span>Discuss Your Requirement</span>
-                <ArrowRight className="h-4 w-4" />
-              </a>
-              <a
-                href={`mailto:info@oasystspl.com?subject=${encodeURIComponent("Request: Oasys IT Infrastructure Brochure")}`}
-                className="oasys-cta oasys-cta--secondary"
-              >
-                Download Infrastructure Brochure
-              </a>
-            </div>
-          </ScrollReveal>
-        </div>
-
-        <ScrollReveal delay={0.1}>
-          <form id="contact-form" onSubmit={submit} className="grid gap-6 scroll-mt-28">
-            <div className="grid gap-6 md:grid-cols-2">
-              <input name="name" required placeholder="Name *" className={field} />
-              <input name="company" required placeholder="Organization *" className={field} />
-            </div>
-            <div className="grid gap-6 md:grid-cols-2">
-              <input name="email" type="email" required placeholder="Official Email *" className={field} />
-              <input name="phone" placeholder="Phone Number" className={field} />
-            </div>
-            <div>
-              <ServiceDropdown selected={selected} setSelected={(v) => { setSelected(v); setInvalid(false); }} invalid={invalid} />
-              {invalid && <p className="mb-0 mt-2 text-xs text-[#d33]">Please choose at least one service.</p>}
-            </div>
-            <textarea name="requirements" rows={4} required placeholder="Brief Requirement *" className={`${field} resize-y`} />
-            <button type="submit" className="oasys-cta oasys-cta--primary mt-2 self-start">
-              <span>Discuss Your Requirement</span>
-              <span className="circle">→</span>
-            </button>
-          </form>
-        </ScrollReveal>
-      </div>
-    </section>
+    <OasysConsultationSection
+      id="contact"
+      theme="dark"
+      title="Planning an IT Infrastructure Project?"
+      description="Let’s Talk to an Expert"
+      services={["Data Center & Cloud", "Enterprise Networking", "Surveillance & CCTV", "Zero-Trust Security", "NOC & Managed Support"]}
+      submitLabel="Discuss Your Requirement"
+      subjectPrefix="IT Infrastructure enquiry"
+    />
   );
 }
 

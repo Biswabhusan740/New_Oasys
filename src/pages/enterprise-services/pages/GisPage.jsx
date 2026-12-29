@@ -10,6 +10,7 @@ import {
 } from "motion/react";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import OasysFaqSection from "../../../components/common/OasysFaqSection";
+import OasysConsultationSection from "../../../components/common/OasysConsultationSection";
 import OasysBrandFadeCard from "../../../components/common/OasysBrandFadeCard";
 import ProductWorkflowFlow from "../../../components/products/ProductWorkflowFlow";
 import GisOrbitalHero from "../components/GisDotGlobeHero";
@@ -510,74 +511,15 @@ ${form.get("requirements")}`
       {
     /* ── CONTACT ── */
   }
-      <section id="contact" className="shell section-space border-t border-black/10">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-          <div>
-            <SectionHeading title="Discuss Your Geospatial Project" />
-            <p className="mt-6 max-w-xl text-base leading-7 text-black/60">
-              Need drone surveying, satellite land tracking, or a custom Web GIS portal? Talk with our GIS team to review your project needs.
-            </p>
-          </div>
-          <form onSubmit={submit} className="grid gap-6">
-            <div className="grid gap-6 md:grid-cols-2">
-              <input
-    name="name"
-    required
-    placeholder="Your Name *"
-    className="border-b border-black/20 bg-transparent py-3 text-sm outline-none transition focus:border-black"
-  />
-              <input
-    name="email"
-    type="email"
-    required
-    placeholder="Work Email *"
-    className="border-b border-black/20 bg-transparent py-3 text-sm outline-none transition focus:border-black"
-  />
-            </div>
-            <div className="grid gap-6 md:grid-cols-2">
-              <input
-    name="company"
-    required
-    placeholder="Department / Organization *"
-    className="border-b border-black/20 bg-transparent py-3 text-sm outline-none transition focus:border-black"
-  />
-              <input
-    name="phone"
-    placeholder="Phone Number"
-    className="border-b border-black/20 bg-transparent py-3 text-sm outline-none transition focus:border-black"
-  />
-            </div>
-            <select
-    name="service"
-    required
-    defaultValue=""
-    className="border-b border-black/20 bg-transparent py-3 text-sm outline-none transition focus:border-black"
-  >
-              <option value="" disabled>Select Primary GIS Service *</option>
-              <option>Drone Surveying & LiDAR Mapping</option>
-              <option>Satellite Remote Sensing & LULC</option>
-              <option>Web GIS Portal & Dashboard Engineering</option>
-              <option>Cadastral Land Records & Boundary Survey</option>
-              <option>Utility Network Corridor Mapping</option>
-              <option>Hazard & Flood Simulation Modeling</option>
-            </select>
-            <textarea
-    name="requirements"
-    rows={4}
-    required
-    placeholder="Tell us about the geographic area, target scale, data formats, and project goals *"
-    className="border-b border-black/20 bg-transparent py-3 text-sm outline-none transition focus:border-black resize-vertical"
-  />
-            <button
-              type="submit"
-              className="mt-4 oasys-cta oasys-cta--primary self-start"
-            >
-              <span>Submit GIS Consultation Request</span>
-              <span className="circle">→</span>
-            </button>
-          </form>
-        </div>
-      </section>
+      <OasysConsultationSection
+        id="contact"
+        theme="dark"
+        title="Discuss Your Geospatial Project"
+        description="Let’s Talk to an Expert"
+        services={["Drone Surveying & LiDAR Mapping", "Satellite Remote Sensing & LULC", "Web GIS Portal & Dashboard Engineering", "Cadastral Land Records & Boundary Survey", "Utility Network Corridor Mapping", "Hazard & Flood Simulation Modeling"]}
+        submitLabel="Submit GIS Consultation Request"
+        subjectPrefix="GIS enquiry"
+      />
     </div>
   );
 }

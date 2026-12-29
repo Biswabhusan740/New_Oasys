@@ -1057,7 +1057,7 @@ function ContactSection() {
     <OasysConsultationSection
       id="contact"
       title="Planning an ERP Implementation?"
-      description="Whether you are evaluating a new ERP system, replacing legacy software, or connecting existing applications, Oasys can review your requirements and recommend the right approach."
+      description="Let’s Talk to an Expert"
       links={platforms}
       submitLabel="Discuss Your ERP Requirements"
       subjectPrefix="ERP enquiry"

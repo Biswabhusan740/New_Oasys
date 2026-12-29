@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Accordion, ArrowLink, Reveal, SectionHeading } from "../components/ui";
 import { images } from "../data/site";
 import OasysFaqSection from "../../../components/common/OasysFaqSection";
+import OasysConsultationSection from "../../../components/common/OasysConsultationSection";
 import "../enterprise.css";
 export function NumberedRows({ items, light = false }) {
   return <div className={`border-t ${light ? "border-white/20" : "border-black/15"}`}>
@@ -233,74 +234,15 @@ ${form.get("requirements")}`
       {
     /* ── CONTACT ── */
   }
-      <section id="contact" className="shell section-space border-t border-black/10">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-          <div>
-            <SectionHeading title="Schedule an Enterprise ERP Consultation" />
-            <p className="mt-6 max-w-xl text-base leading-7 text-black/60">
-              Talk with Oasys ERP specialists to review your workflows, compare platforms, and plan your ERP upgrade.
-            </p>
-          </div>
-          <form onSubmit={submit} className="grid gap-6">
-            <div className="grid gap-6 md:grid-cols-2">
-              <input
-    name="name"
-    required
-    placeholder="Your Name *"
-    className="border-b border-black/20 bg-transparent py-3 text-sm outline-none transition focus:border-black"
-  />
-              <input
-    name="email"
-    type="email"
-    required
-    placeholder="Work Email *"
-    className="border-b border-black/20 bg-transparent py-3 text-sm outline-none transition focus:border-black"
-  />
-            </div>
-            <div className="grid gap-6 md:grid-cols-2">
-              <input
-    name="company"
-    required
-    placeholder="Company / Organization *"
-    className="border-b border-black/20 bg-transparent py-3 text-sm outline-none transition focus:border-black"
-  />
-              <input
-    name="phone"
-    placeholder="Phone Number"
-    className="border-b border-black/20 bg-transparent py-3 text-sm outline-none transition focus:border-black"
-  />
-            </div>
-            <select
-    name="service"
-    required
-    defaultValue=""
-    className="border-b border-black/20 bg-transparent py-3 text-sm outline-none transition focus:border-black"
-  >
-              <option value="" disabled>Select Target ERP Practice *</option>
-              <option>SAP S/4HANA / SAP ERP</option>
-              <option>Oracle Fusion Cloud ERP / NetSuite</option>
-              <option>Microsoft Dynamics 365 / Business Central</option>
-              <option>Odoo Enterprise / Community</option>
-              <option>Zoho One ERP</option>
-              <option>Multi-Platform Selection & Advisory</option>
-            </select>
-            <textarea
-    name="requirements"
-    rows={4}
-    required
-    placeholder="Tell us about your current systems, number of users, and project objectives *"
-    className="border-b border-black/20 bg-transparent py-3 text-sm outline-none transition focus:border-black resize-vertical"
-  />
-            <button
-              type="submit"
-              className="mt-4 oasys-cta oasys-cta--primary self-start"
-            >
-              <span>Request Advisory Call</span>
-              <span className="circle">→</span>
-            </button>
-          </form>
-        </div>
-      </section>
+      <OasysConsultationSection
+        id="contact"
+        theme="dark"
+        title="Schedule an Enterprise ERP Consultation"
+        description="Let’s Talk to an Expert"
+        services={["SAP S/4HANA / SAP ERP", "Oracle Fusion Cloud ERP / NetSuite", "Microsoft Dynamics 365 / Business Central", "Odoo Enterprise / Community", "Zoho One ERP", "Multi-Platform Selection & Advisory"]}
+        submitLabel="Request Advisory Call"
+        subjectPrefix="ERP Consultation enquiry"
+      />
     </div>;
 }
 export default ErpHubPage;

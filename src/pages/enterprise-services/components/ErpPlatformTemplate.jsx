@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { ImagePanel, Reveal } from "./ui";
 import OasysFaqSection from "../../../components/common/OasysFaqSection";
+import OasysConsultationSection from "../../../components/common/OasysConsultationSection";
 import useSiena from "../../../common/customHooks/useSiena";
 import "../enterprise.css";
 
@@ -504,114 +505,15 @@ export default function ErpPlatformTemplate({
       />
 
       {/* ── 12. STANDARDIZED CONTACT FORM ── */}
-      <section id="contact" className="bg-white py-20 lg:py-28">
-        <div className="shell grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
-            <h2
-              className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-[#0b1324]"
-              style={{ fontFamily: "var(--font-heading)" }}
-            >
-              {contactHeading}
-            </h2>
-            <p className="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-slate-600">
-              {contactSubtitle}
-            </p>
-          </Reveal>
-
-          <form
-            onSubmit={submit}
-            className="grid gap-5 rounded-2xl border border-slate-200 bg-slate-50/70 p-7 sm:p-8"
-          >
-            <div className="grid gap-5 sm:grid-cols-2">
-              <label className="grid gap-1.5">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
-                  Full Name*
-                </span>
-                <input
-                  name="name"
-                  type="text"
-                  required
-                  className="rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-[#0b1324] outline-none focus:border-[#0085B8]"
-                />
-              </label>
-              <label className="grid gap-1.5">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
-                  Work Email*
-                </span>
-                <input
-                  name="email"
-                  type="email"
-                  required
-                  className="rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-[#0b1324] outline-none focus:border-[#0085B8]"
-                />
-              </label>
-            </div>
-
-            <div className="grid gap-5 sm:grid-cols-2">
-              <label className="grid gap-1.5">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
-                  Company*
-                </span>
-                <input
-                  name="company"
-                  type="text"
-                  required
-                  className="rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-[#0b1324] outline-none focus:border-[#0085B8]"
-                />
-              </label>
-              <label className="grid gap-1.5">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
-                  Phone
-                </span>
-                <input
-                  name="phone"
-                  type="tel"
-                  className="rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-[#0b1324] outline-none focus:border-[#0085B8]"
-                />
-              </label>
-            </div>
-
-            <label className="grid gap-1.5">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
-                Service Required*
-              </span>
-              <select
-                name="service"
-                required
-                defaultValue=""
-                className="rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-[#0b1324] outline-none focus:border-[#0085B8]"
-              >
-                <option value="" disabled>
-                  {contactSelectLabel}
-                </option>
-                {contactServices.map((service) => (
-                  <option key={service}>{service}</option>
-                ))}
-              </select>
-            </label>
-
-            <label className="grid gap-1.5">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
-                Your Requirements*
-              </span>
-              <textarea
-                name="requirements"
-                rows={4}
-                required
-                className="rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-[#0b1324] outline-none focus:border-[#0085B8] resize-y"
-              />
-            </label>
-
-            <button
-              type="submit"
-              className="oasys-cta oasys-cta--primary justify-self-start mt-2"
-            >
-              <span>{submitLabel}</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          </form>
-        </div>
-      </section>
+      <OasysConsultationSection
+        id="contact"
+        theme="dark"
+        title={contactHeading}
+        description="Let’s Talk to an Expert"
+        services={contactServices}
+        submitLabel={submitLabel}
+        subjectPrefix={contactHeading || "ERP enquiry"}
+      />
     </div>
   );
 }

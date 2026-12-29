@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Accordion, ArrowLink, ImagePanel, Reveal, SectionHeading } from "../components/ui";
 import { images } from "../data/site";
 import OasysFaqSection from "../../../components/common/OasysFaqSection";
+import OasysConsultationSection from "../../../components/common/OasysConsultationSection";
 import "../enterprise.css";
 import "../sap.css";
 export function NumberedRows({ items, light = false }) {
@@ -246,74 +247,15 @@ ${form.get("requirements")}`
       {
     /* ── CONTACT ── */
   }
-      <section id="contact" className="shell section-space border-t border-black/10">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-          <div>
-            <SectionHeading title="Request an S/4HANA Readiness Assessment" />
-            <p className="mt-6 max-w-xl text-base leading-7 text-black/60">
-              Talk with our SAP Gold Partner specialists to review your current system, estimate upgrade costs, and choose the best path to S/4HANA.
-            </p>
-          </div>
-          <form onSubmit={submit} className="grid gap-6">
-            <div className="grid gap-6 md:grid-cols-2">
-              <input
-    name="name"
-    required
-    placeholder="Your Name *"
-    className="border-b border-black/20 bg-transparent py-3 text-sm outline-none transition focus:border-black"
-  />
-              <input
-    name="email"
-    type="email"
-    required
-    placeholder="Work Email *"
-    className="border-b border-black/20 bg-transparent py-3 text-sm outline-none transition focus:border-black"
-  />
-            </div>
-            <div className="grid gap-6 md:grid-cols-2">
-              <input
-    name="company"
-    required
-    placeholder="Company / Organization *"
-    className="border-b border-black/20 bg-transparent py-3 text-sm outline-none transition focus:border-black"
-  />
-              <input
-    name="phone"
-    placeholder="Phone Number"
-    className="border-b border-black/20 bg-transparent py-3 text-sm outline-none transition focus:border-black"
-  />
-            </div>
-            <select
-    name="service"
-    required
-    defaultValue=""
-    className="border-b border-black/20 bg-transparent py-3 text-sm outline-none transition focus:border-black"
-  >
-              <option value="" disabled>Select S/4HANA Service *</option>
-              <option>S/4HANA Readiness Assessment</option>
-              <option>ECC 6.0 to S/4HANA System Conversion (Brownfield)</option>
-              <option>Greenfield S/4HANA Implementation</option>
-              <option>RISE with SAP / Cloud Transformation</option>
-              <option>SAP BTP Extension & Integration</option>
-              <option>SAP AMS & 24/7 Support</option>
-            </select>
-            <textarea
-    name="requirements"
-    rows={4}
-    required
-    placeholder="Tell us about your current SAP version, user count, database size, and target go-live *"
-    className="border-b border-black/20 bg-transparent py-3 text-sm outline-none transition focus:border-black resize-vertical"
-  />
-            <button
-              type="submit"
-              className="mt-4 oasys-cta oasys-cta--primary self-start"
-            >
-              <span>Submit S/4HANA Enquiry</span>
-              <span className="circle">→</span>
-            </button>
-          </form>
-        </div>
-      </section>
+      <OasysConsultationSection
+        id="contact"
+        theme="dark"
+        title="Request an S/4HANA Readiness Assessment"
+        description="Let’s Talk to an Expert"
+        services={["S/4HANA Readiness Assessment", "ECC 6.0 to S/4HANA System Conversion (Brownfield)", "Greenfield S/4HANA Implementation", "RISE with SAP / Cloud Transformation", "SAP BTP Extension & Integration", "SAP AMS & 24/7 Support"]}
+        submitLabel="Submit S/4HANA Enquiry"
+        subjectPrefix="SAP S/4HANA enquiry"
+      />
     </div>;
 }
 export default SapS4HanaPage;

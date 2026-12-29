@@ -403,11 +403,11 @@ function GlassSphere({
            =================================================== */}
 
         <foreignObject
-          x={cx - r * 0.64}
-          y={cy - r * 0.64}
-          width={r * 1.28}
-          height={r * 1.28}
-          style={{ pointerEvents: "none" }}
+          x={cx - r * 0.72}
+          y={cy - r * 0.72}
+          width={r * 1.44}
+          height={r * 1.44}
+          style={{ pointerEvents: "none", overflow: "visible" }}
         >
           <div
             xmlns="http://www.w3.org/1999/xhtml"
@@ -415,16 +415,18 @@ function GlassSphere({
               width: "100%",
               height: "100%",
               borderRadius: "9999px",
-              background: "rgba(255, 255, 255, 0.94)",
+              background: "#FFFFFF",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              boxShadow: "inset 0 1px 2px rgba(255,255,255,0.9), 0 1px 3px rgba(15,42,69,0.22)",
-              padding: "16%",
+              border: "1px solid rgba(15,42,69,0.08)",
+              boxShadow: "0 2px 6px rgba(15,42,69,0.16)",
+              padding: "18%",
               boxSizing: "border-box",
+              overflow: "hidden",
             }}
           >
-            <TechLogo id={name || label} size="100%" />
+            <TechLogo id={name || label} size="100%" className="w-full h-full object-contain" />
           </div>
         </foreignObject>
       </motion.g>

@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring, useTransform } from "motion/react";
 import { Link } from "react-router-dom";
-import OasysFaqSection from "../../../components/common/OasysFaqSection";
+import OasysFaqPremium from "../../../components/common/OasysFaqPremium";
 import OasysConsultationSection from "../../../components/common/OasysConsultationSection";
 import {
   ArrowRight,
@@ -494,19 +494,19 @@ export function SapPage() {
       </section>
 
       {/* ── 10. CONSISTENT FAQ ACCORDION ── */}
-      <OasysFaqSection
+      <OasysFaqPremium
         id="faqs"
         faqs={faqs}
         background={MIST}
-        subtitle="Clear answers about SAP ERP setup, S/4HANA migration, integrations, and ongoing support."
-        searchPlaceholder="Search SAP ERP, S/4HANA migration, or integrations..."
+        ctaText="Talk to our certified SAP specialists. We will answer in plain words, not jargon."
       />
 
       {/* ── 11. CONTACT SECTION (Consistent ERP Form Design) ── */}
       <OasysConsultationSection
         id="contact"
+        theme="dark"
         title="Ask about your SAP requirements."
-        description="Talk with our certified SAP specialists to review your setup, check module options, and plan your upgrade."
+        description="Let&rsquo;s Talk to an Expert"
         services={[
           "SAP Consulting",
           "SAP Implementation",

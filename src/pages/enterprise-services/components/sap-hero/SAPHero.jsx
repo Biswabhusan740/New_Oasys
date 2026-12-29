@@ -74,9 +74,12 @@ export default function SAPHero() {
         colorSignal2="#00ffff"
         useColor3
         colorSignal3="#00b8d4"
-        lineCount={80}
-        spreadHeight={30.33}
-        signalCount={94}
+        lineCount={120}
+        spreadHeight={46}
+        fanStart={0.1}
+        lineOpacity={0.62}
+        waveHeight={0.2}
+        signalCount={110}
         speedGlobal={0.345}
         trailLength={3}
         bloomStrength={3.0}

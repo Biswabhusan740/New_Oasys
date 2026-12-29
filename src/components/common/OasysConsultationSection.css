@@ -1,0 +1,514 @@
+/* "Let's Connect" Half-Arch Revolving Orbital Network (Light Glass Beam Theme) */
+.oc-orbit-wrap {
+  position: relative;
+  width: min(480px, 100%);
+  height: clamp(290px, 30vw, 360px);
+  margin: 0 auto;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+}
+
+.oc-orbit-stage {
+  position: absolute;
+  left: 50%;
+  top: 28px;
+  width: min(440px, 94%);
+  aspect-ratio: 1 / 1;
+  transform: translateX(-50%);
+}
+
+/* 5 smooth concentric rings */
+.oc-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 133, 181, 0.18);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.oc-ring--1 { width: 42%; height: 42%; border-color: rgba(0, 133, 181, 0.28); }
+.oc-ring--2 { width: 56.5%; height: 56.5%; border-color: rgba(0, 133, 181, 0.2); }
+.oc-ring--3 { width: 71%; height: 71%; border-color: rgba(15, 42, 69, 0.14); }
+.oc-ring--4 { width: 85.5%; height: 85.5%; border-color: rgba(0, 133, 181, 0.18); }
+.oc-ring--5 { width: 100%; height: 100%; border-color: rgba(15, 42, 69, 0.12); }
+
+/* Continuous smooth wave rings radiating gently */
+.oc-wave {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 42%;
+  height: 42%;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 133, 181, 0.28);
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 0;
+  pointer-events: none;
+  animation: oc-ripple 8s linear infinite;
+}
+
+.oc-wave--2 { animation-delay: 4s; border-color: rgba(245, 130, 32, 0.28); }
+
+@keyframes oc-ripple {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+  15% { opacity: 0.46; }
+  85% { opacity: 0.14; }
+  100% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
+}
+
+/* Smooth uninterrupted revolving orbit tracks (clockwise & anti-clockwise) */
+.oc-track {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--dia);
+  height: var(--dia);
+  margin-left: calc(var(--dia) / -2);
+  margin-top: calc(var(--dia) / -2);
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+  animation: oc-orbit-rot var(--dur) linear infinite;
+}
+
+.oc-track--ccw { animation-direction: reverse; }
+
+@keyframes oc-orbit-rot {
+  from { transform: rotate(var(--start, 0deg)); }
+  to { transform: rotate(calc(var(--start, 0deg) + 360deg)); }
+}
+
+.oc-slot {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -50%);
+}
+
+.oc-node-spin {
+  will-change: transform;
+  animation: oc-counter-rot var(--dur) linear infinite;
+}
+
+.oc-track--ccw .oc-node-spin { animation-direction: reverse; }
+
+@keyframes oc-counter-rot {
+  from { transform: rotate(calc(var(--start, 0deg) * -1)); }
+  to { transform: rotate(calc((var(--start, 0deg) + 360deg) * -1)); }
+}
+
+/* Clean circular leader portrait */
+.oc-avatar-frame {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  padding: 2px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 42, 69, 0.12);
+  box-shadow: 0 8px 20px -8px rgba(15, 42, 69, 0.3);
+  overflow: hidden;
+}
+
+.oc-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  display: block;
+}
+
+/* Sculpted luminous light-glass center disc */
+.oc-center {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 40%;
+  height: 40%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+  background: radial-gradient(circle at 35% 28%, #ffffff 0%, #eef6fd 100%);
+  border: 1px solid rgba(0, 133, 181, 0.22);
+  box-shadow:
+    0 18px 42px -18px rgba(0, 133, 181, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  pointer-events: none;
+}
+
+.oc-lead {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: clamp(13px, 1.25vw, 16px);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #4a6580;
+  line-height: 1.1;
+}
+
+.oc-main {
+  margin-top: 2px;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: clamp(26px, 2.7vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0f2a45;
+  line-height: 1.05;
+}
+
+.oc-accent-bar {
+  display: block;
+  width: 34px;
+  height: 3px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: #f58220;
+}
+
+@media (max-width: 640px) {
+  .oc-orbit-wrap { width: min(320px, 100%); }
+  .oc-avatar-frame { width: 34px; height: 34px; }
+  .oc-main { font-size: 24px; }
+  .oc-lead { font-size: 12px; }
+  .oc-accent-bar { width: 26px; margin-top: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oc-track,
+  .oc-node-spin,
+  .oc-wave { animation: none; }
+}
+
+
+/* ═══════════ Dark orbit variant ═══════════ */
+.ocd-section { position: relative; overflow: hidden; background: #04060d; color: #fff; padding: 84px 0 64px; }
+.ocd-section::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 55% at 25% 55%, rgba(20,80,160,0.22), transparent 70%), radial-gradient(45% 45% at 85% 70%, rgba(20,50,200,0.2), transparent 70%); }
+.ocd-top-fade { position: absolute; inset-inline: 0; top: 0; height: 220px; pointer-events: none; }
+.ocd-bottom-fade { position: absolute; inset-inline: 0; bottom: 0; height: 70px; pointer-events: none; background: linear-gradient(0deg, #000 0%, rgba(0,0,0,0.55) 45%, rgba(0,0,0,0) 100%); }
+.ocd-grid { position: relative; z-index: 2; width: min(1240px, calc(100% - 40px)); margin-inline: auto; display: grid; grid-template-columns: 1fr; gap: 56px; align-items: center; }
+@media (min-width: 768px) { .ocd-grid { width: min(1240px, calc(100% - 96px)); } }
+@media (min-width: 1024px) { .ocd-grid { grid-template-columns: 1.05fr 0.95fr; gap: 40px; } }
+
+.ocd-stage-wrap { display: flex; justify-content: center; }
+.ocd-stage { position: relative; width: min(560px, 100%); aspect-ratio: 1 / 1; }
+.ocd-ring { position: absolute; left: 50%; top: 50%; border-radius: 50%; transform: translate(-50%, -50%); border: 1.5px solid rgba(70, 190, 245, 0.55); box-shadow: 0 0 22px rgba(56, 189, 248, 0.2), inset 0 0 22px rgba(56, 189, 248, 0.08); pointer-events: none; }
+.ocd-ring--2 { border-color: rgba(70, 190, 245, 0.42); }
+.ocd-ring--3 { border-color: rgba(70, 190, 245, 0.32); }
+
+.ocd-track { position: absolute; left: 50%; top: 50%; width: var(--dia); height: var(--dia); margin-left: calc(var(--dia) / -2); margin-top: calc(var(--dia) / -2); border-radius: 50%; pointer-events: none; will-change: transform; animation: ocd-rot var(--dur) linear infinite; }
+.ocd-track--ccw { animation-direction: reverse; }
+@keyframes ocd-rot { from { transform: rotate(var(--start, 0deg)); } to { transform: rotate(calc(var(--start, 0deg) + 360deg)); } }
+.ocd-slot { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); }
+.ocd-node-spin { will-change: transform; animation: ocd-counter var(--dur) linear infinite; }
+.ocd-track--ccw .ocd-node-spin { animation-direction: reverse; }
+@keyframes ocd-counter { from { transform: rotate(calc(var(--start, 0deg) * -1)); } to { transform: rotate(calc((var(--start, 0deg) + 360deg) * -1)); } }
+
+.ocd-dot { display: block; width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px 4px rgba(120, 215, 255, 0.85), 0 0 26px 8px rgba(56, 189, 248, 0.4); }
+
+.ocd-pill { transform: scale(0.76); display: flex; align-items: center; gap: 9px; padding: 5px 18px 5px 5px; border-radius: 9999px; white-space: nowrap; background: linear-gradient(100deg, #86d3e8 0%, #3f98b6 42%, #1d5f88 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 12px 26px -12px rgba(56, 189, 248, 0.7), 0 0 0 1px rgba(160, 225, 255, 0.25); }
+.ocd-pill img { width: 32px; height: 32px; flex: none; border-radius: 50%; object-fit: cover; object-position: 50% 18%; border: 1.5px solid rgba(255,255,255,0.92); background: #fff; }
+.ocd-pill-text { display: flex; flex-direction: column; gap: 2px; text-align: left; }
+.ocd-pill-text b { font-size: 12px; font-weight: 600; line-height: 1.1; color: #fff; }
+.ocd-pill-text i { font-size: 9.5px; font-style: normal; font-weight: 400; line-height: 1.1; color: rgba(255,255,255,0.82); }
+
+.ocd-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 5; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.ocd-lead { font-size: clamp(22px, 2.8vw, 32px); font-weight: 300; line-height: 1.05; color: #fff; letter-spacing: -0.01em; }
+.ocd-main { margin-top: 2px; font-size: clamp(28px, 3.6vw, 42px); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; background: linear-gradient(180deg, #7fdcff 0%, #2aa6dc 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.45)); }
+.ocd-join { margin-top: 12px; display: inline-flex; align-items: center; justify-content: center; padding: 8px 22px; border-radius: 9999px; font-size: 13px; font-weight: 600; color: #fff; text-decoration: none; background: linear-gradient(180deg, #5ec6e6 0%, #2b86ad 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 10px 24px -10px rgba(56,189,248,0.8); transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s ease; }
+.ocd-join:hover { transform: translateY(-2px) scale(1.04); box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 14px 32px -8px rgba(80,190,255,0.95); }
+
+/* glossy glass form — aligned to OASYS brand typography & balanced spacing */
+.ocd-card { position: relative; overflow: hidden; width: 100%; max-width: 620px; margin-inline: auto; display: grid; gap: 22px; padding: 36px 28px 28px; border-radius: 44px; background: linear-gradient(180deg, rgba(36,96,255,0.6) 0%, rgba(9,26,120,0.78) 14%, #030824 42%, #02061c 100%); box-shadow: inset 0 1.5px 0 rgba(150,215,255,0.85), inset 0 0 0 1px rgba(70,120,255,0.28), 0 50px 120px -40px rgba(20,60,255,0.6), 0 0 0 1px rgba(30,60,200,0.25); font-family: Helvetica, Arial, sans-serif; }
+@media (min-width: 640px) { .ocd-card { padding: 40px 40px 30px; } }
+.ocd-card-glow-top { position: absolute; inset-inline: 0; top: 0; height: 190px; pointer-events: none; background: radial-gradient(60% 100% at 50% 0%, rgba(120,210,255,0.8) 0%, rgba(60,130,255,0.32) 45%, rgba(0,0,0,0) 100%); }
+.ocd-card-glow-bottom { position: absolute; inset-inline: 0; bottom: 0; height: 150px; pointer-events: none; background: radial-gradient(70% 100% at 50% 100%, rgba(30,80,255,0.4) 0%, rgba(0,0,0,0) 100%); }
+.ocd-card-head { position: relative; text-align: center; display: flex; flex-direction: column; gap: 10px; }
+.ocd-card-title { font-family: Helvetica, Arial, sans-serif; font-size: clamp(28px, 2.8vw, 36px); font-weight: 700; line-height: 1.15; letter-spacing: 0; color: #fff; text-shadow: 0 4px 24px rgba(80,160,255,0.45); }
+.ocd-card-desc { margin: 0 auto !important; max-width: 480px; font-family: Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 400; line-height: 1.55; color: rgba(214, 226, 245, 0.9); }
+.ocd-fields { position: relative; display: grid; gap: 16px; }
+.ocd-row { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .ocd-row { grid-template-columns: 1fr 1fr; } }
+
+.ocd-field { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.ocd-field:focus-within { transform: none; box-shadow: none; }
+.ocd-field--tall { border-radius: 0; padding-bottom: 0; }
+.ocd-field-label { display: block; font-family: Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; line-height: 1.25; color: rgba(226, 236, 250, 0.9); }
+.ocd-input { display: block; width: 100%; height: 44px; margin-top: 0; padding: 0 14px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 8px; outline: 0; font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; line-height: 1.4; color: #fff; transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease; }
+.ocd-input::placeholder { color: rgba(203, 213, 235, 0.45); }
+.ocd-input:focus { border-color: #7dd3fc; background: rgba(255, 255, 255, 0.12); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18); }
+.ocd-select-wrap { position: relative; display: block; }
+.ocd-select { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 36px; }
+.ocd-select option { background: #0a1230; color: #fff; }
+.ocd-chev { position: absolute; right: 12px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: #7dd3fc; pointer-events: none; }
+.ocd-textarea { height: auto; resize: vertical; min-height: 92px; padding: 12px 14px; }
+
+.ocd-actions { position: relative; display: flex; justify-content: center; padding-top: 4px; }
+
+.ocd-foot { position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; font-family: Helvetica, Arial, sans-serif; font-size: 14px; color: rgba(203,213,235,0.85); }
+.ocd-foot a { color: #7dd3fc; text-decoration: none; font-weight: 700; }
+.ocd-foot a:hover { color: #fff; }
+
+@media (max-width: 640px) {
+  .ocd-pill img { width: 24px; height: 24px; }
+  .ocd-pill { gap: 6px; padding-right: 12px; transform: scale(0.9); }
+  .ocd-pill-text b { font-size: 9.5px; }
+  .ocd-pill-text i { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ocd-track, .ocd-node-spin { animation: none; }
+}
+
+/* ═══ Compact single-column card + collapsing Submit (final overrides) ═══ */
+.ocd-card { max-width: 430px; gap: 14px; padding: 38px 26px 20px; border-radius: 40px; }
+.ocd-card-desc { max-width: 340px; font-size: 15.5px; line-height: 1.55; color: rgba(225, 235, 250, 0.92); text-shadow: 0 2px 18px rgba(80,160,255,0.35); }
+.ocd-fields { gap: 9px; }
+.ocd-row { grid-template-columns: 1fr; gap: 9px; }
+.ocd-field { padding: 8px 24px 7px; border-radius: 9999px; cursor: text; }
+.ocd-field--tall { border-radius: 26px; padding-bottom: 8px; }
+.ocd-field-label { font-size: 11.5px; font-weight: 600; line-height: 1; color: rgba(214, 226, 245, 0.85); }
+.ocd-input { margin-top: 3px; font-size: 15.5px; line-height: 1.3; }
+.ocd-textarea { min-height: 40px; padding-right: 0; }
+
+.ocd-submit-wrap { position: relative; display: flex; justify-content: center; }
+.ocd-submit { position: relative; display: grid; place-items: center; width: 100%; height: 54px; padding: 0; border: 0; border-radius: 9999px; overflow: hidden; cursor: pointer; color: #fff; font-family: Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 0.01em; background: linear-gradient(180deg, #62c8ff 0%, #2d8cff 52%, #1456d8 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 0 0 1px rgba(160,220,255,0.35), 0 12px 30px -8px rgba(70,160,255,0.75); transition: width .6s cubic-bezier(.22,1,.36,1), transform .3s cubic-bezier(.22,1,.36,1), box-shadow .35s ease; }
+.ocd-submit:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 0 0 1px rgba(160,220,255,0.5), 0 16px 40px -6px rgba(80,175,255,0.95); }
+.ocd-submit:active { transform: scale(0.97); }
+.ocd-submit-text { transition: opacity .2s ease, transform .3s ease; }
+.ocd-tick { position: absolute; width: 28px; height: 28px; }
+.ocd-tick path { stroke-dasharray: 26; stroke-dashoffset: 26; }
+.ocd-submit.is-done { width: 54px; cursor: default; box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 0 0 1px rgba(160,220,255,0.5), 0 0 34px 6px rgba(80,175,255,0.85); animation: ocd-pulse 1.4s ease-out .5s 1; }
+.ocd-submit.is-done .ocd-submit-text { opacity: 0; transform: scale(0.7); }
+.ocd-submit.is-done .ocd-tick path { animation: ocd-draw .5s cubic-bezier(.22,1,.36,1) .45s forwards; }
+@keyframes ocd-draw { to { stroke-dashoffset: 0; } }
+@keyframes ocd-pulse { 0% { box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 0 0 0 rgba(120,200,255,0.7), 0 0 34px 6px rgba(80,175,255,0.85); } 100% { box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 0 0 26px rgba(120,200,255,0), 0 0 34px 6px rgba(80,175,255,0.85); } }
+.ocd-foot { justify-content: center; min-height: 18px; font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .ocd-submit { transition: none; } .ocd-submit.is-done { animation: none; } .ocd-tick path { stroke-dashoffset: 0; animation: none !important; } }
+
+/* ═══ Wider, shorter card: first/last name on one row ═══ */
+.ocd-section { padding: 72px 0 52px; }
+.ocd-card { max-width: 580px; padding: 34px 34px 18px; gap: 12px; }
+.ocd-card-desc { max-width: 460px; }
+.ocd-fields { gap: 8px; }
+.ocd-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 480px) { .ocd-row { grid-template-columns: 1fr; } }
+.ocd-textarea { min-height: 44px; }
+.ocd-grid { align-items: center; }
+@media (min-width: 1024px) { .ocd-grid { grid-template-columns: 0.9fr 1.1fr; gap: 24px; } }
+
+/* ═══ Final: label-above fields, tightened so the card is short ═══ */
+.ocd-card { max-width: 580px; padding: 30px 32px 16px; gap: 12px; }
+.ocd-fields { gap: 10px; }
+.ocd-row { gap: 10px; }
+.ocd-field, .ocd-field--tall { padding: 0; border-radius: 0; gap: 4px; cursor: default; background: none; box-shadow: none; }
+.ocd-field-label { font-size: 12px; font-weight: 600; line-height: 1.2; color: rgba(226, 236, 250, 0.9); }
+.ocd-input { height: 40px; margin-top: 0; padding: 0 14px; font-size: 15px; }
+.ocd-textarea { height: auto; min-height: 58px; padding: 10px 14px; line-height: 1.4; }
+.ocd-submit { height: 50px; }
+.ocd-submit.is-done { width: 50px; }
+.ocd-section { padding: 64px 0 48px; }
+
+/* card headline (short phrase) */
+.ocd-card-desc { font-size: clamp(26px, 2.4vw, 32px); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; color: #fff; text-shadow: 0 4px 24px rgba(80,160,255,0.45); max-width: none; }
+.ocd-card { padding-top: 38px; }
+.ocd-card-head { padding-bottom: 10px; }
+
+/* ═══ Light OASYS brand shade + diagonal light beams (current compact height) ═══ */
+.ocd-section {
+  padding: 64px 0 48px;
+  color: #0F2A45;
+  background:
+    radial-gradient(50% 62% at 10% 18%, rgba(0, 133, 181, 0.14) 0%, rgba(0, 133, 181, 0) 72%),
+    radial-gradient(42% 52% at 8% 84%, rgba(245, 130, 32, 0.09) 0%, rgba(245, 130, 32, 0) 70%),
+    radial-gradient(48% 58% at 92% 86%, rgba(245, 130, 32, 0.11) 0%, rgba(245, 130, 32, 0) 72%),
+    linear-gradient(160deg, #F4F8FC 0%, #E7F2FA 52%, #F6FAFD 100%);
+}
+.ocd-section::before {
+  content: none;
+}
+.ocd-beams {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.ocd-top-fade { display: none; }
+.ocd-top-fade::before { content: none; }
+.ocd-bottom-fade { display: none; }
+
+/* Light matte orbit rings, dots, service elements & stationary center title (zero neon glow) */
+.ocd-ring {
+  border: 1px solid rgba(0, 133, 181, 0.28);
+  box-shadow: none;
+}
+.ocd-ring--2 {
+  border-color: rgba(245, 130, 32, 0.3);
+  box-shadow: none;
+}
+.ocd-ring--3 {
+  border-color: rgba(15, 42, 69, 0.16);
+  box-shadow: none;
+}
+
+.ocd-track-gsap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--dia);
+  height: var(--dia);
+  margin-left: calc(var(--dia) / -2);
+  margin-top: calc(var(--dia) / -2);
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ocd-upright-gsap {
+  will-change: transform;
+  transform-origin: center center;
+}
+
+.ocd-dot {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #0085B5;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.92);
+}
+.ocd-dot--orange {
+  background: #F58220;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.92);
+}
+
+/* Premium circular real-logo medallion — matte white, crisp brand hairline, zero text */
+.ocd-logo-medallion {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  padding: 12px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 133, 181, 0.24);
+  box-shadow:
+    0 10px 24px -10px rgba(15, 42, 69, 0.22),
+    0 1px 0 rgba(255, 255, 255, 1) inset;
+}
+.ocd-logo-medallion--orange {
+  border-color: rgba(245, 130, 32, 0.34);
+}
+.ocd-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .ocd-logo-medallion { width: 46px; height: 46px; padding: 9px; }
+}
+
+.ocd-lead { color: #0F2A45; font-weight: 400; }
+.ocd-main {
+  background: linear-gradient(180deg, #009BD1 0%, #00729E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: none;
+}
+.ocd-join {
+  background: linear-gradient(180deg, #009AD0 0%, #0077A6 100%);
+  box-shadow: 0 10px 22px -10px rgba(0, 133, 181, 0.55);
+}
+
+/* Light frosted glass form card */
+.ocd-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(242, 248, 253, 0.96) 100%);
+  border: 1px solid rgba(0, 133, 181, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 28px 64px -26px rgba(15, 42, 69, 0.22);
+}
+.ocd-card-glow-top {
+  background: radial-gradient(60% 100% at 50% 0%, rgba(0, 133, 181, 0.16) 0%, rgba(0, 133, 181, 0) 100%);
+}
+.ocd-card-glow-bottom {
+  background: radial-gradient(70% 100% at 50% 100%, rgba(245, 130, 32, 0.14) 0%, rgba(245, 130, 32, 0) 100%);
+}
+.ocd-card-title,
+.ocd-card-desc {
+  color: #0F2A45;
+  text-shadow: none;
+}
+.ocd-input {
+  background: #ffffff;
+  border: 1px solid rgba(15, 42, 69, 0.16);
+  color: #0F2A45;
+}
+.ocd-input::placeholder {
+  color: rgba(71, 85, 105, 0.6);
+}
+.ocd-input:focus {
+  border-color: #0085B5;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(0, 133, 181, 0.14);
+}
+.ocd-submit {
+  background: linear-gradient(180deg, #009CD2 0%, #0077A6 100%);
+  box-shadow: 0 12px 26px -10px rgba(0, 133, 181, 0.55);
+}
+.ocd-submit:hover {
+  box-shadow: 0 16px 32px -8px rgba(0, 133, 181, 0.68);
+}
+.ocd-foot { color: #475569; }
+.ocd-foot a { color: #0085B5; }
+.ocd-foot a:hover { color: #0F2A45; }
+
+/* ═══ Placeholders only (labels kept for screen readers); decent, centred Submit ═══ */
+.ocd-field-label { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.ocd-field, .ocd-field--tall { gap: 0; }
+.ocd-fields { gap: 12px; }
+.ocd-row { gap: 12px; }
+.ocd-input { height: 46px; }
+.ocd-textarea { min-height: 84px; }
+.ocd-submit-wrap { justify-content: center; margin-top: 4px; }
+.ocd-submit { width: 190px; height: 46px; font-size: 15px; }
+.ocd-submit.is-done { width: 46px; }
+.ocd-tick { width: 24px; height: 24px; }
+
+/* ═══ Brand-coloured form card: deep navy → brand blue, orange accent ═══ */
+.ocd-card {
+  max-width: 489px;
+  padding: 38px 32px 16px;
+  gap: 27px;
+  background: linear-gradient(155deg, #00042c 0%, #003e66 48%, #03203e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 34px 70px -28px rgb(107 184 212 / 65%),
+    0 14px 30px -18px rgba(15, 42, 69, 0.5);
+}
+.ocd-card-glow-top { background: radial-gradient(60% 100% at 50% 0%, rgba(56, 189, 248, 0.38) 0%, rgba(56, 189, 248, 0) 100%); }
+.ocd-card-glow-bottom { background: radial-gradient(70% 100% at 85% 100%, rgba(245, 130, 32, 0.34) 0%, rgba(245, 130, 32, 0) 100%); }
+.ocd-card-title,
+.ocd-card-desc { color: #ffffff; text-shadow: 0 3px 20px rgba(0, 40, 80, 0.45); }
+.ocd-input { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.28); color: #ffffff; }
+.ocd-input::placeholder { color: rgba(226, 238, 250, 0.78); }
+.ocd-input:focus { background: rgba(255, 255, 255, 0.16); border-color: #7dd3fc; box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.25); }
+.ocd-submit { background: linear-gradient(180deg, #FF9A3D 0%, #F58220 55%, #E06A0C 100%); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 12px 26px -10px rgba(245, 130, 32, 0.75); }
+.ocd-submit:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 16px 34px -8px rgba(245, 130, 32, 0.9); }
+.ocd-submit.is-done { box-shadow: 0 0 0 1px rgba(255,255,255,0.4), 0 0 30px 6px rgba(245, 130, 32, 0.6); }
+.ocd-foot { color: rgba(226, 238, 250, 0.9); }
+.ocd-foot a { color: #ffffff; }
+.ocd-foot a:hover { color: #FFB066; }
