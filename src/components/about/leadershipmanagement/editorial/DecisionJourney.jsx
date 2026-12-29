@@ -30,21 +30,18 @@ export default function DecisionJourney({ flow }) {
     () => {
       if (!root.current || prefersReduced()) return;
       const q = gsap.utils.selector(root.current);
-      gsap.fromTo(
-        q(".dj-title"),
-        { xPercent: 2 },
-        {
-          xPercent: -5,
-          ease: "none",
-          scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: 1 },
-        }
-      );
-      const tl = gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top 78%", once: true } });
+      const tl = gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top 80%", once: true } });
       tl.fromTo(
-        q(".dj-hub"),
-        { scale: 0.82, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 0.75, ease: "back.out(1.4)", clearProps: "transform,opacity" }
+        q(".dj-left"),
+        { y: 20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.7, ease: "power3.out", clearProps: "transform,opacity" }
       )
+        .fromTo(
+          q(".dj-hub"),
+          { scale: 0.84, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.75, ease: "back.out(1.4)", clearProps: "transform,opacity" },
+          "-=0.45"
+        )
         .fromTo(
           q(".dj-node"),
           { scale: 0.88, opacity: 0, y: 14 },
@@ -94,98 +91,105 @@ export default function DecisionJourney({ flow }) {
   return (
     <section ref={root} className="dj" aria-labelledby="dj-title">
       <div className="dj-in">
-        <h2 id="dj-title" className="dj-title">{flow.title || "How great decisions flow."}</h2>
+        {/* Left column (40%): heading & intro copy */}
+        <div className="dj-left">
+          <h2 id="dj-title" className="dj-title">{flow.title || "How great decisions flow."}</h2>
+          {flow.sub && <p className="dj-sub">{flow.sub}</p>}
+        </div>
 
-        <div
-          className="dj-stage"
-          role="tablist"
-          aria-label={flow.title || "Decision flow"}
-          onMouseEnter={() => setHold(true)}
-          onMouseLeave={() => setHold(false)}
-        >
-          {/* Recessed neumorphic orbit track */}
-          <div className="dj-track" aria-hidden="true">
-            <span
-              className="dj-track__arc"
-              style={{
-                background: `conic-gradient(from -30deg, ${curColor.main} 0deg, ${curColor.main} ${((active + 1) / n) * 360}deg, transparent ${((active + 1) / n) * 360}deg)`,
-              }}
-            />
-          </div>
-
-          {/* Raised neumorphic center dial */}
-          <div className="dj-hub" aria-hidden="true">
-            <div className="dj-hub__face">
-              <span className="dj-hub__num">{n} Steps</span>
-              <span className="dj-hub__sub">Decision Flow</span>
-              <span className="dj-hub__dots">
-                {steps.map((_, i) => (
-                  <i
-                    key={i}
-                    className={i === active ? "is-active" : ""}
-                    style={{ background: PALETTE[i % PALETTE.length].main }}
-                  />
-                ))}
-              </span>
-              <span className="dj-hub__now" key={active} style={{ color: curColor.main }}>
-                {pad(active)} · {cur.label}
-              </span>
-            </div>
-          </div>
-
-          {/* 6 sculpted neumorphic step cards */}
-          {steps.map((s, i) => {
-            const c = PALETTE[i % PALETTE.length];
-            const Icon = ICONS[i % ICONS.length];
-            const angle = ((i * 360) / n - 90) * (Math.PI / 180);
-            const left = 50 + Math.cos(angle) * rx;
-            const top = 50 + Math.sin(angle) * ry;
-            const on = i === active;
-
-            return (
-              <div
-                key={s.label || i}
-                className={`dj-node dj-node--${i}`}
+        {/* Right column (60%): circular soft neumorphic orbital flow */}
+        <div className="dj-right">
+          <div
+            className="dj-stage"
+            role="tablist"
+            aria-label={flow.title || "Decision flow"}
+            onMouseEnter={() => setHold(true)}
+            onMouseLeave={() => setHold(false)}
+          >
+            {/* Recessed neumorphic orbit track */}
+            <div className="dj-track" aria-hidden="true">
+              <span
+                className="dj-track__arc"
                 style={{
-                  left: `${left}%`,
-                  top: `${top}%`,
-                  "--dj-accent": c.main,
-                  "--dj-soft": c.soft,
-                  "--dj-ring": c.ring,
+                  background: `conic-gradient(from -30deg, ${curColor.main} 0deg, ${curColor.main} ${((active + 1) / n) * 360}deg, transparent ${((active + 1) / n) * 360}deg)`,
                 }}
-              >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={on}
-                  tabIndex={on ? 0 : -1}
-                  className={`dj-card ${on ? "is-on" : ""}`}
-                  onMouseEnter={() => {
-                    setHold(true);
-                    setActive(i);
-                  }}
-                  onClick={() => {
-                    setHold(true);
-                    setActive(i);
-                  }}
-                  onFocus={() => {
-                    setHold(true);
-                    setActive(i);
-                  }}
-                  onKeyDown={(e) => onKeyDown(e, i)}
-                >
-                  <div className="dj-card__top">
-                    <span className="dj-ico">
-                      <Icon size={18} strokeWidth={1.9} />
-                    </span>
-                    <span className="dj-idx">{pad(i)}</span>
-                  </div>
-                  <h3 className="dj-t">{s.label}</h3>
-                  {s.desc && <p className="dj-d">{s.desc}</p>}
-                </button>
+              />
+            </div>
+
+            {/* Raised neumorphic center dial */}
+            <div className="dj-hub" aria-hidden="true">
+              <div className="dj-hub__face">
+                <span className="dj-hub__num">{n} Steps</span>
+                <span className="dj-hub__sub">Decision Flow</span>
+                <span className="dj-hub__dots">
+                  {steps.map((_, i) => (
+                    <i
+                      key={i}
+                      className={i === active ? "is-active" : ""}
+                      style={{ background: PALETTE[i % PALETTE.length].main }}
+                    />
+                  ))}
+                </span>
+                <span className="dj-hub__now" key={active} style={{ color: curColor.main }}>
+                  {pad(active)} · {cur.label}
+                </span>
               </div>
-            );
-          })}
+            </div>
+
+            {/* 6 sculpted neumorphic step cards */}
+            {steps.map((s, i) => {
+              const c = PALETTE[i % PALETTE.length];
+              const Icon = ICONS[i % ICONS.length];
+              const angle = ((i * 360) / n - 90) * (Math.PI / 180);
+              const left = 50 + Math.cos(angle) * rx;
+              const top = 50 + Math.sin(angle) * ry;
+              const on = i === active;
+
+              return (
+                <div
+                  key={s.label || i}
+                  className={`dj-node dj-node--${i}`}
+                  style={{
+                    left: `${left}%`,
+                    top: `${top}%`,
+                    "--dj-accent": c.main,
+                    "--dj-soft": c.soft,
+                    "--dj-ring": c.ring,
+                  }}
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={on}
+                    tabIndex={on ? 0 : -1}
+                    className={`dj-card ${on ? "is-on" : ""}`}
+                    onMouseEnter={() => {
+                      setHold(true);
+                      setActive(i);
+                    }}
+                    onClick={() => {
+                      setHold(true);
+                      setActive(i);
+                    }}
+                    onFocus={() => {
+                      setHold(true);
+                      setActive(i);
+                    }}
+                    onKeyDown={(e) => onKeyDown(e, i)}
+                  >
+                    <div className="dj-card__top">
+                      <span className="dj-ico">
+                        <Icon size={18} strokeWidth={1.9} />
+                      </span>
+                      <span className="dj-idx">{pad(i)}</span>
+                    </div>
+                    <h3 className="dj-t">{s.label}</h3>
+                    {s.desc && <p className="dj-d">{s.desc}</p>}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         {/* Clean neumorphic mobile grid */}

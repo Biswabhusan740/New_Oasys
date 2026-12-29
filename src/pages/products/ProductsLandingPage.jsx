@@ -29,7 +29,7 @@ export default function ProductsLandingPage() {
   }, []);
   return <div
     ref={containerRef}
-    className="bg-white text-[#111111] min-h-screen font-sans selection:bg-[#1657ff] selection:text-white"
+    className="bg-white text-[#111111] min-h-screen font-sans"
   >
 
       {

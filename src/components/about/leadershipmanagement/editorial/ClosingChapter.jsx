@@ -37,7 +37,10 @@ export default function ClosingChapter({ closing }) {
       <div className="ch2__in cl-in">
         <h2 id="cl-title" className="cl-title">{closing.title} {closing.blue}</h2>
         {closing.link && closing.button && (
-          <Link className="cl-link" to={closing.link}>{closing.button}<ArrowRight size={18} aria-hidden="true" /></Link>
+          <Link className="oasys-cta oasys-cta--primary cl-link" to={closing.link}>
+            <span>{closing.button}</span>
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
         )}
       </div>
     </section>

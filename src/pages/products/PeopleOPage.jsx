@@ -291,7 +291,7 @@ export default function PeopleOPage() {
       a: "Yes. HR teams can post vacancies, define hiring stages, and track candidates through the built-in applicant tracking system. After hiring, they can collect documents digitally and use onboarding templates tailored to different departments."
     }
   ];
-  return <div className="relative w-full bg-white text-[#070c18] overflow-x-hidden selection:bg-[#0085B8] selection:text-white">
+  return <div className="relative w-full bg-white text-[#070c18] overflow-x-hidden">
     <PeopleOHero onBookDemo={() => setOpenDemoModal(true)} />
 
     {

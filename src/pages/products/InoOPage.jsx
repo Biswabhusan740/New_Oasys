@@ -198,7 +198,7 @@ export default function InoOPage() {
       a: "INO-O collects location data with user consent. Access to sensitive information is restricted to authorised users, and data is encrypted in transit and at rest."
     }
   ];
-  return <div className="relative w-full bg-white text-[#070c18] overflow-x-hidden selection:bg-[#7c3aed] selection:text-white">
+  return <div className="relative w-full bg-white text-[#070c18] overflow-x-hidden">
     {
       /* ══════════════════════════════════════════════════════════════════════
          1. HERO SECTION (WITH 3D PARALLAX & MOTION GRAPHICS)

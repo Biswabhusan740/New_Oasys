@@ -100,10 +100,9 @@ export default function OasysFaqSection({ faqs = [], id = "faq" }) {
                       className="flex w-full items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-4.5 text-left"
                     >
                       <span
-                        className="text-base sm:text-[17px] font-bold leading-snug text-[#0F2A45] min-w-0"
+                        className="text-[18px] font-bold leading-snug text-[#0F2A45] min-w-0"
                         style={{
-                          fontFamily:
-                            "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)",
+                          fontFamily: "var(--font-heading, Helvetica, Arial, sans-serif)",
                         }}
                       >
                         {item.question}
@@ -134,14 +133,14 @@ export default function OasysFaqSection({ faqs = [], id = "faq" }) {
                           transition={{ duration: 0.22, ease: "easeOut" }}
                           className="overflow-hidden"
                         >
-                          <div className="px-5 sm:px-6 pb-4 sm:pb-5 pt-0 text-sm sm:text-[15px] leading-relaxed text-slate-600">
-                            {item.answer && <p className="m-0">{item.answer}</p>}
+                          <div className="px-5 sm:px-6 pb-4 sm:pb-5 pt-0 text-[16px] font-normal leading-relaxed text-slate-600">
+                            {item.answer && <p className="m-0 text-[16px] font-normal">{item.answer}</p>}
                             {item.points && item.points.length > 0 && (
                               <ul className="mt-2.5 grid gap-2 m-0 p-0 list-none">
                                 {item.points.map((pt, pIdx) => (
                                   <li
                                     key={pIdx}
-                                    className="flex items-start gap-2.5 text-sm sm:text-[15px] text-slate-700 leading-relaxed"
+                                    className="flex items-start gap-2.5 text-[16px] font-normal text-slate-700 leading-relaxed"
                                   >
                                     <span
                                       className="oasys-bullet mt-1.5"

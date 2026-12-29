@@ -256,7 +256,7 @@ export default function SalesOPage() {
       a: "Book a demo with Oasys to discuss your team size, reporting process and operational requirements. The discussion can also cover deployment, integrations, onboarding and the applicable commercial proposal."
     }
   ];
-  return <div className="relative w-full bg-white text-[#070c18] overflow-x-hidden selection:bg-[#d97706] selection:text-white">
+  return <div className="relative w-full bg-white text-[#070c18] overflow-x-hidden">
     {
       /* ══════════════════════════════════════════════════════════════════════
          1. HERO SECTION (WITH 3D PARALLAX & MOTION GRAPHICS)

@@ -1,0 +1,229 @@
+/* IoT "Why Organizations Choose Oasys" — morphing chevron leaf → image + text rollout card on click */
+.iot-tk-row {
+  --ease: cubic-bezier(0.65, 0, 0.2, 1);
+  display: flex;
+  gap: clamp(10px, 1.6vw, 22px);
+  height: clamp(360px, 34vw, 440px);
+}
+
+.iot-tk-leaf {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: Helvetica, Arial, sans-serif;
+  color: #ffffff;
+  text-align: left;
+  filter: drop-shadow(0 16px 24px rgba(15, 42, 69, 0.16));
+  transition: flex-grow 0.9s var(--ease), filter 0.55s ease;
+}
+
+.iot-tk-leaf.is-on {
+  flex-grow: 4.8;
+  z-index: 2;
+  filter: drop-shadow(0 28px 40px rgba(15, 42, 69, 0.26));
+}
+
+.iot-tk-leaf:focus-visible {
+  outline: 3px solid #0085b5;
+  outline-offset: 4px;
+  border-radius: 24px;
+}
+
+.iot-tk-shape {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: linear-gradient(120deg, var(--c0), var(--c1) 52%, var(--c2));
+  border-radius: 0;
+  clip-path: var(--tk-leaf);
+  -webkit-clip-path: var(--tk-leaf);
+  transition: clip-path 0.9s var(--ease), -webkit-clip-path 0.9s var(--ease), border-radius 0.5s var(--ease);
+  overflow: hidden;
+}
+
+.iot-tk-leaf.is-on .iot-tk-shape {
+  border-radius: 28px;
+  clip-path: var(--tk-card);
+  -webkit-clip-path: var(--tk-card);
+}
+
+/* Closed face: number + short label inside the chevron bulb */
+.iot-tk-closed {
+  position: absolute;
+  left: 8%;
+  right: 24%;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: opacity 0.28s ease;
+}
+
+.iot-tk-closed__n {
+  font-size: clamp(28px, 3.6vw, 48px);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.iot-tk-closed__l {
+  margin-top: 10px;
+  font-size: clamp(13px, 1.15vw, 16px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.iot-tk-leaf.is-on .iot-tk-closed {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.iot-tk-row.has-on .iot-tk-leaf:not(.is-on) .iot-tk-closed__l {
+  font-size: 13px;
+}
+
+/* Open rollout face: crisp split card containing BOTH photo + text */
+.iot-tk-open {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 46% 54%;
+  gap: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.iot-tk-leaf.is-on .iot-tk-open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition: opacity 0.5s 0.45s ease, transform 0.5s 0.45s var(--ease);
+}
+
+.iot-tk-media {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  padding: 18px 0 18px 18px;
+}
+
+.iot-tk-media img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 22px;
+  display: block;
+  box-shadow: 0 18px 36px -14px rgba(3, 8, 18, 0.55);
+}
+
+.iot-tk-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: clamp(22px, 3vw, 40px);
+}
+
+.iot-tk-num {
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.9;
+}
+
+.iot-tk-title {
+  display: block;
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.iot-tk-desc {
+  display: block;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 40ch;
+}
+
+@media (max-width: 900px) {
+  .iot-tk-row {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .iot-tk-leaf {
+    flex: none;
+    height: 86px;
+    filter: none;
+    transition: height 0.65s var(--ease);
+  }
+
+  .iot-tk-leaf.is-on {
+    height: auto;
+    min-height: 410px;
+    filter: none;
+  }
+
+  .iot-tk-shape,
+  .iot-tk-leaf.is-on .iot-tk-shape {
+    clip-path: none;
+    -webkit-clip-path: none;
+    border-radius: 24px;
+  }
+
+  .iot-tk-closed {
+    left: 24px;
+    right: 24px;
+    top: 50%;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .iot-tk-closed__n {
+    font-size: 28px;
+  }
+
+  .iot-tk-closed__l {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .iot-tk-open {
+    grid-template-columns: 1fr;
+    grid-template-rows: 190px auto;
+  }
+
+  .iot-tk-media {
+    padding: 16px 16px 0;
+  }
+
+  .iot-tk-body {
+    padding: 18px 22px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iot-tk-leaf,
+  .iot-tk-shape,
+  .iot-tk-open {
+    transition: none !important;
+  }
+}

@@ -212,7 +212,7 @@ export default function VimsOPage() {
       a: "VIMS-O supports ERP and accounting integrations. Share the systems you use and the data you need to exchange so Oasys can review the applicable options."
     }
   ];
-  return <div className="relative w-full bg-white text-[#070c18] overflow-x-hidden selection:bg-[#e11d48] selection:text-white">
+  return <div className="relative w-full bg-white text-[#070c18] overflow-x-hidden">
     {
       /* ══════════════════════════════════════════════════════════════════════
          1. HERO SECTION (WITH 3D PARALLAX & MOTION GRAPHICS)

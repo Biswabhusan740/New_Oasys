@@ -68,9 +68,7 @@
 .cl-in { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .cl-title { margin: 0 auto; max-width: 100%; font-size: clamp(32px, 3.8vw, 48px) !important; line-height: 1.1; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); text-align: center; }
 .cl-text { margin: 16px auto 0; max-width: 60ch; font-size: 16.5px; line-height: 1.68; color: var(--ink-2); text-align: center; }
-.cl-link { display: inline-flex; align-items: center; gap: 10px; margin: 26px auto 0; padding: 12px 24px; border-radius: 999px; background: var(--blue); color: #ffffff; font-size: 14.5px; font-weight: 600; text-decoration: none; border: 0; transition: background-color 0.25s ease, transform 0.25s ease; }
-.cl-link:hover { background: var(--navy); color: #ffffff; transform: translateY(-1px); }
-.cl-link:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.cl-link { margin: 26px auto 0; }
 
 /* Mentors (rendered only when the data has mentors) */
 .mx { background: var(--paper); color: var(--ink); padding: clamp(96px, 12vw, 160px) var(--pad); }

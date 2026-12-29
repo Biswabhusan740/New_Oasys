@@ -25,7 +25,7 @@
     #f8fafc 100%
   );
   color: #10243a;
-  font-family: var(--font-body, Calibri, -apple-system, BlinkMacSystemFont, sans-serif);
+  font-family: var(--font-body, Helvetica, Arial, sans-serif);
 }
 
 /* Fine tactile film grain & noise texture over the footer background */
@@ -949,3 +949,18 @@
 
 .cf-glass .cf-link-list { gap: clamp(6px, 1.1vh, 9px); }
 .frw-canvas { transform: translateZ(0); backface-visibility: hidden; }
+
+/* ── Seam fade: melts the colour of the section above into the footer (colour set at runtime by FooterCoastal.jsx) ── */
+.oasys-coastal-footer .cf-fade {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: clamp(150px, 20vw, 280px);
+  z-index: 2;
+  pointer-events: none;
+  background: var(--cf-fade-from, #f8fafc);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.9) 14%, rgba(0,0,0,0.68) 32%, rgba(0,0,0,0.4) 52%, rgba(0,0,0,0.16) 74%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.9) 14%, rgba(0,0,0,0.68) 32%, rgba(0,0,0,0.4) 52%, rgba(0,0,0,0.16) 74%, transparent 100%);
+  transition: background-color 0.4s ease;
+}

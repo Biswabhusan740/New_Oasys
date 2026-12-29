@@ -34,9 +34,9 @@ export default function CareersHero({ data }) {
                 opacity: headerInView ? 1 : 0,
                 transform: headerInView ? 'translateY(0)' : 'translateY(24px)',
                 transition: 'opacity 0.5s ease 0.1s, transform 0.5s ease 0.1s',
-                fontFamily: "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)",
+                fontFamily: "Helvetica, Arial, sans-serif",
                 fontSize: "clamp(1.75rem, 2.75vw, 2.65rem)",
-                fontWeight: 600,
+                fontWeight: 700,
                 letterSpacing: "var(--font-section-letter-spacing, -0.025em)",
                 lineHeight: 1.22,
                 color: "#FFFFFF",
@@ -51,7 +51,7 @@ export default function CareersHero({ data }) {
             <p
               className="hero-subtext mb-5 font-normal text-center max-w-2xl mx-auto"
               style={{
-                fontFamily: "var(--font-body, Calibri, 'Calibri Web', Candara, 'Segoe UI', Arial, sans-serif)",
+                fontFamily: "Helvetica, Arial, sans-serif",
                 fontSize: "clamp(1rem, 1.15vw, 1.125rem)",
                 lineHeight: 1.65,
                 color: "rgba(255, 255, 255, 0.78)",
@@ -61,7 +61,7 @@ export default function CareersHero({ data }) {
             </p>
 
             <Link to="/contact/careers" className="oasys-cta oasys-cta--primary mx-auto">
-              <span>{data?.ctaText || "Explore All Positions →"}</span>
+              <span>{data?.ctaText || "Explore All Positions"}</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path
                   d="M7 17L17 7M17 7H8M17 7V16"

@@ -7,6 +7,7 @@ import App from "./App.jsx";
 
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./assets/styles/style.css";
+import "./assets/styles/typography.css";
 import "./assets/styles/responsive.css";
 import "./assets/styles/preloader.css";
 import store from "./store/store.js";

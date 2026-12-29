@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, Mail, Phone } from "lucide-react";
@@ -68,6 +68,49 @@ function getCertMeta(label) {
 
 function sortCertsByCategory(list) {
   return [...list].sort((a, b) => getCertMeta(a).rank - getCertMeta(b).rank);
+}
+
+/* ── Seam blending ────────────────────────────────────────────────────────────
+   Every page ends in a different colour (ivory, white, navy, mist-blue…). The footer reads the background of the
+   full-width section that sits directly above it and fades *from* that colour into its own sky-blue, so there is
+   never a hard edge between page and footer. */
+const parseRgba = (str) => {
+  const m = String(str || "").match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+%?))?\s*\)/);
+  if (!m) return null;
+  let a = m[4] === undefined ? 1 : m[4].endsWith("%") ? parseFloat(m[4]) / 100 : parseFloat(m[4]);
+  return { r: +m[1], g: +m[2], b: +m[3], a };
+};
+const solidOf = (el) => {
+  const cs = getComputedStyle(el);
+  const flat = parseRgba(cs.backgroundColor);
+  if (flat && flat.a > 0.6) return flat;
+  // gradient backgrounds: use the colour at the bottom (last stop) of the gradient
+  if (cs.backgroundImage && cs.backgroundImage.includes("gradient")) {
+    const stops = (cs.backgroundImage.match(/rgba?\([^)]*\)/g) || []).map(parseRgba).filter((c) => c && c.a > 0.6);
+    if (stops.length) return stops[stops.length - 1];
+  }
+  return null;
+};
+function colourAboveFooter(footer) {
+  const top = footer.getBoundingClientRect().top;
+  let node = footer.previousElementSibling;
+  let best = null;
+  let guard = 0;
+  while (node && guard++ < 14) {
+    const r = node.getBoundingClientRect();
+    if (r.width >= window.innerWidth * 0.9 && Math.abs(r.bottom - top) < 6) {
+      const c = solidOf(node);
+      if (c) best = c;
+    }
+    // descend into the child that actually touches the footer
+    let next = null;
+    for (const child of node.children) {
+      const cr = child.getBoundingClientRect();
+      if (cr.height > 0 && Math.abs(cr.bottom - top) < 6 && getComputedStyle(child).position !== "fixed") next = child;
+    }
+    node = next;
+  }
+  return best;
 }
 
 const NAV_COLUMNS = [
@@ -188,6 +231,36 @@ export default function FooterCoastal({
       : DEFAULT_CERTS;
   const certs = sortCertsByCategory(rawCerts);
 
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const footerEl = footerRef.current;
+    if (!footerEl) return undefined;
+    let raf = 0;
+    const measure = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const c = colourAboveFooter(footerEl);
+        if (c) footerEl.style.setProperty("--cf-fade-from", `rgb(${Math.round(c.r)}, ${Math.round(c.g)}, ${Math.round(c.b)})`);
+      });
+    };
+    measure();
+    const t1 = setTimeout(measure, 400);
+    const t2 = setTimeout(measure, 1600); // lazy sections / images settle
+    window.addEventListener("resize", measure);
+    window.addEventListener("load", measure);
+    const host = footerEl.parentElement;
+    const mo = host ? new MutationObserver(measure) : null;
+    mo?.observe(host, { childList: true, subtree: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(t1);
+      clearTimeout(t2);
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("load", measure);
+      mo?.disconnect();
+    };
+  }, [pathname]);
+
   useEffect(() => {
     const footerEl = footerRef.current;
     if (!footerEl) return undefined;
@@ -256,6 +329,7 @@ export default function FooterCoastal({
 
   return (
     <footer ref={footerRef} className="oasys-coastal-footer">
+      <div className="cf-fade" aria-hidden="true" />
       <div className="cf-shell">
       <div ref={glassRef} className="cf-glass">
       {/* ── Upper Editorial Content Area ── */}

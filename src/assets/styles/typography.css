@@ -1,0 +1,236 @@
+/* ==========================================================================
+   OASYS Tech Solutions — Official Brand Typography Guidelines
+   Primary: Helvetica | Fallback: Arial | Weights: 400 (Regular), 700 (Bold)
+   Single source of truth across Services, Products, Resources, Corporate & CMS
+   ========================================================================== */
+
+:root {
+  --font-family-brand: Helvetica, Arial, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+
+  /* Desktop scale */
+  --type-h1: 48px;
+  --type-h2: 36px;
+  --type-h3: 28px;
+  --type-h4: 22px;
+  --type-hero-desc: 18px;
+  --type-body: 16px;
+  --type-card-title: 22px;
+  --type-card-desc: 16px;
+  --type-feature-title: 18px;
+  --type-stat-num: 36px;
+  --type-stat-label: 14px;
+  --type-btn: 16px;
+  --type-nav: 14px;
+  --type-tab: 14px;
+  --type-readmore: 16px;
+  --type-faq-q: 18px;
+  --type-faq-a: 16px;
+  --type-form-label: 14px;
+  --type-input: 16px;
+  --type-leader-name: 18px;
+  --type-leader-role: 14px;
+  --type-meta: 12px;
+  --type-pagination: 14px;
+  --type-footer-head: 16px;
+  --type-footer-link: 14px;
+  --type-legal: 12px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --font-h1-size: 36px;
+    --font-h2-size: 28px;
+    --font-h3-size: 24px;
+    --font-h4-size: 20px;
+    --font-card-title-size: 20px;
+    --font-stat-size: 28px;
+
+    --type-h1: 36px;
+    --type-h2: 28px;
+    --type-h3: 24px;
+    --type-h4: 20px;
+    --type-card-title: 20px;
+    --type-stat-num: 28px;
+  }
+}
+
+/* Global family & base body */
+html,
+body {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: var(--type-body);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.6;
+}
+
+/* Uniform OASYS Brand text selection highlight across the entire website */
+::selection {
+  background-color: #0085B5;
+  color: #ffffff;
+}
+::-moz-selection {
+  background-color: #0085B5;
+  color: #ffffff;
+}
+
+/* Preserve brand heading hierarchy — accent spans inherit size & weight */
+h1,
+.hero-title {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: var(--type-h1);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+h2,
+.section-title {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: var(--type-h2);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: var(--type-h3);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+}
+
+h4 {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: var(--type-h4);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
+}
+
+/* Accent / highlighted text inside headings keeps heading size & weight */
+h1 span,
+h2 span,
+h3 span,
+h4 span {
+  font-weight: inherit;
+}
+
+/* Body & highlighted body text */
+p,
+li {
+  font-family: Helvetica, Arial, sans-serif;
+  font-weight: var(--font-weight-regular);
+}
+
+p strong,
+p b,
+li strong,
+li b {
+  font-weight: var(--font-weight-bold);
+}
+
+/* Form controls & labels */
+label {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: var(--type-form-label);
+  font-weight: var(--font-weight-bold);
+}
+
+input,
+select,
+textarea,
+input::placeholder,
+textarea::placeholder {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: var(--type-input);
+  font-weight: var(--font-weight-regular);
+}
+
+/* Uniform button typography */
+button:not(.mm-btn):not(.ex-name):not(.dj-card):not(.tk-leaf),
+.oasys-cta,
+a.oasys-cta,
+[type="submit"] {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: var(--type-btn);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Navigation menu */
+header nav a,
+header nav button,
+nav[aria-label] a {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: var(--type-nav);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Leadership names & designations */
+.mm-cap__n,
+.ex-name__n {
+  font-family: Helvetica, Arial, sans-serif !important;
+  font-size: var(--type-leader-name) !important;
+  font-weight: var(--font-weight-bold) !important;
+}
+
+.mm-cap__r,
+.ex-name__r,
+.ex-info__role {
+  font-family: Helvetica, Arial, sans-serif !important;
+  font-size: var(--type-leader-role) !important;
+  font-weight: var(--font-weight-regular) !important;
+}
+
+/* Dates, reading duration & legal */
+time,
+.meta-date,
+.read-time {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: var(--type-meta);
+  font-weight: var(--font-weight-regular);
+}
+
+/* Footer brand typography */
+footer h2,
+footer h3,
+footer h4,
+.fc-col-title,
+.footer-heading {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: var(--type-footer-head);
+  font-weight: var(--font-weight-bold);
+}
+
+footer a,
+footer p,
+footer li {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: var(--type-footer-link);
+  font-weight: var(--font-weight-regular);
+}
+
+footer .copyright,
+footer .legal,
+.fc-legal,
+.fc-legal a {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: var(--type-legal);
+  font-weight: var(--font-weight-regular);
+}
+
+/* Ensure FAQ questions & answers follow standard */
+.faq-question,
+[data-faq-question] {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: var(--type-faq-q);
+  font-weight: var(--font-weight-bold);
+}
+
+.faq-answer,
+[data-faq-answer] {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: var(--type-faq-a);
+  font-weight: var(--font-weight-regular);
+}

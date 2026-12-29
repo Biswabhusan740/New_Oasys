@@ -1,8 +1,29 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowLeft, ArrowRight, Globe, Linkedin, Mail } from "lucide-react";
 import { gsap, SplitText, edgeSkip, useGSAP } from "./motion";
-import summitHeroImg from "../../../../assets/images/egov/governance-summit-navy.webp";
+import summitHeroImg from "../../../../assets/images/leaders/leadership-hero-4k.jpg";
+import logoImg from "../../../../assets/images/brand_logo.png";
 import { sceneOf } from "./leadership.data";
 
+/* Dummy profile copy and signature strokes, keyed by first name — replace with approved copy / scanned signatures. */
+const DUMMY = {
+  pradeepta: "Leads OASYS with a clear belief that enterprise technology should make institutions faster, fairer and easier to serve. Guides strategy, partnerships and delivery culture across every engagement.",
+  manini: "Shapes the people, culture and delivery discipline that keep OASYS teams focused on the clients they serve. Champions growth, accountability and a workplace where talent can do its best work.",
+};
+const SIGN = {
+  pradeepta: "M6 60 C10 40 14 16 24 8 C34 0 48 8 42 24 C37 36 22 40 14 36 C30 34 52 48 62 34 C68 24 74 22 76 36 C78 46 90 28 98 30 C106 32 100 46 112 40 C122 34 126 24 136 30 C146 38 150 28 160 28 C176 28 196 40 236 24",
+  manini: "M6 58 C8 38 12 16 20 12 C28 8 28 38 36 40 C44 42 46 14 56 16 C66 18 56 46 68 44 C78 42 74 26 84 28 C94 30 86 48 98 44 C108 40 108 26 118 30 C128 34 122 46 134 42 C150 36 174 20 220 30",
+};
+const firstName = (f) => (f.name || "").split(" ")[0].toLowerCase();
+const NAV = [
+  { t: "contact", to: "/contact" },
+  { t: "careers", to: "/contact/careers" },
+  { t: "team", to: null },
+  { t: "about", to: "/about" },
+];
+
+const INTRO = 12; // timeline units (≈ 800px of scroll) for the small photograph to open to full screen
 const WIDE = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
 const CROP = ["30% 40%", "78% 55%"]; // two framings of the same audience photograph
 
@@ -64,7 +85,7 @@ export default function FounderChapter({ founders, bioFallback, hero, vision }) 
     return () => m.removeEventListener("change", f);
   }, []);
 
-  const bioOf = (f) => f.biography || bioFallback || "";
+  const bioOf = (f) => f.biography || DUMMY[firstName(f)] || bioFallback || "";
   const jump = (i) => {
     const s = st.current;
     if (!s) return;
@@ -102,18 +123,17 @@ export default function FounderChapter({ founders, bioFallback, hero, vision }) 
       const bgImg = q(".fs-bg__img")[0];
       const vh = () => window.innerHeight;
 
-      // title sequence on load: the shared environment opens, the heading rises through its mask
+      // title sequence on load: bold Leadership heading enters cleanly while photo rests diminished behind it
       gsap
         .timeline({ defaults: { ease: "power3.out" } })
-        .fromTo(bg, { clipPath: "inset(40% 0% 40% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "power3.inOut" }, 0.1)
-        .fromTo(bgImg, { scale: 1.1 }, { scale: 1.03, duration: 1.8 }, 0.1)
-        .fromTo(q(".fs-lead__t .b"), { yPercent: 112 }, { yPercent: 0, duration: 1.1 }, 0.5);
+        .fromTo(q(".fs-lead__t .b"), { yPercent: 112 }, { yPercent: 0, duration: 1.0 }, 0.15)
+        .fromTo(bg, { opacity: 0 }, { opacity: 1, duration: 0.9 }, 0.1);
 
       const tl = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: {
-          trigger: stage, start: "top top", end: () => "+=" + Math.round(vh() * 6.2),
-          pin: true, scrub: true, invalidateOnRefresh: true, anticipatePin: 1,
+          trigger: stage, start: "top top", end: () => "+=" + Math.round(vh() * 8.6 * (1 + INTRO / 100)),
+          pin: true, scrub: 1.4, invalidateOnRefresh: true, anticipatePin: 1,
           onToggle: (self) => stage.classList.toggle("is-live", self.isActive),
           onUpdate: (self) => setActive(self.progress > 0.5 ? 1 : 0),
         },
@@ -127,11 +147,17 @@ export default function FounderChapter({ founders, bioFallback, hero, vision }) 
       if (gM) gsap.set(gM, { y: () => vh() * 1.1 });
 
       tl.addLabel("leadership-intro", 0)
-        // layered parallax: the shared environment drifts slowest the whole way through (< 8%)
-        .fromTo(bgImg, { yPercent: 2.5, xPercent: 3 }, { yPercent: -4, xPercent: -3, duration: 100, ease: "none", immediateRender: true }, 0)
+        // opening: a very small photograph sits behind the large white title, then opens out to full screen as you scroll
+        .fromTo(
+          bg,
+          { clipPath: "inset(41% 42% 41% 42% round 10px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: INTRO, ease: "power2.inOut", immediateRender: true },
+          0
+        )
+        .fromTo(bgImg, { scale: 1.75 }, { scale: 1.04, duration: INTRO, ease: "power2.inOut", immediateRender: true }, 0)
+        .fromTo(bgImg, { yPercent: 3, xPercent: 1.5 }, { yPercent: -4, xPercent: -2.5, duration: 100, ease: "none", immediateRender: true }, 0)
         .fromTo(q(".fs-bg__warm"), { yPercent: 3 }, { yPercent: -3, duration: 100, ease: "none" }, 0)
-        // heading withdraws through a vertical mask while warm light emerges from the navy environment
-        .to(q(".fs-lead__t .a"), { yPercent: -118, duration: 5, ease: "power2.in" }, 1)
+        // warm light emerges from the navy environment
         .fromTo(q(".fs-bg__warm"), { opacity: 0 }, { opacity: 1, duration: 10, ease: "power1.inOut" }, 2)
         // Pradeepta enters the same environment
         .addLabel("pradeepta-intro", 3)
@@ -144,6 +170,9 @@ export default function FounderChapter({ founders, bioFallback, hero, vision }) 
         .fromTo(p(".fx-card"), { opacity: 0, scale: 0.94, yPercent: 5 }, { opacity: 1, scale: 1, yPercent: 0, duration: 11, ease: "power2.out" }, 14)
         .fromTo(p(".fx-ghost"), { xPercent: 7 }, { xPercent: -7, duration: 31, ease: "none" }, 14)
         .fromTo(p(".fx-bio"), { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 6, ease: "power2.out" }, 24)
+        .fromTo(p(".fx-extra"), { opacity: 0 }, { opacity: 1, duration: 6, ease: "power2.out" }, 25)
+        .fromTo(p(".fx-gold"), { scaleX: 0 }, { scaleX: 1, transformOrigin: "0 50%", duration: 4, ease: "power2.out" }, 24)
+        .fromTo(p(".fx-sig path"), { drawSVG: "0%" }, { drawSVG: "100%", duration: 9, ease: "power1.inOut" }, 27)
         .to(q(".fs-vlabel"), { opacity: 0, duration: 4 }, 1);
       founderTransform(tl, 12, 18, { group: gP, direction: "forward", bg });
 
@@ -160,12 +189,18 @@ export default function FounderChapter({ founders, bioFallback, hero, vision }) 
           .addLabel("manini-profile", 55)
           .addLabel("manini-card-dissolution", 68)
           .to(m(".fx-bio"), { clipPath: "inset(0% 0% 100% 0%)", y: -12, duration: 5, ease: "power2.inOut" }, 68)
+          .to(m(".fx-extra"), { opacity: 0, duration: 5, ease: "power2.inOut" }, 68)
           .to(m(".fx-card"), { opacity: 0, scale: 0.94, yPercent: 5, duration: 6, ease: "power2.inOut" }, 72)
           .addLabel("manini-cinematic-exit", 76);
         founderTransform(tl, 76, 14, { group: gM, direction: "reverse", bg });
       }
       tl.addLabel("leadership-release", 90)
         .to({}, { duration: 10 }, 90);
+
+      // Give the opening its own scroll distance: everything after t=0 starts INTRO units later (the photo opening stays at 0),
+      // then the title rises away through its mask while the photograph is still opening out.
+      tl.shiftChildren(INTRO, true, 0.0001);
+      tl.to(q(".fs-lead__t .a"), { yPercent: -118, duration: INTRO * 0.55, ease: "power2.in" }, INTRO * 0.45);
 
       /* ---- pointer depth: spotlight + layered parallax on the visible card (quickTo, transform-only) ---- */
       let offPointer = () => {};
@@ -206,7 +241,7 @@ export default function FounderChapter({ founders, bioFallback, hero, vision }) 
       <section ref={root} className="fc" aria-label="Founders">
         <div className="fs-stage">
           <div className="fs-bg" aria-hidden="true">
-            <img className="fs-bg__img" src={bgSrc(list[0])} alt="" width="2560" height="1440" style={{ objectPosition: CROP[0] }} decoding="async" fetchpriority="high" />
+            <img className="fs-bg__img" src={bgSrc(list[0])} alt="" width="3840" height="2160" style={{ objectPosition: "50% 45%" }} decoding="async" fetchpriority="high" />
             <span className="fs-bg__warm" />
             <span className="fs-bg__grade" />
           </div>
@@ -220,8 +255,45 @@ export default function FounderChapter({ founders, bioFallback, hero, vision }) 
                 <span className="fx-ghost"><span>{f.name.split(" ")[0]}</span></span>
               </div>
               <h2 className="fx-name"><span>{f.name}</span></h2>
-              <p className="fx-role">{f.designation}</p>
+              <p className="fx-role">
+                <span>{f.designation}</span>
+                <a
+                  href={f.linkedin || "https://www.linkedin.com/company/oasys-tech-solutions"}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="fx-role__li"
+                  aria-label={`${f.name} on LinkedIn`}
+                >
+                  <Linkedin size={14} strokeWidth={1.9} aria-hidden="true" />
+                  <span>{f.linkedin ? f.linkedin.replace(/^https?:\/\/(www\.)?linkedin\.com\/in\//i, "in/").replace(/\/$/, "") : "LinkedIn"}</span>
+                </a>
+              </p>
               <div className="fx-bio"><Bio f={f} /></div>
+              <div className="fx-extra">
+                <img className="fx-logo" src={logoImg} alt="OASYS" width="120" height="65" decoding="async" />
+                <ul className="fx-menu">
+                  {NAV.map((n) => (
+                    <li key={n.t} className={n.to ? "" : "is-on"}>
+                      {n.to ? <Link to={n.to}>{n.t}</Link> : <span aria-current="page">{n.t}</span>}
+                    </li>
+                  ))}
+                </ul>
+                <i className="fx-gold" aria-hidden="true" />
+                <svg className="fx-sig" viewBox="0 0 240 66" fill="none" aria-hidden="true" focusable="false">
+                  <path d={SIGN[firstName(f)] || SIGN.pradeepta} />
+                </svg>
+                <div className="fx-social">
+                  <a href={f.linkedin || "https://www.linkedin.com/company/oasys-tech-solutions"} target="_blank" rel="noreferrer" aria-label={`${f.name} on LinkedIn`}><Linkedin size={17} strokeWidth={1.7} /></a>
+                  <a href="mailto:info@oasystspl.com" aria-label="Email OASYS"><Mail size={17} strokeWidth={1.7} /></a>
+                  <a href="https://www.oasystspl.com" target="_blank" rel="noreferrer" aria-label="OASYS website"><Globe size={17} strokeWidth={1.7} /></a>
+                </div>
+                {list.length > 1 && (
+                  <div className="fx-arrows">
+                    <button type="button" onClick={() => jump(1)} aria-label="Next founder" disabled={i === 1}><ArrowRight size={17} strokeWidth={1.8} /></button>
+                    <button type="button" onClick={() => jump(0)} aria-label="Previous founder" disabled={i === 0}><ArrowLeft size={17} strokeWidth={1.8} /></button>
+                  </div>
+                )}
+              </div>
               <div className="fx-photo">
                 <div className="fx-photo__in">
                   <div className="fx-photo__par">

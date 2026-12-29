@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import Hero from "../components/Hero";
 import WhoWeAreSection from "../components/about/Ourstory";
-import CoreValuesSection from "../components/about/CoreValuesSection";
+import CoreValuesOrbit from "../components/about/CoreValuesOrbit";
 import { useDispatch, useSelector } from "react-redux";
 import { aboutPage } from "../store/website/websiteThunk";
 import { JourneyTimeline } from "../components/about/JourneyTimeline/JourneyTimeline";
@@ -55,7 +55,7 @@ const Overview = () => {
         />
       </div>
       <WhoWeAreSection overviewData={overviewData} />
-      <CoreValuesSection overviewData={overviewData} />
+      <CoreValuesOrbit overviewData={overviewData} />
       <JourneyTimeline overviewData={overviewData} />
     </>
   );

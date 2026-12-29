@@ -203,7 +203,7 @@ export default function TaskOPage() {
       a: "Task-O supports integrations and workflow customisation. Share the tools and processes you need to connect during the demo so Oasys can review the requirements."
     }
   ];
-  return <div className="relative w-full bg-white text-[#070c18] overflow-x-hidden selection:bg-[#0891b2] selection:text-white">
+  return <div className="relative w-full bg-white text-[#070c18] overflow-x-hidden">
     {
       /* ══════════════════════════════════════════════════════════════════════
          1. HERO SECTION (WITH 3D PARALLAX & MOTION GRAPHICS)

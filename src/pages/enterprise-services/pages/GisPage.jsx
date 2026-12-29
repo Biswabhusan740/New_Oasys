@@ -277,7 +277,7 @@ ${form.get("requirements")}`
   return (
     <div
       style={{ backgroundColor: C.ivory, color: C.ink }}
-      className="relative min-h-screen selection:bg-[#2f6b43]/15 selection:text-[#2f6b43]"
+      className="relative min-h-screen"
     >
       {/* ── 01 HERO: Cinematic Orbital Earth Satellite Experience ── */}
       <GisOrbitalHero />

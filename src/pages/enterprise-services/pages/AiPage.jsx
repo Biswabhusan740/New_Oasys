@@ -854,7 +854,7 @@ export default function AiPage() {
       color: C.ink,
       fontFeatureSettings: '"cv02", "cv03", "cv04", "cv11"'
     }}
-    className="relative min-h-screen selection:bg-[#1657ff]/15 selection:text-[#1657ff]"
+    className="relative min-h-screen"
   >
     {
       /* ── SECTION 01: HERO SECTION (PRESERVED INTACT) ── */

@@ -13,8 +13,8 @@
 }
 
 .enterprise-scope ::selection {
-  background: #d8db4c;
-  color: #101411;
+  background: #0085B5;
+  color: #ffffff;
 }
 
 .shell {
@@ -227,3 +227,7 @@
     padding-block: 2.2rem;
   }
 }
+/* IoT process: detail panel eases in when the step changes */
+@keyframes iotStepIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.iot-step-in { animation: iotStepIn .55s cubic-bezier(.22,1,.36,1) both; }
+@media (prefers-reduced-motion: reduce) { .iot-step-in { animation: none; } }

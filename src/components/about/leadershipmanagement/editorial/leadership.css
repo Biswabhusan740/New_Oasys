@@ -65,8 +65,8 @@
    ========================================================================== */
 .lh {
   position: relative;
-  min-height: clamp(540px, 78svh, 760px);
-  padding: clamp(128px, 16vh, 176px) clamp(20px, 4vw, 48px) clamp(56px, 8vw, 92px);
+  min-height: clamp(440px, 58svh, 580px);
+  padding: clamp(112px, 14vh, 148px) clamp(20px, 4vw, 48px) clamp(44px, 6vw, 72px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -150,19 +150,35 @@
 }
 
 /* ==========================================================================
-   FLIP PROFILE DRAWER (Luminous White-to-Ice)
+   FLIP PROFILE DRAWER (Circular Portrait + Blue & Orange Wave Backdrop)
    ========================================================================== */
 .pf {
   position: fixed;
   inset: 0;
-  z-index: 2000;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.98) 0%, rgba(238, 245, 250, 0.98) 100%);
-  backdrop-filter: blur(18px);
+  z-index: 10000;
+  background: radial-gradient(circle at 42% 45%, #ffffff 0%, #f4f9fe 62%, #e6f0fb 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: clamp(24px, 5vw, 64px);
   overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.pf-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(circle at 42% 45%, #ffffff 0%, #f4f9fe 62%, #e6f0fb 100%);
+}
+
+.pf-bg__waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .pf-close {
@@ -174,32 +190,59 @@
   border: 1px solid rgba(15, 42, 69, 0.16);
   background: #ffffff;
   color: var(--lp-navy);
-  font-size: 13.5px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 700;
   cursor: pointer;
-  z-index: 10;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  z-index: 20;
+  pointer-events: auto;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .pf-close:hover {
   background: var(--lp-navy);
   color: #ffffff;
+  transform: scale(1.04);
 }
 
 .pf-grid {
-  width: min(1040px, 100%);
+  position: relative;
+  z-index: 1;
+  width: min(1100px, 100%);
   display: grid;
-  grid-template-columns: 44fr 56fr;
-  gap: clamp(28px, 5vw, 64px);
+  grid-template-columns: minmax(280px, 440px) minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 84px);
   align-items: center;
 }
 
+.pf-photo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(18px, 2.2vw, 28px);
+}
+
+.pf-orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .pf-photo {
-  border-radius: 20px;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: 10px solid #ffffff;
   overflow: hidden;
-  aspect-ratio: 4 / 4.8;
-  background: var(--lp-ice);
-  box-shadow: 0 30px 70px rgba(15, 42, 69, 0.16);
+  background: radial-gradient(circle at 50% 42%, #0066a4 0%, #052e5c 100%);
+  box-shadow: 0 28px 64px -16px rgba(15, 42, 69, 0.24);
 }
 
 .pf-photo img {
@@ -210,39 +253,82 @@
   display: block;
 }
 
+.pf-kicker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.pf-kicker span {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #0f2a45;
+  white-space: nowrap;
+}
+
+.pf-kicker i {
+  flex: 0 1 116px;
+  height: 1.5px;
+  background: rgba(15, 42, 69, 0.2);
+}
+
 .pf-info h2 {
   margin: 0;
-  font-size: clamp(32px, 3.8vw, 48px);
-  line-height: 1.08;
+  font-size: clamp(36px, 4.4vw, 56px);
+  line-height: 1.04;
   font-weight: 700;
   letter-spacing: -0.025em;
-  color: var(--lp-navy);
+  color: #05204a;
 }
 
 .pf-role {
-  margin: 10px 0 0;
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--lp-blue);
+  margin: 14px 0 0;
+  font-size: clamp(16px, 1.45vw, 19px);
+  font-weight: 700;
+  line-height: 1.35;
+  color: #0060a8;
 }
 
 .pf-bio {
-  margin: 24px 0 0;
+  margin: 20px 0 0;
+  max-width: 500px;
   font-size: 16px;
-  line-height: 1.75;
-  color: var(--lp-body);
+  line-height: 1.7;
+  color: #3b5169;
+}
+
+/* Orbit + flowing ribbons: slow, quiet motion */
+.pf-orbit__arc { animation: pf-glide 80s linear infinite; stroke-dashoffset: calc(var(--s) * -1); }
+@keyframes pf-glide { to { stroke-dashoffset: calc((var(--s) + var(--p)) * -1); } }
+.pf-flow { animation: pf-drift 11s ease-in-out infinite alternate; }
+.pf-flow--b { animation-duration: 13s; animation-delay: -3s; }
+.pf-flow--c { animation-duration: 15s; animation-delay: -6s; }
+.pf-flow--d { animation-duration: 12s; animation-delay: -2s; }
+.pf-flow--e { animation-duration: 17s; animation-delay: -8s; }
+@keyframes pf-drift { from { transform: translateY(0); } to { transform: translateY(-9px); } }
+@media (prefers-reduced-motion: reduce) {
+  .pf-orbit__arc, .pf-flow { animation: none; }
 }
 
 .pf-link {
   display: inline-flex;
-  margin-top: 24px;
-  padding: 10px 22px;
+  margin-top: 22px;
+  padding: 10px 24px;
   border-radius: 999px;
   background: var(--lp-blue);
   color: #ffffff;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 700;
   text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+}
+
+.pf-link:hover {
+  background: #0f2a45;
+  transform: translateY(-2px);
 }
 
 /* ==========================================================================

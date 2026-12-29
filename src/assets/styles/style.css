@@ -10,11 +10,11 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-heading: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --font-body: Calibri, 'Calibri Web', Candara, 'Segoe UI', Arial, sans-serif;
-  --font-sans: Calibri, 'Calibri Web', Candara, 'Segoe UI', Arial, sans-serif;
-  --font-display: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --font-label: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  --font-heading: Helvetica, Arial, sans-serif;
+  --font-body: Helvetica, Arial, sans-serif;
+  --font-sans: Helvetica, Arial, sans-serif;
+  --font-display: Helvetica, Arial, sans-serif;
+  --font-label: Helvetica, Arial, sans-serif;
 
   --animate-first: moveVertical 30s ease infinite;
   --animate-second: moveInCircle 20s reverse infinite;
@@ -95,20 +95,47 @@
   --color-navy-dark: #0F2A45;
   --color-white: #ffffff;
 
-  /* Typography Stacks - Official Brand Guidelines (Helvetica, Calibri, Arial) */
-  --font-heading: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --font-body: Calibri, 'Calibri Web', Candara, 'Segoe UI', Arial, sans-serif;
-  --font-label: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  /* Typography Stacks - Official OASYS Brand Guidelines (Helvetica, Arial) */
+  --font-heading: Helvetica, Arial, sans-serif;
+  --font-body: Helvetica, Arial, sans-serif;
+  --font-label: Helvetica, Arial, sans-serif;
 
-  /* Standard Master Header Font Scale across ALL pages */
-  --font-hero-size: clamp(2rem, 1.35rem + 2.9vw, 3.5rem);
+  /* Official OASYS Brand Typography Scale (Desktop defaults; Mobile overridden <= 767px) */
+  --font-h1-size: 48px;
+  --font-h2-size: 36px;
+  --font-h3-size: 28px;
+  --font-h4-size: 22px;
+  --font-hero-desc-size: 18px;
+  --font-section-desc-size: 16px;
+  --font-body-size: 16px;
+  --font-card-title-size: 22px;
+  --font-card-desc-size: 16px;
+  --font-feature-title-size: 18px;
+  --font-stat-size: 36px;
+  --font-stat-label-size: 14px;
+  --font-btn-size: 16px;
+  --font-nav-size: 14px;
+  --font-tab-size: 14px;
+  --font-faq-q-size: 18px;
+  --font-faq-a-size: 16px;
+  --font-label-size: 14px;
+  --font-input-size: 16px;
+  --font-leader-name-size: 18px;
+  --font-leader-role-size: 14px;
+  --font-meta-size: 12px;
+  --font-pagination-size: 14px;
+  --font-footer-head-size: 16px;
+  --font-footer-link-size: 14px;
+  --font-legal-size: 12px;
+
+  --font-hero-size: var(--font-h1-size);
   --font-hero-line-height: 1.12;
-  --font-hero-letter-spacing: -0.03em;
-  --font-hero-weight: 600;
+  --font-hero-letter-spacing: -0.025em;
+  --font-hero-weight: 700;
 
-  --font-section-size: clamp(2rem, 3.8vw, 3.25rem);
-  --font-section-line-height: 1.15;
-  --font-section-letter-spacing: -0.025em;
+  --font-section-size: var(--font-h2-size);
+  --font-section-line-height: 1.18;
+  --font-section-letter-spacing: -0.02em;
 
   /* Theme mappings aligned to brand design system */
   --ink: #0F2A45;
@@ -1311,8 +1338,8 @@ body.menu-open .nav-links a.top-link:hover {
   padding: 0.75rem 1.5rem;
   border: 1px solid transparent;
   border-radius: 999px;
-  font-family: var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif);
-  font-size: 0.95rem;
+  font-family: var(--font-heading, Helvetica, Arial, sans-serif);
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.2;
   text-align: center;

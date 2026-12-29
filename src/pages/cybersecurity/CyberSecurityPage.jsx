@@ -56,7 +56,7 @@ export default function CyberSecurityPage() {
 
 
   return (
-    <div className="cybersecurity-page min-h-screen bg-[var(--egov-mist)] text-[var(--egov-ink)] font-sans antialiased overflow-x-hidden selection:bg-[var(--egov-blue)] selection:text-white">
+    <div className="cybersecurity-page min-h-screen bg-[var(--egov-mist)] text-[var(--egov-ink)] font-sans antialiased overflow-x-hidden">
       {/* ═══════════════════════════════════════════════════════════════
           SECTION 1: HERO (Dark Section, Background Video, Centered)
           ═══════════════════════════════════════════════════════════════ */}

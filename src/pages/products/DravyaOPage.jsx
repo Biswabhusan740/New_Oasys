@@ -169,7 +169,7 @@ export default function DravyaOPage() {
       a: "Yes. Teams can check stock and approve requests on the mobile app, and record entries offline—everything syncs once back online."
     }
   ];
-  return <div className="relative w-full bg-white text-[#070c18] overflow-x-hidden selection:bg-[#059669] selection:text-white">
+  return <div className="relative w-full bg-white text-[#070c18] overflow-x-hidden">
     {
       /* ══════════════════════════════════════════════════════════════════════
          1. HERO SECTION (WITH 3D PARALLAX & MOTION GRAPHICS)

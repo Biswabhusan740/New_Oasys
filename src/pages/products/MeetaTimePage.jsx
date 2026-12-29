@@ -205,7 +205,7 @@ export default function MeetaTimePage() {
       a: "Yes. MeetaTime supports recording minutes and storing them with other meeting documents for later reference."
     }
   ];
-  return <div className="relative w-full bg-white text-[#070c18] overflow-x-hidden selection:bg-[#4f46e5] selection:text-white">
+  return <div className="relative w-full bg-white text-[#070c18] overflow-x-hidden">
     {
       /* ══════════════════════════════════════════════════════════════════════
          1. HERO SECTION (WITH 3D PARALLAX & MOTION GRAPHICS)
