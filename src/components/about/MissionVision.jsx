@@ -47,6 +47,8 @@ export default function MissionVision({ overviewData }) {
 
   return (
     <section ref={root} className="mv" aria-labelledby="mv-title">
+      <div className="mv-dots" aria-hidden="true" />
+      <div className="mv-arc" aria-hidden="true" />
       <div className="mv-wrap">
         <h2 id="mv-title" className="mv-title">
           {copy.heading} <span>{copy.accent}</span>
