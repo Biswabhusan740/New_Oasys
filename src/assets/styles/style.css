@@ -1339,7 +1339,7 @@ body.menu-open .nav-links a.top-link:hover {
   border: 1px solid transparent;
   border-radius: 999px;
   font-family: var(--font-heading, Helvetica, Arial, sans-serif);
-  font-size: 16px;
+  font-size: var(--type-btn, 17px);
   font-weight: 700;
   line-height: 1.2;
   text-align: center;

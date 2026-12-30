@@ -462,6 +462,10 @@ export default function FooterCoastal({
           <Link to={termsUrl || "/terms-of-service"} className="cf-legal-link">
             Terms of Service
           </Link>
+          {/* TEMPORARY: preview link for the new 404 page. Delete this Link when no longer needed. */}
+          <Link to="/404-preview" className="cf-legal-link">
+            404 Page
+          </Link>
         </div>
       </div>
       </div>

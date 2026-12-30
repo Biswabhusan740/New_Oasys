@@ -498,7 +498,7 @@ export function SapPage() {
         id="faqs"
         faqs={faqs}
         background={MIST}
-        ctaText="Talk to our certified SAP specialists. We will answer in plain words, not jargon."
+        ctaText="Still have questions? Our certified SAP specialists are ready with clear, practical answers."
       />
 
       {/* ── 11. CONTACT SECTION (Consistent ERP Form Design) ── */}
