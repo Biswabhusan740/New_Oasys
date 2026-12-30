@@ -134,7 +134,6 @@ const BookStrategyCall = ({ open, onClose }) => {
 
   const handleSubmit = async (values) => {
     try {
-      console.log("Form Data:", values);
 
       // Your API
       //   const response = await axios.post(
@@ -142,7 +141,6 @@ const BookStrategyCall = ({ open, onClose }) => {
       //     values
       //   );
 
-      console.log("Response:", response.data);
 
       onClose();
     } catch (error) {

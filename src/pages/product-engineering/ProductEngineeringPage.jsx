@@ -225,58 +225,67 @@ export default function ProductEngineeringPage() {
         ref={ctaRef}
         style={{
           background:
-            "linear-gradient(135deg, #1a0a04 0%, #2d1308 35%, rgba(10,6,2,0.99) 70%, #030712 100%)",
-          paddingBlock: "clamp(5rem, 9vw, 9rem)",
+            "linear-gradient(135deg, #0F2A45 0%, #0D3B5E 48%, #006B94 100%)",
+          paddingBlock: "clamp(4.5rem, 8vw, 7.5rem)",
           position: "relative",
           overflow: "hidden",
+          fontFamily: "Helvetica, Arial, sans-serif",
         }}
       >
+        {/* Subtle brand blue & orange ambient glows */}
         <div
+          aria-hidden="true"
           style={{
             position: "absolute",
-            top: "25%",
-            left: "50%",
-            transform: "translateX(-50%)",
-            width: 650,
+            top: "-18%",
+            left: "12%",
+            width: 520,
+            height: 360,
+            borderRadius: "50%",
+            filter: "blur(110px)",
+            opacity: 0.32,
+            background: "radial-gradient(ellipse, #0085B5 0%, transparent 72%)",
+            pointerEvents: "none",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            bottom: "-25%",
+            right: "10%",
+            width: 480,
             height: 320,
             borderRadius: "50%",
             filter: "blur(110px)",
-            opacity: 0.22,
-            background: "radial-gradient(ellipse, #f97316 0%, transparent 70%)",
+            opacity: 0.24,
+            background: "radial-gradient(ellipse, #F58220 0%, transparent 72%)",
             pointerEvents: "none",
           }}
         />
         <Shell style={{ position: "relative", zIndex: 1, textAlign: "center" }}>
           <motion.h2
             style={{
-              fontSize: "clamp(2.2rem, 5vw, 4rem)",
-              fontWeight: 800,
-              color: "white",
-              letterSpacing: "-0.055em",
-              lineHeight: 1.04,
-              fontFamily: "'Space Grotesk', sans-serif",
-              marginBottom: "1.5rem",
+              fontSize: "clamp(2rem, 4.4vw, 3.25rem)",
+              fontWeight: 700,
+              color: "#FFFFFF",
+              letterSpacing: "0",
+              lineHeight: 1.12,
+              fontFamily: "Helvetica, Arial, sans-serif",
+              marginBottom: "1.25rem",
             }}
             initial={reduceMotion ? false : { opacity: 0, y: 24 }}
             animate={ctaInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           >
-            Let's Build the{" "}
-            <span
-              style={{
-                background: `linear-gradient(135deg, ${AMBER}, #fb923c)`,
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
-            >
-              Future Together
-            </span>
+            Let&rsquo;s Build the{" "}
+            <span style={{ color: "#F58220" }}>Future Together</span>
           </motion.h2>
           <motion.p
             style={{
-              fontSize: "1.05rem",
-              lineHeight: 1.75,
-              color: "rgba(255,255,255,0.52)",
+              fontSize: "1.0625rem",
+              lineHeight: 1.68,
+              color: "rgba(255,255,255,0.88)",
               maxWidth: "38rem",
               marginInline: "auto",
               marginBottom: "0.75rem",
@@ -290,12 +299,12 @@ export default function ProductEngineeringPage() {
           </motion.p>
           <motion.p
             style={{
-              fontSize: "0.92rem",
-              lineHeight: 1.7,
-              color: "rgba(255,255,255,0.38)",
+              fontSize: "0.95rem",
+              lineHeight: 1.65,
+              color: "rgba(226,238,250,0.78)",
               maxWidth: "34rem",
               marginInline: "auto",
-              marginBottom: "2.5rem",
+              marginBottom: "2.25rem",
             }}
             initial={reduceMotion ? false : { opacity: 0, y: 14 }}
             animate={ctaInView ? { opacity: 1, y: 0 } : {}}
@@ -308,6 +317,10 @@ export default function ProductEngineeringPage() {
             type="button"
             onClick={() => navigate("/contact")}
             className="oasys-cta oasys-cta--primary"
+            style={{
+              background: "linear-gradient(180deg, #FF9436 0%, #F58220 100%)",
+              boxShadow: "0 14px 30px -10px rgba(245,130,32,0.55)",
+            }}
             initial={reduceMotion ? false : { opacity: 0, y: 14 }}
             animate={ctaInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.35 }}

@@ -505,6 +505,10 @@
 .ocd-card-desc { color: #ffffff; text-shadow: 0 3px 20px rgba(0, 40, 80, 0.45); }
 .ocd-input { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.28); color: #ffffff; caret-color: #ffffff; }
 .ocd-input::placeholder { color: rgba(226, 238, 250, 0.78); }
+.ocd-select:invalid { color: rgba(226, 238, 250, 0.78); }
+.ocd-select option { background: #0b2138; color: #ffffff; }
+.ocd-select option[disabled] { color: rgba(226, 238, 250, 0.6); }
+.ocd-chev { right: 14px; color: rgba(226, 238, 250, 0.85); }
 .ocd-input:focus { background: rgba(255, 255, 255, 0.16); border-color: #7dd3fc; box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.25); color: #ffffff; }
 .ocd-input:-webkit-autofill,
 .ocd-input:-webkit-autofill:hover,

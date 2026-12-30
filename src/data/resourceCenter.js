@@ -18,6 +18,7 @@ const toBlogArticle = (post) => ({
   author: post.author,
   publishedAt: post.date,
   readingTime: post.readTime,
+  faqs: post.faqs,
   image: toImage(post.image, post.title)
 });
 export const blogContent = {

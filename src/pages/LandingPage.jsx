@@ -37,7 +37,7 @@ const LandingPage = () => {
         selectData={(state) =>
           state?.websiteReducer?.productList?.data?.products
         }
-        onDataChange={(data) => console.log("products:", data)}
+       
       >
         <div className="mt-6 flex flex-wrap gap-3">
           <Link to="/case-studies" className="oasys-cta oasys-cta--primary">

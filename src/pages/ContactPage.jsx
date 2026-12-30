@@ -1,180 +1,293 @@
-import React, { useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
+import React, { useRef } from "react";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
-import { Clock, Mail, Phone } from "lucide-react";
-import { useDispatch, useSelector } from "react-redux";
-import { getContactPage } from "../store/website/websiteThunk";
+import { ArrowUpRight, Building2, Clock, Mail, Phone, Radio } from "lucide-react";
 import OfficeMap from "../components/contact/OfficeMap";
 import EnquiryForm from "../components/contact/EnquiryForm";
-import contactHero4k from "../assets/images/contact/hero-campus-4k.webp";
+import contactHero4k from "../assets/images/contact/contact-hero-4k.jpg";
 
 const HEADING_FONT = { fontFamily: "Helvetica, Arial, sans-serif" };
 const EASE = [0.22, 1, 0.36, 1];
 
-const QUICK_INFO = [
-  { Icon: Phone, label: "Phone", value: "+91 674 230 0708", href: "tel:+916742300708", sub: "Mon – Sat, 9:30 AM – 6:30 PM IST" },
-  { Icon: Mail, label: "Email", value: "info@oasystspl.com", href: "mailto:info@oasystspl.com", sub: "Drop us an email anytime" },
-  { Icon: Clock, label: "Office Hours", value: "9:30 AM – 6:30 PM", href: null, sub: "Monday to Saturday (IST)" },
+/* Contact details exactly as given in the content brief. */
+const CONTACT_ITEMS = [
+  { Icon: Phone, label: "Call Us", value: "+91 674 230 0178", href: "tel:+916742300178" },
+  { Icon: Mail, label: "General Enquiries", value: "info@oasystspl.com", href: "mailto:info@oasystspl.com" },
+  { Icon: Radio, label: "Media & Communications", value: "media@oasystspl.com", href: "mailto:media@oasystspl.com" },
+  { Icon: Clock, label: "Office Hours", value: "Monday – Saturday", sub: "9:30 AM – 6:30 PM IST" },
+  { Icon: Building2, label: "Corporate Headquarters", value: "Bhubaneswar, Odisha, India" },
 ];
 
-const INTENTS = [
-  { label: "Start a project", href: "#contact-form", primary: true },
-  { label: "Get support", href: "mailto:info@oasystspl.com?subject=Support%20request" },
-  { label: "Explore a partnership", href: "mailto:info@oasystspl.com?subject=Partnership%20enquiry" },
-  { label: "Join our team", to: "/contact/careers" },
-  { label: "Talk to our media team", href: "mailto:info@oasystspl.com?subject=Media%20enquiry" },
-];
-
-function ContactHero({ contactItems }) {
+function ContactHero() {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const p = useSpring(scrollYProgress, { stiffness: 90, damping: 26, mass: 0.5 });
-  const blobA = useTransform(p, [0, 1], [0, 120]);
-  const blobB = useTransform(p, [0, 1], [0, -90]);
-  const photoY = useTransform(p, [0, 1], ["-4%", "10%"]);
-  const photoScale = useTransform(p, [0, 1], [1.08, 1.18]);
-  const frameY = useTransform(p, [0, 1], [0, -50]);
-  const textY = useTransform(p, [0, 1], [0, -40]);
-  const noteY = useTransform(p, [0, 1], [0, -90]);
+  const imgY = useTransform(p, [0, 1], ["0%", "14%"]);
+  const imgScale = useTransform(p, [0, 1], [1.02, 1.1]);
+  const titleY = useTransform(p, [0, 1], [0, -48]);
 
   return (
     <section
       ref={ref}
-      className="relative overflow-hidden pb-20 pt-40 lg:pb-28"
-      style={{ background: "linear-gradient(180deg, #EAF3FA 0%, #F5F8FC 100%)" }}
+      className="relative flex min-h-[540px] w-full items-center overflow-hidden bg-[#F7FAFD] pt-20 sm:min-h-[600px] lg:min-h-[660px] xl:min-h-[700px]"
+      style={HEADING_FONT}
     >
-      <motion.div aria-hidden="true" className="pointer-events-none absolute -left-40 top-0 h-[560px] w-[560px] rounded-full" style={{ y: blobA, background: "radial-gradient(circle, rgba(0,133,181,0.18) 0%, rgba(0,133,181,0) 68%)" }} />
-      <motion.div aria-hidden="true" className="pointer-events-none absolute -right-40 bottom-0 h-[560px] w-[560px] rounded-full" style={{ y: blobB, background: "radial-gradient(circle, rgba(245,130,32,0.16) 0%, rgba(245,130,32,0) 66%)" }} />
+      {/* Full-bleed 4K editorial corporate photography with scroll parallax */}
+      <motion.img
+        src={contactHero4k}
+        alt="OASYS specialists collaborating with a client in a sunlit meeting room"
+        style={{ y: imgY, scale: imgScale, objectPosition: "28% center" }}
+        className="pointer-events-none absolute inset-0 h-[116%] w-full object-cover will-change-transform"
+      />
 
-      <div className="relative mx-auto grid w-[min(1240px,calc(100%-40px))] items-center gap-14 md:w-[min(1240px,calc(100%-96px))] lg:grid-cols-12">
-        <motion.div style={{ y: textY }} className="lg:col-span-7">
+      {/* Seamless horizontal mist-blue-to-white atmospheric fade for the right-side headline */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hidden md:block"
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(247,250,253,0) 40%, rgba(236,244,251,0.58) 54%, rgba(244,249,253,0.9) 66%, #F9FCFF 79%, #FFFFFF 100%)",
+        }}
+      />
+      {/* Mobile subtle readability wash */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 md:hidden"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(247,250,253,0.72) 55%, rgba(255,255,255,0.96) 100%)",
+        }}
+      />
+      {/* Gentle bottom fade into the contact details band */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-20"
+        style={{
+          background: "linear-gradient(180deg, rgba(244,249,253,0) 0%, rgba(244,249,253,0.92) 78%, #F4F9FD 100%)",
+        }}
+      />
+
+      {/* Headline positioned cleanly in the right airy space */}
+      <div className="relative z-10 mx-auto flex w-[min(1280px,calc(100%-40px))] items-end justify-center pb-12 pt-44 md:w-[min(1280px,calc(100%-96px))] md:items-center md:justify-end md:py-0">
+        <motion.div
+          style={{ y: titleY }}
+          className="text-center will-change-transform md:w-[42%] md:text-left lg:w-[36%]"
+        >
           <motion.h1
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: EASE }}
-            className="m-0 text-[46px] font-bold leading-[1.04] text-[#0F2A45] sm:text-[68px]"
-            style={HEADING_FONT}
+            transition={{ duration: 0.75, ease: EASE }}
+            className="m-0 font-bold leading-[1.05] tracking-[-0.025em] text-[#0F2A45]"
+            style={{
+              ...HEADING_FONT,
+              fontSize: "clamp(46px, 5.2vw, 74px)",
+            }}
           >
-            Contact <span style={{ color: "#0085B5" }}>Us</span>
+            Contact{" "}
+            <span className="relative inline-block whitespace-nowrap">
+              Us
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 120 14"
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute -bottom-2 left-0 h-3 w-full sm:-bottom-2.5 sm:h-3.5"
+              >
+                <motion.path
+                  d="M4 10.5C34 3.5 84 2.5 116 8.5"
+                  fill="none"
+                  stroke="#F58220"
+                  strokeWidth="4.2"
+                  strokeLinecap="round"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{ duration: 0.85, delay: 0.3, ease: EASE }}
+                />
+              </svg>
+            </span>
           </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.12, ease: EASE }}
-            className="m-0 max-w-xl text-[18px] leading-relaxed text-[#475569] sm:text-[20px]"
-            style={{ paddingTop: 24 }}
-          >
-            Tell us what you are working on. We will connect you with the right person on our team for enterprise solutions, partnerships or project enquiries.
-          </motion.p>
-
-          <motion.div initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.24, ease: EASE }} className="mt-9">
-            <div className="text-[15px] font-bold text-[#0F2A45]">What can we help you with?</div>
-            <div className="mt-4 flex flex-wrap items-center gap-3">
-              {INTENTS.map((it) => {
-                if (it.primary) {
-                  return (
-                    <a key={it.label} href={it.href} className="oasys-cta oasys-cta--primary">
-                      <span>{it.label}</span>
-                      <span className="circle" aria-hidden="true">&rarr;</span>
-                    </a>
-                  );
-                }
-                const cls = "inline-flex items-center rounded-full bg-white px-5 py-2.5 text-[15px] font-bold no-underline transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-14px_rgba(0,133,181,0.6)]";
-                const style = { border: "1.5px solid rgba(15,42,69,0.16)", borderRadius: 999, color: "#0F2A45" };
-                return it.to ? (
-                  <Link key={it.label} to={it.to} className={cls} style={style}>{it.label}</Link>
-                ) : (
-                  <a key={it.label} href={it.href} className={cls} style={style}>{it.label}</a>
-                );
-              })}
-            </div>
-          </motion.div>
-
-          <div style={{ paddingTop: 48 }}>
-          <motion.ul
-            initial="hidden"
-            animate="show"
-            variants={{ show: { transition: { staggerChildren: 0.1, delayChildren: 0.45 } } }}
-            className="m-0 flex list-none flex-wrap gap-x-9 gap-y-6 p-0"
-          >
-            {contactItems.map(({ Icon, label, value, sub, href }) => (
-              <motion.li key={label} variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } } }} className="m-0 flex items-start gap-3.5 p-0" style={{ maxWidth: 230 }}>
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-[#0085B5]" style={{ boxShadow: "0 10px 22px -12px rgba(0,133,181,0.55)", border: "1px solid rgba(0,133,181,0.16)" }}>
-                  <Icon className="h-5 w-5" />
-                </span>
-                <div className="min-w-0">
-                  <div className="text-[13px] font-bold text-[#64748B]">{label}</div>
-                  {href ? (
-                    <a href={href} className="block whitespace-nowrap text-[17px] font-bold leading-snug no-underline transition-opacity hover:opacity-70" style={{ color: "#0F2A45" }}>{value}</a>
-                  ) : (
-                    <div className="text-[17px] font-bold leading-snug whitespace-nowrap" style={{ color: "#0F2A45" }}>{value}</div>
-                  )}
-                  <div className="text-[13px] leading-snug text-[#64748B]">{sub}</div>
-                </div>
-              </motion.li>
-            ))}
-          </motion.ul>
-          </div>
-        </motion.div>
-
-        <motion.div style={{ y: frameY }} className="relative lg:col-span-5">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 30 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.2, ease: EASE }}
-            className="relative aspect-[4/5] w-full overflow-hidden"
-            style={{ borderRadius: "40% 40% 28px 28px / 26% 26% 28px 28px", boxShadow: "0 50px 90px -40px rgba(15,42,69,0.5)", border: "6px solid #fff" }}
-          >
-            <motion.img src={contactHero4k} alt="The OASYS headquarters campus" className="absolute inset-0 h-[118%] w-full object-cover" style={{ y: photoY, scale: photoScale, objectPosition: "40% center" }} />
-            <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(15,42,69,0) 55%, rgba(15,42,69,0.35) 100%)" }} />
-          </motion.div>
-          <motion.div
-            style={{ y: noteY, boxShadow: "0 24px 48px -22px rgba(15,42,69,0.45)", border: "1px solid rgba(0,133,181,0.14)" }}
-            initial={{ opacity: 0, x: -24 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.7, ease: EASE }}
-            className="absolute -left-4 bottom-10 rounded-2xl bg-white px-5 py-4 sm:-left-10"
-          >
-            <div className="text-[13px] font-bold text-[#64748B]">Headquarters</div>
-            <div className="text-[17px] font-bold text-[#0F2A45]">Bhubaneswar, Odisha</div>
-          </motion.div>
         </motion.div>
       </div>
     </section>
   );
 }
 
-const ContactPage = () => {
-  const dispatch = useDispatch();
+function ContactDetailsStrip() {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const p = useSpring(scrollYProgress, { stiffness: 85, damping: 24, mass: 0.5 });
+  const washLeftY = useTransform(p, [0, 1], [-40, 45]);
+  const washRightY = useTransform(p, [0, 1], [35, -45]);
 
-  useEffect(() => {
-    dispatch(getContactPage());
-  }, [dispatch]);
-
-  const apiData = useSelector((state) => state?.website?.getcontactPageContentState?.data);
-  const contactItems =
-    Array.isArray(apiData?.contactSection?.components) && apiData.contactSection.components.length > 0
-      ? apiData.contactSection.components.map((item, idx) => ({
-          Icon: QUICK_INFO[idx]?.Icon || Phone,
-          label: item.label || QUICK_INFO[idx]?.label || "Contact",
-          value: item.value || QUICK_INFO[idx]?.value || "",
-          sub: item.sub || QUICK_INFO[idx]?.sub || "",
-          href:
-            item.label?.toLowerCase().includes("email")
-              ? `mailto:${item.value}`
-              : item.label?.toLowerCase().includes("phone")
-              ? `tel:${String(item.value).replace(/\s+/g, "")}`
-              : null,
-        }))
-      : QUICK_INFO;
+  const call = CONTACT_ITEMS[0];
+  const hours = CONTACT_ITEMS[3];
+  const rows = [CONTACT_ITEMS[1], CONTACT_ITEMS[2], CONTACT_ITEMS[4]];
 
   return (
-    <div className="bg-[#F5F8FC]" style={HEADING_FONT}>
-      <ContactHero contactItems={contactItems} />
-      <EnquiryForm id="contact-form" contactItems={contactItems} />
-      <OfficeMap id="locations" />
-    </div>
+    <section
+      ref={ref}
+      className="relative overflow-x-clip py-14 sm:py-16 lg:py-20"
+      style={{ ...HEADING_FONT, background: "transparent" }}
+    >
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 top-0 h-[300px] w-[300px] rounded-full will-change-transform"
+        style={{ y: washLeftY, background: "radial-gradient(circle, rgba(0,133,181,0.12) 0%, rgba(0,133,181,0) 70%)" }}
+      />
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 bottom-0 h-[320px] w-[320px] rounded-full will-change-transform"
+        style={{ y: washRightY, background: "radial-gradient(circle, rgba(245,130,32,0.11) 0%, rgba(245,130,32,0) 70%)" }}
+      />
+
+      <div className="relative z-10 mx-auto w-[min(1180px,calc(100%-36px))] md:w-[min(1180px,calc(100%-80px))]">
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.6 }}
+          transition={{ duration: 0.6, ease: EASE }}
+          className="m-0 mx-auto max-w-2xl text-center text-[17px] leading-[1.65] text-[#3F4E5F] sm:text-[18px]"
+          style={{ paddingBottom: 44 }}
+        >
+          Connect with our experts to discuss your technology requirements, business challenges and partnership opportunities.
+        </motion.p>
+
+        {/* One continuous contact panel: the phone line leads, the rest follow as a quiet list */}
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.7, ease: EASE }}
+          className="grid overflow-hidden bg-white lg:grid-cols-[1.05fr_1fr]"
+          style={{
+            borderRadius: 44,
+            border: "1px solid rgba(15,42,69,0.07)",
+            boxShadow: "0 40px 80px -48px rgba(0,133,181,0.35), 0 18px 40px -30px rgba(15,42,69,0.2)",
+          }}
+        >
+          {/* Lead: phone + hours */}
+          <div
+            className="relative flex flex-col justify-between"
+            style={{
+              padding: "clamp(28px, 4vw, 52px)",
+              gap: 36,
+              background:
+                "radial-gradient(90% 80% at 0% 0%, rgba(0,133,181,0.16) 0%, rgba(0,133,181,0) 60%), radial-gradient(70% 70% at 100% 100%, rgba(245,130,32,0.12) 0%, rgba(245,130,32,0) 65%), linear-gradient(160deg, #EAF4FC 0%, #F7FBFE 100%)",
+            }}
+          >
+            <div>
+              <div className="flex items-center gap-3">
+                <span
+                  className="grid h-11 w-11 place-items-center rounded-full bg-white"
+                  style={{ color: "#0085B5", boxShadow: "0 8px 18px -10px rgba(0,133,181,0.5)" }}
+                >
+                  <Phone className="h-5 w-5" strokeWidth={1.9} />
+                </span>
+                <span className="text-[14px] font-bold text-[#5E6D7E]">{call.label}</span>
+              </div>
+              <a
+                href={call.href}
+                className="group mt-6 inline-block no-underline"
+                style={{
+                  color: "#0F2A45",
+                  fontSize: "clamp(30px, 3.6vw, 46px)",
+                  fontWeight: 700,
+                  letterSpacing: "-0.02em",
+                  lineHeight: 1.1,
+                }}
+              >
+                <span className="transition-colors duration-300 group-hover:text-[#0085B5]">{call.value}</span>
+                <span
+                  className="mt-3 block h-[3px] origin-left rounded-full transition-transform duration-500 group-hover:scale-x-100"
+                  style={{ width: 64, background: "#F58220", transform: "scaleX(0.55)" }}
+                />
+              </a>
+            </div>
+
+            <div className="flex items-start gap-3.5">
+              <span
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-full"
+                style={{ background: "rgba(245,130,32,0.14)", color: "#D96B10" }}
+              >
+                <Clock className="h-[18px] w-[18px]" strokeWidth={1.9} />
+              </span>
+              <div>
+                <div className="text-[12.5px] font-bold text-[#5E6D7E]">{hours.label}</div>
+                <div className="mt-1 text-[16px] font-bold leading-snug text-[#0F2A45]">{hours.value}</div>
+                <div className="text-[14px] leading-snug text-[#5A6776]">{hours.sub}</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Quiet list */}
+          <ul className="m-0 flex list-none flex-col justify-center p-0" style={{ padding: "clamp(12px, 2vw, 24px)" }}>
+            {rows.map(({ Icon, label, value, href }, idx) => {
+              const Tag = href ? "a" : "div";
+              return (
+                <motion.li
+                  key={label}
+                  initial={{ opacity: 0, x: 18 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.5 }}
+                  transition={{ duration: 0.55, delay: 0.1 + idx * 0.09, ease: EASE }}
+                  className="m-0"
+                  style={{
+                    backgroundImage:
+                      idx < rows.length - 1
+                        ? "linear-gradient(90deg, rgba(15,42,69,0) 0%, rgba(15,42,69,0.12) 18%, rgba(15,42,69,0.12) 82%, rgba(15,42,69,0) 100%)"
+                        : "none",
+                    backgroundSize: "100% 1px",
+                    backgroundPosition: "bottom",
+                    backgroundRepeat: "no-repeat",
+                  }}
+                >
+                  <Tag
+                    {...(href ? { href } : {})}
+                    className="group flex items-center no-underline"
+                    style={{ gap: 18, padding: "clamp(18px, 2.2vw, 26px) clamp(14px, 2vw, 24px)", color: "#0F2A45" }}
+                  >
+                    <span
+                      className="grid h-12 w-12 shrink-0 place-items-center rounded-full transition-transform duration-300 group-hover:scale-105"
+                      style={{ background: "rgba(0,133,181,0.1)", color: "#0085B5" }}
+                    >
+                      <Icon className="h-5 w-5" strokeWidth={1.9} />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[12.5px] font-bold leading-tight text-[#5E6D7E]">{label}</span>
+                      <span
+                        className="mt-1.5 block break-words text-[17px] font-bold leading-snug transition-colors duration-300 group-hover:text-[#0085B5]"
+                      >
+                        {value}
+                      </span>
+                    </span>
+                    {href && (
+                      <ArrowUpRight
+                        className="h-5 w-5 shrink-0 -translate-x-1 text-[#0085B5] opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+                        strokeWidth={2}
+                      />
+                    )}
+                  </Tag>
+                </motion.li>
+              );
+            })}
+          </ul>
+        </motion.div>
+      </div>
+    </section>
   );
-};
+}
+
+const ContactPage = () => (
+  <div
+    style={{
+      ...HEADING_FONT,
+      background:
+        "linear-gradient(180deg, #F4F9FD 0%, #EEF5FC 32%, #F6FAFE 68%, #EDF5FC 100%)",
+    }}
+  >
+    <ContactHero />
+    <ContactDetailsStrip />
+    <EnquiryForm id="contact-form" />
+    <OfficeMap id="locations" />
+  </div>
+);
 
 export default ContactPage;

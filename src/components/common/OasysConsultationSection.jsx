@@ -183,9 +183,12 @@ function DarkConsultation({ id, services, submitLabel, subjectPrefix, recipientE
   const handleSubmit = (e) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
-    const subject = encodeURIComponent(`${subjectPrefix}: ${f.get("company")}`);
+    const service = String(f.get("service") || "").trim();
+    const subjectTarget = service || String(f.get("company") || "").trim() || "Enquiry";
+    const subject = encodeURIComponent(`${subjectPrefix}: ${subjectTarget}`);
+    const serviceLine = service ? `Service: ${service}\n` : "";
     const body = encodeURIComponent(
-      `Name: ${f.get("firstName")} ${f.get("lastName")}\nEmail: ${f.get("email")}\nCompany: ${f.get("company")}\nMobile: ${f.get("phone")}\n\nProject brief:\n${f.get("requirements")}`
+      `Name: ${f.get("firstName")} ${f.get("lastName")}\nEmail: ${f.get("email")}\nCompany: ${f.get("company")}\nMobile: ${f.get("phone")}\n${serviceLine}\nProject brief:\n${f.get("requirements")}`
     );
     if (submitted) return;
     setSubmitted(true);
@@ -193,6 +196,8 @@ function DarkConsultation({ id, services, submitLabel, subjectPrefix, recipientE
       window.location.href = `mailto:${recipientEmail}?subject=${subject}&body=${body}`;
     }, 1300);
   };
+
+  const hasServices = Array.isArray(services) && services.length > 0;
 
   return (
     <section id={id} className="ocd-section" style={FONT}>
@@ -327,6 +332,19 @@ function DarkConsultation({ id, services, submitLabel, subjectPrefix, recipientE
             <GlassPill label="Mobile Number *">
               <input name="phone" type="tel" required autoComplete="tel" placeholder="Mobile number *" className="ocd-input" />
             </GlassPill>
+            {hasServices && (
+              <GlassPill label="What are you inquiring about? *">
+                <span className="ocd-select-wrap">
+                  <select name="service" required defaultValue="" className="ocd-input ocd-select">
+                    <option value="" disabled>Select what you&apos;re inquiring about *</option>
+                    {services.map((srv) => (
+                      <option key={srv} value={srv}>{srv}</option>
+                    ))}
+                  </select>
+                  <ChevronDown className="ocd-chev" aria-hidden="true" />
+                </span>
+              </GlassPill>
+            )}
             <GlassPill label="Project Brief *" tall>
               <textarea name="requirements" rows={3} required placeholder="Briefly describe your project *" className="ocd-input ocd-textarea" />
             </GlassPill>
@@ -359,7 +377,7 @@ const FIELD_WRAP =
 export default function OasysConsultationSection({
   id = "contact",
   links = [],
-  services = DEFAULT_SERVICES,
+  services = [],
   submitLabel = "Submit Enquiry",
   subjectPrefix = "ERP enquiry",
   recipientEmail = "info@oasystspl.com",
@@ -370,14 +388,17 @@ export default function OasysConsultationSection({
 }) {
   const uid = useId();
   const [submitted, setSubmitted] = useState(false);
+  const hasServices = Array.isArray(services) && services.length > 0;
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
-    const service = f.get("service") || "General Enquiry";
-    const subject = encodeURIComponent(`${subjectPrefix}: ${service}`);
+    const service = String(f.get("service") || "").trim();
+    const subjectTarget = service || String(f.get("company") || "").trim() || "General Enquiry";
+    const subject = encodeURIComponent(`${subjectPrefix}: ${subjectTarget}`);
+    const serviceLine = service ? `Service: ${service}\n` : "";
     const body = encodeURIComponent(
-      `Name: ${f.get("name")}\nEmail: ${f.get("email")}\nCompany: ${f.get("company")}\nPhone: ${f.get("phone")}\nService: ${service}\n\nRequirements:\n${f.get("requirements")}`
+      `Name: ${f.get("name")}\nEmail: ${f.get("email")}\nCompany: ${f.get("company")}\nPhone: ${f.get("phone")}\n${serviceLine}\nRequirements:\n${f.get("requirements")}`
     );
     setSubmitted(true);
     window.location.href = `mailto:${recipientEmail}?subject=${subject}&body=${body}`;
@@ -584,33 +605,35 @@ export default function OasysConsultationSection({
               </div>
             </div>
 
-            <div className={`relative z-10 ${FIELD_WRAP}`}>
-              <label htmlFor={`${uid}-service`} className="block text-[14px] font-bold text-[#0F2A45]">
-                Service Required *
-              </label>
-              <div className="relative">
-                <select
-                  id={`${uid}-service`}
-                  name="service"
-                  required
-                  defaultValue=""
-                  className={`${INPUT_CLASS} cursor-pointer appearance-none pr-8`}
-                >
-                  <option value="" disabled className="bg-white text-slate-400">
-                    Select a service
-                  </option>
-                  {services.map((srv) => (
-                    <option key={srv} value={srv} className="bg-white text-[#0F2A45]">
-                      {srv}
+            {hasServices && (
+              <div className={`relative z-10 ${FIELD_WRAP}`}>
+                <label htmlFor={`${uid}-service`} className="block text-[14px] font-bold text-[#0F2A45]">
+                  What are you inquiring about? *
+                </label>
+                <div className="relative">
+                  <select
+                    id={`${uid}-service`}
+                    name="service"
+                    required
+                    defaultValue=""
+                    className={`${INPUT_CLASS} cursor-pointer appearance-none pr-8`}
+                  >
+                    <option value="" disabled className="bg-white text-slate-400">
+                      Select a service
                     </option>
-                  ))}
-                </select>
-                <ChevronDown
-                  aria-hidden="true"
-                  className="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0085B5]"
-                />
+                    {services.map((srv) => (
+                      <option key={srv} value={srv} className="bg-white text-[#0F2A45]">
+                        {srv}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0085B5]"
+                  />
+                </div>
               </div>
-            </div>
+            )}
 
             <div className={`relative z-10 ${FIELD_WRAP}`}>
               <label htmlFor={`${uid}-requirements`} className="block text-[14px] font-bold text-[#0F2A45]">

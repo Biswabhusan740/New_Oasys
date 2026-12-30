@@ -1058,6 +1058,7 @@ function ContactSection() {
       id="contact"
       title="Planning an ERP Implementation?"
       description="Let’s Talk to an Expert"
+      services={services.map((s) => s.title)}
       links={platforms}
       submitLabel="Discuss Your ERP Requirements"
       subjectPrefix="ERP enquiry"

@@ -1,0 +1,84 @@
+/* Subtle scrollbar for office list */
+.oasys-office-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.oasys-office-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.oasys-office-list::-webkit-scrollbar-thumb {
+  background: rgba(15, 42, 69, 0.14);
+  border-radius: 9999px;
+}
+
+.oasys-map-frame {
+  animation: oasys-map-in 0.5s ease both;
+}
+
+@keyframes oasys-map-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.oasys-world-in {
+  animation: oasys-map-in 0.8s ease both;
+}
+
+.oasys-world-arc {
+  animation: oasys-world-draw 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes oasys-world-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.oasys-world-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: oasys-world-pulse 2.2s ease-out infinite;
+}
+
+@keyframes oasys-world-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+.oasys-world-label {
+  font: 700 13px Helvetica, Arial, sans-serif;
+  pointer-events: none;
+}
+
+.oasys-world-tag {
+  transition: transform 0.2s ease;
+}
+.oasys-world-tag.is-active {
+  animation: oasys-tag-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes oasys-tag-pop {
+  0% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+.oasys-city-in {
+  animation: oasys-city-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes oasys-city-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

@@ -1,470 +1,571 @@
-import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
-import { MapPin } from "lucide-react";
-import { MAP, project } from "./worldDots";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
+import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
+import AddIcon from "@mui/icons-material/Add";
+import RemoveIcon from "@mui/icons-material/Remove";
+import DirectionsOutlinedIcon from "@mui/icons-material/DirectionsOutlined";
+import OpenInNewOutlinedIcon from "@mui/icons-material/OpenInNewOutlined";
+import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
+import hqCampusImg from "../../assets/images/contact/office-glass-hq.jpg";
+import OfficeWorldMap from "./OfficeWorldMap";
+import "./OfficeMap.css";
 
 const EASE = [0.22, 1, 0.36, 1];
 const HEADING_FONT = { fontFamily: "Helvetica, Arial, sans-serif" };
 
-/* One entry per office. `stateRegion` is the state / region shown to the visitor. */
+/* Real OASYS office locations across India (8), South Africa (1), and Australia (1). */
 export const OFFICES = [
   {
     id: "bhubaneswar",
     name: "Bhubaneswar",
-    badge: "Headquarters",
-    stateRegion: "Odisha, India",
+    stateRegion: "Odisha",
     country: "India",
-    address: "Fortune Tower, Bhubaneswar, Odisha",
-    meta: "Est. 2012 · 420+ Professionals",
-    services: ["Global Delivery Center", "Product Engineering", "24x7 Managed Services"],
-    lon: 85.82,
-    lat: 20.3,
     group: "india",
-    label: { dx: 9, dy: -7, anchor: "start" },
+    lat: 20.3086,
+    lng: 85.8189,
+    hq: true,
+    address:
+      "Block-B, Ground Floor, Fortune Tower, Near XIMB, Bhubaneswar – 751013, Khorda, Odisha, India.",
+    phone: "+91 674 230 0178",
+    email: "info@oasystspl.com",
+    mapsQuery:
+      "Oasys Tech Solutions Private Limited, Fortune Tower, Near XIMB, Bhubaneswar 751013",
   },
   {
     id: "bengaluru",
     name: "Bengaluru",
-    badge: "Delivery Center",
-    stateRegion: "Karnataka, India",
+    stateRegion: "Karnataka",
     country: "India",
-    address: "Technology & Consulting Hub, Bengaluru",
-    meta: "Est. 2025 · 60+ Professionals",
-    services: ["Consulting", "Digital Transformation", "Data & Analytics"],
-    lon: 77.59,
-    lat: 12.97,
     group: "india",
-    label: { dx: -9, dy: 14, anchor: "end" },
+    lat: 12.9716,
+    lng: 77.5946,
+    phone: "+91 674 230 0178",
+    email: "info@oasystspl.com",
   },
   {
-    id: "south-africa",
-    name: "South Africa",
-    badge: "International Office",
+    id: "delhi",
+    name: "Delhi",
+    stateRegion: "Delhi",
+    country: "India",
+    group: "india",
+    lat: 28.6139,
+    lng: 77.209,
+    phone: "+91 674 230 0178",
+    email: "info@oasystspl.com",
+  },
+  {
+    id: "lucknow",
+    name: "Lucknow",
+    stateRegion: "Uttar Pradesh",
+    country: "India",
+    group: "india",
+    lat: 26.8467,
+    lng: 80.9462,
+    phone: "+91 674 230 0178",
+    email: "info@oasystspl.com",
+  },
+  {
+    id: "guwahati",
+    name: "Guwahati",
+    stateRegion: "Assam",
+    country: "India",
+    group: "india",
+    lat: 26.1445,
+    lng: 91.7362,
+    phone: "+91 674 230 0178",
+    email: "info@oasystspl.com",
+  },
+  {
+    id: "patna",
+    name: "Patna",
+    stateRegion: "Bihar",
+    country: "India",
+    group: "india",
+    lat: 25.5941,
+    lng: 85.1376,
+    phone: "+91 674 230 0178",
+    email: "info@oasystspl.com",
+  },
+  {
+    id: "dehradun",
+    name: "Dehradun",
+    stateRegion: "Uttarakhand",
+    country: "India",
+    group: "india",
+    lat: 30.3165,
+    lng: 78.0322,
+    phone: "+91 674 230 0178",
+    email: "info@oasystspl.com",
+  },
+  {
+    id: "ranchi",
+    name: "Ranchi",
+    stateRegion: "Jharkhand",
+    country: "India",
+    group: "india",
+    lat: 23.3441,
+    lng: 85.3096,
+    phone: "+91 674 230 0178",
+    email: "info@oasystspl.com",
+  },
+  {
+    id: "lichtenburg",
+    name: "Lichtenburg",
     stateRegion: "South Africa",
     country: "South Africa",
-    address: "Regional Advisory & Operations Center",
-    meta: "Est. 2025 · 35+ Professionals",
-    services: ["APAC Advisory", "Platform Operations", "Cloud Modernisation"],
-    lon: 25,
-    lat: -28.5,
     group: "za",
-    label: { dx: 9, dy: 4, anchor: "start" },
+    lat: -26.152,
+    lng: 26.1597,
+    phone: "+91 674 230 0178",
+    email: "info@oasystspl.com",
   },
   {
-    id: "riyadh",
-    name: "Riyadh",
-    badge: "Middle East Office",
-    stateRegion: "Riyadh Region, Saudi Arabia",
-    country: "Saudi Arabia",
-    address: "King Fahad Road, Riyadh",
-    meta: "Regional Enterprise Hub",
-    services: ["Enterprise Solutions", "SAP & ERP", "Cloud Infrastructure"],
-    lon: 46.68,
-    lat: 24.71,
-    group: "gulf",
-    label: { dx: -9, dy: -7, anchor: "end" },
+    id: "sydney",
+    name: "Sydney",
+    stateRegion: "Australia",
+    country: "Australia",
+    group: "au",
+    lat: -33.8688,
+    lng: 151.2093,
+    phone: "+91 674 230 0178",
+    email: "info@oasystspl.com",
   },
-  {
-    id: "doha",
-    name: "Doha",
-    badge: "Middle East Office",
-    stateRegion: "Doha, Qatar",
-    country: "Qatar",
-    address: "West Bay District, Doha",
-    meta: "Regional Advisory Desk",
-    services: ["Digital Transformation", "Public Sector Advisory", "Support"],
-    lon: 51.53,
-    lat: 25.29,
-    group: "gulf",
-    label: { dx: 9, dy: -7, anchor: "start" },
-  },
-].map((o) => ({ ...o, pt: project(o.lon, o.lat) }));
+];
 
-const HQ = OFFICES[0];
-const MIN_W = { india: 330, gulf: 250, za: 380 };
+const COUNTRIES = [
+  { group: "all", label: "Global" },
+  { group: "india", label: "India" },
+  { group: "za", label: "South Africa" },
+  { group: "au", label: "Australia" },
+].map((c) => ({
+  ...c,
+  count: c.group === "all" ? OFFICES.length : OFFICES.filter((o) => o.group === c.group).length,
+}));
 
-function viewFor(group, aspect) {
-  if (!group) return { cx: MAP.W / 2, cy: MAP.H / 2 + 6, w: 1000 };
-  const pts = OFFICES.filter((o) => o.group === group).map((o) => o.pt);
-  const xs = pts.map((p) => p[0]);
-  const ys = pts.map((p) => p[1]);
-  const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
-  const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
-  const spanX = Math.max(...xs) - Math.min(...xs);
-  const spanY = Math.max(...ys) - Math.min(...ys);
-  const w = Math.max(MIN_W[group] || 200, spanX * 3.4, spanY * 3.4 * aspect);
-  return { cx, cy, w };
-}
-
-const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-
-/* The dot-matrix layers never change, so they are memoised and cost nothing per frame. */
-const DotLayers = memo(function DotLayers({ strokeLand, strokeHi }) {
-  return (
-    <g strokeLinecap="round" fill="none">
-      <path d={MAP.land} stroke="rgba(15, 42, 69, 0.26)" strokeWidth={strokeLand} strokeDasharray={`0 ${MAP.D}`} />
-      <path d={MAP.hi} stroke="#0085B5" strokeOpacity="0.95" strokeWidth={strokeHi} strokeDasharray={`0 ${MAP.D}`} />
-    </g>
-  );
-});
-
-function arcPath(a, b) {
-  const mx = (a[0] + b[0]) / 2;
-  const my = (a[1] + b[1]) / 2;
-  const dist = Math.hypot(b[0] - a[0], b[1] - a[1]);
-  return `M${a[0]} ${a[1]} Q${mx} ${my - dist * 0.3} ${b[0]} ${b[1]}`;
-}
+const mapsUrl = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+const placeLabel = (o) =>
+  o.country === o.stateRegion ? o.country : `${o.stateRegion}, ${o.country}`;
 
 export default function OfficeMap({ id = "locations" }) {
-  const reduce = useReducedMotion();
   const sectionRef = useRef(null);
-  const boxRef = useRef(null);
-  const frame = useRef(0);
-  const [activeId, setActiveId] = useState(HQ.id);
-  const [hoverId, setHoverId] = useState(null);
-  const [aspect, setAspect] = useState(MAP.W / MAP.H);
-  const [view, setView] = useState(() => viewFor(null, MAP.W / MAP.H));
-  const viewRef = useRef(view);
-  viewRef.current = view;
-  const [zoomed, setZoomed] = useState(false);
 
-  /* keep the viewBox aspect equal to the container so the map always fills the frame */
-  useEffect(() => {
-    const el = boxRef.current;
-    if (!el || typeof ResizeObserver === "undefined") return undefined;
-    const ro = new ResizeObserver(() => {
-      const r = el.getBoundingClientRect();
-      if (r.width && r.height) setAspect(r.width / r.height);
-    });
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
+  const [countryGroup, setCountryGroup] = useState("all")
+  const [mode, setMode] = useState("world"); // "world" overview → "street" road map;
+  const [activeId, setActiveId] = useState("bhubaneswar");
 
-  const flyTo = useCallback(
-    (target) => {
-      cancelAnimationFrame(frame.current);
-      const from = viewRef.current;
-      if (reduce) {
-        setView(target);
-        return;
-      }
-      const t0 = performance.now();
-      const dur = 1150;
-      const step = (now) => {
-        const k = Math.min(1, (now - t0) / dur);
-        const e = ease(k);
-        setView({
-          cx: from.cx + (target.cx - from.cx) * e,
-          cy: from.cy + (target.cy - from.cy) * e,
-          w: from.w + (target.w - from.w) * e,
-        });
-        if (k < 1) frame.current = requestAnimationFrame(step);
-      };
-      frame.current = requestAnimationFrame(step);
-    },
-    [reduce]
+  const countryOffices = useMemo(
+    () => countryGroup === "all" ? OFFICES : OFFICES.filter((o) => o.group === countryGroup),
+    [countryGroup]
   );
+  const activeCountry = COUNTRIES.find((c) => c.group === countryGroup) || COUNTRIES[0];
+  const activeOffice = OFFICES.find((o) => o.id === activeId) || OFFICES[0];
 
-  useEffect(() => () => cancelAnimationFrame(frame.current), []);
-
-  const select = useCallback(
-    (office) => {
-      setActiveId(office.id);
-      setZoomed(true);
-      flyTo(viewFor(office.group, aspect));
-    },
-    [aspect, flyTo]
-  );
-
-  const showWorld = useCallback(() => {
-    setZoomed(false);
-    flyTo(viewFor(null, aspect));
-  }, [aspect, flyTo]);
-
-  /* re-fit when the container shape changes (resize / rotate) */
-  useEffect(() => {
-    const current = OFFICES.find((o) => o.id === activeId);
-    const target = zoomed ? viewFor(current.group, aspect) : viewFor(null, aspect);
-    cancelAnimationFrame(frame.current);
-    setView(target);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [aspect]);
-
-  const active = OFFICES.find((o) => o.id === activeId) || HQ;
-  const s = view.w / 1000; // keeps pins and labels a constant on-screen size while zooming
-  const vw = view.w;
-  const vh = view.w / aspect;
-  const viewBox = `${(view.cx - vw / 2).toFixed(2)} ${(view.cy - vh / 2).toFixed(2)} ${vw.toFixed(2)} ${vh.toFixed(2)}`;
-  const dotScale = Math.pow(s, 0.55);
-
-  /* ── scroll-linked parallax ── */
+  /* Subtle page-wide scroll parallax */
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
   const prog = useSpring(scrollYProgress, { stiffness: 80, damping: 26, mass: 0.5 });
-  const glowA = useTransform(prog, [0, 1], [-90, 90]);
-  const glowB = useTransform(prog, [0, 1], [70, -70]);
-  const mapY = useTransform(prog, [0, 1], [34, -34]);
-  const gridY = useTransform(prog, [0, 1], [0, -120]);
-  const copyY = useTransform(prog, [0, 1], [26, -18]);
+  const washA = useTransform(prog, [0, 1], [-50, 50]);
+  const washB = useTransform(prog, [0, 1], [45, -45]);
+  const headingY = useTransform(prog, [0, 1], [18, -16]);
+  const cardY = useTransform(prog, [0, 1], [26, -18]);
 
-  const arcs = useMemo(() => OFFICES.filter((o) => o.id !== HQ.id).map((o) => ({ id: o.id, d: arcPath(HQ.pt, o.pt) })), []);
+  const handleSelectCountry = (group) => {
+    setCountryGroup(group);
+    if (group === "all") {
+      setMode("world");
+      return;
+    }
+    const first = OFFICES.find((o) => o.group === group);
+    if (first) setActiveId(first.id);
+  };
 
-  const countryCount = new Set(OFFICES.map((o) => o.country)).size;
+  const handleSelectOffice = (office) => {
+    setCountryGroup(office.group);
+    setActiveId(office.id);
+  };
+
+  /* Google Maps road view for the selected office (HQ resolves to the exact business) */
+  const embedSrc = activeOffice.mapsQuery
+    ? `https://maps.google.com/maps?q=${encodeURIComponent(activeOffice.mapsQuery)}&z=16&output=embed`
+    : `https://maps.google.com/maps?q=${activeOffice.lat},${activeOffice.lng}&z=12&output=embed`;
 
   return (
     <section
       id={id}
       ref={sectionRef}
-      className="relative overflow-hidden py-20 lg:py-28"
-      style={{ background: "linear-gradient(180deg, #F5F8FC 0%, #EAF3FA 50%, #F5F8FC 100%)", ...HEADING_FONT }}
+      className="relative overflow-x-clip pb-16 pt-12 lg:pb-24 lg:pt-16"
+      style={{
+        ...HEADING_FONT,
+        background: "transparent",
+      }}
     >
-      {/* depth layers (parallax) */}
+      {/* Subtle atmospheric parallax washes */}
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-10 h-[560px] w-[560px] rounded-full"
-        style={{ y: glowA, background: "radial-gradient(circle, rgba(0,133,181,0.16) 0%, rgba(0,133,181,0) 68%)" }}
+        className="pointer-events-none absolute -left-36 top-10 h-[440px] w-[440px] rounded-full will-change-transform"
+        style={{ y: washA, background: "radial-gradient(circle, rgba(0,133,181,0.12) 0%, rgba(0,133,181,0) 70%)" }}
       />
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-48 bottom-0 h-[620px] w-[620px] rounded-full"
-        style={{ y: glowB, background: "radial-gradient(circle, rgba(245,130,32,0.14) 0%, rgba(245,130,32,0) 66%)" }}
+        className="pointer-events-none absolute -right-36 bottom-10 h-[460px] w-[460px] rounded-full will-change-transform"
+        style={{ y: washB, background: "radial-gradient(circle, rgba(245,130,32,0.1) 0%, rgba(245,130,32,0) 70%)" }}
       />
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          y: gridY,
-          backgroundImage:
-            "linear-gradient(rgba(15,42,69,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(15,42,69,0.045) 1px, transparent 1px)",
-          backgroundSize: "72px 72px",
-          maskImage: "linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%)",
-          WebkitMaskImage: "linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%)",
-        }}
-      />
-      <div className="relative mx-auto w-[min(1240px,calc(100%-40px))] md:w-[min(1240px,calc(100%-96px))]">
-        <motion.div style={{ y: copyY }} className="mx-auto max-w-2xl text-center">
+
+      <div className="relative z-10 mx-auto w-[min(1560px,calc(100%-24px))] md:w-[min(1560px,calc(100%-40px))]">
+        {/* Section Heading */}
+        <motion.div style={{ y: headingY }} className="mx-auto max-w-3xl text-center will-change-transform">
+          <span
+            aria-hidden="true"
+            className="mx-auto mb-4 block h-[3.5px] w-12 rounded-full bg-[#F58220]"
+          />
           <motion.h2
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.7, ease: EASE }}
-            className="m-0 text-[30px] font-bold leading-tight text-[#0F2A45] sm:text-[44px]"
-            style={HEADING_FONT}
-          >
-            Find the team <span style={{ color: "#0085B5" }}>nearest to you</span>
-          </motion.h2>
-          <motion.p
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.7, delay: 0.08, ease: EASE }}
-            className="m-0 mt-4 text-[16px] leading-relaxed text-[#475569] sm:text-[18px]"
+            transition={{ duration: 0.65, ease: EASE }}
+            className="m-0 font-bold leading-[1.1] tracking-[-0.02em] text-[#0F2A45]"
+            style={{ ...HEADING_FONT, fontSize: "clamp(32px, 3.6vw, 46px)" }}
           >
-            {OFFICES.length} offices across {countryCount} countries. Pick a location to see the state or region we operate from and how to reach the team.
-          </motion.p>
-        </motion.div>
+            Find Our <span style={{ color: "#0085B5" }}>Locations</span>
+          </motion.h2>
+          <p className="m-0 mt-3 text-[16.5px] leading-relaxed text-[#475569] sm:text-[17.5px]">
+            Our presence across India, South Africa and Australia. Pick an office to see it on the map.
+          </p>
 
-        <div className="mt-12 lg:mt-16">
-          {/* ── MAP ── */}
-          <motion.div
-            style={{ y: mapY }}
-            initial={{ opacity: 0, scale: 0.97 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.9, ease: EASE }}
-            className="relative"
+          {/* Country Filter Pills */}
+          <div
+            className="mt-7 flex flex-nowrap items-center justify-center gap-2.5 sm:gap-3"
+            role="group"
+            aria-label="Filter offices by country"
           >
-            <div
-              ref={boxRef}
-              className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] sm:aspect-[16/9] lg:aspect-[1000/470]"
-              style={{
-                background: "linear-gradient(160deg, #FFFFFF 0%, #EEF5FB 100%)",
-                border: "1px solid rgba(0,133,181,0.16)",
-                boxShadow: "0 34px 70px -34px rgba(15,42,69,0.28)",
-              }}
-            >
-              <svg viewBox={viewBox} className="absolute inset-0 h-full w-full" role="img" aria-label="Map of OASYS offices">
-                <DotLayers strokeLand={2.1 * dotScale} strokeHi={2.7 * dotScale} />
-
-                {/* flight arcs from headquarters */}
-                {arcs.map((a) => {
-                  const live = a.id === activeId || a.id === hoverId;
-                  return (
-                    <g key={a.id}>
-                      <path d={a.d} fill="none" stroke="#F58220" strokeOpacity={live ? 0.35 : 0.14} strokeWidth={2.2 * s} strokeLinecap="round" />
-                      <path
-                        d={a.d}
-                        fill="none"
-                        stroke={live ? "#FFB066" : "#F58220"}
-                        strokeOpacity={live ? 1 : 0.55}
-                        strokeWidth={1.5 * s}
-                        strokeLinecap="round"
-                        strokeDasharray={`${5 * s} ${9 * s}`}
-                      >
-                        {!reduce && <animate attributeName="stroke-dashoffset" from="0" to={-14 * s} dur="1.4s" repeatCount="indefinite" />}
-                      </path>
-                    </g>
-                  );
-                })}
-
-                {/* pins */}
-                {OFFICES.map((o) => {
-                  const on = o.id === activeId;
-                  const hot = on || o.id === hoverId;
-                  const r = (hot ? 6.4 : 5) * s;
-                  return (
-                    <g
-                      key={o.id}
-                      transform={`translate(${o.pt[0]} ${o.pt[1]})`}
-                      style={{ cursor: "pointer" }}
-                      onClick={() => select(o)}
-                      onMouseEnter={() => setHoverId(o.id)}
-                      onMouseLeave={() => setHoverId(null)}
-                      tabIndex={0}
-                      role="button"
-                      aria-label={`${o.name}, ${o.stateRegion}`}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          select(o);
-                        }
-                      }}
-                    >
-                      <circle r={18 * s} fill="transparent" />
-                      {!reduce && (
-                        <circle r={r} fill="none" stroke={o.id === HQ.id ? "#F58220" : "#0085B5"} strokeWidth={1.4 * s}>
-                          <animate attributeName="r" values={`${r};${r * 3.6}`} dur="2.4s" repeatCount="indefinite" />
-                          <animate attributeName="opacity" values="0.8;0" dur="2.4s" repeatCount="indefinite" />
-                        </circle>
-                      )}
-                      <circle r={r * 1.9} fill={o.id === HQ.id ? "rgba(245,130,32,0.18)" : "rgba(0,133,181,0.16)"} />
-                      <circle r={r} fill={o.id === HQ.id ? "#F58220" : "#0085B5"} stroke="#fff" strokeWidth={1.6 * s} />
-                      <text
-                        x={o.label.dx * s * 1.25}
-                        y={o.label.dy * s * 1.25}
-                        textAnchor={o.label.anchor}
-                        fontSize={13 * s}
-                        fontWeight={hot ? 700 : 600}
-                        fill={hot ? "#0F2A45" : "#334155"}
-                        style={{ paintOrder: "stroke", stroke: "rgba(255,255,255,0.95)", strokeWidth: 3.2 * s, letterSpacing: "0.01em", pointerEvents: "none" }}
-                      >
-                        {o.name}
-                      </text>
-                    </g>
-                  );
-                })}
-              </svg>
-
-              {/* soft vignette keeps the edges calm */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{ boxShadow: "inset 0 0 70px 14px rgba(234,243,250,0.85)", borderRadius: 28 }}
-              />
-
-              <AnimatePresence>
-                {zoomed && (
-                  <motion.button
-                    key="world"
-                    type="button"
-                    onClick={showWorld}
-                    initial={{ opacity: 0, y: -8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.3, ease: EASE }}
-                    className="absolute right-4 top-4 px-4 py-2 text-[13px] font-bold text-[#0F2A45] transition-colors hover:bg-[#EAF4FB]"
-                    style={{
-                      background: "rgba(255,255,255,0.92)",
-                      border: "1px solid rgba(0,133,181,0.25)",
-                      backdropFilter: "blur(8px)",
-                      borderRadius: 999,
-                    }}
-                  >
-                    Show world view
-                  </motion.button>
-                )}
-              </AnimatePresence>
-            </div>
-          </motion.div>
-
-          {/* ── OFFICE SWITCHER ── */}
-          <ul className="m-0 mt-8 grid list-none gap-x-6 p-0 sm:grid-cols-2 lg:grid-cols-5" role="list">
-            {OFFICES.map((o, i) => {
-              const on = o.id === activeId;
+            {COUNTRIES.map((c) => {
+              const active = countryGroup === c.group;
               return (
-                <motion.li
-                  key={o.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.6 }}
-                  transition={{ duration: 0.55, delay: i * 0.07, ease: EASE }}
-                  className="m-0 p-0"
+                <button
+                  key={c.group}
+                  type="button"
+                  onClick={() => handleSelectCountry(c.group)}
+                  aria-pressed={active}
+                  className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap px-4 py-2 text-[14px] font-bold transition-all duration-200 sm:gap-2 sm:px-5 sm:py-2.5 sm:text-[14.5px]"
+                  style={{
+                    borderRadius: 999,
+                    border: `1.5px solid ${active ? "#0085B5" : "rgba(15,42,69,0.12)"}`,
+                    background: active ? "linear-gradient(180deg, #0092C7 0%, #0077A6 100%)" : "#FFFFFF",
+                    color: active ? "#FFFFFF" : "#0F2A45",
+                    boxShadow: active
+                      ? "0 10px 22px -10px rgba(0,119,166,0.55)"
+                      : "0 6px 16px -12px rgba(15,42,69,0.25)",
+                  }}
                 >
-                  <button
-                    type="button"
-                    onClick={() => select(o)}
-                    onMouseEnter={() => setHoverId(o.id)}
-                    onMouseLeave={() => setHoverId(null)}
-                    onFocus={() => setHoverId(o.id)}
-                    onBlur={() => setHoverId(null)}
-                    aria-pressed={on}
-                    className="group flex w-full items-start gap-3 border-0 bg-transparent px-0 py-4 text-left"
-                    style={{ borderTop: `1px solid ${on ? "rgba(245,130,32,0.7)" : "rgba(15,42,69,0.14)"}`, borderRadius: 0, transition: "border-color .3s" }}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full transition-all duration-300"
-                      style={{ background: on ? "#F58220" : "rgba(15,42,69,0.28)", boxShadow: on ? "0 0 0 5px rgba(245,130,32,0.2)" : "none" }}
-                    />
-                    <span className="min-w-0 transition-transform duration-300 group-hover:translate-x-1">
-                      <span className="block text-[20px] font-bold leading-tight transition-colors duration-300" style={{ color: on ? "#0F2A45" : "#64748B" }}>
-                        {o.name}
-                      </span>
-                      <span className="mt-1 block text-[14px]" style={{ color: on ? "#0085B5" : "#7C8CA1" }}>
-                        {o.stateRegion}
-                      </span>
-                      <span className="mt-1 block text-[13px] font-bold" style={{ color: o.id === HQ.id ? "#E06A0C" : "#0085B5", opacity: on ? 1 : 0.7 }}>
-                        {o.badge}
-                      </span>
-                    </span>
-                  </button>
-                </motion.li>
+                  <LocationOnOutlinedIcon sx={{ fontSize: 18 }} />
+                  <span>
+                    {c.label} ({c.count})
+                  </span>
+                </button>
               );
             })}
-          </ul>
+          </div>
+        </motion.div>
 
-          {/* ── SELECTED OFFICE ── */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={active.id}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.4, ease: EASE }}
-              className="mt-8 grid gap-7 pt-8 sm:grid-cols-2 lg:grid-cols-4"
-              style={{ borderTop: "1px solid rgba(15,42,69,0.14)" }}
-            >
-              <div>
-                <div className="text-[13px] font-bold uppercase tracking-[0.1em] text-[#0085B5]">State / Region</div>
-                <div className="mt-2 text-[24px] font-bold leading-tight text-[#0F2A45]">{active.stateRegion}</div>
+        {/* Main 3-Column Locations Showcase Card */}
+        <motion.div
+          style={{
+            y: cardY,
+            background: "linear-gradient(135deg, #EDF6FC 0%, #FFFFFF 50%, #FFF4EA 100%)",
+            border: "1px solid rgba(0,133,181,0.18)",
+            boxShadow:
+              "0 34px 74px -34px rgba(0,133,181,0.22), 0 18px 44px -26px rgba(245,130,32,0.18), inset 0 1px 0 rgba(255,255,255,0.95)",
+          }}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.75, ease: EASE }}
+          className="mt-9 grid grid-cols-1 overflow-hidden rounded-[28px] will-change-transform lg:grid-cols-[290px_minmax(0,1fr)_380px]"
+        >
+          {/* Left Panel: Office Directory List */}
+          <div
+            className="flex flex-col border-b border-[#0F2A45]/10 p-4 lg:border-b-0 lg:border-r lg:p-5"
+            style={{
+              background: "linear-gradient(170deg, #EAF4FC 0%, #F7FBFE 58%, #FFFFFF 100%)",
+            }}
+          >
+            <div className="pb-3.5 pl-1">
+              <div className="text-[18px] font-bold leading-snug text-[#0F2A45]">
+                {countryGroup === "all" ? "All Our Offices" : `Our Offices in ${activeCountry.label}`}
               </div>
+              <div className="mt-0.5 text-[13px] font-normal text-[#64748B]">
+                {countryOffices.length}{" "}
+                {countryOffices.length === 1 ? "Location" : "Locations"}
+              </div>
+            </div>
+
+            <ul className="oasys-office-list m-0 flex list-none flex-col gap-1 p-0 lg:max-h-none">
+              {countryOffices.map((office) => {
+                const isSelected = office.id === activeId;
+                return (
+                  <li key={office.id} className="m-0 p-0">
+                    <button
+                      type="button"
+                      onClick={() => handleSelectOffice(office)}
+                      aria-pressed={isSelected}
+                      className="flex w-full cursor-pointer items-center gap-2.5 border-0 text-left transition-all duration-200"
+                      style={{
+                        padding: "9px 10px",
+                        borderRadius: 12,
+                        background: isSelected
+                          ? "linear-gradient(95deg, rgba(0,133,181,0.14) 0%, rgba(245,130,32,0.10) 100%)"
+                          : "transparent",
+                        boxShadow: isSelected
+                          ? "inset 0 0 0 1px rgba(0,133,181,0.18)"
+                          : "none",
+                      }}
+                    >
+                      <span
+                        className="grid h-7 w-7 shrink-0 place-items-center rounded-full"
+                        style={{
+                          background: isSelected ? "rgba(245,130,32,0.14)" : "rgba(15,42,69,0.06)",
+                          color: isSelected ? "#F58220" : "#475569",
+                        }}
+                      >
+                        <LocationOnOutlinedIcon sx={{ fontSize: 16 }} />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="whitespace-nowrap text-[14.5px] font-bold leading-tight text-[#0F2A45]">
+                          {office.name}
+                        </div>
+                        <div className="mt-0.5 whitespace-nowrap text-[12px] font-normal leading-tight text-[#64748B]">
+                          {office.hq
+                            ? `${office.stateRegion} (Head Office)`
+                            : office.stateRegion}
+                        </div>
+                      </div>
+                      <ChevronRightIcon
+                        sx={{
+                          fontSize: 18,
+                          color: isSelected ? "#0085B5" : "#94A3B8",
+                          transform: isSelected ? "translateX(2px)" : "none",
+                          transition: "transform 0.2s ease",
+                        }}
+                      />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          {/* Center Panel: world overview, then the Google road map once an office is picked */}
+          <div className="relative min-h-[420px] overflow-hidden bg-[#e1e9f1] lg:min-h-[560px]">
+            {mode === "world" ? (
+              <OfficeWorldMap
+                offices={OFFICES}
+                activeId={activeId}
+                countryGroup={countryGroup}
+                onSelectCountry={handleSelectCountry}
+                onSelectOffice={(id) => {
+                  const o = OFFICES.find((x) => x.id === id);
+                  if (o) handleSelectOffice(o);
+                }}
+              />
+            ) : (
+              <iframe
+                key={activeOffice.id}
+                title={`Map of OASYS ${activeOffice.name} office`}
+                src={embedSrc}
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                className="oasys-map-frame absolute inset-0 h-full w-full border-0"
+              />
+            )}
+
+            {/* Zoom: in = aerial street view of the selected office, out = back to the world map */}
+            <div className="absolute bottom-4 right-4 z-10 flex flex-col overflow-hidden rounded-xl bg-white shadow-[0_8px_22px_-8px_rgba(15,42,69,0.45)] ring-1 ring-[#0F2A45]/10">
+              <button
+                type="button"
+                onClick={() => setMode("street")}
+                disabled={mode === "street"}
+                aria-label={`Zoom in to ${activeOffice.name}`}
+                title={`Zoom in to ${activeOffice.name}`}
+                className="grid h-10 w-10 cursor-pointer place-items-center border-0 bg-transparent text-[#0F2A45] transition-colors hover:bg-[#EAF4FB] hover:text-[#0085B5] disabled:cursor-default disabled:text-[#0F2A45]/30 disabled:hover:bg-transparent"
+              >
+                <AddIcon sx={{ fontSize: 20 }} />
+              </button>
+              <span className="h-px bg-[#0F2A45]/10" />
+              <button
+                type="button"
+                onClick={() => setMode("world")}
+                disabled={mode === "world"}
+                aria-label="Zoom out to world map"
+                title="Zoom out to world map"
+                className="grid h-10 w-10 cursor-pointer place-items-center border-0 bg-transparent text-[#0F2A45] transition-colors hover:bg-[#EAF4FB] hover:text-[#0085B5] disabled:cursor-default disabled:text-[#0F2A45]/30 disabled:hover:bg-transparent"
+              >
+                <RemoveIcon sx={{ fontSize: 20 }} />
+              </button>
+            </div>
+          </div>
+
+          {/* Right Panel: Selected Office Details Card */}
+          <div
+            className="flex flex-col border-t border-[#0F2A45]/10 lg:border-l lg:border-t-0"
+            style={{
+              background: "linear-gradient(155deg, #FFFFFF 0%, #FFF6ED 58%, #EAF4FC 100%)",
+            }}
+          >
+            {/* Office photo: inset, 56px corners, fading softly into the card */}
+            <div className="shrink-0 p-4 pb-0 lg:p-5 lg:pb-0">
+              <div
+                className="relative h-[210px] w-full overflow-hidden bg-[#E8F1F8]"
+                style={{ borderRadius: 56 }}
+              >
+                <img
+                  src={hqCampusImg}
+                  alt="OASYS Corporate Office"
+                  className="h-full w-full object-cover"
+                  style={{
+                    objectPosition: "50% 45%",
+                    maskImage:
+                      "linear-gradient(to bottom, #000000 0%, #000000 58%, rgba(0,0,0,0.55) 82%, rgba(0,0,0,0.18) 100%)",
+                    WebkitMaskImage:
+                      "linear-gradient(to bottom, #000000 0%, #000000 58%, rgba(0,0,0,0.55) 82%, rgba(0,0,0,0.18) 100%)",
+                  }}
+                  loading="lazy"
+                />
+              </div>
+            </div>
+
+            {/* Tight, clear editorial hierarchy — no horizontal divider */}
+            <div className="flex flex-1 flex-col px-6 pb-7 pt-6 lg:px-8">
               <div>
-                <div className="text-[13px] font-bold uppercase tracking-[0.1em] text-[#0085B5]">Address</div>
-                <p className="m-0 mt-2 flex items-start gap-2.5 text-[16px] leading-relaxed text-[#334155]">
-                  <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#F58220]" />
-                  <span>{active.address}</span>
+                <h3 className="m-0 text-[24px] font-bold leading-[1.12] tracking-[-0.015em] text-[#0F2A45]">
+                  {activeOffice.name}
+                </h3>
+                <p className="m-0 mt-0.5 text-[13.5px] font-normal leading-tight text-[#5B6B7C]">
+                  {placeLabel(activeOffice)}
+                  {activeOffice.hq && (
+                    <>
+                      {" "}
+                      <span className="text-[#F58220]">•</span>{" "}
+                      <span className="font-bold text-[#0085B5]">Head Office</span>
+                    </>
+                  )}
                 </p>
               </div>
-              <div>
-                <div className="text-[13px] font-bold uppercase tracking-[0.1em] text-[#0085B5]">Team</div>
-                <p className="m-0 mt-2 text-[16px] leading-relaxed text-[#334155]">{active.meta}</p>
+
+              {/* Compact contact info rows with MUI icons (no horizontal divider) */}
+              <div className="mt-6 grid gap-5 text-[13.5px] leading-snug text-[#334155]">
+                <div className="flex items-start gap-3.5">
+                  <span
+                    className="grid h-9 w-9 shrink-0 place-items-center rounded-xl"
+                    style={{ background: "rgba(0,133,181,0.1)", color: "#0085B5" }}
+                  >
+                    <LocationOnOutlinedIcon sx={{ fontSize: 16 }} />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-[11px] font-bold uppercase tracking-[0.04em] leading-none text-[#64748B]">
+                      Address
+                    </div>
+                    <div className="mt-1 text-[14px] leading-[1.5] text-[#0F2A45]">
+                      {activeOffice.address
+                        ? activeOffice.address
+                        : `${activeOffice.name}, ${placeLabel(activeOffice)}`}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3.5">
+                  <span
+                    className="grid h-9 w-9 shrink-0 place-items-center rounded-xl"
+                    style={{ background: "rgba(245,130,32,0.12)", color: "#D96B10" }}
+                  >
+                    <PhoneOutlinedIcon sx={{ fontSize: 16 }} />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-[11px] font-bold uppercase tracking-[0.04em] leading-none text-[#64748B]">
+                      Phone
+                    </div>
+                    <a
+                      href={`tel:${activeOffice.phone.replace(/\s+/g, "")}`}
+                      className="mt-1 block text-[14px] font-bold leading-tight no-underline transition-colors hover:text-[#0085B5]"
+                      style={{ color: "#0F2A45" }}
+                    >
+                      {activeOffice.phone}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3.5">
+                  <span
+                    className="grid h-9 w-9 shrink-0 place-items-center rounded-xl"
+                    style={{ background: "rgba(0,133,181,0.1)", color: "#0085B5" }}
+                  >
+                    <EmailOutlinedIcon sx={{ fontSize: 16 }} />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-[11px] font-bold uppercase tracking-[0.04em] leading-none text-[#64748B]">
+                      Email
+                    </div>
+                    <a
+                      href={`mailto:${activeOffice.email}`}
+                      className="mt-1 block text-[14px] font-bold leading-tight no-underline transition-colors hover:text-[#0085B5]"
+                      style={{ color: "#0F2A45" }}
+                    >
+                      {activeOffice.email}
+                    </a>
+                  </div>
+                </div>
               </div>
-              <div>
-                <div className="text-[13px] font-bold uppercase tracking-[0.1em] text-[#0085B5]">What this office does</div>
-                <p className="m-0 mt-2 text-[16px] leading-relaxed text-[#334155]">{active.services.join(", ")}</p>
+
+              {/* Actions: stacked, full width, never overflow the card */}
+              <div className="mt-8 flex flex-col gap-3">
+                <a
+                  href={mapsUrl(
+                    activeOffice.mapsQuery ||
+                      `${activeOffice.name}, ${placeLabel(activeOffice)}`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 no-underline transition-all hover:opacity-95"
+                  style={{
+                    height: 48,
+                    padding: "0 20px",
+                    fontSize: 14,
+                    fontWeight: 700,
+                    lineHeight: 1,
+                    color: "#fff",
+                    borderRadius: 999,
+                    background: "linear-gradient(180deg, #FF9436 0%, #F58220 100%)",
+                    boxShadow: "0 10px 22px -10px rgba(245,130,32,0.65)",
+                  }}
+                >
+                  <OpenInNewOutlinedIcon sx={{ fontSize: 16 }} />
+                  <span>Open in Google Maps</span>
+                </a>
+
+                <a
+                  href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+                    activeOffice.mapsQuery || `${activeOffice.lat},${activeOffice.lng}`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 border border-[#0F2A45]/15 bg-white no-underline transition-colors hover:border-[#0085B5] hover:text-[#0085B5]"
+                  style={{
+                    height: 48,
+                    padding: "0 20px",
+                    fontSize: 14,
+                    fontWeight: 700,
+                    lineHeight: 1,
+                    color: "#0F2A45",
+                    borderRadius: 999,
+                  }}
+                >
+                  <DirectionsOutlinedIcon sx={{ fontSize: 17, color: "#0085B5" }} />
+                  <span>Get Directions</span>
+                </a>
               </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { motion, useScroll } from "motion/react";
 import ResourceLayout from "../../components/ResourceChrome";
-import OasysFaqPremium from "../../components/common/OasysFaqPremium";
+import PostFaq from "../../components/common/PostFaq";
 import { blogContent } from "../../data/resourceCenter";
 
 const TOC_ITEMS = [
@@ -45,7 +45,7 @@ const SAMPLE_FAQS = [
 
 export default function BlogArticleDetail({ article }) {
   const { scrollYProgress } = useScroll();
-  const [openFaq, setOpenFaq] = useState(0);
+  const postFaqs = article.faqs?.length ? article.faqs : SAMPLE_FAQS;
   const [copied, setCopied] = useState(false);
   const [avatarError, setAvatarError] = useState(false);
 
@@ -231,15 +231,8 @@ export default function BlogArticleDetail({ article }) {
                 </p>
               </section>
 
-              {/* ── Unified FAQ Section ── */}
-              <div className="scroll-mt-28 overflow-hidden rounded-3xl">
-                <OasysFaqPremium
-                  id="faq"
-                  faqs={SAMPLE_FAQS}
-                  ctaHref="/contact"
-                  ctaText="Didn’t find what you were looking for? Our specialists are ready to help."
-                />
-              </div>
+              {/* ── Post-wise FAQ: this article's own questions (falls back to the shared set) ── */}
+              <PostFaq faqs={postFaqs} ctaHref="/contact" />
 
               {/* ── Social Share Bar ── */}
               <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#DCE3EB] bg-[#F7F9FC] px-6 py-4">

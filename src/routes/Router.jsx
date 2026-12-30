@@ -53,6 +53,8 @@ const WhitePapersPage = lazy(() => import("../pages/resources/WhitePapersPage"))
 const WhitePaperDetailPage = lazy(() => import("../pages/resources/WhitePaperDetailPage"));
 const ResourceDetailPage = lazy(() => import("../pages/resources/ResourceDetailPage"));
 const CsrPage = lazy(() => import("../pages/csr/CsrPage"));
+const PrivacyPolicyPage = lazy(() => import("../pages/legal/PrivacyPolicyPage"));
+const TermsPage = lazy(() => import("../pages/legal/TermsPage"));
 
 function RedirectToContactCareers({ subpath = "" }) {
   const { search } = useLocation();
@@ -604,6 +606,20 @@ const AppRouter = [
       {
         path: "press-releases/:slug",
         element: <ResourceDetailPage kind="press" />,
+      },
+
+      {
+        path: "privacy-policy",
+        element: <PrivacyPolicyPage />,
+      },
+
+      {
+        path: "terms-of-service",
+        element: <TermsPage />,
+      },
+      {
+        path: "terms-and-conditions",
+        element: <TermsPage />,
       },
 
       {
