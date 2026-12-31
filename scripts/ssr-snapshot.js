@@ -27,6 +27,8 @@ if (new Set(names).size !== names.length) throw new Error("duplicate target name
 const entry = path.join(ROOT, `.ssr-snapshot-entry-${process.pid}.jsx`);
 const cfg = path.join(ROOT, `.ssr-snapshot-${process.pid}.config.mjs`);
 const build = fs.mkdtempSync(path.join(os.tmpdir(), "oasys-ssr-"));
+const namedExports = Object.fromEntries(targets.filter((t) => t.namedExport).map((t) => [t.file, t.namedExport]));
+const namedFor = (f) => namedExports[f];
 const uniqueFiles = [...new Set(targets.map((t) => t.file))];
 const entrySrc = `import React from "react";
 import { renderToString } from "react-dom/server";
@@ -36,7 +38,7 @@ import { Provider } from "react-redux";
 import store from "./src/store/store.js";
 import { getPublicMenus, getPublicMenuByLocation } from "./src/store/website/menuThunk";
 import { footerList, footerContent, landingPage, aboutPage, leadershipManagement } from "./src/store/website/websiteThunk";
-${uniqueFiles.map((f, i) => `import C${i} from "./${f}";`).join("\n")}
+${uniqueFiles.map((f, i) => namedFor(f) ? `import { ${namedFor(f)} as C${i} } from "./${f}";` : `import C${i} from "./${f}";`).join("\n")}
 const comps = [${uniqueFiles.map((f, i) => `C${i}`).join(", ")}];
 const targets = ${JSON.stringify(targets.map((t) => ({ ...t, ci: uniqueFiles.indexOf(t.file) })))};
 export async function renderAll() {

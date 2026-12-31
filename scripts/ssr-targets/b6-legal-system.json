@@ -1,0 +1,36 @@
+[
+  {
+    "name": "page-privacy-policy",
+    "file": "src/pages/legal/PrivacyPolicyPage.jsx"
+  },
+  {
+    "name": "page-terms",
+    "file": "src/pages/legal/TermsPage.jsx"
+  },
+  {
+    "name": "page-404",
+    "file": "src/common/NotFoundPage.jsx"
+  },
+  {
+    "name": "page-source-pending-salesforce",
+    "file": "src/pages/enterprise-services/pages/SourcePendingPage.jsx",
+    "namedExport": "SourcePendingPage",
+    "props": {
+      "title": "Salesforce & CRM Integration",
+      "imageKey": "office"
+    }
+  },
+  {
+    "name": "page-source-pending-crm",
+    "file": "src/pages/enterprise-services/pages/SourcePendingPage.jsx",
+    "namedExport": "SourcePendingPage",
+    "props": {
+      "title": "CRM Solutions",
+      "imageKey": "office"
+    }
+  },
+  {
+    "name": "page-candidate-portal",
+    "file": "src/pages/candidate/CandidatePortal.jsx"
+  }
+]
