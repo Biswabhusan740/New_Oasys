@@ -1,19 +1,19 @@
 [
   {
     "name": "page-privacy-policy",
-    "file": "src/pages/legal/PrivacyPolicyPage.jsx"
+    "file": "src/features/legal/PrivacyPolicyPage.jsx"
   },
   {
     "name": "page-terms",
-    "file": "src/pages/legal/TermsPage.jsx"
+    "file": "src/features/legal/TermsPage.jsx"
   },
   {
     "name": "page-404",
-    "file": "src/common/NotFoundPage.jsx"
+    "file": "src/features/system/not-found/NotFoundPage.jsx"
   },
   {
     "name": "page-source-pending-salesforce",
-    "file": "src/pages/enterprise-services/pages/SourcePendingPage.jsx",
+    "file": "src/features/system/source-pending/SourcePendingPage.jsx",
     "namedExport": "SourcePendingPage",
     "props": {
       "title": "Salesforce & CRM Integration",
@@ -22,7 +22,7 @@
   },
   {
     "name": "page-source-pending-crm",
-    "file": "src/pages/enterprise-services/pages/SourcePendingPage.jsx",
+    "file": "src/features/system/source-pending/SourcePendingPage.jsx",
     "namedExport": "SourcePendingPage",
     "props": {
       "title": "CRM Solutions",
@@ -31,6 +31,6 @@
   },
   {
     "name": "page-candidate-portal",
-    "file": "src/pages/candidate/CandidatePortal.jsx"
+    "file": "src/features/careers/pages/CandidatePortal.jsx"
   }
 ]

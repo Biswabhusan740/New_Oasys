@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
-import { CandidateService } from "../../services/candidateService";
-import { JOB_OPENINGS } from "../../data/careersData";
+import { CandidateService } from "@/services/candidateService";
+import { JOB_OPENINGS } from "@/data/careersData";
 import { ArrowLeft, Briefcase, CheckCircle2 } from "lucide-react";
-import loginBgImg from "../../assets/images/careers/oasys-career-login-bg.jpg";
+import loginBgImg from "@/assets/images/careers/oasys-career-login-bg.jpg";
 import "./candidateAuth.css";
 import page from "@/content/pages/careers/candidate-auth.json";
 import { getSection } from "@/services/content/pageContent";

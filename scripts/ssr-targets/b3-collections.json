@@ -29,19 +29,19 @@
   },
   {
     "name": "page-careers",
-    "file": "src/pages/contact/CareersPage.jsx"
+    "file": "src/features/careers/pages/CareersPage.jsx"
   },
   {
     "name": "page-careers-jobs",
-    "file": "src/pages/candidate/CareersJobsPage.jsx"
+    "file": "src/features/careers/pages/CareersJobsPage.jsx"
   },
   {
     "name": "page-candidate-auth",
-    "file": "src/pages/candidate/CandidateAuth.jsx"
+    "file": "src/features/careers/pages/CandidateAuth.jsx"
   },
   {
     "name": "page-candidate-wizard",
-    "file": "src/pages/candidate/CandidateProfileWizard.jsx"
+    "file": "src/features/careers/pages/CandidateProfileWizard.jsx"
   },
   {
     "name": "detail-blog-how-ai-is-transforming-odisha-grievance-redressal",
@@ -440,19 +440,19 @@
   },
   {
     "name": "page-careers-slug-sovereign-ai-systems-architect",
-    "file": "src/pages/contact/CareersPage.jsx",
+    "file": "src/features/careers/pages/CareersPage.jsx",
     "route": "/contact/careers/:slug",
     "url": "/contact/careers/sovereign-ai-systems-architect"
   },
   {
     "name": "page-careers-slug-principal-cloud-kubernetes-engineer",
-    "file": "src/pages/contact/CareersPage.jsx",
+    "file": "src/features/careers/pages/CareersPage.jsx",
     "route": "/contact/careers/:slug",
     "url": "/contact/careers/principal-cloud-kubernetes-engineer"
   },
   {
     "name": "page-careers-slug-lead-sap-s4hana-consultant",
-    "file": "src/pages/contact/CareersPage.jsx",
+    "file": "src/features/careers/pages/CareersPage.jsx",
     "route": "/contact/careers/:slug",
     "url": "/contact/careers/lead-sap-s4hana-consultant"
   }

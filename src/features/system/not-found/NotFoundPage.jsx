@@ -4,7 +4,7 @@ import gsap from "gsap";
 import { ArrowLeft } from "lucide-react";
 import { getSection } from "@/services/content/pageContent";
 import page from "@/content/pages/system/404.json";
-import "./not-found/notfound.css";
+import "./notfound.css";
 
 const content = getSection(page, "404-not-found");
 

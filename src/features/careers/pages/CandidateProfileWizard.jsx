@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { CheckCircle2, ArrowRight } from "lucide-react";
-import { CandidateService } from "../../services/candidateService";
-import { JOB_OPENINGS } from "../../data/careersData";
+import { CandidateService } from "@/services/candidateService";
+import { JOB_OPENINGS } from "@/data/careersData";
 import page from "@/content/pages/careers/candidate-profile.json";
 import { getSection } from "@/services/content/pageContent";
 

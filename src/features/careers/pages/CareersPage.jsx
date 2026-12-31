@@ -1,10 +1,10 @@
 import { motion, AnimatePresence, useScroll, useTransform } from "motion/react";
 import { useState, useMemo, useRef, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
-import { CandidateService } from "../../services/candidateService";
+import { CandidateService } from "@/services/candidateService";
 import {
   JOB_OPENINGS
-} from "../../data/careersData";
+} from "@/data/careersData";
 import {
   ArrowLeft,
   ArrowRight,

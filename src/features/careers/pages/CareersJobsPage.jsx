@@ -22,9 +22,9 @@ import {
   Calendar,
   AlertCircle
 } from "lucide-react";
-import { JOB_OPENINGS } from "../../data/careersData";
-import { CandidateService } from "../../services/candidateService";
-import "../contact/careers.css";
+import { JOB_OPENINGS } from "@/data/careersData";
+import { CandidateService } from "@/services/candidateService";
+import "./careers.css";
 import { getSection } from "@/services/content/pageContent";
 import page_jobs from "@/content/pages/careers/jobs.json";
 

@@ -11,7 +11,7 @@ import {
   Check,
   Camera,
 } from "lucide-react";
-import { CandidateService } from "../../services/candidateService";
+import { CandidateService } from "@/services/candidateService";
 import CandidateAuth from "./CandidateAuth";
 import CandidateProfileWizard from "./CandidateProfileWizard";
 

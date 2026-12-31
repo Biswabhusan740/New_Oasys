@@ -1,7 +1,7 @@
 import { lazy } from "react";
 import { Navigate, useLocation, useParams } from "react-router-dom";
 import WebLayOut from "../layouts/WebLayOut";
-import NotFoundPage from "../common/NotFoundPage";
+import NotFoundPage from "../features/system/not-found/NotFoundPage";
 
 const LandingPage = lazy(() => import("../features/company/home/LandingPage"));
 const Overview = lazy(() => import("../features/company/about/Overview"));
@@ -29,7 +29,7 @@ const AiPage = lazy(() => import("../features/services/artificial-intelligence/A
 const ItInfraPage = lazy(() => import("../features/services/it-infrastructure/ItInfraPage"));
 const IotPage = lazy(() => import("../features/services/iot/IotPage"));
 const ProductsLandingPage = lazy(() => import("../features/products/pages/ProductsLandingPage"));
-const SourcePendingPage = lazy(() => import("../pages/enterprise-services/pages/SourcePendingPage"));
+const SourcePendingPage = lazy(() => import("../features/system/source-pending/SourcePendingPage"));
 const PeopleOPage = lazy(() => import("../features/products/pages/PeopleOPage"));
 const DravyaOPage = lazy(() => import("../features/products/pages/DravyaOPage"));
 const SalesOPage = lazy(() => import("../features/products/pages/SalesOPage"));
@@ -42,19 +42,19 @@ const AwardsPage = lazy(() => import("../features/company/awards/AwardsPage"));
 const ResourcesPage = lazy(() => import("../features/resources/pages/ResourcesPage"));
 const BlogPage = lazy(() => import("../features/resources/pages/BlogPage"));
 const WebinarPage = lazy(() => import("../features/resources/pages/WebinarsPage"));
-const CareersPage = lazy(() => import("../pages/contact/CareersPage"));
-const CandidatePortal = lazy(() => import("../pages/candidate/CandidatePortal"));
-const CareersJobsPage = lazy(() => import("../pages/candidate/CareersJobsPage"));
-const CandidateAuth = lazy(() => import("../pages/candidate/CandidateAuth"));
-const CandidateProfileWizard = lazy(() => import("../pages/candidate/CandidateProfileWizard"));
+const CareersPage = lazy(() => import("../features/careers/pages/CareersPage"));
+const CandidatePortal = lazy(() => import("../features/careers/pages/CandidatePortal"));
+const CareersJobsPage = lazy(() => import("../features/careers/pages/CareersJobsPage"));
+const CandidateAuth = lazy(() => import("../features/careers/pages/CandidateAuth"));
+const CandidateProfileWizard = lazy(() => import("../features/careers/pages/CandidateProfileWizard"));
 const CaseStudiesPage = lazy(() => import("../features/resources/pages/CaseStudiesPage"));
 const PressPage = lazy(() => import("../features/resources/pages/PressPage"));
 const WhitePapersPage = lazy(() => import("../features/resources/pages/WhitePapersPage"));
 const WhitePaperDetailPage = lazy(() => import("../features/resources/pages/WhitePaperDetailPage"));
 const ResourceDetailPage = lazy(() => import("../features/resources/pages/ResourceDetailPage"));
 const CsrPage = lazy(() => import("../features/company/csr/CsrPage"));
-const PrivacyPolicyPage = lazy(() => import("../pages/legal/PrivacyPolicyPage"));
-const TermsPage = lazy(() => import("../pages/legal/TermsPage"));
+const PrivacyPolicyPage = lazy(() => import("../features/legal/PrivacyPolicyPage"));
+const TermsPage = lazy(() => import("../features/legal/TermsPage"));
 
 function RedirectToContactCareers({ subpath = "" }) {
   const { search } = useLocation();
