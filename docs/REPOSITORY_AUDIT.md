@@ -373,3 +373,7 @@ All counts below were measured from the repository (see `scripts/audit-content.j
 3. Three tests needed updates: asset count 140 to 149 (verified: 140 + 1 press thumbnail + 8 careers keys, no duplicates), and the pending-content assertion for `careers` (no pending pages remain).
 4. The career job-detail branch in `ResourceDetailPage` is unreachable (no route passes `kind="career"`).
 5. SSR cannot cover candidate pages beyond sign-in and wizard step 1; the rest is diff-reviewed only.
+
+## 17. B7 update: feature-based modularization (2026-12-31)
+
+`src/pages` no longer exists; every page lives in `src/features/<feature>/`. See `ARCHITECTURE.md` (final tree, rules, deferred items) and `MIGRATION_REPORT.md` (commits). Findings: the component split left one helper reference (`getCardEdgeIntersection`) undefined in code that runs only after mount; SSR could not see it, a new `check:undefined` step did, and it was fixed. Bundle output is unchanged except that product pages no longer share a chunk holding all seven cockpits.

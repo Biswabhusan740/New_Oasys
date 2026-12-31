@@ -1,6 +1,6 @@
 # Architecture
 
-Status: B7 (feature-based modularization) in progress. This file describes the structure the repository is moving to and the rules used to get there. Content architecture (B2-B6) is described in `DATA_DICTIONARY.md`, `ROUTE_MAPPING.md` and `CMS_INTEGRATION` notes inside `DATA_DICTIONARY.md`.
+Status: B7 (feature-based modularization) complete for page and feature-only component relocation and for extraction of separate top-level components. Shell and shared components consolidate in B8. Content architecture (B2-B6) is described in `DATA_DICTIONARY.md`, `ROUTE_MAPPING.md` and `CMS_INTEGRATION` notes inside `DATA_DICTIONARY.md`.
 
 ## Layers
 
@@ -56,3 +56,34 @@ Feature folders are created only when they hold files. A component moves into a 
 - Shell-reachable from `main.jsx` even though only one feature uses them: `api/apiConstant.js`, `store/website/websiteThunk.js`, `form/BookStrategyCall.jsx`.
 - Largest files (lines): `NewOfferingSection` 1907, `DeploymentJourney` 1863, `CareersPage` 1492, `AiPage` 1301, `CandidateProfileWizard` 1294, `CrystalizedBall` 1280, `DigitalTransformationPage` 1146, `ProductCockpits` 1146, `CareersJobsPage` 1066, `TechnologyPage` 1042.
 - Import graph baseline: 246 modules, 0 unresolved imports, 0 static cycles.
+
+## B7 result
+
+**Final feature tree** (326 files under `src/features/`):
+
+```text
+src/features/
+  company/        83 files   home/ about/ leadership/ contact/ csr/ awards/ technology/ components/ utils/
+  products/       23 files   pages/ components/ (+ components/cockpits/)
+  services/      175 files   cloud/ cybersecurity/ digital-transformation/ product-engineering/ software-development/
+                             e-governance/ artificial-intelligence/ erp/ sap/ iot/ gis/ it-infrastructure/ overview/
+                             components/ data/   (shared inside the feature: OasysConsultationSection, ui, site data)
+  resources/      30 files   pages/ components/ data/ (blog, case studies, press, webinars, white papers adapters)
+  careers/         7 files   pages/ (careers, jobs, candidate auth, profile wizard, portal)
+  legal/           5 files   privacy policy, terms, layout, legal content renderer
+  system/          3 files   not-found/ source-pending/
+```
+
+Page folders use `sections/` for page sections, `components/` for reusable pieces and modals of that page, and `*.data.js` / `*.constants.js` for technical constants and content lookups (never editorial text).
+
+**Moved:** 219 files via `scripts/move-files.js` (company 62, products 16, services 96, resources 30, careers/legal/system 15; git detects 209 of them as renames at its default similarity because import lines changed), with every import rewritten and checked by the commands below. **Extracted:** 108 new files from 18 oversized files (details in `MIGRATION_REPORT.md`).
+
+**Not moved (stay shared, B8):** `Navbar`, `MegaMenu`, `MobileDrawer`, `Footer*`, `Preloader`, `AccordionGallery`, `OasysFaq*`, `OasysBrandFadeCard`, `ProductWorkflowFlow`, `GisDotGlobeHero`, `careersData.js`, shared hooks, content service modules, store and API.
+
+**Deferred on purpose:** single large components whose body shares state across 400-1,400 lines (`CareersPage`, `CandidateProfileWizard`, `CareersJobsPage`, `CandidatePortal`, the bodies of `AiPage` and `DigitalTransformationPage`, `ErpVisualTemplate`, `EgovProcessSection`, `LeaderProfile`). Splitting these means threading state and refs and needs browser verification.
+
+**Known boundary exception:** `features/system/source-pending` imports `features/services/data/site.js` (image map). Baselined in `scripts/feature-boundaries.baseline.json`; resolved when `site.js` moves to shared in B8.
+
+## Checks (all part of `npm run validate` except tests, SSR and build)
+
+`check:imports` (unresolved imports, cycles), `check:boundaries` (cross-feature imports), `check:undefined` (identifiers that are referenced but never declared). The last one caught a real defect from the component split that SSR could not see (a helper used only after mount); it was fixed in `b9e5097`.

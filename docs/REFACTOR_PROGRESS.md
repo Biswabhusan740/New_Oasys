@@ -13,7 +13,7 @@ Status values: Pending, In progress, Completed, Blocked, Verification required. 
 | B4 | Company pages (home, about, leadership, contact, csr, awards, technology) | Completed for extraction and consumption; editorial conflicts open (phone C1, Mission/Vision C15, D1–D15); browser verification pending |
 | B5 | Products and services (27 pages: B5.1 products, B5.2 core capabilities, B5.3 enterprise services, B5.4 ERP/SAP, B5.5 reconciliation) | Completed for extraction and consumption; defects and claims logged; browser verification pending |
 | B6 | Remaining 20 pages: B6.1 resource listings, B6.2 detail templates, B6.3 careers/jobs, B6.4 candidate pages, B6.5 legal, B6.6 system | Completed for extraction and consumption (54 of 54 manifest pages ready); browser verification pending |
-| B7 | Feature-based modularization | Pending |
+| B7 | Feature-based modularization: 219 files moved into `src/features/`, 18 oversized files split into 108 new files (B7.1-B7.7) | Completed for automated checks; browser verification pending |
 | B8 | Shared components and design system | Pending |
 | B9 | Dead code and dependency cleanup | Pending |
 | B10 | Full regression and backend handover | Pending |
