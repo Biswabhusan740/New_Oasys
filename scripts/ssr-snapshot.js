@@ -19,8 +19,8 @@ if (!files.length) {
 const targets = files.flatMap((f) => JSON.parse(fs.readFileSync(path.resolve(f), "utf8")));
 const names = targets.map((t) => t.name);
 if (new Set(names).size !== names.length) throw new Error("duplicate target names");
-const entry = path.join(ROOT, ".ssr-snapshot-entry.jsx");
-const cfg = path.join(ROOT, ".ssr-snapshot.config.mjs");
+const entry = path.join(ROOT, `.ssr-snapshot-entry-${process.pid}.jsx`);
+const cfg = path.join(ROOT, `.ssr-snapshot-${process.pid}.config.mjs`);
 const build = fs.mkdtempSync(path.join(os.tmpdir(), "oasys-ssr-"));
 const uniqueFiles = [...new Set(targets.map((t) => t.file))];
 const entrySrc = `import React from "react";
@@ -54,7 +54,7 @@ try {
   const r = spawnSync("npx", ["vite", "build", "-c", cfg, "--ssr", entry, "--outDir", build, "--emptyOutDir", "--logLevel", "error"], { cwd: ROOT, stdio: "inherit" });
   if (r.status !== 0) throw new Error("ssr build failed");
   fs.mkdirSync(outDir, { recursive: true });
-  const mod = await import(path.join(build, ".ssr-snapshot-entry.js"));
+  const mod = await import(path.join(build, `.ssr-snapshot-entry-${process.pid}.js`));
   const out = await mod.renderAll();
   let failed = 0;
   for (const [k, v] of Object.entries(out)) {

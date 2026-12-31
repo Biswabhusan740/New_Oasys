@@ -1,0 +1,110 @@
+[
+  {
+    "name": "b5-e-governance",
+    "file": "src/pages/egovernance/EGovernancePage.jsx"
+  },
+  {
+    "name": "b5-cybersecurity",
+    "file": "src/pages/cybersecurity/CyberSecurityPage.jsx"
+  },
+  {
+    "name": "b5-digital-transformation",
+    "file": "src/pages/digital-transformation/DigitalTransformationPage.jsx"
+  },
+  {
+    "name": "b5-cloud-computing",
+    "file": "src/pages/cloud/CloudPage.jsx"
+  },
+  {
+    "name": "b5-product-engineering",
+    "file": "src/pages/product-engineering/ProductEngineeringPage.jsx"
+  },
+  {
+    "name": "b5-software-development",
+    "file": "src/pages/software-development/SoftwareDevelopmentPage.jsx"
+  },
+  {
+    "name": "b5-services",
+    "file": "src/pages/enterprise-services/pages/ServicesIndex.jsx"
+  },
+  {
+    "name": "b5-erp",
+    "file": "src/pages/enterprise-services/pages/ErpPage.jsx"
+  },
+  {
+    "name": "b5-erp-hub",
+    "file": "src/pages/enterprise-services/pages/ErpHubPage.jsx"
+  },
+  {
+    "name": "b5-oracle-erp",
+    "file": "src/pages/enterprise-services/pages/OracleErpPage.jsx"
+  },
+  {
+    "name": "b5-microsoft-dynamics",
+    "file": "src/pages/enterprise-services/pages/MicrosoftDynamicsPage.jsx"
+  },
+  {
+    "name": "b5-odoo-erp",
+    "file": "src/pages/enterprise-services/pages/OdooErpPage.jsx"
+  },
+  {
+    "name": "b5-zoho-erp",
+    "file": "src/pages/enterprise-services/pages/ZohoErpPage.jsx"
+  },
+  {
+    "name": "b5-sap",
+    "file": "src/pages/enterprise-services/pages/SapPage.jsx"
+  },
+  {
+    "name": "b5-sap-s4hana",
+    "file": "src/pages/enterprise-services/pages/SapS4HanaPage.jsx"
+  },
+  {
+    "name": "b5-artificial-intelligence",
+    "file": "src/pages/enterprise-services/pages/AiPage.jsx"
+  },
+  {
+    "name": "b5-iot",
+    "file": "src/pages/enterprise-services/pages/IotPage.jsx"
+  },
+  {
+    "name": "b5-it-infrastructure",
+    "file": "src/pages/enterprise-services/pages/ItInfraPage.jsx"
+  },
+  {
+    "name": "b5-gis",
+    "file": "src/pages/enterprise-services/pages/GisPage.jsx"
+  },
+  {
+    "name": "b5-products",
+    "file": "src/pages/products/ProductsLandingPage.jsx"
+  },
+  {
+    "name": "b5-people-o",
+    "file": "src/pages/products/PeopleOPage.jsx"
+  },
+  {
+    "name": "b5-dravya-o",
+    "file": "src/pages/products/DravyaOPage.jsx"
+  },
+  {
+    "name": "b5-sales-o",
+    "file": "src/pages/products/SalesOPage.jsx"
+  },
+  {
+    "name": "b5-ino-o",
+    "file": "src/pages/products/InoOPage.jsx"
+  },
+  {
+    "name": "b5-task-o",
+    "file": "src/pages/products/TaskOPage.jsx"
+  },
+  {
+    "name": "b5-meetatime",
+    "file": "src/pages/products/MeetaTimePage.jsx"
+  },
+  {
+    "name": "b5-vims-o",
+    "file": "src/pages/products/VimsOPage.jsx"
+  }
+]

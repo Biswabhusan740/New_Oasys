@@ -1,12 +1,12 @@
 /**
- * Synchronous access to page JSON (content/pages/company/*.json).
+ * Synchronous access to page JSON (content/pages/{company,products,services}/*.json).
  *
  * Same idea as collectionContent.js: page components are route-level lazy chunks, so importing this module from them
- * bundles the page JSON into the route chunk instead of the main bundle. Only company pages are globbed for now;
+ * bundles the page JSON into the route chunk instead of the main bundle. Company, product and service pages are globbed;
  * widen the glob as later batches migrate other categories. A future API provider replaces these reads with
  * contentService.getPage plus loading states.
  */
-const files = import.meta.glob("../../content/pages/company/*.json", { eager: true, import: "default" });
+const files = import.meta.glob("../../content/pages/{company,products,services}/*.json", { eager: true, import: "default" });
 
 export function getPageSync(pageId) {
   const hit = Object.entries(files).find(([, data]) => data.pageId === pageId);

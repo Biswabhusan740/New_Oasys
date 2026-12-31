@@ -68,6 +68,7 @@ import whitepapersWpCloud from "./images/whitepapers/wp-cloud.webp";
 import whitepapersWpErp from "./images/whitepapers/wp-erp.webp";
 import whitepapersWpGis from "./images/whitepapers/wp-gis.webp";
 import whitepapersWpHero from "./images/whitepapers/wp-hero.webp";
+// @@registry-imports-end (insert new imports above this line)
 import whitepapersWpIot from "./images/whitepapers/wp-iot.webp";
 
 export const ASSETS = {
@@ -132,6 +133,7 @@ export const ASSETS = {
   "assets/images/whitepapers/wp-gis.webp": whitepapersWpGis,
   "assets/images/whitepapers/wp-hero.webp": whitepapersWpHero,
   "assets/images/whitepapers/wp-iot.webp": whitepapersWpIot,
+  // @@registry-entries-end (insert new entries above this line)
 };
 
 /** Resolve a JSON asset key to a URL. Unregistered "assets/..." keys fail loudly; any other string is returned as is. */
