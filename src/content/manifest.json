@@ -709,7 +709,7 @@
       "dynamic": false,
       "contentFile": "pages/legal/privacy-policy.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "terms-of-service",
@@ -722,7 +722,7 @@
       "dynamic": false,
       "contentFile": "pages/legal/terms-of-service.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "404",

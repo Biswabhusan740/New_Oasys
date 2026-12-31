@@ -1,0 +1,3060 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "privacy-policy",
+  "slug": "privacy-policy",
+  "route": "/privacy-policy",
+  "category": "legal",
+  "metadata": {
+    "title": "Privacy Policy | OASYS Tech Solutions",
+    "description": "Oasys Tech Solutions Private Limited Privacy Policy — learn what personal information we collect, why we collect it, how we protect and share it, and your privacy rights."
+  },
+  "sections": [
+    {
+      "id": "privacy-policy-header",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "title": "Privacy Policy",
+        "crumb": "Privacy Policy",
+        "effective": "1 September 2026",
+        "updated": "30 December 2026",
+        "intro": [
+          {
+            "tag": "p",
+            "children": [
+              "Oasys Tech Solutions Private Limited (“Oasys”, “Company”, “we”, “us” or “our”) respects your privacy and recognises the importance of protecting your personal information."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "This Privacy Policy explains what personal information we collect, why we collect it, how we use, store, protect and share it, and the choices and rights available to you when you interact with our website."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "This policy applies to",
+              " ",
+              {
+                "tag": "a",
+                "props": {
+                  "href": "https://www.oasystspl.com",
+                  "target": "_blank",
+                  "rel": "noopener noreferrer",
+                  "className": "pp-inline-link"
+                },
+                "children": [
+                  "www.oasystspl.com"
+                ]
+              },
+              ", its associated subdomains and website services operated by Oasys, unless a separate privacy notice expressly applies."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "We process personal information in accordance with applicable Indian data protection and information technology laws, including their amendments and implementing rules, as they come into force."
+            ]
+          }
+        ],
+        "ui": {
+          "homeLabel": "Home",
+          "breadcrumbAriaLabel": "Breadcrumb",
+          "effectiveDateLabel": "Effective Date:",
+          "lastUpdatedLabel": "Last Updated:",
+          "mobileContentsLabel": "Contents:",
+          "sidebarAriaLabel": "Table of Contents",
+          "sidebarHeading": "Contents",
+          "sectionsAriaSuffix": "sections",
+          "backToTopLabel": "Back to Top"
+        }
+      }
+    },
+    {
+      "id": "privacy-policy-scope",
+      "type": "rich-text",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "anchorId": "scope",
+        "num": "01",
+        "title": "Scope of This Privacy Policy",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "This Privacy Policy applies to individuals who:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Visit or browse our website."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Submit business enquiries or consultation requests."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Request information about our products and services."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Download brochures, white papers, case studies or other resources."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Subscribe to newsletters or marketing communications."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Apply for employment, internships or other career opportunities."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Interact with our website chatbot."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Contact us through communication channels provided on our website."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "This policy governs personal information collected through our corporate website and associated activities."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Personal information processed by Oasys on behalf of government departments, public sector undertakings, enterprises or other clients through contracted projects, software applications and technology solutions is governed by the relevant contractual obligations, project-specific privacy notices and applicable laws."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Where a separate product-specific privacy policy applies, that policy will govern the relevant product or service."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "privacy-policy-information-we-collect",
+      "type": "rich-text",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "anchorId": "information-we-collect",
+        "num": "02",
+        "title": "Information We Collect",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "The information we collect depends on how you interact with our website and the services you request."
+            ]
+          },
+          {
+            "tag": "h3",
+            "props": {
+              "className": "pp-subheading"
+            },
+            "children": [
+              "2.1 Business Enquiries and Contact Information"
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "When you submit an enquiry, request a consultation or communicate with us, we may collect:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Full name."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Email address."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Mobile or telephone number."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Company or organisation name."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Product or service of interest."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Business requirements."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Messages, enquiries and other information voluntarily provided."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "We use this information to understand your requirements, respond to your enquiry and facilitate relevant business communication."
+            ]
+          },
+          {
+            "tag": "h3",
+            "props": {
+              "className": "pp-subheading"
+            },
+            "children": [
+              "2.2 Recruitment and Career Information"
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "When you apply for a position or submit your curriculum vitae (CV), we may collect:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Full name."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Email address."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Contact number."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Resume or CV."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Educational qualifications."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Professional experience."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Skills and certifications."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Employment history."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Other information voluntarily included in your application."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "We request applicants to provide only information relevant to the recruitment process."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Please avoid including unnecessary government identification numbers, financial information, medical records or other sensitive personal information in your initial application."
+            ]
+          },
+          {
+            "tag": "h3",
+            "props": {
+              "className": "pp-subheading"
+            },
+            "children": [
+              "2.3 Marketing and Subscription Information"
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "When you subscribe to our communications or provide marketing consent, we may collect:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Name."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Email address."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Mobile number."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Communication preferences."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Subscription and consent information."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "We use this information to deliver communications through the channels you have selected."
+            ]
+          },
+          {
+            "tag": "h3",
+            "props": {
+              "className": "pp-subheading"
+            },
+            "children": [
+              "2.4 Chatbot Interactions"
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "When you interact with our website chatbot, we may process:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Questions and messages submitted by you."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Name and contact details voluntarily provided."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Product or service preferences."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Business requirements."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Information required to respond to your request or arrange follow-up communication."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Contact details submitted through the chatbot may be recorded in our website database and Customer Relationship Management (CRM) system."
+            ]
+          },
+          {
+            "tag": "h3",
+            "props": {
+              "className": "pp-subheading"
+            },
+            "children": [
+              "2.5 Technical and Website Usage Information"
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Depending on the technologies and configurations used on our website, we may collect or process technical information such as:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Browser type and version."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Device type and operating system."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Pages visited."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Navigation and website interactions."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Date and time of visits."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Referring websites and traffic sources."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Approximate geographical location."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Cookie and similar online identifiers."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Network and technical information processed for website operation and security."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "This information helps us understand website performance, identify technical issues and improve the visitor experience."
+            ]
+          },
+          {
+            "tag": "h3",
+            "props": {
+              "className": "pp-subheading"
+            },
+            "children": [
+              "2.6 Sensitive Personal Information"
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Our general website forms and chatbot are not intended to collect sensitive personal information such as:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Passwords or authentication credentials."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Bank account, payment card or financial details."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Medical records or health information."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Biometric information."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Other categories of sensitive information protected under applicable law."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Where such information is necessary for a specific lawful purpose, we will provide appropriate instructions and obtain any consent required by applicable law before collection."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "privacy-policy-how-we-use-information",
+      "type": "rich-text",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "anchorId": "how-we-use-information",
+        "num": "03",
+        "title": "How We Use Your Information",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "We may use your personal information for the following purposes:"
+            ]
+          },
+          {
+            "tag": "h3",
+            "props": {
+              "className": "pp-subheading"
+            },
+            "children": [
+              "3.1 Business Communication"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Responding to enquiries and consultation requests."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Providing information about our products and services."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Understanding business and technology requirements."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Arranging meetings, demonstrations and discussions."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Following up on enquiries initiated by you."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "h3",
+            "props": {
+              "className": "pp-subheading"
+            },
+            "children": [
+              "3.2 Recruitment"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Reviewing job applications."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Assessing qualifications and professional suitability."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Communicating with candidates."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Coordinating interviews and recruitment activities."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Considering candidates for future opportunities where permitted."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "h3",
+            "props": {
+              "className": "pp-subheading"
+            },
+            "children": [
+              "3.3 Marketing and Communications"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Sending newsletters and company updates."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Sharing relevant product and service information."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Communicating about events, webinars and industry developments."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Sending promotional emails and WhatsApp communications where you have opted in."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "h3",
+            "props": {
+              "className": "pp-subheading"
+            },
+            "children": [
+              "3.4 Website Improvement"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Understanding how visitors interact with our website."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Evaluating website content and performance."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Improving navigation, accessibility and functionality."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Identifying and resolving technical issues."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Measuring the effectiveness of marketing activities."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "h3",
+            "props": {
+              "className": "pp-subheading"
+            },
+            "children": [
+              "3.5 Security and Legal Compliance"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Protecting our website, infrastructure and information systems."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Detecting and preventing misuse, fraud and unauthorised access."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Investigating security incidents."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Complying with applicable legal and regulatory obligations."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Establishing, exercising or defending legal claims."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "We will not use your personal information for an incompatible purpose without providing the notice or obtaining the consent required by applicable law."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "privacy-policy-grounds-for-processing",
+      "type": "rich-text",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "anchorId": "grounds-for-processing",
+        "num": "04",
+        "title": "Grounds for Processing Personal Information",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "We process personal information on grounds permitted under applicable law."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Depending on the circumstances, these may include:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Your consent for a specified purpose."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Information voluntarily provided by you for a particular request or purpose, where legally permitted."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Compliance with legal or regulatory obligations."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Permitted employment-related processing."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Other grounds expressly authorised under applicable law."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Where consent is required, we will seek it through an appropriate affirmative action after providing information about the relevant processing."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "You may choose not to provide personal information. However, we may be unable to respond to your enquiry, process your application or provide the requested functionality where that information is necessary."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Accessing our website or accepting our Terms and Conditions does not automatically constitute consent to optional marketing or unrelated personal data processing."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "privacy-policy-consent-withdrawal",
+      "type": "rich-text",
+      "order": 6,
+      "enabled": true,
+      "content": {
+        "anchorId": "consent-withdrawal",
+        "num": "05",
+        "title": "Consent and Withdrawal of Consent",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "Where we rely on your consent to process personal information, you may withdraw that consent at any time."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "You may withdraw consent by:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Using the unsubscribe option provided in an applicable communication."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Using an available communication preference or opt-out mechanism."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Emailing us at",
+                  " ",
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "mailto:media@oasystspl.com",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "media@oasystspl.com"
+                    ]
+                  },
+                  "."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Please identify the email address or mobile number concerned and the processing activity or communication you wish to discontinue."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Withdrawing consent will not affect the lawfulness of processing carried out before withdrawal."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Following withdrawal, we will discontinue the relevant consent-based processing within a reasonable period, unless continued processing is required or authorised by applicable law."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Withdrawal may affect our ability to provide a service that depends on the relevant information."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "privacy-policy-marketing-communications",
+      "type": "rich-text",
+      "order": 7,
+      "enabled": true,
+      "content": {
+        "anchorId": "marketing-communications",
+        "num": "06",
+        "title": "Marketing Communications",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "Participation in our marketing communications is optional."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "We may send newsletters, promotional emails, service updates and WhatsApp marketing communications where you have provided the relevant consent."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Submitting a business enquiry, downloading a publicly available resource, interacting with our chatbot or applying for a job does not automatically subscribe you to marketing communications."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "You may unsubscribe or withdraw your marketing consent at any time by contacting:"
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "Email:"
+                ]
+              },
+              " ",
+              {
+                "tag": "a",
+                "props": {
+                  "href": "mailto:media@oasystspl.com",
+                  "className": "pp-inline-link"
+                },
+                "children": [
+                  "media@oasystspl.com"
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "We may retain limited information necessary to record your opt-out preference and prevent further unintended marketing communications."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Withdrawing marketing consent will not prevent us from responding to enquiries initiated by you or sending necessary recruitment, contractual, administrative or service-related communications."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Where communications take place through WhatsApp, the platform’s own privacy practices may also apply."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              {
+                "tag": "a",
+                "props": {
+                  "href": "https://www.whatsapp.com/legal/privacy-policy",
+                  "target": "_blank",
+                  "rel": "noopener noreferrer",
+                  "className": "pp-inline-link"
+                },
+                "children": [
+                  "WhatsApp Privacy Policy"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "privacy-policy-recruitment-retention",
+      "type": "rich-text",
+      "order": 8,
+      "enabled": true,
+      "content": {
+        "anchorId": "recruitment-retention",
+        "num": "07",
+        "title": "Recruitment and Retention of CVs",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "We use recruitment information to evaluate applications and communicate with candidates regarding employment opportunities."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "We may retain your CV for consideration for future vacancies, subject to applicable legal requirements and any consent required for that purpose."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "You may request that we:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Update your application information."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Withdraw your application."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Remove your CV from future recruitment consideration."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Delete your recruitment information, subject to applicable retention requirements."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Please send your request to",
+              " ",
+              {
+                "tag": "a",
+                "props": {
+                  "href": "mailto:media@oasystspl.com?subject=Recruitment%20Data%20Request",
+                  "className": "pp-inline-link"
+                },
+                "children": [
+                  "media@oasystspl.com"
+                ]
+              },
+              " ",
+              "with the subject line “Recruitment Data Request”."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Submitting an application does not guarantee an interview, selection, employment or future consideration."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Where an applicant becomes an employee, the handling of their employment information may be governed by separate employment policies and notices."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "privacy-policy-ai-chatbot",
+      "type": "rich-text",
+      "order": 9,
+      "enabled": true,
+      "content": {
+        "anchorId": "ai-chatbot",
+        "num": "08",
+        "title": "Artificial Intelligence and Website Chatbot",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "Our website includes a chatbot developed and hosted by Oasys to assist visitors with information about our company, products and services."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "The chatbot may process your questions and the information you voluntarily provide to generate responses or facilitate follow-up communication."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Where you provide your contact details, relevant information may be recorded in our website database and CRM system for enquiry management."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Please do not submit:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Passwords or login credentials."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Confidential business or government information."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Classified or restricted documents."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Financial or banking information."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Sensitive personal information."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Personal information belonging to another individual without appropriate authority."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Chatbot responses may contain inaccuracies or incomplete information. Please verify important business, technical or contractual information with an authorised Oasys representative."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "The use of the chatbot is also subject to our website Terms and Conditions."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "privacy-policy-cookies-tracking",
+      "type": "rich-text",
+      "order": 10,
+      "enabled": true,
+      "content": {
+        "anchorId": "cookies-tracking",
+        "num": "09",
+        "title": "Cookies and Tracking Technologies",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "Our website uses cookies and similar technologies to support website functionality, understand visitor behaviour and evaluate website performance."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Cookies are small data files stored on your browser or device when you visit a website."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Depending on their purpose, cookies and similar technologies may include the following categories."
+            ]
+          },
+          {
+            "tag": "h3",
+            "props": {
+              "className": "pp-subheading"
+            },
+            "children": [
+              "9.1 Essential Cookies"
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "These technologies support functions such as website operation, security, session management and access to website features."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Disabling essential cookies may affect certain website functions."
+            ]
+          },
+          {
+            "tag": "h3",
+            "props": {
+              "className": "pp-subheading"
+            },
+            "children": [
+              "9.2 Analytics Cookies"
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Analytics technologies help us understand:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "How visitors reach our website."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Which pages and services receive interest."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "How visitors navigate between pages."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "How users interact with website content."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "How website performance and usability can be improved."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "h3",
+            "props": {
+              "className": "pp-subheading"
+            },
+            "children": [
+              "9.3 Google Analytics 4"
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "We use Google Analytics 4 (GA4) to analyse website traffic and visitor interactions."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Depending on its configuration, Google Analytics may process online identifiers, device information, browser information, approximate location, referral sources and website interaction data."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "For more information, please refer to:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "https://policies.google.com/privacy",
+                      "target": "_blank",
+                      "rel": "noopener noreferrer",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "Google Privacy Policy"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "https://policies.google.com/technologies/partner-sites",
+                      "target": "_blank",
+                      "rel": "noopener noreferrer",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "How Google Uses Information from Sites or Apps That Use Its Services"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "https://support.google.com/analytics/answer/6004245",
+                      "target": "_blank",
+                      "rel": "noopener noreferrer",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "Google Analytics Data Privacy and Security"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "https://tools.google.com/dlpage/gaoptout",
+                      "target": "_blank",
+                      "rel": "noopener noreferrer",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "Google Analytics Opt-out Browser Add-on"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "h3",
+            "props": {
+              "className": "pp-subheading"
+            },
+            "children": [
+              "9.4 Google Tag Manager"
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "We use Google Tag Manager to deploy and manage website tags."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "The information processed through these tags depends on the individual technologies deployed and their configurations."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "For further information, please visit:"
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              {
+                "tag": "a",
+                "props": {
+                  "href": "https://marketingplatform.google.com/about/tag-manager/",
+                  "target": "_blank",
+                  "rel": "noopener noreferrer",
+                  "className": "pp-inline-link"
+                },
+                "children": [
+                  "Google Tag Manager"
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "h3",
+            "props": {
+              "className": "pp-subheading"
+            },
+            "children": [
+              "9.5 Managing Cookies"
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "You can manage, restrict or delete cookies through your browser settings."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Our website currently does not provide a dedicated on-site cookie preference centre."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Browser-specific instructions are available below:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "https://support.google.com/chrome/answer/95647",
+                      "target": "_blank",
+                      "rel": "noopener noreferrer",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "Google Chrome Cookie Settings"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "https://support.mozilla.org/en-US/kb/clear-cookies-and-site-data-firefox",
+                      "target": "_blank",
+                      "rel": "noopener noreferrer",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "Mozilla Firefox Cookie Settings"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "https://support.microsoft.com/en-us/microsoft-edge",
+                      "target": "_blank",
+                      "rel": "noopener noreferrer",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "Microsoft Edge Cookie Settings"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "https://support.apple.com/guide/safari/manage-cookies-sfri11471/mac",
+                      "target": "_blank",
+                      "rel": "noopener noreferrer",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "Apple Safari Cookie Settings"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Restricting cookies may affect website functionality. Browser controls may not prevent every form of analytics or technical data processing."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "privacy-policy-sharing-disclosure",
+      "type": "rich-text",
+      "order": 11,
+      "enabled": true,
+      "content": {
+        "anchorId": "sharing-disclosure",
+        "num": "10",
+        "title": "Sharing and Disclosure of Personal Information",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "We limit the sharing of personal information to circumstances connected with the purposes described in this policy or otherwise permitted by law."
+            ]
+          },
+          {
+            "tag": "h3",
+            "props": {
+              "className": "pp-subheading"
+            },
+            "children": [
+              "10.1 Internal Access"
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Relevant information may be accessed by authorised personnel within:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Sales and business development."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Marketing and communications."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Human resources and recruitment."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Information technology and system administration."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Management and other relevant business functions where necessary."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Access is intended to be limited to personnel who require the information for their responsibilities."
+            ]
+          },
+          {
+            "tag": "h3",
+            "props": {
+              "className": "pp-subheading"
+            },
+            "children": [
+              "10.2 Service Providers"
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "We may use service providers to support activities such as:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Website hosting and maintenance."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Database and CRM management."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Website analytics."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Email and communication services."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Technical support and infrastructure management."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "These providers may process personal information as necessary to deliver their services, subject to applicable privacy, security and contractual requirements."
+            ]
+          },
+          {
+            "tag": "h3",
+            "props": {
+              "className": "pp-subheading"
+            },
+            "children": [
+              "10.3 Legal and Regulatory Disclosures"
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "We may disclose information where required or authorised by applicable law, including in response to:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Valid court orders."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Lawful government or regulatory directions."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Authorised law enforcement requests."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Applicable statutory reporting requirements."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Legal proceedings and the protection of lawful rights."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "We do not sell visitor or applicant personal information or provide it to unrelated external agencies or business partners for their independent marketing purposes."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "privacy-policy-data-storage-international",
+      "type": "rich-text",
+      "order": 12,
+      "enabled": true,
+      "content": {
+        "anchorId": "data-storage-international",
+        "num": "11",
+        "title": "Data Storage and International Processing",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "Our website database, CRM and Oasys-hosted chatbot data are stored in India."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Certain third-party services, including analytics and communication platforms, may process information through infrastructure located outside India."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Where personal information is transferred or processed outside India, applicable legal restrictions, government notifications, contractual safeguards and sector-specific requirements will apply."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "The location of our own infrastructure does not necessarily mean that all information processed through third-party technologies remains exclusively within India."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "privacy-policy-data-retention",
+      "type": "rich-text",
+      "order": 13,
+      "enabled": true,
+      "content": {
+        "anchorId": "data-retention",
+        "num": "12",
+        "title": "Data Retention",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "We retain personal information for the period reasonably necessary to fulfil the purpose for which it was collected, meet applicable legal obligations and address legitimate operational or legal requirements permitted by law."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Retention depends on the nature of the information and its purpose."
+            ]
+          },
+          {
+            "tag": "div",
+            "props": {
+              "className": "pp-table-wrap"
+            },
+            "children": [
+              {
+                "tag": "table",
+                "props": {
+                  "className": "pp-table"
+                },
+                "children": [
+                  {
+                    "tag": "thead",
+                    "children": [
+                      {
+                        "tag": "tr",
+                        "children": [
+                          {
+                            "tag": "th",
+                            "props": {
+                              "scope": "col"
+                            },
+                            "children": [
+                              "Information Category"
+                            ]
+                          },
+                          {
+                            "tag": "th",
+                            "props": {
+                              "scope": "col"
+                            },
+                            "children": [
+                              "Retention Criteria"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "tbody",
+                    "children": [
+                      {
+                        "tag": "tr",
+                        "children": [
+                          {
+                            "tag": "td",
+                            "children": [
+                              "Business enquiries"
+                            ]
+                          },
+                          {
+                            "tag": "td",
+                            "children": [
+                              "For enquiry handling, relevant follow-ups and associated business requirements."
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "tr",
+                        "children": [
+                          {
+                            "tag": "td",
+                            "children": [
+                              "Recruitment information"
+                            ]
+                          },
+                          {
+                            "tag": "td",
+                            "children": [
+                              "For application assessment and permitted consideration for future opportunities."
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "tr",
+                        "children": [
+                          {
+                            "tag": "td",
+                            "children": [
+                              "Marketing information"
+                            ]
+                          },
+                          {
+                            "tag": "td",
+                            "children": [
+                              "Until consent is withdrawn, the information is no longer required or continued retention is otherwise legally permitted."
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "tr",
+                        "children": [
+                          {
+                            "tag": "td",
+                            "children": [
+                              "Chatbot information"
+                            ]
+                          },
+                          {
+                            "tag": "td",
+                            "children": [
+                              "For responding to requests, managing enquiries and resolving relevant technical issues."
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "tr",
+                        "children": [
+                          {
+                            "tag": "td",
+                            "children": [
+                              "Website analytics"
+                            ]
+                          },
+                          {
+                            "tag": "td",
+                            "children": [
+                              "According to the applicable analytics configuration and provider retention settings."
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "tr",
+                        "children": [
+                          {
+                            "tag": "td",
+                            "children": [
+                              "Security and technical logs"
+                            ]
+                          },
+                          {
+                            "tag": "td",
+                            "children": [
+                              "For security, incident investigation and applicable statutory retention requirements."
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "tr",
+                        "children": [
+                          {
+                            "tag": "td",
+                            "children": [
+                              "Consent and opt-out records"
+                            ]
+                          },
+                          {
+                            "tag": "td",
+                            "children": [
+                              "For demonstrating consent, respecting preferences and meeting applicable legal obligations."
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "We have not established a single fixed retention period applicable to all categories of website information."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "When information is no longer required and its retention is not otherwise authorised or required by law, it should be deleted or anonymised through appropriate processes."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "You may contact us to request information about retention or deletion of your personal information."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "privacy-policy-information-security",
+      "type": "rich-text",
+      "order": 14,
+      "enabled": true,
+      "content": {
+        "anchorId": "information-security",
+        "num": "13",
+        "title": "Information Security",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "We use technical and organisational safeguards designed to protect personal information against unauthorised access, misuse, alteration, disclosure, loss and destruction."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Depending on the relevant system, these safeguards include:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "HTTPS and secure communication protocols."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Encryption measures."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Access restrictions."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Data backups."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Website and infrastructure security measures."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "The scope and configuration of these safeguards may vary across systems."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Although we take reasonable precautions to protect personal information, no method of internet transmission, electronic communication or data storage can be guaranteed to be completely secure."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "privacy-policy-data-breaches",
+      "type": "rich-text",
+      "order": 15,
+      "enabled": true,
+      "content": {
+        "anchorId": "data-breaches",
+        "num": "14",
+        "title": "Personal Data Breaches",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "Where we identify a personal data breach or security incident involving personal information, we will take appropriate steps to investigate, contain and address the incident."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Where required by applicable law, we will notify affected individuals, competent authorities, regulators or other designated bodies within the prescribed timelines."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "If you believe that personal information submitted through our website has been compromised, please contact us promptly at",
+              " ",
+              {
+                "tag": "a",
+                "props": {
+                  "href": "mailto:media@oasystspl.com",
+                  "className": "pp-inline-link"
+                },
+                "children": [
+                  "media@oasystspl.com"
+                ]
+              },
+              "."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "privacy-policy-your-privacy-rights",
+      "type": "rich-text",
+      "order": 16,
+      "enabled": true,
+      "content": {
+        "anchorId": "your-privacy-rights",
+        "num": "15",
+        "title": "Your Privacy Rights and Choices",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "Depending on applicable law and the circumstances of processing, you may exercise the following rights or submit the following requests."
+            ]
+          },
+          {
+            "tag": "h3",
+            "props": {
+              "className": "pp-subheading"
+            },
+            "children": [
+              "15.1 Access to Information"
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "You may request information about the personal data we process about you, the relevant processing activities and disclosures, to the extent provided by law."
+            ]
+          },
+          {
+            "tag": "h3",
+            "props": {
+              "className": "pp-subheading"
+            },
+            "children": [
+              "15.2 Correction and Updating"
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "You may request correction, completion or updating of inaccurate or incomplete personal information."
+            ]
+          },
+          {
+            "tag": "h3",
+            "props": {
+              "className": "pp-subheading"
+            },
+            "children": [
+              "15.3 Erasure"
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "You may request deletion of personal information that is no longer necessary for its original purpose or where another applicable ground for deletion exists."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Certain information may need to be retained to comply with legal obligations or other lawful requirements."
+            ]
+          },
+          {
+            "tag": "h3",
+            "props": {
+              "className": "pp-subheading"
+            },
+            "children": [
+              "15.4 Withdrawal of Consent"
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "You may withdraw previously provided consent for processing activities that depend on your consent."
+            ]
+          },
+          {
+            "tag": "h3",
+            "props": {
+              "className": "pp-subheading"
+            },
+            "children": [
+              "15.5 Grievance Redressal"
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "You may raise a complaint regarding the collection, use, storage, disclosure, security or handling of your personal information."
+            ]
+          },
+          {
+            "tag": "h3",
+            "props": {
+              "className": "pp-subheading"
+            },
+            "children": [
+              "15.6 Nomination"
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Where the applicable legal provisions are in force, you may nominate another individual to exercise your data protection rights in the event of your death or incapacity, in accordance with the prescribed procedure."
+            ]
+          },
+          {
+            "tag": "h3",
+            "props": {
+              "className": "pp-subheading"
+            },
+            "children": [
+              "15.7 Marketing and Recruitment Preferences"
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "You may request to stop marketing communications or withdraw from future recruitment consideration."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "To exercise a right or submit a request, please email",
+              " ",
+              {
+                "tag": "a",
+                "props": {
+                  "href": "mailto:media@oasystspl.com?subject=Privacy%20Request",
+                  "className": "pp-inline-link"
+                },
+                "children": [
+                  "media@oasystspl.com"
+                ]
+              },
+              " ",
+              "with the subject line “Privacy Request”."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "We may request information reasonably necessary to verify your identity and locate the relevant records."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "We will assess and respond to requests within the applicable legal timelines. Where a request cannot be fulfilled, we will provide an explanation where required by law."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "privacy-policy-childrens-privacy",
+      "type": "rich-text",
+      "order": 17,
+      "enabled": true,
+      "content": {
+        "anchorId": "childrens-privacy",
+        "num": "16",
+        "title": "Children's Privacy",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "Our corporate website is primarily intended for business representatives, professionals, job applicants and individuals seeking information about our products and services."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Our website is not directed towards children under the age of 18."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Children should not independently submit personal information through our website without appropriate parental or lawful guardian involvement."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Where we are required to obtain verifiable parental or guardian consent, we will follow the applicable legal requirements before processing the relevant information."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "If you are a parent or lawful guardian and believe that a child has provided personal information without the necessary authorisation, please contact us at",
+              " ",
+              {
+                "tag": "a",
+                "props": {
+                  "href": "mailto:media@oasystspl.com",
+                  "className": "pp-inline-link"
+                },
+                "children": [
+                  "media@oasystspl.com"
+                ]
+              },
+              "."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "We will review the matter and take appropriate action."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "privacy-policy-third-party-websites",
+      "type": "rich-text",
+      "order": 18,
+      "enabled": true,
+      "content": {
+        "anchorId": "third-party-websites",
+        "num": "17",
+        "title": "Third-Party Websites and External Links",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "Our website may contain links to third-party websites, social media platforms, external resources and partner websites."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "These websites operate independently and may have their own privacy policies, cookie practices and terms of use."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "We encourage you to review their privacy policies before submitting personal information."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Oasys does not control the independent privacy practices of third-party websites. Our obligations concerning information we disclose to third parties remain subject to applicable law."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "privacy-policy-grievance-redressal",
+      "type": "rich-text",
+      "order": 19,
+      "enabled": true,
+      "content": {
+        "anchorId": "grievance-redressal",
+        "num": "18",
+        "title": "Grievance Redressal",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "If you have questions, complaints or concerns regarding this Privacy Policy or the handling of your personal information, you may contact our designated Grievance Officer."
+            ]
+          },
+          {
+            "tag": "address",
+            "props": {
+              "className": "pp-address"
+            },
+            "children": [
+              {
+                "tag": "p",
+                "children": [
+                  {
+                    "tag": "strong",
+                    "children": [
+                      "Grievance Officer:"
+                    ]
+                  },
+                  " [Insert authorised officer’s full name]"
+                ]
+              },
+              {
+                "tag": "p",
+                "children": [
+                  {
+                    "tag": "strong",
+                    "children": [
+                      "Organisation:"
+                    ]
+                  },
+                  " Oasys Tech Solutions Private Limited"
+                ]
+              },
+              {
+                "tag": "p",
+                "children": [
+                  {
+                    "tag": "strong",
+                    "children": [
+                      "Email:"
+                    ]
+                  },
+                  " ",
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "mailto:media@oasystspl.com",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "media@oasystspl.com"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "p",
+                "children": [
+                  {
+                    "tag": "strong",
+                    "children": [
+                      "Telephone:"
+                    ]
+                  },
+                  " ",
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "tel:+916742300178",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "+91 674 2300178"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "p",
+                "props": {
+                  "className": "pp-address-subhead"
+                },
+                "children": [
+                  "Correspondence Address"
+                ]
+              },
+              {
+                "tag": "p",
+                "children": [
+                  "Block-B, Ground Floor, Fortune Tower,",
+                  {
+                    "tag": "br"
+                  },
+                  "Near XIMB, Bhubaneswar, Khordha,",
+                  {
+                    "tag": "br"
+                  },
+                  "Odisha – 751013, India."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Please include sufficient information to help us understand and investigate your concern."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "We will address grievances within the timelines prescribed under applicable law, including within one month of receipt where the applicable Information Technology Rules require that period."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Where the relevant provisions of the Digital Personal Data Protection Act, 2023 are in force, you may approach the Data Protection Board of India after exhausting the applicable grievance redressal process provided by Oasys."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "This does not restrict any other remedy available to you under applicable law."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "privacy-policy-applicable-laws",
+      "type": "rich-text",
+      "order": 20,
+      "enabled": true,
+      "content": {
+        "anchorId": "applicable-laws",
+        "num": "19",
+        "title": "Applicable Laws and Regulatory Resources",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "This Privacy Policy is intended to operate in accordance with applicable Indian laws and regulations, including amendments and provisions as they come into force."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "For further information, you may refer to the following official resources:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "https://www.indiacode.nic.in/indiacode/handle/123456789/22037",
+                      "target": "_blank",
+                      "rel": "noopener noreferrer",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "Digital Personal Data Protection Act, 2023"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+                      "target": "_blank",
+                      "rel": "noopener noreferrer",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "Digital Personal Data Protection Rules, 2025"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "https://www.meity.gov.in/static/uploads/2025/11/c56ceae6c383460ca69577428d36828b.pdf",
+                      "target": "_blank",
+                      "rel": "noopener noreferrer",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "Digital Personal Data Protection Act Commencement Notification"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "https://www.meity.gov.in/",
+                      "target": "_blank",
+                      "rel": "noopener noreferrer",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "Ministry of Electronics and Information Technology"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "https://www.indiacode.nic.in/",
+                      "target": "_blank",
+                      "rel": "noopener noreferrer",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "India Code – Central Acts and Legislation"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "https://www.cert-in.org.in/",
+                      "target": "_blank",
+                      "rel": "noopener noreferrer",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "Indian Computer Emergency Response Team (CERT-In)"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Where another applicable law provides additional mandatory protections, those protections will continue to apply."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "privacy-policy-changes-to-policy",
+      "type": "rich-text",
+      "order": 21,
+      "enabled": true,
+      "content": {
+        "anchorId": "changes-to-policy",
+        "num": "20",
+        "title": "Changes to This Privacy Policy",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "We may update this Privacy Policy to reflect changes in:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Website features and functionality."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Products and services."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Information collection and processing practices."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Third-party technologies."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Security requirements."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Applicable laws and regulatory obligations."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "The revised policy will be published on this page with an updated revision date."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Where required by law, we will provide additional notice or obtain fresh consent before introducing relevant changes to our processing activities."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "We encourage you to review this page periodically."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "privacy-policy-contact-us",
+      "type": "rich-text",
+      "order": 22,
+      "enabled": true,
+      "content": {
+        "anchorId": "contact-us",
+        "num": "21",
+        "title": "Contact Us",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "For privacy-related enquiries, requests or concerns, please contact:"
+            ]
+          },
+          {
+            "tag": "address",
+            "props": {
+              "className": "pp-address"
+            },
+            "children": [
+              {
+                "tag": "p",
+                "props": {
+                  "className": "pp-address-org"
+                },
+                "children": [
+                  "Oasys Tech Solutions Private Limited"
+                ]
+              },
+              {
+                "tag": "p",
+                "children": [
+                  {
+                    "tag": "strong",
+                    "children": [
+                      "Corporate Identity Number (CIN):"
+                    ]
+                  },
+                  " U72200OR2012PTC015400"
+                ]
+              },
+              {
+                "tag": "p",
+                "children": [
+                  {
+                    "tag": "strong",
+                    "children": [
+                      "Website:"
+                    ]
+                  },
+                  " ",
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "https://www.oasystspl.com",
+                      "target": "_blank",
+                      "rel": "noopener noreferrer",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "www.oasystspl.com"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "p",
+                "children": [
+                  {
+                    "tag": "strong",
+                    "children": [
+                      "Email:"
+                    ]
+                  },
+                  " ",
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "mailto:media@oasystspl.com",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "media@oasystspl.com"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "p",
+                "children": [
+                  {
+                    "tag": "strong",
+                    "children": [
+                      "Telephone:"
+                    ]
+                  },
+                  " ",
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "tel:+916742300178",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "+91 674 2300178"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "div",
+                "props": {
+                  "className": "pp-address-grid"
+                },
+                "children": [
+                  {
+                    "tag": "div",
+                    "children": [
+                      {
+                        "tag": "p",
+                        "props": {
+                          "className": "pp-address-subhead"
+                        },
+                        "children": [
+                          "Registered Office"
+                        ]
+                      },
+                      {
+                        "tag": "p",
+                        "children": [
+                          "Plot No. M-33, 2nd Floor,",
+                          {
+                            "tag": "br"
+                          },
+                          "Samanta Vihar, Nalco Square,",
+                          {
+                            "tag": "br"
+                          },
+                          "Bhubaneswar, Khordha,",
+                          {
+                            "tag": "br"
+                          },
+                          "Odisha – 751017, India."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "div",
+                    "children": [
+                      {
+                        "tag": "p",
+                        "props": {
+                          "className": "pp-address-subhead"
+                        },
+                        "children": [
+                          "Corporate Office"
+                        ]
+                      },
+                      {
+                        "tag": "p",
+                        "children": [
+                          "Block-B, Ground Floor, Fortune Tower,",
+                          {
+                            "tag": "br"
+                          },
+                          "Near XIMB, Bhubaneswar, Khordha,",
+                          {
+                            "tag": "br"
+                          },
+                          "Odisha – 751013, India."
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "You can also reach our team through our",
+              " ",
+              {
+                "tag": "Link",
+                "props": {
+                  "to": "/contact",
+                  "className": "pp-inline-link"
+                },
+                "children": [
+                  "Contact Us"
+                ]
+              },
+              " ",
+              "page."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

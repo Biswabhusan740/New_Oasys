@@ -13,6 +13,7 @@ export default function LegalLayout({
   sections: SECTIONS,
   docTitle,
   description,
+  ui,
 }) {
   const heroRef = useRef(null);
   const pageRef = useRef(null);
@@ -159,9 +160,9 @@ export default function LegalLayout({
       {/* ── Compact Editorial Hero ── */}
       <header className="pp-hero" ref={heroRef}>
         <div className="pp-container pp-hero-inner">
-          <nav className="pp-breadcrumb pp-hero-anim" aria-label="Breadcrumb">
+          <nav className="pp-breadcrumb pp-hero-anim" aria-label={ui.breadcrumbAriaLabel}>
             <Link to="/" className="pp-crumb-link">
-              Home
+              {ui.homeLabel}
             </Link>
             <span className="pp-crumb-sep" aria-hidden="true">
               /
@@ -173,8 +174,8 @@ export default function LegalLayout({
 
           <h1 className="pp-title pp-hero-anim">{title}</h1>
           <div className="pp-meta-row pp-hero-anim">
-            <span className="pp-meta">Effective Date: {effective}</span>
-            <span className="pp-meta">Last Updated: {updated}</span>
+            <span className="pp-meta">{`${ui.effectiveDateLabel} `}{effective}</span>
+            <span className="pp-meta">{`${ui.lastUpdatedLabel} `}{updated}</span>
           </div>
           <div className="pp-intro pp-hero-anim">{intro}</div>
         </div>
@@ -193,7 +194,7 @@ export default function LegalLayout({
               onClick={() => setMobileTocOpen((v) => !v)}
             >
               <span>
-                <strong>Contents:</strong> {activeSection.num}. {activeSection.title}
+                <strong>{ui.mobileContentsLabel}</strong> {activeSection.num}. {activeSection.title}
               </span>
               <ChevronDown
                 size={18}
@@ -205,7 +206,7 @@ export default function LegalLayout({
               <nav
                 id="pp-mobile-toc-list"
                 className="pp-toc-mobile-panel"
-                aria-label={`${crumb} sections`}
+                aria-label={`${crumb} ${ui.sectionsAriaSuffix}`}
               >
                 <ol className="pp-toc-list">
                   {SECTIONS.map((s) => (
@@ -226,10 +227,10 @@ export default function LegalLayout({
           </div>
 
           {/* Desktop / Tablet Sticky Table of Contents */}
-          <aside className="pp-sidebar" aria-label="Table of Contents">
+          <aside className="pp-sidebar" aria-label={ui.sidebarAriaLabel}>
             <div className="pp-sidebar-sticky">
-              <p className="pp-sidebar-heading">Contents</p>
-              <nav aria-label={`${crumb} sections`}>
+              <p className="pp-sidebar-heading">{ui.sidebarHeading}</p>
+              <nav aria-label={`${crumb} ${ui.sectionsAriaSuffix}`}>
                 <ol className="pp-toc-list">
                   {SECTIONS.map((s) => (
                     <li key={s.id}>
@@ -263,7 +264,7 @@ export default function LegalLayout({
             <div className="pp-bottom-bar">
               <button type="button" onClick={scrollToTop} className="pp-back-top">
                 <ArrowUp size={16} aria-hidden="true" />
-                <span>Back to Top</span>
+                <span>{ui.backToTopLabel}</span>
               </button>
             </div>
           </article>

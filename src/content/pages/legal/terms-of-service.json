@@ -1,0 +1,2418 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "terms-of-service",
+  "slug": "terms-of-service",
+  "route": "/terms-of-service",
+  "category": "legal",
+  "metadata": {
+    "title": "Terms and Conditions | OASYS Tech Solutions",
+    "description": "Terms and Conditions governing the use of the Oasys Tech Solutions Private Limited website, downloadable resources, chatbot and online facilities."
+  },
+  "sections": [
+    {
+      "id": "terms-of-service-header",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "title": "Terms and Conditions",
+        "crumb": "Terms and Conditions",
+        "effective": "1 September 2026",
+        "updated": "30 December 2026",
+        "intro": [
+          {
+            "tag": "p",
+            "children": [
+              "Welcome to Oasys Tech Solutions Private Limited."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "These Terms and Conditions (“Terms”) govern your access to and use of",
+              " ",
+              {
+                "tag": "a",
+                "props": {
+                  "href": "https://www.oasystspl.com",
+                  "target": "_blank",
+                  "rel": "noopener noreferrer",
+                  "className": "pp-inline-link"
+                },
+                "children": [
+                  "www.oasystspl.com"
+                ]
+              },
+              ", its associated subdomains, website content, downloadable resources and online facilities operated by Oasys Tech Solutions Private Limited (“Oasys”, “Company”, “we”, “us” or “our”), unless separate terms expressly apply."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "The terms “you”, “your”, “user” and “visitor” refer to any individual or organisation accessing or using our website."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Please read these Terms carefully before using our website. If you do not agree with these Terms, please discontinue your use of the website."
+            ]
+          }
+        ],
+        "ui": {
+          "homeLabel": "Home",
+          "breadcrumbAriaLabel": "Breadcrumb",
+          "effectiveDateLabel": "Effective Date:",
+          "lastUpdatedLabel": "Last Updated:",
+          "mobileContentsLabel": "Contents:",
+          "sidebarAriaLabel": "Table of Contents",
+          "sidebarHeading": "Contents",
+          "sectionsAriaSuffix": "sections",
+          "backToTopLabel": "Back to Top"
+        }
+      }
+    },
+    {
+      "id": "terms-of-service-scope",
+      "type": "rich-text",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "anchorId": "scope",
+        "num": "01",
+        "title": "Scope and Application",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "Our website provides information and online facilities relating to:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Corporate information and business activities."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Technology consulting and IT services."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Government and enterprise technology solutions."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Software products and applications."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Industry solutions and capabilities."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Case studies, publications and downloadable resources."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Business enquiries and consultation requests."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Career opportunities and recruitment."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Website chatbot and interactive features."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "News, events and company updates."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "These Terms govern the use of our corporate website."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Separately executed contracts, service agreements, tender documents, work orders, licensing agreements, non-disclosure agreements and product-specific terms govern the respective commercial or contractual relationships."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Where a conflict arises between these Terms and a separately executed agreement concerning a particular engagement, the applicable agreement will prevail for that engagement."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms-of-service-eligibility-authority",
+      "type": "rich-text",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "anchorId": "eligibility-authority",
+        "num": "02",
+        "title": "Eligibility and Authority",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "You may access and use our website for lawful purposes, subject to applicable legal requirements."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Where you enter into a binding transaction or agreement through any facility made available by Oasys, you must have the legal capacity and authority required to do so."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "If you act on behalf of a company, government department, institution or another organisation, you must have the appropriate authority to provide information or make representations on its behalf."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Individuals who are not legally competent to enter into a contract must obtain appropriate parent or lawful guardian involvement where required."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms-of-service-permitted-use",
+      "type": "rich-text",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "anchorId": "permitted-use",
+        "num": "03",
+        "title": "Permitted Use of the Website",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "You may use our website to:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Explore our company, products and services."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Evaluate potential business engagements."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Request information, consultations or demonstrations."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Access and download publicly available resources."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Apply for advertised employment opportunities."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Interact with authorised website features."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Share publicly available information in accordance with these Terms."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "You agree to use the website responsibly, lawfully and in a manner that respects the rights of Oasys and other users."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms-of-service-prohibited-activities",
+      "type": "rich-text",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "anchorId": "prohibited-activities",
+        "num": "04",
+        "title": "Prohibited Activities",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "You must not engage in activities that compromise the security, integrity, availability or lawful operation of our website."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Prohibited activities include:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Accessing restricted systems, databases, accounts or information without authorisation."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Introducing malware, viruses, malicious scripts or harmful files."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Attempting to disrupt website functionality or interfere with other users."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Circumventing security measures, access controls or authentication mechanisms."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Conducting unauthorised security testing or vulnerability scanning."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Using automated tools to overload the website or bypass access restrictions."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Extracting protected information or restricted content without permission."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Submitting false, fraudulent, misleading, defamatory or unlawful information."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Impersonating another individual, organisation or Oasys representative."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Misrepresenting your relationship with Oasys."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Uploading or transmitting information that infringes intellectual property, confidentiality or privacy rights."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Attempting to manipulate the website chatbot into revealing restricted information or bypassing safeguards."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Using website content, trademarks or branding to imply an unauthorised endorsement."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Using the website for activities prohibited under applicable law."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "This section does not restrict activities expressly permitted or protected by applicable law."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms-of-service-products-services",
+      "type": "rich-text",
+      "order": 6,
+      "enabled": true,
+      "content": {
+        "anchorId": "products-services",
+        "num": "05",
+        "title": "Products, Services and Business Information",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "Information published on our website about our products, services, technologies, solutions and capabilities is provided for general informational purposes."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "The availability, suitability, specifications, implementation requirements and commercial terms of any product or service may vary depending on:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Business requirements."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Technical feasibility."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Project scope."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Infrastructure and integration requirements."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Regulatory requirements."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Resource availability."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Commercial and contractual arrangements."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Submitting an enquiry, requesting a demonstration, downloading a resource or communicating with our chatbot does not independently establish a client relationship or create a binding obligation to provide services."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Any commercial engagement is subject to the relevant proposal, approval, agreement, purchase order, work order or other applicable contractual documentation."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms-of-service-client-agreements",
+      "type": "rich-text",
+      "order": 7,
+      "enabled": true,
+      "content": {
+        "anchorId": "client-agreements",
+        "num": "06",
+        "title": "Client Agreements and Government Projects",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "Oasys provides technology services and solutions to government organisations, public sector undertakings, enterprises and other institutions."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Information presented on our website does not amend or supersede the terms of any existing client engagement."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Where applicable, separately executed agreements and procurement documents determine:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Project scope and deliverables."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Commercial terms and payment obligations."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Implementation and delivery schedules."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Service-level commitments."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Acceptance and performance criteria."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Intellectual property ownership."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Confidentiality obligations."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Data protection requirements."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Maintenance and support."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Warranties and liability."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Dispute resolution procedures."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "For government and public sector engagements, the relevant tender documentation, work orders, procurement conditions and executed agreements will govern the engagement."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms-of-service-intellectual-property",
+      "type": "rich-text",
+      "order": 8,
+      "enabled": true,
+      "content": {
+        "anchorId": "intellectual-property",
+        "num": "07",
+        "title": "Intellectual Property Rights",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "Unless otherwise indicated, the content available on this website is owned by Oasys or used under permission, licence or another lawful arrangement."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Protected materials may include:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Website text and written content."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Logos and brand identities."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Product names and trademarks."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Graphics, illustrations and icons."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Website designs and layouts."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Photographs, videos and animations."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Software interfaces and demonstrations."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Brochures and corporate presentations."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "White papers and research publications."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Case studies and technical documentation."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Proprietary frameworks and methodologies."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "These materials are protected by applicable copyright, trademark and other intellectual property laws."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Access to this website does not transfer ownership of any intellectual property or grant any licence beyond the permissions expressly described in these Terms."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "All third-party trademarks, names, logos and other intellectual property remain the property of their respective rights holders."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms-of-service-downloadable-resources",
+      "type": "rich-text",
+      "order": 9,
+      "enabled": true,
+      "content": {
+        "anchorId": "downloadable-resources",
+        "num": "08",
+        "title": "Downloadable Resources and Content Sharing",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "Oasys may make certain brochures, white papers, case studies, reports, publications and other resources available for download."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Unless a resource contains separate restrictions, you may:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Download publicly available Oasys resources for personal or internal business reference."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Share complete and unchanged copies with colleagues, clients and professional networks."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Share publicly available resources through digital or public channels with appropriate attribution to Oasys."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Link directly to publicly available website pages and resources."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "These permissions are subject to the following conditions:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "The original content must remain unchanged."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Copyright notices, branding and attribution must remain intact."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "The resource must not be presented as your own work."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Sharing must not imply an unauthorised partnership, certification or endorsement."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "The resource must not be sold or commercially repackaged without permission."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Any resource-specific restrictions must be respected."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "This permission applies only to materials that Oasys is legally entitled to authorise for redistribution."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Unless permitted by applicable law or authorised in writing, you may not modify, reproduce individual creative assets, translate, republish, resell or create derivative commercial materials from protected website content."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "For content reuse or licensing requests, contact ",
+              {
+                "tag": "a",
+                "props": {
+                  "href": "mailto:media@oasystspl.com",
+                  "className": "pp-inline-link"
+                },
+                "children": [
+                  "media@oasystspl.com"
+                ]
+              },
+              "."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms-of-service-client-names-logos",
+      "type": "rich-text",
+      "order": 10,
+      "enabled": true,
+      "content": {
+        "anchorId": "client-names-logos",
+        "num": "09",
+        "title": "Client Names, Government References and Third-Party Logos",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "Our website may display the names, logos, trademarks and references of clients, government departments, public sector organisations, technology providers and business partners."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "These materials remain the property of their respective owners."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Their appearance on the website does not independently establish or imply:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Government approval or endorsement."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Official authorisation beyond the relevant engagement."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "An exclusive business relationship."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "An ongoing contractual relationship."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Ownership of third-party intellectual property."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "A partnership or certification beyond the scope expressly stated."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Visitors must not independently reproduce or use third-party logos, government emblems, official symbols or protected marks obtained from our website without the necessary legal authority or permission."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms-of-service-case-studies-outcomes",
+      "type": "rich-text",
+      "order": 11,
+      "enabled": true,
+      "content": {
+        "anchorId": "case-studies-outcomes",
+        "num": "10",
+        "title": "Case Studies, Testimonials and Project Outcomes",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "Case studies, testimonials, project descriptions, performance figures and implementation examples published on our website relate to specific engagements or circumstances."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Actual outcomes may vary depending on factors such as:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Project scope."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Organisational readiness."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Existing technology infrastructure."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Data quality and availability."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Implementation requirements."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "User adoption."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Regulatory and operational conditions."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Previous project performance does not guarantee similar results for future engagements."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Any commitments regarding performance, savings, delivery timelines, efficiency improvements or measurable business outcomes must be confirmed through the relevant contractual documentation."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms-of-service-enquiries-submissions",
+      "type": "rich-text",
+      "order": 12,
+      "enabled": true,
+      "content": {
+        "anchorId": "enquiries-submissions",
+        "num": "11",
+        "title": "Business Enquiries and User Submissions",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "When submitting information through our website, you are responsible for ensuring that the information is:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Accurate and relevant."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Lawfully obtained."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Provided with appropriate authority."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Free from unlawful, harmful or infringing content."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "You retain ownership of the information and materials you submit."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "You authorise Oasys to receive, store, review and use submitted materials to the extent reasonably necessary to respond to your request, assess your application or provide the requested website functionality, subject to applicable law and our Privacy Policy."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Please do not submit confidential project documents, restricted government information, proprietary source code, passwords or sensitive information through general enquiry forms or the chatbot."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Where confidential information is necessary, contact us to arrange an appropriate communication channel and confidentiality agreement, where required."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Submitting information through a general website form does not, by itself, establish a non-disclosure agreement."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms-of-service-recruitment-careers",
+      "type": "rich-text",
+      "order": 13,
+      "enabled": true,
+      "content": {
+        "anchorId": "recruitment-careers",
+        "num": "12",
+        "title": "Recruitment and Career Opportunities",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "Our website may provide information about employment opportunities, internships and recruitment activities."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "By submitting an application, you confirm that:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "The information provided is accurate to the best of your knowledge."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "You are authorised to submit the relevant documents."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Your application does not infringe another person's rights."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "You understand that application information will be handled in accordance with our Privacy Policy."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Submitting a CV or job application does not guarantee:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "An interview."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Shortlisting."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Selection."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Employment."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "A particular salary or employment condition."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Oasys may update, suspend or withdraw advertised vacancies according to business requirements and applicable law."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Any employment relationship is governed by the applicable offer letter, employment agreement and company policies."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "The handling of recruitment information is explained in our Privacy Policy."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms-of-service-ai-chatbot",
+      "type": "rich-text",
+      "order": 14,
+      "enabled": true,
+      "content": {
+        "anchorId": "ai-chatbot",
+        "num": "13",
+        "title": "Artificial Intelligence and Website Chatbot",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "Our website may include an AI-enabled chatbot designed to assist users with information about Oasys, its products and services."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "The chatbot may provide automated responses based on available information and may request contact details for follow-up communication."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "You acknowledge that automated responses may occasionally contain:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Inaccurate information."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Incomplete information."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Outdated information."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Misinterpretations of questions or requirements."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Chatbot responses do not constitute:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Binding commercial quotations."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Contractual commitments."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Official project proposals."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Employment offers."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Professional or regulatory advice."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Guaranteed project outcomes."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Official approvals or certifications."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "You should verify information that is material to your business, technical or procurement decisions with an authorised Oasys representative."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "You must not use the chatbot to attempt to obtain restricted information, manipulate its safeguards, disrupt its functionality or submit unlawful content."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Information provided through the chatbot is handled in accordance with our Privacy Policy."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms-of-service-privacy-personal-information",
+      "type": "rich-text",
+      "order": 15,
+      "enabled": true,
+      "content": {
+        "anchorId": "privacy-personal-information",
+        "num": "14",
+        "title": "Privacy and Personal Information",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "The collection, use, storage, protection and disclosure of personal information through our website are explained in our Privacy Policy."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "The Privacy Policy covers website enquiries, recruitment applications, marketing subscriptions, chatbot interactions, analytics technologies and associated activities."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Acceptance of these Terms does not independently constitute consent to optional marketing communications or other personal data processing that requires separate consent."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "You are responsible for ensuring that any personal information belonging to another individual is shared with appropriate authority."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms-of-service-third-party-websites",
+      "type": "rich-text",
+      "order": 16,
+      "enabled": true,
+      "content": {
+        "anchorId": "third-party-websites",
+        "num": "15",
+        "title": "Third-Party Websites and Services",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "Our website may contain links to third-party websites, social media platforms, external resources, software providers and other online services."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "These external platforms operate independently and are governed by their respective terms, privacy policies and practices."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Oasys does not control their independent content, availability, security or operations."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "The inclusion of a third-party link does not automatically constitute an endorsement, recommendation or guarantee by Oasys."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "We encourage you to review the relevant third-party terms and privacy notices before accessing their services or submitting information."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Relevant resources include:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "https://policies.google.com/terms",
+                      "target": "_blank",
+                      "rel": "noopener noreferrer",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "Google Terms of Service"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "https://policies.google.com/privacy",
+                      "target": "_blank",
+                      "rel": "noopener noreferrer",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "Google Privacy Policy"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "https://www.whatsapp.com/legal/terms-of-service",
+                      "target": "_blank",
+                      "rel": "noopener noreferrer",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "WhatsApp Terms of Service"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "https://www.linkedin.com/legal/user-agreement",
+                      "target": "_blank",
+                      "rel": "noopener noreferrer",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "LinkedIn User Agreement"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "https://www.youtube.com/t/terms",
+                      "target": "_blank",
+                      "rel": "noopener noreferrer",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "YouTube Terms of Service"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "These third-party terms apply according to your use of the respective platforms."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms-of-service-accuracy-availability",
+      "type": "rich-text",
+      "order": 17,
+      "enabled": true,
+      "content": {
+        "anchorId": "accuracy-availability",
+        "num": "16",
+        "title": "Website Accuracy and Availability",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "We take reasonable care when preparing and publishing website information."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "However, we do not guarantee that all website content will always be complete, accurate, current or free from errors."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Product descriptions, service information, technical specifications, industry insights and other published content may be updated periodically."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "We may modify, suspend or remove website content and functionality to accommodate:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Technical improvements."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Website maintenance."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Security requirements."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Business changes."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Regulatory obligations."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Circumstances beyond our reasonable control."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Temporary interruptions may occur due to maintenance, infrastructure issues, connectivity problems or third-party service disruptions."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Website availability does not constitute a contractual service-level commitment unless expressly stated in a separate agreement."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms-of-service-disclaimer-of-warranties",
+      "type": "rich-text",
+      "order": 18,
+      "enabled": true,
+      "content": {
+        "anchorId": "disclaimer-of-warranties",
+        "num": "17",
+        "title": "Disclaimer of Warranties",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "To the extent permitted by applicable law, the website and its publicly available content are provided on an “as is” and “as available” basis."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Oasys does not provide an independent website warranty that:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "The website will operate continuously or without interruption."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "All website information will be free from errors."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Every technical issue will be corrected immediately."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Website content will meet every user's individual requirements."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Downloadable resources will be compatible with every device or system."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "General website information will be suitable for a particular commercial decision."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Users should independently evaluate information relevant to their business, technical, procurement or investment decisions."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Nothing in this section excludes any warranty, responsibility or protection that cannot lawfully be excluded."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Warranties relating to contracted products and services are governed by their applicable agreements."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms-of-service-limitation-of-liability",
+      "type": "rich-text",
+      "order": 19,
+      "enabled": true,
+      "content": {
+        "anchorId": "limitation-of-liability",
+        "num": "18",
+        "title": "Limitation of Liability",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "To the fullest extent permitted by applicable law, Oasys will not be liable for indirect, incidental, special or consequential losses arising from the use of, or inability to access, the website."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Such losses may include:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Loss of profits."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Loss of anticipated savings."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Loss of business opportunities."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Business interruption."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Indirect losses resulting from reliance on general website information."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Nothing in these Terms excludes or limits liability for fraud, wilful misconduct or any other liability that cannot lawfully be excluded or limited."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "These Terms do not remove any mandatory statutory rights or remedies available to users."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Liability arising from contracted services, software products, implementation projects and commercial engagements is governed by the relevant executed agreement and applicable law."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms-of-service-security-reporting",
+      "type": "rich-text",
+      "order": 20,
+      "enabled": true,
+      "content": {
+        "anchorId": "security-reporting",
+        "num": "19",
+        "title": "Website Security and Reporting Concerns",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "We take reasonable measures to maintain the security and integrity of our website."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "If you identify a suspected security issue, unauthorised use of the Oasys brand, fraudulent communication or another website-related concern, please report it to:"
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              {
+                "tag": "strong",
+                "children": [
+                  "Email:"
+                ]
+              },
+              " ",
+              {
+                "tag": "a",
+                "props": {
+                  "href": "mailto:media@oasystspl.com?subject=Website%20concern",
+                  "className": "pp-inline-link"
+                },
+                "children": [
+                  "media@oasystspl.com"
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Please provide a clear description of the concern without including passwords, sensitive personal information or confidential records."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Reporting a security concern does not authorise independent testing, access to restricted information or interference with our systems."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Where appropriate, we may investigate suspected misuse and cooperate with competent authorities in accordance with applicable law."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms-of-service-restriction-suspension",
+      "type": "rich-text",
+      "order": 21,
+      "enabled": true,
+      "content": {
+        "anchorId": "restriction-suspension",
+        "num": "20",
+        "title": "Restriction or Suspension of Access",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "We may restrict or suspend access to all or part of the website where reasonably necessary to:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Address a breach of these Terms."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Protect users or information systems."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Prevent fraudulent or unlawful activity."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Respond to security threats."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Comply with legal or regulatory requirements."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Maintain website functionality."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Restrictions imposed under these website Terms do not independently amend rights or obligations under separately executed agreements."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms-of-service-events-beyond-control",
+      "type": "rich-text",
+      "order": 22,
+      "enabled": true,
+      "content": {
+        "anchorId": "events-beyond-control",
+        "num": "21",
+        "title": "Events Beyond Our Reasonable Control",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "Website access or functionality may be affected by circumstances beyond our reasonable control, including natural disasters, network failures, power interruptions, government restrictions, infrastructure disruptions and third-party service outages."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "To the extent permitted by applicable law, Oasys will not be responsible for website delays or interruptions caused by such circumstances where reasonable precautions and applicable obligations have been observed."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Any force majeure provisions applicable to contracted services will be governed by the relevant agreement."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms-of-service-governing-law",
+      "type": "rich-text",
+      "order": 23,
+      "enabled": true,
+      "content": {
+        "anchorId": "governing-law",
+        "num": "22",
+        "title": "Governing Law and Jurisdiction",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "These Terms are governed by and interpreted in accordance with the laws of India."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Subject to applicable law, mandatory statutory rights and the jurisdiction of competent regulatory authorities, courts of competent jurisdiction in Bhubaneswar, Odisha, India, shall have exclusive jurisdiction over disputes arising from these website Terms."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Nothing in these Terms prevents an individual from approaching a competent consumer forum, statutory authority or other forum where such a right is provided under applicable law."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Disputes arising from separately executed commercial or service agreements remain subject to the dispute resolution provisions of those agreements."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms-of-service-severability",
+      "type": "rich-text",
+      "order": 24,
+      "enabled": true,
+      "content": {
+        "anchorId": "severability",
+        "num": "23",
+        "title": "Severability",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "If any provision of these Terms is determined to be invalid, unlawful or unenforceable by a competent authority, that provision will be ineffective only to the extent necessary."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "The remaining provisions will continue to apply to the extent permitted by law."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms-of-service-no-waiver",
+      "type": "rich-text",
+      "order": 25,
+      "enabled": true,
+      "content": {
+        "anchorId": "no-waiver",
+        "num": "24",
+        "title": "No Waiver",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "A delay or failure by Oasys to exercise any right available under these Terms does not automatically constitute a waiver of that right."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Any waiver applies only to the specific circumstances for which it is granted."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms-of-service-changes-to-terms",
+      "type": "rich-text",
+      "order": 26,
+      "enabled": true,
+      "content": {
+        "anchorId": "changes-to-terms",
+        "num": "25",
+        "title": "Changes to These Terms",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "We may revise these Terms to reflect changes in:"
+            ]
+          },
+          {
+            "tag": "ul",
+            "props": {
+              "className": "pp-list"
+            },
+            "children": [
+              {
+                "tag": "li",
+                "children": [
+                  "Website features and functionality."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Products and services."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Business operations."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Technology and security requirements."
+                ]
+              },
+              {
+                "tag": "li",
+                "children": [
+                  "Applicable laws and regulations."
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Updated Terms will be published on this page with a revised date."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Changes will apply prospectively and will not retrospectively amend separately executed agreements."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "Where applicable law requires additional notice or acceptance, we will follow those requirements."
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "We encourage visitors to review this page periodically."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms-of-service-queries-grievances",
+      "type": "rich-text",
+      "order": 27,
+      "enabled": true,
+      "content": {
+        "anchorId": "queries-grievances",
+        "num": "26",
+        "title": "Queries and Grievances",
+        "body": [
+          {
+            "tag": "p",
+            "children": [
+              "If you have a question, complaint or concern regarding these Terms, website content, intellectual property or website functionality, please contact our designated representative."
+            ]
+          },
+          {
+            "tag": "address",
+            "props": {
+              "className": "pp-address"
+            },
+            "children": [
+              {
+                "tag": "p",
+                "children": [
+                  {
+                    "tag": "strong",
+                    "children": [
+                      "Designated Contact Person:"
+                    ]
+                  },
+                  " Subrat Swain"
+                ]
+              },
+              {
+                "tag": "p",
+                "children": [
+                  {
+                    "tag": "strong",
+                    "children": [
+                      "Email:"
+                    ]
+                  },
+                  " ",
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "mailto:media@oasystspl.com",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "media@oasystspl.com"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "p",
+                "children": [
+                  {
+                    "tag": "strong",
+                    "children": [
+                      "Telephone:"
+                    ]
+                  },
+                  " ",
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "tel:+916742300178",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "+91 674 2300178"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "p",
+            "children": [
+              "For concerns relating to personal information, please refer to the grievance redressal section of our Privacy Policy."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms-of-service-contact-us",
+      "type": "rich-text",
+      "order": 28,
+      "enabled": true,
+      "content": {
+        "anchorId": "contact-us",
+        "num": "27",
+        "title": "Contact Us",
+        "body": [
+          {
+            "tag": "address",
+            "props": {
+              "className": "pp-address"
+            },
+            "children": [
+              {
+                "tag": "p",
+                "props": {
+                  "className": "pp-address-org"
+                },
+                "children": [
+                  "Oasys Tech Solutions Private Limited"
+                ]
+              },
+              {
+                "tag": "p",
+                "children": [
+                  {
+                    "tag": "strong",
+                    "children": [
+                      "Corporate Identity Number (CIN):"
+                    ]
+                  },
+                  " U72200OR2012PTC015400"
+                ]
+              },
+              {
+                "tag": "p",
+                "children": [
+                  {
+                    "tag": "strong",
+                    "children": [
+                      "Website:"
+                    ]
+                  },
+                  " ",
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "https://www.oasystspl.com",
+                      "target": "_blank",
+                      "rel": "noopener noreferrer",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "www.oasystspl.com"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "p",
+                "children": [
+                  {
+                    "tag": "strong",
+                    "children": [
+                      "Email:"
+                    ]
+                  },
+                  " ",
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "mailto:media@oasystspl.com",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "media@oasystspl.com"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "p",
+                "children": [
+                  {
+                    "tag": "strong",
+                    "children": [
+                      "Telephone:"
+                    ]
+                  },
+                  " ",
+                  {
+                    "tag": "a",
+                    "props": {
+                      "href": "tel:+916742300178",
+                      "className": "pp-inline-link"
+                    },
+                    "children": [
+                      "+91 674 2300178"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "div",
+                "props": {
+                  "className": "pp-address-grid"
+                },
+                "children": [
+                  {
+                    "tag": "div",
+                    "children": [
+                      {
+                        "tag": "p",
+                        "props": {
+                          "className": "pp-address-subhead"
+                        },
+                        "children": [
+                          "Registered Office"
+                        ]
+                      },
+                      {
+                        "tag": "p",
+                        "children": [
+                          "Plot No. M-33, 2nd Floor,",
+                          {
+                            "tag": "br"
+                          },
+                          "Samanta Vihar, Nalco Square,",
+                          {
+                            "tag": "br"
+                          },
+                          "Bhubaneswar, Khordha,",
+                          {
+                            "tag": "br"
+                          },
+                          "Odisha – 751017, India."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "div",
+                    "children": [
+                      {
+                        "tag": "p",
+                        "props": {
+                          "className": "pp-address-subhead"
+                        },
+                        "children": [
+                          "Corporate Office"
+                        ]
+                      },
+                      {
+                        "tag": "p",
+                        "children": [
+                          "Block-B, Ground Floor, Fortune Tower,",
+                          {
+                            "tag": "br"
+                          },
+                          "Near XIMB, Bhubaneswar, Khordha,",
+                          {
+                            "tag": "br"
+                          },
+                          "Odisha – 751013, India."
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
