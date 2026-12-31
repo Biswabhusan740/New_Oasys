@@ -1,71 +1,35 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { Link } from "react-router-dom";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Boxes,
-  Building2,
-  Cloud,
-  Code2,
-  Compass,
-  Database,
-  Factory,
-  FolderKanban,
-  GraduationCap,
-  Home,
-  Landmark,
-  Layers,
-  LifeBuoy,
-  PackageCheck,
-  PlugZap,
-  Rocket,
-  ShoppingCart,
-  SlidersHorizontal,
-  TrendingUp,
-  Truck,
-  Users,
-  Workflow,
-  Wrench,
-  ArrowRightLeft
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { BackgroundCubesGrid } from "../../../components/ui/background-cubes-grid";
 import OasysFaqSection from "../../../components/common/OasysFaqSection";
 import "../enterprise.css";
-import officeHqImg from "../../../assets/images/contact/office-glass-hq.jpg";
-import commandCenterImg from "../../../assets/images/contact/office-command-center.jpg";
-import officeLabImg from "../../../assets/images/contact/office-innovation-lab.jpg";
-import campusImg from "../../../assets/images/contact/hero-campus-4k.webp";
-import journeyDashboardImg from "../../../assets/images/journey/journey-dashboard.jpg";
-import journeyOfficeImg from "../../../assets/images/journey/journey-office.jpg";
-import journeyCityImg from "../../../assets/images/journey/journey-city.jpg";
-import discoverImg from "../../../assets/images/deployment/discover.webp";
-import architectImg from "../../../assets/images/deployment/architect.webp";
-import buildImg from "../../../assets/images/deployment/build.webp";
-import validateImg from "../../../assets/images/deployment/validate.webp";
-import deployImg from "../../../assets/images/deployment/deploy.webp";
-import optimizeImg from "../../../assets/images/deployment/optimize.webp";
-import integrateImg from "../../../assets/images/deployment/integrate.webp";
-import smartGovImg from "../../../assets/images/customer-success/smart-government.webp";
-import mfgImg from "../../../assets/images/customer-success/manufacturing.webp";
-import healthcareImg from "../../../assets/images/customer-success/healthcare-ai.webp";
-import gisImg from "../../../assets/images/customer-success/gis-intelligence.webp";
-import eduImg from "../../../assets/images/cybersecurity/industries/industry-education.webp";
-import whyOasysHqImg from "../../../assets/images/cybersecurity/why-oasys-hq.webp";
 import OasysConsultationSection from "../../../components/common/OasysConsultationSection";
 import OasysBrandFadeCard from "../../../components/common/OasysBrandFadeCard";
 import ErpImplementationExperience from "../components/ErpImplementationExperience";
+import { getSection } from "@/services/content/pageContent";
+import page_erp from "@/content/pages/services/erp.json";
+import { resolveAsset } from "../../../assets/assetRegistry";
 
-const ERP_CARD_VISUALS = [
-  discoverImg,
-  architectImg,
-  buildImg,
-  validateImg,
-  deployImg,
-  optimizeImg,
-  integrateImg,
-  journeyDashboardImg,
-];
+// All editable content lives in content/pages/services/erp.json
+const erpPage = page_erp;
+const heroContent = getSection(erpPage, "erp-hero");
+const statsContent = getSection(erpPage, "erp-stats");
+const narrativeContent = getSection(erpPage, "erp-narrative");
+const servicesContent = getSection(erpPage, "erp-services");
+const platformsContent = getSection(erpPage, "erp-platforms");
+const modulesContent = getSection(erpPage, "erp-modules");
+const integrationContent = getSection(erpPage, "erp-integration");
+const processContent = getSection(erpPage, "erp-process");
+const industriesContent = getSection(erpPage, "erp-industries");
+const casesContent = getSection(erpPage, "erp-cases");
+const reasonsContent = getSection(erpPage, "erp-reasons");
+const dataControlContent = getSection(erpPage, "erp-data-control");
+const faqContent = getSection(erpPage, "erp-faq");
+const contactContent = getSection(erpPage, "erp-contact");
+
+const ERP_CARD_VISUALS = modulesContent.images.map(resolveAsset);
 
 const NAVY = "#0b1324";
 const BLUE = "#0085B8";
@@ -73,269 +37,17 @@ const ACCENT_BLUE = "#1657ff";
 const MIST = "#f4f7fc";
 const WHITE = "#ffffff";
 
-const stats = [
-  { n: "14+", l: "Years Industry Experience" },
-  { n: "500+", l: "Clients" },
-  { n: "600+", l: "Employees" },
-  { n: "SAP", l: "Gold Partner" }
-];
-
-const services = [
-  {
-    icon: Compass,
-    image: discoverImg,
-    title: "ERP Consulting",
-    body: "Review your current workflows, software, and goals before choosing or upgrading an ERP system."
-  },
-  {
-    icon: Rocket,
-    image: deployImg,
-    title: "ERP Implementation",
-    body: "Full ERP setup from planning and configuration through testing, training, launch, and ongoing support."
-  },
-  {
-    icon: Code2,
-    image: buildImg,
-    title: "Custom ERP Development",
-    body: "Build extra features and tools when standard ERP software does not cover your unique workflows."
-  },
-  {
-    icon: SlidersHorizontal,
-    image: architectImg,
-    title: "ERP Customization",
-    body: "Tailor your ERP workflows, approvals, and reports around how your teams actually work."
-  },
-  {
-    icon: PlugZap,
-    image: integrateImg,
-    title: "ERP System Integration",
-    body: "Connect your ERP with portals, databases, banking tools, and other business apps."
-  },
-  {
-    icon: ArrowRightLeft,
-    image: commandCenterImg,
-    title: "ERP Migration",
-    body: "Move your data safely from old legacy software or older ERP versions to a modern system."
-  },
-  {
-    icon: LifeBuoy,
-    image: optimizeImg,
-    title: "ERP Support & Maintenance",
-    body: "Post-launch helpdesk, troubleshooting, updates, and daily system administration."
-  }
-];
-
-const platforms = [
-  {
-    icon: Layers,
-    name: "SAP ERP",
-    path: "/services/sap-solutions",
-    body: "Full SAP setup, integrations, reporting, and support. Oasys has delivered SAP across government corporations, universities, and manufacturing companies."
-  },
-  {
-    icon: Database,
-    name: "Oracle ERP",
-    path: "/services/erp-solutions/oracle-erp",
-    body: "Oracle ERP consulting, setup, customization, user training, and ongoing support."
-  },
-  {
-    icon: Cloud,
-    name: "Zoho ERP",
-    path: "/services/erp-solutions/zoho-erp",
-    body: "Connected cloud apps for finance, inventory, sales, purchasing, and HR. We handle setup, customization, and support."
-  },
-  {
-    icon: Boxes,
-    name: "Odoo ERP",
-    path: "/services/erp-solutions/odoo-erp",
-    body: "Modular business apps for accounting, sales, inventory, manufacturing, HR, and projects. We handle setup, integration, and support."
-  },
-  {
-    icon: Workflow,
-    name: "Microsoft Dynamics",
-    path: "/services/erp-solutions/microsoft-dynamics",
-    body: "Connects finance, supply chain, sales, and operations inside the Microsoft ecosystem. We handle consulting, setup, and support."
-  }
-];
-
-const modules = [
-  {
-    icon: Landmark,
-    title: "Finance & Accounting",
-    body: "Financial management, accounting, budgeting, and automated reporting."
-  },
-  {
-    icon: ShoppingCart,
-    title: "Procurement",
-    body: "Purchase workflows, vendor approvals, and procurement tracking."
-  },
-  {
-    icon: PackageCheck,
-    title: "Inventory Management",
-    body: "Real-time stock visibility, warehouse control, and material movement."
-  },
-  {
-    icon: Users,
-    title: "Human Resources & Payroll",
-    body: "Employee records, attendance, HR processes, and compliant payroll."
-  },
-  {
-    icon: TrendingUp,
-    title: "Sales & Distribution",
-    body: "Sales workflows, order processing, billing, and distribution tracking."
-  },
-  {
-    icon: Truck,
-    title: "Supply Chain Management",
-    body: "End-to-end procurement, inventory, logistics, and vendor coordination."
-  },
-  {
-    icon: Wrench,
-    title: "Asset Management",
-    body: "Asset records, utilization tracking, maintenance schedules, and lifecycle control."
-  },
-  {
-    icon: FolderKanban,
-    title: "Project Management",
-    body: "Project planning, milestone tracking, budgets, and operational reporting."
-  }
-];
-
-const integrations = [
-  "API Integration",
-  "Legacy Application Integration",
-  "CRM Integration",
-  "Accounting Integration",
-  "Payroll Integration",
-  "Data Integration",
-  "Third-Party Application Integration"
-];
-
-const steps = [
-  { n: "01", image: discoverImg, t: "Requirement Assessment", b: "Understand business processes, current systems, operational requirements, and reporting needs." },
-  { n: "02", image: architectImg, t: "Process Mapping", b: "Map existing workflows and identify areas requiring ERP configuration, integration, or custom development." },
-  { n: "03", image: officeLabImg, t: "Solution Planning", b: "Define modules, implementation scope, integration points, data requirements, and project milestones." },
-  { n: "04", image: buildImg, t: "Configuration & Customization", b: "Configure the ERP environment and implement approved business-specific workflows." },
-  { n: "05", image: integrateImg, t: "Integration & Data Migration", b: "Connect required systems and migrate clean data from existing applications." },
-  { n: "06", image: validateImg, t: "Testing & Validation", b: "Validate workflows, integrations, permissions, reports, and business processes." },
-  { n: "07", image: deployImg, t: "User Training", b: "Train teams across departments on daily workflows and ERP usage." },
-  { n: "08", image: optimizeImg, t: "Go-Live & Support", b: "Support launch and provide post-go-live technical assistance and maintenance." }
-];
-
-const industries = [
-  {
-    icon: Building2,
-    image: smartGovImg,
-    title: "Government & Public Sector",
-    body: "ERP environments for finance, procurement, HR, materials, file lifecycle management, and citizen administration."
-  },
-  {
-    icon: GraduationCap,
-    image: eduImg,
-    title: "Education",
-    body: "ERP capabilities covering finance, student lifecycle, examinations, affiliation, assets, and campus operations."
-  },
-  {
-    icon: Factory,
-    image: mfgImg,
-    title: "Manufacturing",
-    body: "ERP support for finance, materials, production planning, quality checks, maintenance, and plant reporting."
-  },
-  {
-    icon: Home,
-    image: campusImg,
-    title: "Real Estate",
-    body: "ERP environments combining finance, materials, HR, file management, and property-specific workflows."
-  },
-  {
-    icon: Truck,
-    image: journeyCityImg,
-    title: "Logistics & Supply Chain",
-    body: "ERP capabilities connecting procurement, inventory, warehouses, dispatch, and distribution reporting."
-  }
-];
-
-const cases = [
-  {
-    org: "Odisha State Civil Supplies Corporation",
-    image: smartGovImg,
-    body: "SAP ERP implemented at headquarters and all 30 district offices, covering FICO, MM, SD, and PP, with integration to external applications."
-  },
-  {
-    org: "Biju Patnaik University of Technology",
-    image: eduImg,
-    body: "SAP ERP implemented at BPUT and 137 affiliated colleges, with FICO and connected portals for student, LMS, research, placement, and university operations."
-  },
-  {
-    org: "Utkal University & Culture",
-    image: campusImg,
-    body: "SAP ERP implemented across the university and 75 affiliated colleges, covering finance and accounting, student lifecycle, affiliation, and examination."
-  },
-  {
-    org: "Cuttack Development Authority",
-    image: gisImg,
-    body: "ERP implementation including Finance & Controlling, Material Management, File Lifecycle Management, Human Capital Management, and a custom Real Estate Management System."
-  },
-  {
-    org: "NALCO",
-    image: mfgImg,
-    body: "SAP ERP used for budget control and capital expenditure monitoring, with integration between OMS applications and SAP."
-  }
-];
-
-const reasons = [
-  { t: "Broad Implementation Experience", b: "Proven work across government agencies, universities, factories, and private businesses." },
-  { t: "SAP Gold Partner", b: "Oasys is an SAP Gold Partner with a strong track record of successful SAP rollouts." },
-  { t: "End-to-End ERP Support", b: "One team for consulting, setup, integration, customization, migration, and daily support." },
-  { t: "System Integration Experience", b: "Connects your ERP with portals, databases, and other tools your teams already use." },
-  { t: "Large Delivery Team", b: "600+ staff serving 500+ clients across public and private sectors." },
-  { t: "Multi-Site Operations", b: "Built for organizations with multiple offices, affiliated colleges, warehouses, or retail outlets." }
-];
-
-const dataControl = [
-  "Centralized Business Data",
-  "Management Dashboards",
-  "Operational Reporting",
-  "Role-Based Access",
-  "Audit Trails",
-  "Data Backups",
-  "Integration Monitoring"
-];
-
-const faqs = [
-  {
-    q: "Is Oasys an ERP software development company in Bhubaneswar?",
-    a: "Yes. Oasys Tech Solutions provides ERP consulting, setup, custom development, integration, migration, and support from Bhubaneswar."
-  },
-  {
-    q: "What industries does Oasys cover with its ERP solutions?",
-    a: "We serve government and public-sector agencies, universities, manufacturing, real estate, and logistics businesses."
-  },
-  {
-    q: "Does Oasys provide ERP implementation services in Bhubaneswar?",
-    a: "Yes. We handle everything from workflow review and setup to data migration, testing, user training, and ongoing support."
-  },
-  {
-    q: "Which ERP platforms does Oasys work with?",
-    a: "We work with SAP ERP, Oracle ERP, Zoho ERP, Odoo ERP, and Microsoft Dynamics ERP, depending on what fits your needs."
-  },
-  {
-    q: "Does Oasys provide SAP ERP implementation services in India?",
-    a: "Yes. Oasys has delivered SAP ERP across government departments, universities, and manufacturing companies in India."
-  },
-  {
-    q: "Can ERP systems be integrated with existing software?",
-    a: "Yes. We connect ERP systems with your existing portals, databases, CRM, payroll, accounting, and third-party tools."
-  },
-  {
-    q: "Does Oasys provide ERP solutions for government and educational institutions?",
-    a: "Yes. We have extensive experience delivering ERP and SAP systems for government bodies, universities, and affiliated colleges."
-  },
-  {
-    q: "How much does ERP implementation cost in India?",
-    a: "Cost depends on the platform, user count, modules, custom features, integrations, data migration, and support level. We provide a clear estimate after reviewing your requirements."
-  }
-];
+const stats = statsContent.items;
+const services = servicesContent.items.map((s) => ({ ...s, image: resolveAsset(s.image) }));
+const platforms = platformsContent.items;
+const modules = modulesContent.items;
+const integrations = integrationContent.items;
+const steps = processContent.items.map((s) => ({ n: s.number, image: resolveAsset(s.image), t: s.title, b: s.body }));
+const industries = industriesContent.items.map((ind) => ({ ...ind, image: resolveAsset(ind.image) }));
+const cases = casesContent.items.map((c) => ({ ...c, image: resolveAsset(c.image) }));
+const reasons = reasonsContent.items.map((r) => ({ t: r.title, b: r.body }));
+const dataControl = dataControlContent.items;
+const faqs = faqContent.items;
 
 function ParallaxFrame({ children, distance = 24, className = "" }) {
   const ref = useRef(null);
@@ -423,9 +135,9 @@ function Hero() {
             letterSpacing: "-0.015em"
           }}
         >
-          <span className="block">ERP Solutions &amp; Implementation</span>
+          <span className="block">{heroContent.titleTop}</span>
           <span className="block mt-1" style={{ color: BLUE }}>
-            Services in India
+            {heroContent.titleAccent}
           </span>
         </motion.h1>
 
@@ -435,8 +147,7 @@ function Hero() {
           transition={{ duration: 0.7, delay: 0.28 }}
           className="mt-6 max-w-2xl text-base sm:text-lg font-medium leading-relaxed text-slate-700"
         >
-          Oasys builds and implements connected ERP systems that bring finance,
-          supply chain, HR, and reporting together in one reliable platform.
+          {heroContent.intro}
         </motion.p>
 
         <motion.div
@@ -445,12 +156,12 @@ function Hero() {
           transition={{ duration: 0.6, delay: 0.42 }}
           className="mt-8 flex flex-wrap items-center justify-center gap-4"
         >
-          <a href="#services" className="oasys-cta oasys-cta--primary">
-            <span>Explore Our ERP Solutions</span>
+          <a href={heroContent.primaryCta.href} className="oasys-cta oasys-cta--primary">
+            <span>{heroContent.primaryCta.label}</span>
             <ArrowRight className="h-4 w-4" />
           </a>
-          <a href="#contact" className="oasys-cta oasys-cta--secondary">
-            <span>Discuss Your Requirements</span>
+          <a href={heroContent.secondaryCta.href} className="oasys-cta oasys-cta--secondary">
+            <span>{heroContent.secondaryCta.label}</span>
             <ArrowUpRight className="h-4 w-4" />
           </a>
         </motion.div>
@@ -471,16 +182,16 @@ function StatBar() {
     >
       <div className="mx-auto w-[min(1240px,calc(100%-3rem))] grid grid-cols-2 lg:grid-cols-4 gap-8">
         {stats.map((s, i) => (
-          <FadeUp key={s.n} delay={i * 0.06}>
+          <FadeUp key={s.value} delay={i * 0.06}>
             <div className="border-l-2 border-white/30 pl-5">
               <strong
                 className="block text-3xl sm:text-4xl font-bold leading-none text-white"
                 style={{ fontFamily: "var(--font-heading)" }}
               >
-                {s.n}
+                {s.value}
               </strong>
               <span className="mt-2 block text-sm text-white/85 leading-snug">
-                {s.l}
+                {s.label}
               </span>
             </div>
           </FadeUp>
@@ -500,11 +211,10 @@ function NarrativeSection() {
               className="lg:col-span-7 text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-[#0b1324] m-0"
               style={{ fontFamily: "var(--font-heading)" }}
             >
-              Your Business Has the Data. The Challenge Is Getting It to Work Together.
+              {narrativeContent.heading}
             </h2>
             <p className="lg:col-span-5 text-base sm:text-lg leading-relaxed text-slate-600 m-0">
-              As organizations grow, spreadsheets multiply, departments work in separate tools,
-              inventory gets out of sync, and financial reports take weeks to reconcile.
+              {narrativeContent.intro}
             </p>
           </div>
         </FadeUp>
@@ -514,8 +224,8 @@ function NarrativeSection() {
             <div className="relative overflow-hidden rounded-3xl border border-white/60 bg-slate-900 shadow-[0_20px_50px_-12px_rgba(11,19,36,0.18)] ring-1 ring-slate-200/80">
               <ParallaxFrame distance={26} className="w-full">
                 <img
-                  src={journeyDashboardImg}
-                  alt="Unified enterprise ERP data visibility"
+                  src={resolveAsset(narrativeContent.image.src)}
+                  alt={narrativeContent.image.alt}
                   className="h-[320px] sm:h-[420px] w-full scale-[1.08] object-cover block"
                   loading="lazy"
                 />
@@ -529,11 +239,10 @@ function NarrativeSection() {
                   className="text-xl sm:text-2xl font-bold leading-snug text-[#0b1324] mb-2"
                   style={{ fontFamily: "var(--font-heading)" }}
                 >
-                  &ldquo;Your data is fine. Your systems just aren&apos;t connected.&rdquo;
+                  {narrativeContent.quote}
                 </p>
                 <p className="text-sm sm:text-base leading-relaxed text-slate-600 m-0">
-                  Oasys builds ERP systems that connect finance, supply chain, HR, CRM,
-                  and reporting into one unified workflow.
+                  {narrativeContent.quoteBody}
                 </p>
               </div>
               <div className="lg:col-span-5">
@@ -541,9 +250,7 @@ function NarrativeSection() {
                   className="pl-4 text-xs sm:text-sm leading-relaxed text-slate-600 m-0"
                   style={{ borderLeft: `3px solid ${BLUE}` }}
                 >
-                  According to Wolters Kluwer&apos;s 2025 Pulse of Finance report, 59.3% of Indian finance
-                  leaders lack real-time visibility, 56.3% cite siloed data, and 48.5% rely on
-                  time-consuming manual processes.
+                  {narrativeContent.sourceNote}
                 </p>
               </div>
             </div>
@@ -564,11 +271,10 @@ function ServicesSection() {
               className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-[#0b1324] mb-4"
               style={{ fontFamily: "var(--font-heading)" }}
             >
-              ERP Services for Enterprise Operations
+              {servicesContent.heading}
             </h2>
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed m-0">
-              ERP projects involve more than installing software. Oasys supports every stage
-              from planning and setup to integration and daily operations.
+              {servicesContent.intro}
             </p>
           </div>
         </FadeUp>
@@ -644,10 +350,10 @@ function PlatformsSection() {
               className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white mb-4"
               style={{ fontFamily: "var(--font-heading)" }}
             >
-              ERP Platforms &amp; Enterprise Technologies
+              {platformsContent.heading}
             </h2>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed m-0">
-              Oasys implements and supports leading enterprise ERP platforms tailored to your workflows.
+              {platformsContent.intro}
             </p>
           </div>
         </FadeUp>
@@ -695,13 +401,13 @@ function PlatformsSection() {
                 to={current.path}
                 className="oasys-cta oasys-cta--primary"
               >
-                <span>Explore {current.name}</span>
+                <span>{platformsContent.ctaPrefix}{current.name}</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
             <div className="h-64 sm:h-80 lg:h-full lg:col-span-5 overflow-hidden bg-slate-900">
               <img
-                src={commandCenterImg}
+                src={resolveAsset(platformsContent.image)}
                 alt={current.name}
                 className="h-full w-full object-cover"
                 loading="lazy"
@@ -723,7 +429,7 @@ function ModulesSection() {
             className="max-w-3xl text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-[#0b1324] mb-12"
             style={{ fontFamily: "var(--font-heading)" }}
           >
-            ERP Modules That Connect Core Business Functions
+            {modulesContent.heading}
           </h2>
         </FadeUp>
 
@@ -754,14 +460,13 @@ function IntegrationSection() {
               className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-[#0b1324] mb-5"
               style={{ fontFamily: "var(--font-heading)" }}
             >
-              ERP Integration for Connected Business Systems
+              {integrationContent.heading}
             </h2>
             <p className="text-base sm:text-lg leading-relaxed text-slate-600 mb-5">
-              An ERP system rarely works alone. Oasys integrates your ERP with existing
-              applications, portals, databases, and third-party services.
+              {integrationContent.intro}
             </p>
             <p className="text-sm sm:text-base font-medium text-[#0085B8] m-0">
-              Our Odisha State Civil Supplies Corporation rollout connected SAP ERP with SCMS, P-PAS, and GTS through PI/PO.
+              {integrationContent.highlight}
             </p>
           </div>
         </FadeUp>
@@ -772,8 +477,8 @@ function IntegrationSection() {
             className="overflow-hidden rounded-3xl border border-slate-200/80 shadow-xl bg-slate-900 mb-8"
           >
             <img
-              src={integrateImg}
-              alt="Enterprise ERP systems integration architecture"
+              src={resolveAsset(integrationContent.image.src)}
+              alt={integrationContent.image.alt}
               className="h-[280px] sm:h-[360px] w-full scale-[1.06] object-cover block"
               loading="lazy"
             />
@@ -816,10 +521,10 @@ function ProcessSection() {
               className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-[#0b1324] mb-4"
               style={{ fontFamily: "var(--font-heading)" }}
             >
-              A Structured ERP Implementation Process
+              {processContent.heading}
             </h2>
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed m-0">
-              Follow an 8-stage delivery journey from initial requirement discovery through validation, training, and live post-launch optimization.
+              {processContent.intro}
             </p>
           </div>
         </FadeUp>
@@ -878,7 +583,7 @@ function ProcessSection() {
                   style={{ borderRadius: "9999px" }}
                   className="rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-[#0b1324] transition-colors hover:border-[#0085B8] hover:text-[#0085B8]"
                 >
-                  Previous
+                  {processContent.previousLabel}
                 </button>
                 <button
                   type="button"
@@ -886,7 +591,7 @@ function ProcessSection() {
                   style={{ borderRadius: "9999px" }}
                   className="rounded-full bg-[#0085B8] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#006f99]"
                 >
-                  Next Step
+                  {processContent.nextLabel}
                 </button>
               </div>
             </div>
@@ -907,10 +612,10 @@ function IndustriesSection() {
               className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-[#0b1324]"
               style={{ fontFamily: "var(--font-heading)" }}
             >
-              ERP Solutions for Different Industries
+              {industriesContent.heading}
             </h2>
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-              Built for organizations operating complex workflows, multiple locations, and interconnected departments.
+              {industriesContent.intro}
             </p>
           </div>
         </FadeUp>
@@ -953,8 +658,8 @@ function IndustriesSection() {
 
         <FadeUp>
           <div className="mt-10">
-            <a href="#contact" className="oasys-cta oasys-cta--primary">
-              <span>Explore ERP Solutions by Industry</span>
+            <a href={industriesContent.cta.href} className="oasys-cta oasys-cta--primary">
+              <span>{industriesContent.cta.label}</span>
               <ArrowRight className="h-4 w-4" />
             </a>
           </div>
@@ -965,7 +670,7 @@ function IndustriesSection() {
 }
 
 function CasesSection() {
-  return <ErpImplementationExperience projects={cases} />;
+  return <ErpImplementationExperience projects={cases} content={casesContent} />;
 }
 
 function WhySection() {
@@ -977,7 +682,7 @@ function WhySection() {
             className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-[#0b1324] mb-12"
             style={{ fontFamily: "var(--font-heading)" }}
           >
-            Why Choose Oasys for ERP Services?
+            {reasonsContent.heading}
           </h2>
         </FadeUp>
 
@@ -1008,11 +713,10 @@ function DataControlSection() {
               className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-[#0b1324] mb-4"
               style={{ fontFamily: "var(--font-heading)" }}
             >
-              ERP Data, Reporting &amp; Access Control
+              {dataControlContent.heading}
             </h2>
             <p className="text-base sm:text-lg leading-relaxed text-slate-600 m-0">
-              A well-implemented ERP environment gives authorized teams reliable access
-              to operational data while supporting audit-ready reporting and control.
+              {dataControlContent.intro}
             </p>
           </div>
         </FadeUp>
@@ -1046,8 +750,8 @@ function FaqSection() {
       id="faq"
       faqs={faqs}
       background={MIST}
-      subtitle="Answers to common questions about ERP consulting, implementation, integrations, and support."
-      searchPlaceholder="Search ERP consulting, SAP, migration, or support..."
+      subtitle={faqContent.subtitle}
+      searchPlaceholder={faqContent.searchPlaceholder}
     />
   );
 }
@@ -1056,12 +760,12 @@ function ContactSection() {
   return (
     <OasysConsultationSection
       id="contact"
-      title="Planning an ERP Implementation?"
-      description="Let’s Talk to an Expert"
+      title={contactContent.heading}
+      description={contactContent.description}
       services={services.map((s) => s.title)}
       links={platforms}
-      submitLabel="Discuss Your ERP Requirements"
-      subjectPrefix="ERP enquiry"
+      submitLabel={contactContent.submitLabel}
+      subjectPrefix={contactContent.subjectPrefix}
     />
   );
 }

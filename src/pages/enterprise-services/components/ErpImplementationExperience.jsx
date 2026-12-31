@@ -8,50 +8,16 @@ import "./erp-experience.css";
 gsap.registerPlugin(ScrollTrigger);
 
 function getHighlightForProject(project) {
-  const org = (project.org || "").toLowerCase();
-  if (org.includes("civil supplies")) {
-    return {
-      metric: "30",
-      label: "District Offices",
-      scope: "SAP FICO, MM, SD & PP",
-    };
-  }
-  if (org.includes("biju patnaik")) {
-    return {
-      metric: "137",
-      label: "Affiliated Colleges",
-      scope: "FICO, Student, LMS & Placement Portals",
-    };
-  }
-  if (org.includes("utkal")) {
-    return {
-      metric: "75",
-      label: "Affiliated Colleges",
-      scope: "Finance, Student Lifecycle & Exams",
-    };
-  }
-  if (org.includes("cuttack")) {
-    return {
-      metric: "Integrated",
-      label: "ERP Implementation",
-      scope: "FICO, MM, FLM, HCM & Real Estate System",
-    };
-  }
-  if (org.includes("nalco")) {
-    return {
-      metric: "OMS & SAP",
-      label: "Enterprise Integration",
-      scope: "Budget Control & CapEx Monitoring",
-    };
-  }
-  return {
-    metric: "Enterprise",
-    label: "SAP ERP Rollout",
-    scope: project.org,
-  };
+  return (
+    project.highlight || {
+      metric: "Enterprise",
+      label: "SAP ERP Rollout",
+      scope: project.org,
+    }
+  );
 }
 
-export default function ErpImplementationExperience({ projects = [] }) {
+export default function ErpImplementationExperience({ projects = [], content }) {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [mobileExpandedIdx, setMobileExpandedIdx] = useState(0);
   const sectionRef = useRef(null);
@@ -166,20 +132,19 @@ export default function ErpImplementationExperience({ projects = [] }) {
           <div>
             <span className="erp-exp-accent-bar" aria-hidden="true" />
             <h2 id="erp-experience-heading" className="erp-exp-title">
-              ERP Implementation
-              <span className="block erp-exp-title-blue">Experience</span>
+              {content.heading}
+              <span className="block erp-exp-title-blue">{content.headingAccent}</span>
             </h2>
             <p className="erp-exp-sub">
-              Delivering large-scale SAP ERP solutions for government,
-              academia and public institutions across Odisha.
+              {content.intro}
             </p>
           </div>
 
           <Link
-            to="/case-studies"
+            to={content.cta.href}
             className="oasys-cta oasys-cta--primary self-start"
           >
-            <span>View All ERP &amp; SAP Projects</span>
+            <span>{content.cta.label}</span>
             <span className="circle" aria-hidden="true">
               <ArrowRight className="h-3.5 w-3.5" />
             </span>
@@ -207,21 +172,21 @@ export default function ErpImplementationExperience({ projects = [] }) {
                   ref={imageRef}
                   key={activeProject.org}
                   src={activeProject.image}
-                  alt={`${activeProject.org} SAP ERP implementation`}
+                  alt={`${activeProject.org}${content.imageAltSuffix}`}
                   loading="eager"
                 />
               </div>
               <div ref={panelRef} className="erp-exp-stats">
                 <Layers className="erp-exp-stats-icon" aria-hidden="true" />
                 <div className="erp-exp-stats-label">
-                  Large-scale
+                  {content.showcaseLabel[0]}
                   <br />
-                  Implementations
+                  {content.showcaseLabel[1]}
                 </div>
                 <span className="erp-exp-stats-divider" aria-hidden="true" />
                 <div>
-                  <div className="erp-exp-stats-num">200+</div>
-                  <div className="erp-exp-stats-sub">Modules Deployed</div>
+                  <div className="erp-exp-stats-num">{content.showcaseStat.value}</div>
+                  <div className="erp-exp-stats-sub">{content.showcaseStat.label}</div>
                 </div>
               </div>
             </div>
@@ -312,7 +277,7 @@ export default function ErpImplementationExperience({ projects = [] }) {
                       <div className="aspect-[4/3] w-full overflow-hidden">
                         <img
                           src={project.image}
-                          alt={`${project.org} SAP ERP implementation`}
+                          alt={`${project.org}${content.imageAltSuffix}`}
                           loading="lazy"
                           className="h-full w-full object-cover"
                         />

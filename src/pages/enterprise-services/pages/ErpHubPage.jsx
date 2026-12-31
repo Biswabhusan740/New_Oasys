@@ -1,7 +1,9 @@
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 import { Accordion, ArrowLink, Reveal, SectionHeading } from "../components/ui";
-import { images } from "../data/site";
+import { getSection } from "@/services/content/pageContent";
+import page_erp_hub from "@/content/pages/services/erp-hub.json";
+import { resolveAsset } from "../../../assets/assetRegistry";
 import OasysFaqSection from "../../../components/common/OasysFaqSection";
 import OasysConsultationSection from "../../../components/common/OasysConsultationSection";
 import "../enterprise.css";
@@ -26,73 +28,19 @@ export function NumberedRows({ items, light = false }) {
         </Reveal>)}
     </div>;
 }
-const hubPlatforms = [
-  {
-    name: "SAP S/4HANA & ECC",
-    color: "#0070f3",
-    desc: "Fast real-time accounting, modern Fiori apps, and RISE/GROW cloud upgrades for enterprises and public agencies.",
-    path: "/services/sap-solutions",
-    subPath: "/services/sap-solutions/s4hana",
-    subLabel: "S/4HANA Migration"
-  },
-  {
-    name: "Oracle Fusion ERP & NetSuite",
-    color: "#c74634",
-    desc: "Multi-company financial management, intercompany accounting, automated purchasing, and Oracle E-Business Suite upgrades.",
-    path: "/services/erp-solutions/oracle-erp",
-    subPath: "/services/erp-solutions/oracle-erp",
-    subLabel: "Oracle Practice"
-  },
-  {
-    name: "Microsoft Dynamics 365",
-    color: "#0078d4",
-    desc: "Dynamics 365 Finance & Supply Chain, Business Central, and Power Platform workflows built to work with Microsoft 365.",
-    path: "/services/erp-solutions/microsoft-dynamics",
-    subPath: "/services/erp-solutions/microsoft-dynamics",
-    subLabel: "Dynamics Practice"
-  },
-  {
-    name: "Odoo Enterprise & Community",
-    color: "#875A7B",
-    desc: "Flexible, cost-effective modular business apps uniting inventory, manufacturing, accounting, POS, and CRM.",
-    path: "/services/erp-solutions/odoo-erp",
-    subPath: "/services/erp-solutions/odoo-erp",
-    subLabel: "Odoo Practice"
-  },
-  {
-    name: "Zoho One & Zoho Finance",
-    color: "#E42527",
-    desc: "Connected cloud apps for finance, inventory, sales, and HR designed for quick setup and easy daily use.",
-    path: "/services/erp-solutions/zoho-erp",
-    subPath: "/services/erp-solutions/zoho-erp",
-    subLabel: "Zoho Practice"
-  },
-  {
-    name: "Salesforce & CRM Integration",
-    color: "#00A1E0",
-    desc: "Connect sales pipelines, customer support, and billing directly to your core ERP system.",
-    path: "/services/erp-solutions/salesforce",
-    subPath: "/services/erp-solutions/salesforce",
-    subLabel: "CRM Sync Practice"
-  }
-];
-const hubAdvantages = [
-  { title: "Unbiased Platform Advice", body: "We do not push a single vendor. We review your workflows, budget, and team skills to recommend the best fit: SAP, Oracle, Microsoft, Odoo, or Zoho." },
-  { title: "Connect All Your Systems", body: "Link your core ERP with existing portals, legacy databases, banking gateways, and public service apps." },
-  { title: "Proven Public & Private Scale", body: "Real deployments across 30 district offices, state civil supplies corporations, universities, and manufacturing companies." },
-  { title: "End-to-End Support", body: "One partner for planning, licensing, data migration, customization, user training, and 24/7 support." }
-];
-const selectionMatrix = [
-  { title: "Large Multi-Entity Enterprises ($100M+)", body: "Recommended: SAP S/4HANA or Oracle Fusion Cloud ERP. Strong audit controls, multi-currency consolidation, and deep supply chain tools." },
-  { title: "Mid-Market Organizations ($10M - $100M)", body: "Recommended: Microsoft Dynamics 365 or SAP Business One. Rich business features, built-in Microsoft Office/Teams integration, and faster rollout." },
-  { title: "Agile & Growing Companies ($1M - $25M)", body: "Recommended: Odoo Enterprise or Zoho One. Lower software costs, quick 6-week setup, and a modern, easy-to-learn interface." },
-  { title: "Government & Regulated Public Sector", body: "Recommended: SAP ERP or Custom Enterprise ERP. Built for budget tracking, digital file workflows (e-Office), and PSU compliance." }
-];
-const hubFaqs = [
-  { title: "How does Oasys help us choose between SAP, Oracle, and Microsoft Dynamics?", body: "We run a 2-week Fit-Gap review looking at your process complexity, user count, current software, compliance needs, and total 5-year cost." },
-  { title: "Can Oasys manage data migration from an obsolete legacy system?", body: "Yes. We clean, map, and move your accounts, vendor lists, customer records, and open balances, checking totals against your old system." },
-  { title: "Does Oasys support ongoing ERP maintenance after go-live?", body: "Yes. We provide 24/7 support, dedicated functional and technical help, security updates, and ongoing improvements." }
-];
+// All editable content lives in content/pages/services/erp-hub.json
+const hubPage = page_erp_hub;
+const heroContent = getSection(hubPage, "erp-hub-hero");
+const statsContent = getSection(hubPage, "erp-hub-stats");
+const platformsContent = getSection(hubPage, "erp-hub-platforms");
+const advantagesContent = getSection(hubPage, "erp-hub-advantages");
+const matrixContent = getSection(hubPage, "erp-hub-matrix");
+const faqContent = getSection(hubPage, "erp-hub-faq");
+const contactContent = getSection(hubPage, "erp-hub-contact");
+const hubPlatforms = platformsContent.items;
+const hubAdvantages = advantagesContent.items;
+const selectionMatrix = matrixContent.items;
+const hubFaqs = faqContent.items;
 export function ErpHubPage() {
   const submit = (event) => {
     event.preventDefault();
@@ -115,8 +63,8 @@ ${form.get("requirements")}`
   }
       <section className="relative min-h-[820px] overflow-hidden bg-[#0c1813] text-white">
         <motion.img
-    src={images.office}
-    alt="Oasys enterprise ERP partner hub"
+    src={resolveAsset(heroContent.image.src)}
+    alt={heroContent.image.alt}
     className="absolute inset-0 h-full w-full object-cover opacity-50"
     initial={{ scale: 1.06 }}
     animate={{ scale: 1 }}
@@ -126,22 +74,22 @@ ${form.get("requirements")}`
         <div className="shell relative flex min-h-[820px] flex-col justify-center items-center text-center py-16 md:py-20">
           <div className="max-w-[1240px] mx-auto text-center flex flex-col items-center">
             <h1 className="hero-title">
-              <span className="block text-white">The Complete Enterprise ERP</span>
-              <span className="block text-[#00bbde] mt-1">Practice & Consulting Hub</span>
+              <span className="block text-white">{heroContent.titleTop}</span>
+              <span className="block text-[#00bbde] mt-1">{heroContent.titleAccent}</span>
             </h1>
             <p className="mt-8 max-w-3xl mx-auto text-lg leading-8 text-white/70 text-center">
-              One technology partner for leading ERP platforms. Oasys sets up, connects, and manages SAP, Oracle, Microsoft Dynamics, Odoo, and Zoho systems built for your business.
+              {heroContent.intro}
             </p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-              <a href="#contact" className="oasys-cta oasys-cta--primary">
-                <span>Schedule Advisory Call</span>
+              <a href={heroContent.ctas[0].href} className="oasys-cta oasys-cta--primary">
+                <span>{heroContent.ctas[0].label}</span>
                 <span className="circle">→</span>
               </a>
-              <a href="#platforms" className="oasys-cta oasys-cta--secondary-inverse">
-                <span>Explore All 6 Platforms</span>
+              <a href={heroContent.ctas[1].href} className="oasys-cta oasys-cta--secondary-inverse">
+                <span>{heroContent.ctas[1].label}</span>
               </a>
-              <a href="#matrix" className="oasys-cta oasys-cta--secondary-inverse">
-                <span>Selection Matrix</span>
+              <a href={heroContent.ctas[2].href} className="oasys-cta oasys-cta--secondary-inverse">
+                <span>{heroContent.ctas[2].label}</span>
               </a>
             </div>
           </div>
@@ -153,22 +101,12 @@ ${form.get("requirements")}`
   }
       <section className="bg-gradient-to-r from-[#1657ff] to-[#0b3fd6] py-12 text-white">
         <div className="shell grid grid-cols-2 gap-8 md:grid-cols-4">
-          <div className="border-l-2 border-white/25 pl-6">
-            <div className="font-display text-4xl font-bold tracking-tight text-white">14+</div>
-            <div className="mt-1 text-xs font-semibold uppercase tracking-wider text-white/80">Years ERP Delivery</div>
-          </div>
-          <div className="border-l-2 border-white/25 pl-6">
-            <div className="font-display text-4xl font-bold tracking-tight text-white">500+</div>
-            <div className="mt-1 text-xs font-semibold uppercase tracking-wider text-white/80">Enterprise Clients</div>
-          </div>
-          <div className="border-l-2 border-white/25 pl-6">
-            <div className="font-display text-4xl font-bold tracking-tight text-white">600+</div>
-            <div className="mt-1 text-xs font-semibold uppercase tracking-wider text-white/80">Engineers & Consultants</div>
-          </div>
-          <div className="border-l-2 border-white/25 pl-6">
-            <div className="font-display text-4xl font-bold tracking-tight text-white">SAP Gold</div>
-            <div className="mt-1 text-xs font-semibold uppercase tracking-wider text-white/80">Partner Certified</div>
-          </div>
+          {statsContent.items.map((stat) => (
+            <div key={stat.label} className="border-l-2 border-white/25 pl-6">
+              <div className="font-display text-4xl font-bold tracking-tight text-white">{stat.value}</div>
+              <div className="mt-1 text-xs font-semibold uppercase tracking-wider text-white/80">{stat.label}</div>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -176,7 +114,7 @@ ${form.get("requirements")}`
     /* ── 6 PLATFORM CARDS ── */
   }
       <section id="platforms" className="shell section-space">
-        <SectionHeading title="Our 6 Enterprise ERP Practices" />
+        <SectionHeading title={platformsContent.heading} />
         <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {hubPlatforms.map((p) => <div
     key={p.name}
@@ -184,14 +122,14 @@ ${form.get("requirements")}`
   >
               <div>
                 <h3 className="text-2xl font-medium tracking-tight text-[#171a18]">{p.name}</h3>
-                <p className="mt-3 text-sm leading-7 text-black/65">{p.desc}</p>
+                <p className="mt-3 text-sm leading-7 text-black/65">{p.description}</p>
               </div>
               <div className="mt-8 border-t border-black/10 pt-6">
                 <Link
     to={p.path}
     className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#101411] transition hover:text-[#0070f3]"
   >
-                  Explore {p.name} →
+                  {platformsContent.linkPrefix}{p.name}{platformsContent.linkSuffix}
                 </Link>
               </div>
             </div>)}
@@ -203,7 +141,7 @@ ${form.get("requirements")}`
   }
       <section className="bg-[#121915] py-28 text-white md:py-36">
         <div className="shell">
-          <SectionHeading title="The Multi-Platform Advantage" light />
+          <SectionHeading title={advantagesContent.heading} light />
           <div className="mt-20"><NumberedRows items={hubAdvantages} light /></div>
         </div>
       </section>
@@ -214,9 +152,9 @@ ${form.get("requirements")}`
       <section id="matrix" className="shell section-space border-t border-black/10">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div>
-            <SectionHeading title="Choosing the Right ERP Platform" />
+            <SectionHeading title={matrixContent.heading} />
             <p className="mt-6 text-base leading-7 text-black/60">
-              Every organization works differently. We compare your workflows and requirements to help you pick the platform with the best return and smoothest rollout.
+              {matrixContent.intro}
             </p>
           </div>
           <NumberedRows items={selectionMatrix} />
@@ -228,7 +166,7 @@ ${form.get("requirements")}`
   }
       <OasysFaqSection
         faqs={hubFaqs}
-        subtitle="Clear answers on choosing, migrating, connecting, and supporting your ERP system."
+        subtitle={faqContent.subtitle}
       />
 
       {
@@ -237,11 +175,11 @@ ${form.get("requirements")}`
       <OasysConsultationSection
         id="contact"
         theme="dark"
-        title="Schedule an Enterprise ERP Consultation"
-        description="Let’s Talk to an Expert"
-        services={["SAP S/4HANA / SAP ERP", "Oracle Fusion Cloud ERP / NetSuite", "Microsoft Dynamics 365 / Business Central", "Odoo Enterprise / Community", "Zoho One ERP", "Multi-Platform Selection & Advisory"]}
-        submitLabel="Request Advisory Call"
-        subjectPrefix="ERP Consultation enquiry"
+        title={contactContent.heading}
+        description={contactContent.description}
+        services={contactContent.services}
+        submitLabel={contactContent.submitLabel}
+        subjectPrefix={contactContent.subjectPrefix}
       />
     </div>;
 }

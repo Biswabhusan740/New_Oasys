@@ -3,70 +3,13 @@ import { AnimatePresence, motion, useScroll, useSpring, useTransform } from "mot
 import { Link } from "react-router-dom";
 import OasysFaqPremium from "../../../components/common/OasysFaqPremium";
 import OasysConsultationSection from "../../../components/common/OasysConsultationSection";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Building2,
-  Factory,
-  FolderKanban,
-  GraduationCap,
-  HeartPulse,
-  Home,
-  Landmark,
-  PackageCheck,
-  ShoppingCart,
-  TrendingUp,
-  Truck,
-  Users,
-  Wrench
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { ImagePanel, Reveal } from "../components/ui";
-import { images } from "../data/site";
+import { getSection } from "@/services/content/pageContent";
+import page_sap from "@/content/pages/services/sap.json";
+import { resolveAsset } from "../../../assets/assetRegistry";
 import OasysBrandFadeCard from "../../../components/common/OasysBrandFadeCard";
 import SAPHero from "../components/sap-hero/SAPHero";
-import discoverImg from "../../../assets/images/deployment/discover.webp";
-import architectImg from "../../../assets/images/deployment/architect.webp";
-import buildImg from "../../../assets/images/deployment/build.webp";
-import validateImg from "../../../assets/images/deployment/validate.webp";
-import deployImg from "../../../assets/images/deployment/deploy.webp";
-import optimizeImg from "../../../assets/images/deployment/optimize.webp";
-import integrateImg from "../../../assets/images/deployment/integrate.webp";
-import smartGovImg from "../../../assets/images/customer-success/smart-government.webp";
-import mfgImg from "../../../assets/images/customer-success/manufacturing.webp";
-import healthcareImg from "../../../assets/images/customer-success/healthcare-ai.webp";
-import gisImg from "../../../assets/images/customer-success/gis-intelligence.webp";
-import eduImg from "../../../assets/images/cybersecurity/industries/industry-education.webp";
-import whyOasysHqImg from "../../../assets/images/cybersecurity/why-oasys-hq.webp";
-
-const SAP_SERVICE_IMAGES = [
-  discoverImg,
-  architectImg,
-  buildImg,
-  validateImg,
-  integrateImg,
-  deployImg,
-  optimizeImg,
-];
-
-const SAP_CAPABILITY_IMAGES = [
-  discoverImg,
-  architectImg,
-  buildImg,
-  integrateImg,
-  validateImg,
-  deployImg,
-  optimizeImg,
-  whyOasysHqImg,
-];
-
-const SAP_INDUSTRY_IMAGES = [
-  smartGovImg,
-  mfgImg,
-  healthcareImg,
-  eduImg,
-  gisImg,
-  whyOasysHqImg,
-];
 import useSiena from "../../../common/customHooks/useSiena";
 import "../sap.css";
 
@@ -75,166 +18,24 @@ const BLUE = "#0085B8";
 const ACCENT_BLUE = "#1657ff";
 const MIST = "#f4f7fc";
 
-const sapServices = [
-  [
-    "SAP Consulting",
-    "We align SAP with how your business actually works. From planning to process improvements, Oasys builds a practical SAP roadmap that cuts manual effort and delivers clear value."
-  ],
-  [
-    "SAP Implementation",
-    "Set up SAP around your real workflows. We plan, configure, connect, and launch SAP so your teams can work smoothly from day one."
-  ],
-  [
-    "SAP Customization",
-    "Tailor SAP ERP to your specific business rules. We improve workflows, cut repetitive tasks, and connect departments."
-  ],
-  [
-    "Custom Development",
-    "Need something beyond standard SAP? We build custom apps, approval flows, reports, and connectors that fit cleanly into your setup."
-  ],
-  [
-    "SAP Integration",
-    "Connect SAP with the portals, databases, and tools your teams already use so data flows automatically without double entry."
-  ],
-  [
-    "SAP Migration",
-    "Move your SAP systems and data safely. We handle data cleanup, system setup, testing, and post-launch checks."
-  ],
-  [
-    "Support & Maintenance",
-    "Keep SAP running reliably with ongoing helpdesk support, bug fixes, performance tuning, and updates as your business grows."
-  ]
-];
+// All editable content lives in content/pages/services/sap.json (icons and image keys are mapped here)
+const sapPage = page_sap;
+const overviewContent = getSection(sapPage, "sap-overview");
+const servicesContent = getSection(sapPage, "sap-services");
+const statsContent = getSection(sapPage, "sap-stats");
+const modulesContent = getSection(sapPage, "sap-modules");
+const capabilitiesContent = getSection(sapPage, "sap-capabilities");
+const supportContent = getSection(sapPage, "sap-support");
+const industriesContent = getSection(sapPage, "sap-industries");
+const environmentsContent = getSection(sapPage, "sap-environments");
+const faqContent = getSection(sapPage, "sap-faq");
+const contactContent = getSection(sapPage, "sap-contact");
 
-const modules = [
-  [
-    "SAP S/4HANA",
-    "A modern ERP that connects all core operations in real time. Oasys sets up SAP S/4HANA around your workflows, connects your other apps, and supports your team through the move."
-  ],
-  [
-    "SAP Business One",
-    "Built for growing businesses that outgrew spreadsheets and separate tools. It brings finance, sales, stock, and purchasing into one system tailored to your business."
-  ],
-  [
-    "SAP MM",
-    "Keep purchasing, vendors, and inventory organized in one flow—from purchase request to stock receipt and invoice matching."
-  ],
-  [
-    "SAP SD",
-    "Connect customer orders, deliveries, and billing in one smooth order-to-cash process."
-  ],
-  [
-    "SAP FICO",
-    "Keep accounting, cost tracking, and financial reports connected so finance teams always have accurate, up-to-date numbers."
-  ],
-  [
-    "SAP PP",
-    "Plan production, schedule factory runs, manage raw materials, and track manufacturing output more effectively."
-  ],
-  [
-    "SAP SCM",
-    "Connect purchasing, production, warehousing, and delivery so goods move smoothly across your supply chain."
-  ],
-  [
-    "SAP HR",
-    "Manage employee records, attendance, and payroll in one organized HR system."
-  ]
-];
-
-const capabilities = [
-  {
-    icon: Landmark,
-    title: "Finance & Accounting",
-    body: "Manage financial data, accounting, reporting, and business finances."
-  },
-  {
-    icon: ShoppingCart,
-    title: "Procurement",
-    body: "Simplify purchasing, vendor management, and procurement processes."
-  },
-  {
-    icon: PackageCheck,
-    title: "Inventory Management",
-    body: "Track stock levels, movements, availability, and inventory across locations."
-  },
-  {
-    icon: Users,
-    title: "Human Resources & Payroll",
-    body: "Manage employees, attendance, payroll, and essential HR processes."
-  },
-  {
-    icon: TrendingUp,
-    title: "Sales & Distribution",
-    body: "Manage sales orders, deliveries, billing, and distribution processes."
-  },
-  {
-    icon: Truck,
-    title: "Supply Chain Management",
-    body: "Connect planning, procurement, inventory, logistics, and distribution processes."
-  },
-  {
-    icon: Wrench,
-    title: "Asset Management",
-    body: "Track assets, maintenance, utilization, and lifecycle management efficiently."
-  },
-  {
-    icon: FolderKanban,
-    title: "Project Management",
-    body: "Plan projects, track progress, resources, costs, and deliverables efficiently."
-  }
-];
-
-const industries = [
-  { icon: Building2, title: "Government & Public Sector" },
-  { icon: GraduationCap, title: "Education" },
-  { icon: Factory, title: "Manufacturing" },
-  { icon: Home, title: "Real Estate & Construction" },
-  { icon: HeartPulse, title: "Health Care & Pharma" },
-  { icon: Truck, title: "Logistics & Supply Chain" }
-];
-
-const faqs = [
-  {
-    q: "What is SAP ERP and how can it benefit a business?",
-    a: "SAP ERP is an enterprise resource planning solution that connects key business functions such as finance, procurement, sales, supply chain, manufacturing, and operations. It helps organizations streamline processes, improve data visibility, and manage operations through an integrated platform."
-  },
-  {
-    q: "What SAP services does Oasys Tech Solutions offer?",
-    a: "Oasys Tech Solutions provides SAP consulting, implementation, integration, customization, migration, support, and maintenance services designed around an organization's business processes and technology requirements."
-  },
-  {
-    q: "How does SAP implementation work?",
-    a: "SAP implementation typically involves business requirement analysis, solution design, configuration, customization, integration, data migration, testing, user training, deployment, and post-go-live support."
-  },
-  {
-    q: "Can SAP integrate with existing business applications?",
-    a: "Yes. SAP can integrate with existing enterprise applications, databases, cloud platforms, and third-party systems so data and workflows stay connected across departments."
-  },
-  {
-    q: "What is SAP S/4HANA and why are businesses adopting it?",
-    a: "SAP S/4HANA is SAP's modern ERP platform designed to support integrated business processes, real-time data processing, analytics, and modern enterprise operations."
-  },
-  {
-    q: "Can Oasys help with SAP migration from legacy ERP systems?",
-    a: "Yes. We assess existing systems and data, plan the migration, configure the target environment, integrate applications, test business processes, and support your team after launch."
-  },
-  {
-    q: "How can SAP help automate business processes?",
-    a: "SAP supports automation across finance, procurement, sales, supply chain, inventory, and reporting—reducing manual effort and improving consistency."
-  },
-  {
-    q: "Does Oasys provide ongoing SAP support and maintenance?",
-    a: "Yes. Our support includes troubleshooting, system monitoring, configuration assistance, integration support, performance tuning, and ongoing functional and technical help."
-  },
-  {
-    q: "Which industries can benefit from SAP solutions?",
-    a: "SAP supports organizations across manufacturing, retail, logistics, distribution, healthcare, education, government, real estate, and professional services."
-  },
-  {
-    q: "Why choose an SAP consulting and implementation partner?",
-    a: "An experienced SAP partner helps assess requirements, design an appropriate ERP architecture, manage implementation and integration, handle migration, train users, and provide long-term lifecycle support."
-  }
-];
+const sapServices = servicesContent.items;
+const modules = modulesContent.items;
+const capabilities = capabilitiesContent.items;
+const industries = industriesContent.items;
+const faqs = faqContent.items;
 
 export function SapPage() {
   const { layer } = useSiena();
@@ -264,20 +65,18 @@ export function SapPage() {
               className="text-3xl sm:text-4xl font-bold leading-tight text-[#0b1324]"
               style={{ fontFamily: "var(--font-heading)" }}
             >
-              Tools become valuable when people can put them to work.
+              {overviewContent.heading}
             </h2>
           </Reveal>
           <Reveal className="text-base sm:text-lg leading-relaxed text-slate-600 lg:col-span-6 lg:col-start-7">
             <p>
-              SAP gives your business powerful tools—Oasys helps your people put them to work.
-              We set up SAP to simplify daily tasks, speed up reporting, and add practical AI
-              features your teams actually need so your business stays ready for growth.
+              {overviewContent.paragraph}
             </p>
           </Reveal>
         </div>
         <ImagePanel
-          src={images.meeting}
-          alt="Enterprise team planning SAP transformation"
+          src={resolveAsset(overviewContent.image.src)}
+          alt={overviewContent.image.alt}
           className="mt-14 aspect-[16/7] rounded-2xl"
         />
       </section>
@@ -289,14 +88,14 @@ export function SapPage() {
             className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-[#0b1324] mb-12"
             style={{ fontFamily: "var(--font-heading)" }}
           >
-            Choose your SAP service
+            {servicesContent.heading}
           </h2>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {sapServices.map(([title, body], idx) => (
+            {sapServices.map(({ title, body, image }) => (
               <OasysBrandFadeCard
                 key={title}
-                image={SAP_SERVICE_IMAGES[idx % SAP_SERVICE_IMAGES.length]}
+                image={resolveAsset(image)}
                 title={title}
                 description={body}
               />
@@ -313,12 +112,7 @@ export function SapPage() {
         }}
       >
         <div className="shell grid grid-cols-2 gap-8 md:grid-cols-4">
-          {[
-            ["SAP Gold", "Certified Enterprise Practice"],
-            ["14+", "Years Industry Experience"],
-            ["500+", "Global Deployments"],
-            ["600+", "Enterprise Engineers"]
-          ].map(([number, label]) => (
+          {statsContent.items.map(({ value: number, label }) => (
             <div key={label} className="border-l-2 border-white/30 pl-5">
               <strong
                 className="block text-2xl sm:text-3xl font-bold text-white"
@@ -338,20 +132,20 @@ export function SapPage() {
           className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-[#0b1324] mb-12"
           style={{ fontFamily: "var(--font-heading)" }}
         >
-          Explore SAP modules
+          {modulesContent.heading}
         </h2>
 
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="lg:sticky lg:top-28 lg:h-fit">
             <ImagePanel
-              src={images.data}
-              alt="SAP business data and analytics"
+              src={resolveAsset(modulesContent.image.src)}
+              alt={modulesContent.image.alt}
               className="aspect-[4/5] rounded-2xl"
             />
           </div>
 
           <div className="divide-y divide-slate-200 border-t border-b border-slate-200">
-            {modules.map(([title, body]) => (
+            {modules.map(({ title, body }) => (
               <Reveal key={title} className="py-7">
                 <h3
                   className="text-xl sm:text-2xl font-bold text-[#0b1324]"
@@ -379,15 +173,15 @@ export function SapPage() {
             className="max-w-3xl text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white mb-12"
             style={{ fontFamily: "var(--font-heading)" }}
           >
-            SAP Add-on Functionalities &amp; Business Capabilities
+            {capabilitiesContent.heading}
           </h2>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {capabilities.map((cap, idx) => (
+            {capabilities.map((cap) => (
               <OasysBrandFadeCard
                 key={cap.title}
                 dark
-                image={SAP_CAPABILITY_IMAGES[idx % SAP_CAPABILITY_IMAGES.length]}
+                image={resolveAsset(cap.image)}
                 title={cap.title}
                 description={cap.body}
                 imageHeight="h-36 sm:h-40"
@@ -405,22 +199,13 @@ export function SapPage() {
               className="text-3xl sm:text-4xl font-bold leading-tight text-[#0b1324]"
               style={{ fontFamily: "var(--font-heading)" }}
             >
-              More Ways We Support Your SAP Setup
+              {supportContent.heading}
             </h2>
             <p className="mt-5 text-base sm:text-lg leading-relaxed text-slate-600">
-              Beyond setting up SAP, we help your system deliver more value every day.
-              We add practical AI and automation to cut manual work, train your staff
-              so adoption sticks, and manage licensing and cloud hosting around how your
-              business operates.
+              {supportContent.paragraph}
             </p>
             <div className="mt-7 flex flex-wrap gap-2.5">
-              {[
-                "AI Implementation & Automation",
-                "Licensing",
-                "Hosting & Cloud",
-                "User Training & Adoption",
-                "Business Process Optimization"
-              ].map((item) => (
+              {supportContent.tags.map((item) => (
                 <span
                   key={item}
                   className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-700"
@@ -432,8 +217,8 @@ export function SapPage() {
           </Reveal>
 
           <ImagePanel
-            src={images.servers}
-            alt="Cloud and infrastructure supporting SAP systems"
+            src={resolveAsset(supportContent.image.src)}
+            alt={supportContent.image.alt}
             className="aspect-[4/5] rounded-2xl"
           />
         </div>
@@ -450,14 +235,14 @@ export function SapPage() {
             className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-[#0b1324] mb-12"
             style={{ fontFamily: "var(--font-heading)" }}
           >
-            SAP built around operating reality.
+            {industriesContent.heading}
           </h2>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {industries.map((ind, idx) => (
+            {industries.map((ind) => (
               <OasysBrandFadeCard
                 key={ind.title}
-                image={SAP_INDUSTRY_IMAGES[idx % SAP_INDUSTRY_IMAGES.length]}
+                image={resolveAsset(ind.image)}
                 title={ind.title}
                 imageHeight="h-36 sm:h-40"
               />
@@ -473,22 +258,21 @@ export function SapPage() {
             className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white"
             style={{ fontFamily: "var(--font-heading)" }}
           >
-            SAP in complex operating environments.
+            {environmentsContent.heading}
           </h2>
           <p className="mt-5 max-w-lg text-base sm:text-lg leading-relaxed text-slate-300">
-            See how we deliver integrated SAP ERP systems across multi-site enterprises,
-            universities, and government operations.
+            {environmentsContent.description}
           </p>
           <div className="mt-8">
-            <Link to="/services/erp-solutions" className="oasys-cta oasys-cta--primary">
-              <span>View All ERP &amp; SAP Projects</span>
+            <Link to={environmentsContent.action.href} className="oasys-cta oasys-cta--primary">
+              <span>{environmentsContent.action.label}</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
         <ImagePanel
-          src={images.logistics}
-          alt="Enterprise warehouse and logistics operations"
+          src={resolveAsset(environmentsContent.image.src)}
+          alt={environmentsContent.image.alt}
           className="min-h-[380px]"
         />
       </section>
@@ -498,25 +282,18 @@ export function SapPage() {
         id="faqs"
         faqs={faqs}
         background={MIST}
-        ctaText="Still have questions? Our certified SAP specialists are ready with clear, practical answers."
+        ctaText={faqContent.ctaText}
       />
 
       {/* ── 11. CONTACT SECTION (Consistent ERP Form Design) ── */}
       <OasysConsultationSection
         id="contact"
         theme="dark"
-        title="Ask about your SAP requirements."
-        description="Let&rsquo;s Talk to an Expert"
-        services={[
-          "SAP Consulting",
-          "SAP Implementation",
-          "SAP S/4HANA Migration",
-          "SAP Business One",
-          "SAP Integration & Customisation",
-          "SAP Support & Maintenance",
-        ]}
-        submitLabel="Submit SAP Enquiry"
-        subjectPrefix="SAP enquiry"
+        title={contactContent.heading}
+        description={contactContent.description}
+        services={contactContent.services}
+        submitLabel={contactContent.submitLabel}
+        subjectPrefix={contactContent.subjectPrefix}
       />
     </>
   );

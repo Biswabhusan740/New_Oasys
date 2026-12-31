@@ -1,0 +1,482 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "oracle-erp",
+  "slug": "oracle-erp",
+  "route": "/services/erp-solutions/oracle-erp",
+  "category": "services",
+  "metadata": {
+    "title": "Oracle ERP"
+  },
+  "sections": [
+    {
+      "id": "oracle-erp-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "titleTop": "Oracle ERP Consulting",
+        "titleAccent": "Implementation, Migration & Support",
+        "intro": "At Oasys, we shape Oracle ERP around how your business actually works. From planning and setup to daily support, we help you manage finance, purchasing, and projects with clear data and less manual work.",
+        "image": {
+          "src": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=2000&q=88",
+          "alt": "Business finance and operational analytics"
+        },
+        "primaryCta": {
+          "label": "Discuss Your Oracle Requirements",
+          "href": "#contact"
+        },
+        "secondaryCta": {
+          "label": "Explore Our Services",
+          "href": "#services"
+        }
+      }
+    },
+    {
+      "id": "oracle-erp-advantages",
+      "type": "cards",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "headingPrefix": "The ",
+        "headingAccent": "Oracle ERP",
+        "headingSuffix": " Advantage",
+        "tagline": "Built to unify finance, approvals, and multi-entity operations without manual workarounds.",
+        "items": [
+          {
+            "title": "Accounting Across Companies & Countries",
+            "body": "Manage multiple companies, currencies, and local accounting rules in one place while keeping group reporting consistent."
+          },
+          {
+            "title": "Intercompany Accounting",
+            "body": "Record, balance, and settle transactions between group companies automatically, cutting down manual reconciliation work."
+          },
+          {
+            "title": "Financial Controls & Risk Monitoring",
+            "body": "Set role-based access and approvals. With Oracle Risk Management and Compliance, spot conflicting permissions and keep clear audit trails."
+          },
+          {
+            "title": "Connected Project Financial Management",
+            "body": "Link project budgets, costs, billing, and revenue so managers and finance teams can track spending and catch overruns early."
+          },
+          {
+            "title": "Strategic Procurement & Supplier Management",
+            "body": "Manage sourcing, contracts, and purchasing in Oracle Fusion Cloud Procurement to guide spending toward approved suppliers and agreed rates."
+          }
+        ],
+        "images": [
+          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=2000&q=88",
+          "https://images.unsplash.com/photo-1531973576160-7125cd663d86?auto=format&fit=crop&w=2200&q=88",
+          "https://images.unsplash.com/photo-1680992044138-ce4864c2b962?auto=format&fit=crop&w=1800&q=86",
+          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1800&q=86",
+          "https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=2000&q=88"
+        ]
+      }
+    },
+    {
+      "id": "oracle-erp-platforms",
+      "type": "cards",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "heading": "Which Oracle Platform Suits Your Operations?",
+        "caption": "Oracle Fusion Cloud ERP, NetSuite & E-Business Suite implementations tailored to enterprise scale.",
+        "imageAlt": "Oracle ERP enterprise operations",
+        "items": [
+          {
+            "title": "Oracle Fusion Cloud ERP",
+            "body": "Run accounting, purchasing, and project finances in Oracle’s cloud ERP. Best for organizations that need consistent financial reporting across multiple entities. We help you pick and configure the right modules.",
+            "meta": "Coverage: Financial management · Procurement · Project financial management · Risk and control requirements · Application selection"
+          },
+          {
+            "title": "Oracle NetSuite ERP",
+            "body": "Bring accounting, inventory, purchasing, and orders into one cloud system. Ideal for growing businesses that want tighter coordination across teams. We review your workflows and reporting needs before setup.",
+            "meta": "Coverage: Accounting and reporting · Inventory management · Purchasing · Order management · Module selection"
+          },
+          {
+            "title": "Oracle E-Business Suite",
+            "body": "Connect finance, procurement, manufacturing, and supply chain operations. If you already run E-Business Suite, we help improve your setup, connect other apps, and plan upgrades or a cloud move.",
+            "meta": "Coverage: Existing system assessment · Application configuration · Integrations · Upgrade planning · Migration readiness"
+          },
+          {
+            "title": "Deployment Planning",
+            "body": "Fusion Cloud ERP and NetSuite run in the cloud. E-Business Suite can run on your own servers or on Oracle Cloud Infrastructure. We help you compare setup, integration, and ongoing costs.",
+            "meta": "Coverage: Deployment assessment · Infrastructure requirements · Access and backup planning · Maintenance responsibilities · Operating costs"
+          }
+        ],
+        "image": "assets/images/erp/oracle-platforms.webp"
+      }
+    },
+    {
+      "id": "oracle-erp-challenges",
+      "type": "cards",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "heading": "Common ERP Challenges We Solve",
+        "subtitle": "Where most teams get slowed down—and how structured ERP workflows clear the bottleneck.",
+        "items": [
+          {
+            "title": "Disconnected Systems & Data Silos",
+            "body": "Finance, purchasing, and operations keep separate records. Connect their workflows so teams spend less time comparing spreadsheets and entering the same information twice."
+          },
+          {
+            "title": "Manual Processes & Delayed Approvals",
+            "body": "Invoices, purchase requests, and expenses wait in inboxes. Set clear approval routes so people know what needs their attention."
+          },
+          {
+            "title": "Slow Financial Closing & Reporting",
+            "body": "Month-end takes longer when balances, journals, and reports need repeated checks. Bring accounting tasks and outstanding items into clearer view."
+          },
+          {
+            "title": "Limited Cost & Cash Flow Visibility",
+            "body": "Unpaid invoices, upcoming payments, and project costs are difficult to track together. Give finance teams a clearer picture of cash commitments."
+          },
+          {
+            "title": "Complex Compliance Requirements",
+            "body": "Unclear access rights and missing approval records make reviews harder. Build controls and traceable records into everyday transactions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "oracle-erp-services",
+      "type": "cards",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "heading": "Our Oracle ERP Services",
+        "subtitle": "End-to-end delivery from readiness assessment to ongoing support.",
+        "items": [
+          {
+            "title": "ERP Consulting & Readiness Assessment",
+            "body": "We review your processes, reporting needs, and current systems to agree on the right modules, priorities, and project scope.",
+            "meta": "Coverage: Business Process Review · Fit-Gap Analysis · ERP Roadmap & Implementation Planning"
+          },
+          {
+            "title": "Oracle Fusion Cloud ERP Implementation",
+            "body": "We configure the application around your accounting structure, approval rules, and operating needs, with a rollout plan for each business unit.",
+            "meta": "Coverage: Solution Design · Application Configuration · Multi-Entity & Multi-Country Rollouts"
+          },
+          {
+            "title": "Oracle ERP Migration & Modernization",
+            "body": "We plan the move from E-Business Suite or another ERP, reassess existing customizations, and check migrated records against agreed source totals.",
+            "meta": "Coverage: Oracle E-Business Suite to Fusion Cloud · Legacy ERP Migration · Data Cleansing, Mapping & Validation"
+          },
+          {
+            "title": "Oracle ERP Integration",
+            "body": "We connect ERP with the applications and banking services your business relies on, with checks for failed transfers and missing records.",
+            "meta": "Coverage: Oracle Application Integration · Third-Party Systems · Banking & Payment Integration"
+          },
+          {
+            "title": "ERP Extensions & Workflow Automation",
+            "body": "We use standard settings first, then add supported extensions, approval workflows, or reports where your business needs something more specific.",
+            "meta": "Coverage: Approval Workflows · Business-Specific Extensions · Custom Reports & Dashboards"
+          },
+          {
+            "title": "Oracle ERP Managed Services & Support",
+            "body": "We help resolve application issues, investigate recurring problems, and test critical processes and integrations ahead of Oracle’s quarterly updates.",
+            "meta": "Coverage: Functional & Technical Support · Issue Resolution · Quarterly Update Readiness & Regression Testing"
+          },
+          {
+            "title": "ERP Health Checks & Optimization",
+            "body": "We examine unused features, recurring errors, and process bottlenecks to identify practical improvements in the system you already have.",
+            "meta": "Coverage: Application Health Assessment · Process Optimization · Feature Adoption"
+          },
+          {
+            "title": "User Training & Change Management",
+            "body": "We train people using tasks they actually perform, from raising a purchase request to closing a period and prepare your internal support team.",
+            "meta": "Coverage: Role-Based Training · User Adoption · Knowledge Transfer"
+          }
+        ],
+        "images": [
+          "assets/images/erp/oracle-platforms.webp",
+          "assets/images/erp/oracle-hero-3d.webp",
+          "assets/images/erp/oracle-services-3d.webp",
+          "assets/images/erp/oracle-ai-automation.webp",
+          "assets/images/erp/oracle-why-oasys.webp",
+          "assets/images/erp/oracle-hero-3d.webp",
+          "assets/images/erp/oracle-services-3d.webp",
+          "assets/images/erp/oracle-platforms.webp"
+        ]
+      }
+    },
+    {
+      "id": "oracle-erp-capabilities",
+      "type": "cards",
+      "order": 6,
+      "enabled": true,
+      "content": {
+        "heading": "Core Oracle ERP Capabilities",
+        "items": [
+          {
+            "title": "Financial Management",
+            "body": "Manage daily accounting, supplier payments, customer collections, and period-end work in one financial system. Set up ledgers, currencies, and reporting structures to suit your business entities.",
+            "meta": "Capabilities: General Ledger & Accounting · Payables & Receivables · Cash Management · Fixed Assets · Expenses · Revenue Management"
+          },
+          {
+            "title": "Procurement",
+            "body": "Manage the process from supplier selection to purchase orders, with clear buying rules and approval limits. Give employees an easier way to request purchases from approved suppliers.",
+            "meta": "Capabilities: Supplier Management · Strategic Sourcing · Procurement Contracts · Purchasing · Self-Service Procurement"
+          },
+          {
+            "title": "Project Management",
+            "body": "Keep project plans, people, costs, and billing connected. Track committed and actual spend against budgets so project managers can address overruns earlier.",
+            "meta": "Capabilities: Project Planning & Budgeting · Resource Management · Project Costing · Billing & Revenue · Project Assets"
+          },
+          {
+            "title": "Risk Management & Compliance",
+            "body": "Control access to financial information and identify conflicting responsibilities. Monitor selected transactions and retain evidence for internal reviews and audits.",
+            "meta": "Capabilities: Access Controls · Segregation of Duties · Transaction Monitoring · Audit & Compliance Management"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oracle-erp-ai",
+      "type": "cards",
+      "order": 7,
+      "enabled": true,
+      "content": {
+        "heading": "Intelligent Oracle Automation",
+        "intro": "Reduce routine checking and give teams more time for exceptions that need judgment. We help assess and configure relevant Oracle features while retaining the access controls and review steps your business needs.",
+        "photoAlt": "Finance and operations team working with Oracle ERP",
+        "items": [
+          {
+            "title": "Invoice Processing & Matching",
+            "body": "Capture invoice details and match them against purchasing records, with exceptions directed to the right person for review."
+          },
+          {
+            "title": "Expense Automation",
+            "body": "Reduce receipt entry and check expense claims against configured policies before reimbursement."
+          },
+          {
+            "title": "Cash Forecasting",
+            "body": "Use financial data and available predictive features to assess expected cash movements and possible shortfalls."
+          },
+          {
+            "title": "Exception Detection",
+            "body": "Flag unusual transactions or control issues so teams can investigate the items that need attention."
+          },
+          {
+            "title": "AI-Assisted Insights",
+            "body": "Use supported summaries and explanations to investigate financial results, project changes, and outstanding work."
+          },
+          {
+            "title": "Embedded AI Agents",
+            "body": "Help users find answers and complete supported finance tasks within their assigned roles and configured workflows."
+          }
+        ],
+        "photo": "https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1800&q=86"
+      }
+    },
+    {
+      "id": "oracle-erp-outcomes",
+      "type": "cards",
+      "order": 8,
+      "enabled": true,
+      "content": {
+        "heading": "Outcomes you can expect",
+        "items": [
+          {
+            "title": "Better Cash Flow Visibility",
+            "body": "Review receivables, payment obligations, and cash positions with less manual consolidation."
+          },
+          {
+            "title": "Stronger Spend Control",
+            "body": "Keep purchases within agreed approval limits and make off-contract spending easier to spot."
+          },
+          {
+            "title": "Fewer Manual Tasks",
+            "body": "Reduce duplicate entry across connected systems and automate routine transaction steps."
+          },
+          {
+            "title": "Improved Audit Readiness",
+            "body": "Keep approvals, access reviews, and transaction records easier to retrieve and explain."
+          },
+          {
+            "title": "Scalable Business Operations",
+            "body": "Add business units and extend processes using agreed accounting structures and operating standards."
+          }
+        ]
+      }
+    },
+    {
+      "id": "oracle-erp-approach",
+      "type": "process",
+      "order": 9,
+      "enabled": true,
+      "content": {
+        "heading": "Your Implementation Journey",
+        "subtitle": "A clear, step-by-step path from discovery and solution design through go-live and continuous support.",
+        "items": [
+          {
+            "title": "Discover & Assess",
+            "body": "Review current processes, data quality, reporting needs, and the problems the project must solve."
+          },
+          {
+            "title": "Design & Plan",
+            "body": "Agree on scope, responsibilities, solution design, milestones, and rollout priorities with your business owners."
+          },
+          {
+            "title": "Configure & Integrate",
+            "body": "Set up the application, user roles, approval rules, and connections to other systems."
+          },
+          {
+            "title": "Migrate & Validate Data",
+            "body": "Clean and map agreed records, run trial loads, and reconcile results with the source systems."
+          },
+          {
+            "title": "Test & Train",
+            "body": "Test complete business scenarios, confirm user acceptance, and train teams on their daily tasks."
+          },
+          {
+            "title": "Go Live & Stabilize",
+            "body": "Follow an agreed cutover plan and provide focused support as teams complete their first transactions and reporting cycles."
+          },
+          {
+            "title": "Support & Improve",
+            "body": "Resolve issues, review adoption, and plan improvements and quarterly update testing after launch."
+          }
+        ],
+        "images": [
+          "https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1800&q=86",
+          "https://images.unsplash.com/photo-1531973576160-7125cd663d86?auto=format&fit=crop&w=2200&q=88",
+          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1800&q=86",
+          "https://images.unsplash.com/photo-1680992044138-ce4864c2b962?auto=format&fit=crop&w=1800&q=86",
+          "https://images.unsplash.com/photo-1664382953403-fc1ac77073a0?auto=format&fit=crop&w=2000&q=88",
+          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=2000&q=88",
+          "https://images.unsplash.com/photo-1691435828932-911a7801adfb?auto=format&fit=crop&w=2000&q=88"
+        ]
+      }
+    },
+    {
+      "id": "oracle-erp-industries",
+      "type": "cards",
+      "order": 10,
+      "enabled": true,
+      "content": {
+        "heading": "Industries We Support with Oracle ERP",
+        "subtitle": "Hover or click any panel to see how we tailor workflows for your sector.",
+        "items": [
+          {
+            "title": "Manufacturing",
+            "body": "Connect material purchases, inventory, and production costs with finance through the relevant SCM integrations."
+          },
+          {
+            "title": "Retail & Distribution",
+            "body": "Bring purchasing, sales, inventory, and accounting information together to review costs, margins, and payment obligations."
+          },
+          {
+            "title": "Logistics & Transportation",
+            "body": "Connect operational billing data with supplier expenses and financial reporting to examine costs and revenue by service or business unit."
+          },
+          {
+            "title": "Professional Services",
+            "body": "Track project budgets, staff time, expenses, and billing to understand project profitability and outstanding revenue."
+          },
+          {
+            "title": "Financial Services",
+            "body": "Support entity-level accounting, expense control, reconciliations, and access reviews, with reporting configured to agreed requirements."
+          },
+          {
+            "title": "Public Sector & Education",
+            "body": "Manage budgets, procurement approvals, project expenditure, and reporting across departments and funding sources."
+          }
+        ],
+        "images": [
+          "https://images.unsplash.com/photo-1647427060118-4911c9821b82?auto=format&fit=crop&w=2000&q=88",
+          "https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=2000&q=88",
+          "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1800&q=86",
+          "https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1800&q=86",
+          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=2000&q=88",
+          "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=2000&q=88"
+        ]
+      }
+    },
+    {
+      "id": "oracle-erp-reasons",
+      "type": "cards",
+      "order": 11,
+      "enabled": true,
+      "content": {
+        "headingPrefix": "Why Choose Oasys for ",
+        "headingAccent": "Oracle ERP",
+        "headingSuffix": "?",
+        "intro": "Structured governance, business-first design, and accountable delivery from discovery through post-launch support.",
+        "imageAlt": "Why choose Oasys for Oracle ERP",
+        "items": [
+          {
+            "title": "Business-Focused Consulting",
+            "body": "We start with how your teams buy, pay, report, and manage projects, then define what the system needs to support."
+          },
+          {
+            "title": "Solutions Aligned with Your Processes",
+            "body": "We make full use of standard Oracle capabilities and assess specific gaps before recommending additional development."
+          },
+          {
+            "title": "Structured Project Delivery",
+            "body": "We agree on responsibilities, review points, and acceptance criteria so progress and pending decisions remain visible."
+          },
+          {
+            "title": "Connected Business Systems",
+            "body": "We plan how information moves between applications, who owns it, and how teams handle missing or incorrect records."
+          },
+          {
+            "title": "Dedicated Project Support",
+            "body": "We define support responsibilities, escalation routes, and handover requirements so your team knows where to turn for help."
+          }
+        ],
+        "image": "assets/images/erp/oracle-why-oasys.webp"
+      }
+    },
+    {
+      "id": "oracle-erp-faq",
+      "type": "faq",
+      "order": 12,
+      "enabled": true,
+      "content": {
+        "subtitle": "Clear answers to common questions about Oracle ERP consulting, licensing, integration, and implementations.",
+        "items": [
+          {
+            "question": "What Oracle ERP services does Oasys provide?",
+            "answer": "Our services cover consulting, implementation, migration, integration, reporting, training, and ongoing application support. We agree on the modules, deliverables, and support responsibilities after reviewing your requirements."
+          },
+          {
+            "question": "How does Oracle Fusion Cloud ERP differ from Oracle E-Business Suite?",
+            "answer": "Fusion Cloud ERP is delivered as a cloud subscription service with Oracle-managed updates. E-Business Suite is a separate application suite that can run on your infrastructure or a hosted environment. Moving from EBS to Fusion requires process design, configuration, and data migration; it is not simply a version upgrade."
+          },
+          {
+            "question": "Can we migrate our existing ERP to Oracle Fusion Cloud?",
+            "answer": "Yes. The approach depends on your current application, data quality, integrations, and business scope. We identify which records to migrate, which history to retain separately, and which processes need to change before planning the move."
+          },
+          {
+            "question": "Can Oracle ERP integrate with our existing applications?",
+            "answer": "Yes. Oracle ERP supports integration with Oracle and third-party applications using available APIs, integration services, and data exchange tools. We assess each connection for compatibility, security, data frequency, and error handling."
+          },
+          {
+            "question": "What training and support are available after go-live?",
+            "answer": "Support can include initial stabilization, role-based guidance, issue resolution, and quarterly update testing. The service scope, support hours, response targets, and escalation process are agreed as part of the engagement."
+          }
+        ]
+      }
+    },
+    {
+      "id": "oracle-erp-contact",
+      "type": "cta",
+      "order": 13,
+      "enabled": true,
+      "content": {
+        "heading": "Discuss Your Oracle ERP Requirements",
+        "description": "Let’s Talk to an Expert",
+        "services": [
+          "Oracle Fusion Cloud ERP Implementation",
+          "Oracle NetSuite Deployment",
+          "Oracle E-Business Suite Modernization",
+          "Oracle ERP Integration & Reporting",
+          "Managed Support & SLA"
+        ],
+        "submitLabel": "Submit Oracle Enquiry"
+      }
+    }
+  ]
+}

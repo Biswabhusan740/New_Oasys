@@ -12,6 +12,8 @@ import {
   Sparkles,
   Wrench
 } from "lucide-react";
+import { getSection } from "@/services/content/pageContent";
+import { resolveAsset } from "../../../assets/assetRegistry";
 import { ImagePanel, Reveal } from "./ui";
 import OasysFaqSection from "../../../components/common/OasysFaqSection";
 import OasysConsultationSection from "../../../components/common/OasysConsultationSection";
@@ -25,23 +27,25 @@ const MIST = "#f4f7fc";
 
 const CARD_ICONS = [Compass, Layers, Wrench, Cpu, ShieldCheck, CheckCircle2, Sparkles, Building2];
 
-export default function ErpPlatformTemplate({
-  data,
-  heroTitleTop,
-  heroTitleAccent,
-  heroPrimaryCta,
-  platformsHeading,
-  platformsCaption,
-  challengesHeading,
-  aiHeading,
-  industriesHeading,
-  faqSubtitle,
-  contactHeading,
-  contactSubtitle,
-  contactServices,
-  contactSelectLabel,
-  submitLabel
-}) {
+export default function ErpPlatformTemplate({ page }) {
+  const pageId = page.pageId;
+  // Optional sections (platforms, ai) are absent from some platform pages.
+  const sec = (name) => (page.sections.some((x) => x.id === `${pageId}-${name}`) ? getSection(page, `${pageId}-${name}`) : undefined);
+  const hero = sec("hero");
+  const advantages = sec("advantages");
+  const platforms = sec("platforms");
+  const challenges = sec("challenges");
+  const services = sec("services");
+  const capabilities = sec("capabilities");
+  const ai = sec("ai");
+  const outcomes = sec("outcomes");
+  const approach = sec("approach");
+  const industries = sec("industries");
+  const reasons = sec("reasons");
+  const faq = sec("faq");
+  const contact = sec("contact");
+  const heroImage = resolveAsset(hero.image.src);
+
   const heroRef = useRef(null);
   const { layer } = useSiena();
   const [activeFaq, setActiveFaq] = useState(0);
@@ -58,7 +62,7 @@ export default function ErpPlatformTemplate({
   const submit = (event) => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const subject = encodeURIComponent(`${data.name} enquiry: ${form.get("service")}`);
+    const subject = encodeURIComponent(`${page.metadata.title} enquiry: ${form.get("service")}`);
     const body = encodeURIComponent(
       `Name: ${form.get("name")}\nEmail: ${form.get("email")}\nCompany: ${form.get("company")}\nPhone: ${form.get("phone")}\n\nRequirements:\n${form.get("requirements")}`
     );
@@ -73,8 +77,8 @@ export default function ErpPlatformTemplate({
         className="relative flex min-h-[82vh] w-full items-center justify-center overflow-hidden bg-[#070e18] px-6 pt-32 pb-20 text-center text-white sm:pt-36 sm:pb-24"
       >
         <motion.img
-          src={data.image}
-          alt={data.imageAlt}
+          src={heroImage}
+          alt={hero.image.alt}
           className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40 will-change-transform"
           style={{ y: heroMediaY, scale: 1.12 }}
         />
@@ -101,13 +105,13 @@ export default function ErpPlatformTemplate({
                 letterSpacing: "-0.015em"
               }}
             >
-              <span className="block">{heroTitleTop}</span>
+              <span className="block">{hero.titleTop}</span>
               <span className="block mt-1" style={{ color: "#38bdf8" }}>
-                {heroTitleAccent}
+                {hero.titleAccent}
               </span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg font-medium leading-relaxed text-slate-200">
-              {data.intro}
+              {hero.intro}
             </p>
           </div>
 
@@ -115,15 +119,15 @@ export default function ErpPlatformTemplate({
             style={layer(12)}
             className="mt-9 flex flex-wrap items-center justify-center gap-4"
           >
-            <a href="#contact" className="oasys-cta oasys-cta--primary">
-              <span>{heroPrimaryCta}</span>
+            <a href={hero.primaryCta.href} className="oasys-cta oasys-cta--primary">
+              <span>{hero.primaryCta.label}</span>
               <ArrowRight className="h-4 w-4" />
             </a>
             <a
-              href="#services"
+              href={hero.secondaryCta.href}
               className="oasys-cta oasys-cta--secondary !border-white/25 !bg-white/10 !text-white hover:!bg-white/20"
             >
-              <span>Explore Our Services</span>
+              <span>{hero.secondaryCta.label}</span>
               <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
@@ -136,10 +140,10 @@ export default function ErpPlatformTemplate({
           className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-[#0b1324] mb-12"
           style={{ fontFamily: "var(--font-heading)" }}
         >
-          The {data.name} Advantage
+          {advantages.heading}
         </h2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {data.advantages.map((item, i) => {
+          {advantages.items.map((item, i) => {
             const Icon = CARD_ICONS[i % CARD_ICONS.length];
             return (
               <Reveal
@@ -168,7 +172,7 @@ export default function ErpPlatformTemplate({
       </section>
 
       {/* ── 3. PLATFORM OPTIONS ── */}
-      {data.platforms && (
+      {platforms && (
         <section className="py-20 lg:py-28" style={{ background: MIST }}>
           <div className="shell grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 items-start">
             <div>
@@ -176,10 +180,10 @@ export default function ErpPlatformTemplate({
                 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-[#0b1324] mb-10"
                 style={{ fontFamily: "var(--font-heading)" }}
               >
-                {platformsHeading}
+                {platforms.heading}
               </h2>
               <div className="grid gap-4">
-                {data.platforms.map((item) => (
+                {platforms.items.map((item) => (
                   <Reveal
                     key={item.title}
                     className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm"
@@ -200,9 +204,9 @@ export default function ErpPlatformTemplate({
 
             <div className="lg:sticky lg:top-28">
               <ImagePanel
-                src={data.image}
-                alt={`${data.name} enterprise architecture`}
-                caption={platformsCaption}
+                src={heroImage}
+                alt={platforms.imageAlt}
+                caption={platforms.caption}
                 className="rounded-2xl"
               />
             </div>
@@ -216,10 +220,10 @@ export default function ErpPlatformTemplate({
           className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-[#0b1324] mb-12"
           style={{ fontFamily: "var(--font-heading)" }}
         >
-          {challengesHeading}
+          {challenges.heading}
         </h2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {data.challenges.map((c, i) => {
+          {challenges.items.map((c, i) => {
             const Icon = CARD_ICONS[i % CARD_ICONS.length];
             return (
               <Reveal
@@ -258,10 +262,10 @@ export default function ErpPlatformTemplate({
             className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white mb-12"
             style={{ fontFamily: "var(--font-heading)" }}
           >
-            Our {data.name} Services
+            {services.heading}
           </h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {data.services.map((item, i) => {
+            {services.items.map((item, i) => {
               const Icon = CARD_ICONS[i % CARD_ICONS.length];
               return (
                 <Reveal
@@ -297,10 +301,10 @@ export default function ErpPlatformTemplate({
             className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-[#0b1324] mb-12"
             style={{ fontFamily: "var(--font-heading)" }}
           >
-            Core {data.name} Capabilities
+            {capabilities.heading}
           </h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {data.capabilities.map((item, i) => {
+            {capabilities.items.map((item, i) => {
               const Icon = CARD_ICONS[i % CARD_ICONS.length];
               return (
                 <Reveal
@@ -330,19 +334,19 @@ export default function ErpPlatformTemplate({
       </section>
 
       {/* ── 7. AI & AUTOMATION ── */}
-      {data.ai && (
+      {ai && (
         <section className="shell py-20 lg:py-28">
           <h2
             className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-[#0b1324] mb-4"
             style={{ fontFamily: "var(--font-heading)" }}
           >
-            {aiHeading}
+            {ai.heading}
           </h2>
           <p className="max-w-3xl text-base sm:text-lg leading-relaxed text-slate-600 mb-12">
-            {data.ai.intro}
+            {ai.intro}
           </p>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {data.ai.items.map((aiItem, i) => {
+            {ai.items.map((aiItem, i) => {
               const Icon = CARD_ICONS[i % CARD_ICONS.length];
               return (
                 <Reveal
@@ -379,10 +383,10 @@ export default function ErpPlatformTemplate({
               className="text-3xl sm:text-4xl font-bold leading-tight text-[#0b1324] mb-8"
               style={{ fontFamily: "var(--font-heading)" }}
             >
-              Measurable Outcomes
+              {outcomes.heading}
             </h2>
             <div className="grid gap-4">
-              {data.outcomes.map((item) => (
+              {outcomes.items.map((item) => (
                 <Reveal
                   key={item.title}
                   className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm"
@@ -406,10 +410,10 @@ export default function ErpPlatformTemplate({
               className="text-3xl sm:text-4xl font-bold leading-tight text-[#0b1324] mb-8"
               style={{ fontFamily: "var(--font-heading)" }}
             >
-              Implementation Approach
+              {approach.heading}
             </h2>
             <div className="grid gap-4">
-              {data.approach.map((item, idx) => (
+              {approach.items.map((item, idx) => (
                 <Reveal
                   key={item.title}
                   className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm"
@@ -436,10 +440,10 @@ export default function ErpPlatformTemplate({
           className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-[#0b1324] mb-12"
           style={{ fontFamily: "var(--font-heading)" }}
         >
-          {industriesHeading}
+          {industries.heading}
         </h2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {data.industries.map((ind, i) => {
+          {industries.items.map((ind, i) => {
             const Icon = CARD_ICONS[i % CARD_ICONS.length];
             return (
               <Reveal
@@ -474,10 +478,10 @@ export default function ErpPlatformTemplate({
             className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white mb-12"
             style={{ fontFamily: "var(--font-heading)" }}
           >
-            Why Choose Oasys for {data.name}?
+            {reasons.heading}
           </h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {data.reasons.map((item) => (
+            {reasons.items.map((item) => (
               <Reveal
                 key={item.title}
                 className="h-full rounded-2xl border border-white/10 bg-white/[0.04] p-7"
@@ -499,20 +503,20 @@ export default function ErpPlatformTemplate({
 
       {/* ── 11. CONSISTENT FAQ ACCORDION ── */}
       <OasysFaqSection
-        faqs={data.faqs}
+        faqs={faq.items}
         background={MIST}
-        subtitle={faqSubtitle}
+        subtitle={faq.subtitle}
       />
 
       {/* ── 12. STANDARDIZED CONTACT FORM ── */}
       <OasysConsultationSection
         id="contact"
         theme="dark"
-        title={contactHeading}
-        description="Let’s Talk to an Expert"
-        services={contactServices}
-        submitLabel={submitLabel}
-        subjectPrefix={contactHeading || "ERP enquiry"}
+        title={contact.heading}
+        description={contact.description}
+        services={contact.services}
+        submitLabel={contact.submitLabel}
+        subjectPrefix={contact.heading || "ERP enquiry"}
       />
     </div>
   );

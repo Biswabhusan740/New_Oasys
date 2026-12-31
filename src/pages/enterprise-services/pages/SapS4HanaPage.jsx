@@ -2,7 +2,9 @@ import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Accordion, ArrowLink, ImagePanel, Reveal, SectionHeading } from "../components/ui";
-import { images } from "../data/site";
+import { getSection } from "@/services/content/pageContent";
+import page_sap_s4hana from "@/content/pages/services/sap-s4hana.json";
+import { resolveAsset } from "../../../assets/assetRegistry";
 import OasysFaqSection from "../../../components/common/OasysFaqSection";
 import OasysConsultationSection from "../../../components/common/OasysConsultationSection";
 import "../enterprise.css";
@@ -28,54 +30,25 @@ export function NumberedRows({ items, light = false }) {
         </Reveal>)}
     </div>;
 }
-const s4HanaAdvantages = [
-  { title: "Fast Real-Time Data", body: "SAP HANA stores data in memory so you can run daily transactions and live reports at the same time—without waiting." },
-  { title: "One Unified Ledger (ACDOCA)", body: "Brings General Ledger, Controlling, Asset Accounting, and Material Ledger into one place—ending manual checks and speeding up month-end close." },
-  { title: "Modern SAP Fiori Interface", body: "Replaces old text-heavy screens with clean, role-based Fiori apps that work on desktops, tablets, and phones." },
-  { title: "Built-In AI & Automation", body: "Speed up invoice matching, financial clearing, delivery dates, and stock planning with built-in AI tools." },
-  { title: "Clean Core on SAP BTP", body: "Keep your main SAP system clean and easy to upgrade by building custom apps and integrations separately on SAP Business Technology Platform (BTP)." }
-];
-const s4HanaDeployments = [
-  { title: "RISE with SAP (S/4HANA Cloud Private Edition)", body: "A complete cloud package that bundles dedicated servers, managed support, and continuous updates.", meta: "Ideal for: Businesses with custom code and industry workflows moving to the cloud." },
-  { title: "GROW with SAP (S/4HANA Cloud Public Edition)", body: "Ready-to-use cloud ERP built on standard industry workflows with automatic twice-yearly updates and fast setup.", meta: "Ideal for: Growing mid-market companies that want fast setup and standard processes." },
-  { title: "SAP S/4HANA On-Premise / Private Cloud", body: "Full control over servers, databases, and update timing—hosted in your own data center or preferred cloud.", meta: "Ideal for: Public sector agencies, defense, and organizations with strict data rules." },
-  { title: "System Conversion (Brownfield Migration)", body: "Upgrade your existing ECC system to S/4HANA while keeping your history, settings, and key custom workflows.", meta: "Ideal for: Teams with mature ECC setups who want minimal disruption and a faster switch." }
-];
-const s4HanaChallenges = [
-  { title: "ECC 2027 Support Deadline", body: "Mainstream support for older SAP ECC systems is ending, making the move to S/4HANA essential for security and updates." },
-  { title: "Unused Custom Code (Z-Programs)", body: "Years of old custom programs in ECC that slow down your system and complicate upgrades." },
-  { title: "Business Partner (BP) Sync", body: "Customer and vendor lists must be merged into SAP's unified Business Partner format before upgrading." },
-  { title: "Cutover Downtime Risks", body: "Concerns about long system downtime affecting factory lines, shipping, and finance teams." },
-  { title: "Large Historical Data", body: "Years of old transaction logs that should be archived before moving to in-memory servers to save hosting costs." }
-];
-const s4HanaServices = [
-  { title: "S/4HANA Readiness Check & Roadmap", body: "We run the SAP Readiness Check, review custom code, size your database, and build a clear migration plan.", meta: "Coverage: Readiness Check 2.0 \xB7 Custom Code Worklist \xB7 Sizing & Archiving \xB7 Migration Strategy" },
-  { title: "Greenfield (Fresh Setup)", body: "Start fresh using SAP Best Practices so you leave old complexity behind and build clean workflows from day one.", meta: "Coverage: Best Practice Model Company \xB7 Clean Core Design \xB7 Data Extraction & Load \xB7 Fiori Architecture" },
-  { title: "Brownfield (System Conversion)", body: "Upgrade your current SAP ERP 6.0 system directly to S/4HANA using automated migration tools and code updates.", meta: "Coverage: Maintenance Planner \xB7 DMO with SUM \xB7 CVI Business Partner Sync \xB7 Functional Testing" },
-  { title: "SAP BTP Extensions & Integrations", body: "Build side-by-side apps, mobile tools, and automated workflows using SAP Integration Suite and SAP Build.", meta: "Coverage: SAP Integration Suite \xB7 Cloud Integration (CPI) \xB7 Event Mesh \xB7 Low-Code App Development" },
-  { title: "Fiori UX Rollout", body: "Set up role-based Fiori launchpads, KPI tiles, live dashboards, and simple approval apps for your teams.", meta: "Coverage: Fiori Launchpad \xB7 Standard & Custom Fiori Apps \xB7 OData Services \xB7 Security Authorizations" },
-  { title: "24/7 SAP Support & Maintenance", body: "Round-the-clock functional and technical help, database checks, backup testing, and ongoing improvements.", meta: "Coverage: Incident & Problem Management \xB7 Basis Support \xB7 Security Patches \xB7 Enhancement Releases" }
-];
-const s4HanaOutcomes = [
-  { title: "5x Faster Processing", body: "In-memory speed makes material planning, batch runs, and billing much faster." },
-  { title: "70% Smaller Database", body: "Better data compression and simpler tables cut server and memory costs." },
-  { title: "Minimal Downtime Cutover", body: "Planned switchovers fit into a single weekend so your business keeps moving." },
-  { title: "Live Executive Dashboards", body: "See profit margins, cash flow, and stock levels in real time on Fiori apps." }
-];
-const s4HanaApproach = [
-  { title: "1. Discover", body: "Run SAP Readiness Check, review business needs, and build the migration plan." },
-  { title: "2. Prepare", body: "Set up project teams, timelines, test servers, and governance." },
-  { title: "3. Explore", body: "Compare workflows against standard SAP, list gaps, and design integrations." },
-  { title: "4. Realize", body: "Configure the system, update custom code, test data loads, and run full integration tests." },
-  { title: "5. Deploy", body: "Complete user sign-off, run dress rehearsals, cut over, and go live." },
-  { title: "6. Run", body: "Provide launch support, fine-tune speed, train admins, and hand over to 24/7 support." }
-];
-const s4HanaFaqs = [
-  { title: "What is the difference between Greenfield and Brownfield S/4HANA migration?", body: "Greenfield is a fresh start using standard SAP best practices, leaving old complexity behind. Brownfield upgrades your existing ECC system while keeping your past data and core setups. Oasys supports both." },
-  { title: "What is RISE with SAP, and does Oasys support it?", body: "RISE with SAP bundles S/4HANA Cloud licences, hosting (AWS, Azure, GCP, or SAP), and managed technical support into one contract. Oasys handles planning, migration, and daily support on RISE." },
-  { title: "How does Oasys manage custom code during S/4HANA conversion?", body: "We scan your ECC code, remove unused Z-programs, fix outdated syntax, and move custom logic to SAP BTP so your core system stays clean." },
-  { title: "Can we migrate to S/4HANA in phases?", body: "Yes. Many companies first upgrade the system technically, then roll out Fiori apps, and finally improve workflows step by step." }
-];
+// All editable content lives in content/pages/services/sap-s4hana.json
+const s4Page = page_sap_s4hana;
+const heroContent = getSection(s4Page, "sap-s4hana-hero");
+const subnavContent = getSection(s4Page, "sap-s4hana-subnav");
+const advantagesContent = getSection(s4Page, "sap-s4hana-advantages");
+const pathwaysContent = getSection(s4Page, "sap-s4hana-pathways");
+const challengesContent = getSection(s4Page, "sap-s4hana-challenges");
+const servicesContent = getSection(s4Page, "sap-s4hana-services");
+const outcomesContent = getSection(s4Page, "sap-s4hana-outcomes");
+const approachContent = getSection(s4Page, "sap-s4hana-approach");
+const faqContent = getSection(s4Page, "sap-s4hana-faq");
+const contactContent = getSection(s4Page, "sap-s4hana-contact");
+const s4HanaAdvantages = advantagesContent.items;
+const s4HanaDeployments = pathwaysContent.items;
+const s4HanaChallenges = challengesContent.items;
+const s4HanaServices = servicesContent.items;
+const s4HanaOutcomes = outcomesContent.items;
+const s4HanaApproach = approachContent.items;
+const s4HanaFaqs = faqContent.items;
 export function SapS4HanaPage() {
   const submit = (event) => {
     event.preventDefault();
@@ -97,8 +70,8 @@ ${form.get("requirements")}`
       <section className="sap-hero-section">
         <motion.img
           className="sap-hero-bg-media"
-          src={images.factory}
-          alt="SAP S/4HANA intelligent enterprise manufacturing"
+          src={resolveAsset(heroContent.image.src)}
+          alt={heroContent.image.alt}
           initial={{ scale: 1.08 }}
           animate={{ scale: 1 }}
           transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
@@ -109,11 +82,11 @@ ${form.get("requirements")}`
         <div className="sap-hero-container">
           {/* Centered Breadcrumbs with Back-Link */}
           <div className="sap-hero-breadcrumbs">
-            <Link to="/services">Services</Link>
+            <Link to={heroContent.breadcrumbs[0].href}>{heroContent.breadcrumbs[0].label}</Link>
             <span>/</span>
-            <Link to="/services/sap-solutions">SAP Solutions</Link>
+            <Link to={heroContent.breadcrumbs[1].href}>{heroContent.breadcrumbs[1].label}</Link>
             <span>/</span>
-            <span>SAP S/4HANA</span>
+            <span>{heroContent.breadcrumbs[2].label}</span>
           </div>
 
           {/* Centered Display Headline (Increased Font Size) */}
@@ -123,8 +96,8 @@ ${form.get("requirements")}`
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, delay: 0.1 }}
           >
-            ENTERPRISE ERP <br />
-            <span className="sap-hero-title-accent">SAP S/4HANA UPGRADES & SETUP</span>
+            {heroContent.titleTop} <br />
+            <span className="sap-hero-title-accent">{heroContent.titleAccent}</span>
           </motion.h1>
 
           {/* Centered High-Contrast Subtitle */}
@@ -134,7 +107,7 @@ ${form.get("requirements")}`
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, delay: 0.2 }}
           >
-            Move to a faster, modern SAP system. We handle ECC-to-S/4HANA upgrades, RISE with SAP cloud moves, fresh setups, and clean extensions.
+            {heroContent.subtitle}
           </motion.p>
 
           {/* Centered Dual CTA Matching OASYS Design System */}
@@ -144,13 +117,13 @@ ${form.get("requirements")}`
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, delay: 0.3 }}
           >
-            <a href="#contact" className="oasys-cta oasys-cta--primary">
-              <span>Plan Your S/4HANA Roadmap</span>
+            <a href={heroContent.primaryCta.href} className="oasys-cta oasys-cta--primary">
+              <span>{heroContent.primaryCta.label}</span>
               <span className="circle">→</span>
             </a>
 
-            <a href="#services" className="sap-btn-ghost">
-              <span>Explore S/4HANA Services</span>
+            <a href={heroContent.secondaryCta.href} className="sap-btn-ghost">
+              <span>{heroContent.secondaryCta.label}</span>
               <ArrowRight className="h-4 w-4" />
             </a>
           </motion.div>
@@ -158,32 +131,28 @@ ${form.get("requirements")}`
       </section>
 
       {/* ── 2. STICKY SUBNAV BAR ── */}
-      <nav className="sap-subnav" aria-label="S/4HANA sections">
+      <nav className="sap-subnav" aria-label={subnavContent.ariaLabel}>
         <span className="sap-subnav-brand">
           <span className="sap-hero-beacon" />
-          SAP S/4HANA
+          {subnavContent.brand}
         </span>
         <div className="sap-subnav-links">
-          <a href="#advantages">Advantages</a>
-          <a href="#pathways">Pathways</a>
-          <a href="#challenges">Challenges</a>
-          <a href="#services">Services</a>
-          <a href="#outcomes">Outcomes</a>
-          <a href="#faqs">FAQs</a>
-          <a href="#contact">Assessment</a>
+          {subnavContent.links.map((link) => (
+            <a key={link.href} href={link.href}>{link.label}</a>
+          ))}
         </div>
         <Link
-          to="/services/sap-solutions"
+          to={subnavContent.backLink.href}
           className="sap-btn-ghost !min-h-0 !py-2 !px-4 !text-sm"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          <span>All SAP Solutions</span>
+          <span>{subnavContent.backLink.label}</span>
         </Link>
       </nav>
 
       {/* ── ADVANTAGE ── */}
       <section id="advantages" className="shell section-space">
-        <SectionHeading title="The S/4HANA Architectural Advantage" />
+        <SectionHeading title={advantagesContent.heading} />
         <div className="mt-20"><NumberedRows items={s4HanaAdvantages} /></div>
       </section>
 
@@ -191,20 +160,19 @@ ${form.get("requirements")}`
       <section id="pathways" className="shell section-space border-t border-black/10">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_.9fr] lg:gap-20">
           <div>
-            <SectionHeading title="Choose the Right S/4HANA Pathway" />
+            <SectionHeading title={pathwaysContent.heading} />
             <div className="mt-20"><NumberedRows items={s4HanaDeployments} /></div>
           </div>
           <ImagePanel
-            src={images.servers}
-            alt="SAP in-memory cloud infrastructure"
-            caption="Greenfield implementation, system conversion (Brownfield), and cloud migration backed by certified SAP architects."
+            src={resolveAsset(pathwaysContent.image.src)}
+            alt={pathwaysContent.image.alt}
           />
         </div>
       </section>
 
       {/* ── CHALLENGES ── */}
       <section id="challenges" className="shell section-space border-t border-black/10">
-        <SectionHeading title="Overcoming S/4HANA Transition Hurdles" />
+        <SectionHeading title={challengesContent.heading} />
         <div className="mt-20 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {s4HanaChallenges.map((c, i) => (
             <Reveal key={c.title} className="border-t border-black/15 pt-6">
@@ -218,7 +186,7 @@ ${form.get("requirements")}`
       {/* ── SERVICES ── */}
       <section id="services" className="bg-[#0b1520] py-28 text-white md:py-36">
         <div className="shell">
-          <SectionHeading title="Our Complete SAP S/4HANA Services" light />
+          <SectionHeading title={servicesContent.heading} light />
           <div className="mt-20"><NumberedRows items={s4HanaServices} light /></div>
         </div>
       </section>
@@ -227,11 +195,11 @@ ${form.get("requirements")}`
       <section id="outcomes" className="shell section-space border-t border-black/10">
         <div className="grid gap-16 lg:grid-cols-2">
           <div>
-            <SectionHeading title="Proven Value Delivery" />
+            <SectionHeading title={outcomesContent.heading} />
             <div className="mt-10"><NumberedRows items={s4HanaOutcomes} /></div>
           </div>
           <div>
-            <SectionHeading title="Proven Implementation Methodology" />
+            <SectionHeading title={approachContent.heading} />
             <div className="mt-10"><NumberedRows items={s4HanaApproach} /></div>
           </div>
         </div>
@@ -241,7 +209,7 @@ ${form.get("requirements")}`
       <OasysFaqSection
         id="faqs"
         faqs={s4HanaFaqs}
-        subtitle="Insights on Greenfield vs. Brownfield paths, custom code remediation, RISE with SAP packaging, and implementation timelines."
+        subtitle={faqContent.subtitle}
       />
 
       {
@@ -250,11 +218,11 @@ ${form.get("requirements")}`
       <OasysConsultationSection
         id="contact"
         theme="dark"
-        title="Request an S/4HANA Readiness Assessment"
-        description="Let’s Talk to an Expert"
-        services={["S/4HANA Readiness Assessment", "ECC 6.0 to S/4HANA System Conversion (Brownfield)", "Greenfield S/4HANA Implementation", "RISE with SAP / Cloud Transformation", "SAP BTP Extension & Integration", "SAP AMS & 24/7 Support"]}
-        submitLabel="Submit S/4HANA Enquiry"
-        subjectPrefix="SAP S/4HANA enquiry"
+        title={contactContent.heading}
+        description={contactContent.description}
+        services={contactContent.services}
+        submitLabel={contactContent.submitLabel}
+        subjectPrefix={contactContent.subjectPrefix}
       />
     </div>;
 }

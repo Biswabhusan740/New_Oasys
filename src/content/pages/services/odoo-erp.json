@@ -1,0 +1,316 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "odoo-erp",
+  "slug": "odoo-erp",
+  "route": "/services/erp-solutions/odoo-erp",
+  "category": "services",
+  "metadata": {
+    "title": "Odoo ERP"
+  },
+  "sections": [
+    {
+      "id": "odoo-erp-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "titleTop": "Odoo ERP Consulting",
+        "titleAccent": "Implementation, Customization & Support",
+        "intro": "Oasys sets up, customizes, and integrates Odoo Community and Enterprise apps for accounting, inventory, manufacturing, sales, and HR in one connected workspace.",
+        "image": {
+          "src": "https://images.unsplash.com/photo-1664382953403-fc1ac77073a0?auto=format&fit=crop&w=2000&q=88",
+          "alt": "Odoo ERP operational management"
+        },
+        "primaryCta": {
+          "label": "Discuss Your Odoo Requirements",
+          "href": "#contact"
+        },
+        "secondaryCta": {
+          "label": "Explore Our Services",
+          "href": "#services"
+        }
+      }
+    },
+    {
+      "id": "odoo-erp-advantages",
+      "type": "cards",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "heading": "The Odoo ERP Advantage",
+        "items": [
+          {
+            "title": "Start Small & Grow Anytime",
+            "body": "Start with the apps you need today—accounting, CRM, inventory, or manufacturing—and turn on new modules as your team grows."
+          },
+          {
+            "title": "Manage Multiple Companies & Warehouses",
+            "body": "Run multiple companies, branches, and warehouses in one system with automatic intercompany records."
+          },
+          {
+            "title": "Lower Total Cost",
+            "body": "Get full ERP features without expensive per-user fees, so your whole team can use the system."
+          },
+          {
+            "title": "Automated Stock & Production",
+            "body": "Automate reorder rules, bills of materials (BoM), work orders, and inventory costing (FIFO, LIFO, AVCO) with full tracking."
+          },
+          {
+            "title": "Easy to Customize & Connect",
+            "body": "Adapt workflows with Odoo Studio or custom Python code, and connect easily to websites, marketplaces, and hardware."
+          }
+        ]
+      }
+    },
+    {
+      "id": "odoo-erp-challenges",
+      "type": "cards",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "heading": "Common Business Challenges We Solve",
+        "items": [
+          {
+            "title": "Disconnected Tools",
+            "body": "Spreadsheets, separate billing apps, and standalone stock tools that don't talk to each other, causing manual re-entry and mistakes."
+          },
+          {
+            "title": "Inaccurate Stock Counts",
+            "body": "Mismatched stock numbers across stores and warehouses leading to delayed deliveries and unhappy customers."
+          },
+          {
+            "title": "Slow Manual Accounting",
+            "body": "Hours spent matching bank statements, purchase orders, and supplier bills across separate systems."
+          },
+          {
+            "title": "High Legacy Licensing Costs",
+            "body": "Expensive per-seat fees that force businesses to restrict system access to only a few staff."
+          },
+          {
+            "title": "Hard-to-Change Legacy Software",
+            "body": "Rigid old systems that struggle to keep up with new tax rules or custom factory workflows."
+          }
+        ]
+      }
+    },
+    {
+      "id": "odoo-erp-services",
+      "type": "cards",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "heading": "Our Odoo ERP Services",
+        "items": [
+          {
+            "title": "Odoo Consulting & Fit-Gap Review",
+            "body": "We review your workflows and compare them to standard Odoo features to see what works out of the box and what needs tailoring."
+          },
+          {
+            "title": "Odoo Setup & Configuration",
+            "body": "Full installation, app setup, user permissions, and local tax configuration for Odoo Community or Enterprise."
+          },
+          {
+            "title": "Custom Apps & Integrations",
+            "body": "Build custom Odoo modules and connect your system to payment gateways, online stores, and third-party software."
+          },
+          {
+            "title": "Data Migration & Checking",
+            "body": "Clean and move your accounts, customers, products, and open balances from old systems into Odoo safely."
+          },
+          {
+            "title": "User Training & Onboarding",
+            "body": "Practical, hands-on training for finance, sales, warehouse, and factory teams so everyone feels confident on day one."
+          },
+          {
+            "title": "24/7 Odoo Support & Maintenance",
+            "body": "Ongoing technical help, speed tuning, security updates, and a dedicated support desk for your team."
+          }
+        ]
+      }
+    },
+    {
+      "id": "odoo-erp-capabilities",
+      "type": "cards",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "heading": "Core Odoo ERP Capabilities",
+        "items": [
+          {
+            "title": "Odoo Invoicing & Financial Accounting",
+            "body": "Automatic bank feeds, local tax support, double-entry bookkeeping, asset tracking, and live profit-and-loss reports."
+          },
+          {
+            "title": "Inventory & Warehouse Operations",
+            "body": "Real-time stock tracking, barcode scanning, multi-warehouse transfers, drop-shipping, and batch or serial tracking."
+          },
+          {
+            "title": "Manufacturing & Quality Control (MRP)",
+            "body": "Schedule production visually, manage multi-level bills of materials, track machine capacity, and run quality checks."
+          },
+          {
+            "title": "Sales, CRM & Point of Sale",
+            "body": "Track leads, build quick quotes, give customers a self-service portal, collect e-signatures, and run touchscreen POS checkouts."
+          },
+          {
+            "title": "HR, Payroll & Employee Lifecycle",
+            "body": "Keep all employee records, biometric attendance, leave requests, reviews, and payroll calculations in one place."
+          }
+        ]
+      }
+    },
+    {
+      "id": "odoo-erp-outcomes",
+      "type": "cards",
+      "order": 6,
+      "enabled": true,
+      "content": {
+        "heading": "Measurable Outcomes",
+        "items": [
+          {
+            "title": "99.8% Inventory Accuracy",
+            "body": "Live stock tracking eliminates surprise shortages and recounting."
+          },
+          {
+            "title": "60% Faster Month-End Close",
+            "body": "Automatic bank matching and journal entries save days at period close."
+          },
+          {
+            "title": "One Shared Source of Truth",
+            "body": "Sales, purchasing, finance, and warehouse teams all see the same live numbers."
+          },
+          {
+            "title": "Lower Software Costs",
+            "body": "Save up to 70% on ongoing licence costs compared to traditional ERP suites."
+          }
+        ]
+      }
+    },
+    {
+      "id": "odoo-erp-approach",
+      "type": "process",
+      "order": 7,
+      "enabled": true,
+      "content": {
+        "heading": "Implementation Approach",
+        "items": [
+          {
+            "title": "Scope & Discover",
+            "body": "Review your current workflows, pain points, data, and project goals."
+          },
+          {
+            "title": "Design & Structure",
+            "body": "Set up your chart of accounts, warehouses, product rules, and user access."
+          },
+          {
+            "title": "Configure & Customize",
+            "body": "Configure Odoo apps, connect hardware or APIs, and add custom workflows."
+          },
+          {
+            "title": "Load Data & Test",
+            "body": "Import your records and run full team testing before going live."
+          },
+          {
+            "title": "Launch & Support",
+            "body": "Switch over smoothly, support your team at launch, and provide ongoing SLA help."
+          }
+        ]
+      }
+    },
+    {
+      "id": "odoo-erp-industries",
+      "type": "cards",
+      "order": 8,
+      "enabled": true,
+      "content": {
+        "heading": "Industries We Support with Odoo ERP",
+        "items": [
+          {
+            "title": "Manufacturing & Job Shops",
+            "body": "Track bills of materials, shop-floor work orders, quality checks, and raw material stock."
+          },
+          {
+            "title": "Retail & Multi-Store POS",
+            "body": "Sync touchscreen store checkouts, barcode inventory, loyalty, and central accounting."
+          },
+          {
+            "title": "Distribution & Warehousing",
+            "body": "Manage multi-warehouse transfers, batch/serial tracking, and automated supplier reorders."
+          },
+          {
+            "title": "Service Businesses",
+            "body": "Connect CRM quotes, project timesheets, expenses, and recurring client invoicing."
+          }
+        ]
+      }
+    },
+    {
+      "id": "odoo-erp-reasons",
+      "type": "cards",
+      "order": 9,
+      "enabled": true,
+      "content": {
+        "heading": "Why Choose Oasys for Odoo ERP?",
+        "items": [
+          {
+            "title": "Community & Enterprise Expertise",
+            "body": "We implement and support both Odoo Community and Odoo Enterprise based on your budget and goals."
+          },
+          {
+            "title": "Clean Data Migration",
+            "body": "Accurate cleanup and reconciliation of accounts, stock masters, and opening balances."
+          },
+          {
+            "title": "Custom Integrations",
+            "body": "Connect Odoo cleanly with payment gateways, e-commerce storefronts, and biometric devices."
+          }
+        ]
+      }
+    },
+    {
+      "id": "odoo-erp-faq",
+      "type": "faq",
+      "order": 10,
+      "enabled": true,
+      "content": {
+        "subtitle": "Clear answers to common questions about Odoo Community, Odoo Enterprise, hosting, and timelines.",
+        "items": [
+          {
+            "question": "What is the difference between Odoo Community and Odoo Enterprise?",
+            "answer": "Odoo Community is free open-source software with core business apps. Odoo Enterprise adds the mobile barcode app, full mobile layout, automatic bank sync, advanced accounting, and Odoo Studio. Oasys sets up and supports both."
+          },
+          {
+            "question": "Can Odoo be hosted on our private cloud servers?",
+            "answer": "Yes. Odoo can run on Odoo.sh, AWS, Azure, Google Cloud, or your own servers. Oasys handles server setup, backups, and security."
+          },
+          {
+            "question": "Can Odoo integrate with our existing website or eCommerce store?",
+            "answer": "Yes. Odoo has built-in eCommerce and connects easily with Shopify, WooCommerce, Magento, Amazon, and custom websites."
+          },
+          {
+            "question": "How long does a typical Odoo implementation take?",
+            "answer": "Most projects take 4 to 12 weeks, depending on how many modules you need and how much data needs to be moved."
+          }
+        ]
+      }
+    },
+    {
+      "id": "odoo-erp-contact",
+      "type": "cta",
+      "order": 11,
+      "enabled": true,
+      "content": {
+        "heading": "Discuss Your Odoo ERP Requirements",
+        "description": "Let’s Talk to an Expert",
+        "services": [
+          "Odoo Consulting & Fit-Gap Review",
+          "Odoo Setup & Configuration",
+          "Custom Apps & API Integrations",
+          "Legacy Data Migration to Odoo",
+          "24/7 Odoo Support & Maintenance"
+        ],
+        "submitLabel": "Submit Odoo Enquiry"
+      }
+    }
+  ]
+}

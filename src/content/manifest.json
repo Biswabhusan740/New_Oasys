@@ -233,7 +233,7 @@
       "dynamic": false,
       "contentFile": "pages/services/erp.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "erp-hub",
@@ -246,7 +246,7 @@
       "dynamic": false,
       "contentFile": "pages/services/erp-hub.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "oracle-erp",
@@ -260,7 +260,7 @@
       "dynamic": false,
       "contentFile": "pages/services/oracle-erp.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "microsoft-dynamics",
@@ -274,7 +274,7 @@
       "dynamic": false,
       "contentFile": "pages/services/microsoft-dynamics.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "odoo-erp",
@@ -288,7 +288,7 @@
       "dynamic": false,
       "contentFile": "pages/services/odoo-erp.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "zoho-erp",
@@ -302,7 +302,7 @@
       "dynamic": false,
       "contentFile": "pages/services/zoho-erp.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "source-pending",
@@ -355,7 +355,7 @@
       "dynamic": false,
       "contentFile": "pages/services/sap.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "sap-s4hana",
@@ -369,7 +369,7 @@
       "dynamic": false,
       "contentFile": "pages/services/sap-s4hana.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "artificial-intelligence",

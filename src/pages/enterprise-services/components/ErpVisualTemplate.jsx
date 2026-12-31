@@ -18,51 +18,14 @@ import AccordionGallery from "../../../components/AccordionGallery";
 import OasysFaqSection from "../../../components/common/OasysFaqSection";
 import OasysConsultationSection from "../../../components/common/OasysConsultationSection";
 import useSiena from "../../../common/customHooks/useSiena";
-import { images } from "../data/site";
+import { getSection } from "@/services/content/pageContent";
+import { resolveAsset } from "../../../assets/assetRegistry";
 import "../enterprise.css";
 
 const NAVY = "#0b1324";
 const BLUE = "#0085B8";
 const ORANGE = "#F16a22";
 const MIST = "#f4f7fc";
-
-const DEFAULT_WORKFLOW_IMAGES = [
-  images.meeting,
-  images.office,
-  images.data,
-  images.servers,
-  images.operations,
-  images.finance,
-  images.infra,
-];
-
-const DEFAULT_INDUSTRY_IMAGES = [
-  images.factory,
-  images.warehouse,
-  images.logistics,
-  images.meeting,
-  images.finance,
-  images.egov,
-];
-
-const DEFAULT_ADVANTAGE_IMAGES = [
-  images.finance,
-  images.office,
-  images.servers,
-  images.data,
-  images.warehouse,
-];
-
-const DEFAULT_SERVICE_IMAGES = [
-  images.meeting,
-  images.office,
-  images.infra,
-  images.servers,
-  images.data,
-  images.operations,
-  images.finance,
-  images.factoryPeople,
-];
 
 function RevealSlide({ children, className = "", style = {}, delay = 0, x = 0, y = 22 }) {
   return (
@@ -79,24 +42,22 @@ function RevealSlide({ children, className = "", style = {}, delay = 0, x = 0, y
   );
 }
 
-export default function ErpVisualTemplate({
-  data,
-  visuals,
-  heroTitleTop,
-  heroTitleAccent,
-  heroPrimaryCta,
-  platformsHeading,
-  platformsCaption,
-  challengesHeading,
-  aiHeading,
-  industriesHeading,
-  faqSubtitle,
-  contactHeading,
-  contactSubtitle,
-  contactServices,
-  contactSelectLabel,
-  submitLabel,
-}) {
+export default function ErpVisualTemplate({ page }) {
+  const pageId = page.pageId;
+  const hero = getSection(page, `${pageId}-hero`);
+  const advantages = getSection(page, `${pageId}-advantages`);
+  const platforms = getSection(page, `${pageId}-platforms`);
+  const challenges = getSection(page, `${pageId}-challenges`);
+  const services = getSection(page, `${pageId}-services`);
+  const capabilities = getSection(page, `${pageId}-capabilities`);
+  const ai = getSection(page, `${pageId}-ai`);
+  const outcomes = getSection(page, `${pageId}-outcomes`);
+  const approach = getSection(page, `${pageId}-approach`);
+  const industries = getSection(page, `${pageId}-industries`);
+  const reasons = getSection(page, `${pageId}-reasons`);
+  const faq = getSection(page, `${pageId}-faq`);
+  const contact = getSection(page, `${pageId}-contact`);
+
   const heroRef = useRef(null);
   const serviceRailRef = useRef(null);
   const { layer } = useSiena();
@@ -135,7 +96,7 @@ export default function ErpVisualTemplate({
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const subject = encodeURIComponent(
-      `${data.name} enquiry: ${form.get("service")}`
+      `${page.metadata.title} enquiry: ${form.get("service")}`
     );
     const body = encodeURIComponent(
       `Name: ${form.get("name")}\nEmail: ${form.get("email")}\nCompany: ${form.get("company")}\nPhone: ${form.get("phone")}\n\nRequirements:\n${form.get("requirements")}`
@@ -143,34 +104,29 @@ export default function ErpVisualTemplate({
     window.location.href = `mailto:info@oasystspl.com?subject=${subject}&body=${body}`;
   };
 
-  const platformVisual = visuals?.platforms || data.image;
-  const aiVisual = visuals?.ai || images.ai;
-  const whyOasysVisual = visuals?.whyOasys || visuals?.platforms || data.image;
-  const capabilitiesVisual = visuals?.capabilitiesVisual || visuals?.ai || data.image;
+  const heroImage = resolveAsset(hero.image.src);
+  const platformVisual = resolveAsset(platforms.image);
+  const whyOasysVisual = resolveAsset(reasons.image);
 
-  const workflowSteps = (data.approach || []).map((step, idx) => ({
+  const workflowSteps = (approach.items || []).map((step, idx) => ({
     num: String(idx + 1).padStart(2, "0"),
     title: step.title,
     sub: "",
     desc: step.body,
     action: "",
-    img:
-      visuals?.workflow?.[idx] ||
-      DEFAULT_WORKFLOW_IMAGES[idx % DEFAULT_WORKFLOW_IMAGES.length],
+    img: resolveAsset(approach.images[idx % approach.images.length]),
   }));
 
-  const industryItems = (data.industries || []).map((ind, idx) => ({
-    image:
-      visuals?.industries?.[idx] ||
-      DEFAULT_INDUSTRY_IMAGES[idx % DEFAULT_INDUSTRY_IMAGES.length],
+  const industryItems = (industries.items || []).map((ind, idx) => ({
+    image: resolveAsset(industries.images[idx % industries.images.length]),
     label: ind.title,
     description: ind.body,
     link: "#contact",
   }));
 
-  const advantageImages = visuals?.advantages || DEFAULT_ADVANTAGE_IMAGES;
-  const serviceImages = visuals?.services || DEFAULT_SERVICE_IMAGES;
-  const selectedPlatform = data.platforms?.[activePlatform];
+  const advantageImages = advantages.images.map(resolveAsset);
+  const serviceImages = services.images.map(resolveAsset);
+  const selectedPlatform = platforms.items?.[activePlatform];
 
   return (
     <div className="bg-white text-[#0b1324] overflow-x-clip">
@@ -180,8 +136,8 @@ export default function ErpVisualTemplate({
         className="relative flex min-h-[82vh] w-full items-center justify-center overflow-hidden bg-[#070e18] px-6 pt-32 pb-20 text-center text-white sm:pt-36 sm:pb-24"
       >
         <motion.img
-          src={data.image}
-          alt={data.imageAlt}
+          src={heroImage}
+          alt={hero.image.alt}
           className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40 will-change-transform"
           style={{ y: heroMediaY, scale: 1.12 }}
         />
@@ -210,13 +166,13 @@ export default function ErpVisualTemplate({
                 letterSpacing: "-0.015em",
               }}
             >
-              <span className="block">{heroTitleTop}</span>
+              <span className="block">{hero.titleTop}</span>
               <span className="block mt-1" style={{ color: "#38bdf8" }}>
-                {heroTitleAccent}
+                {hero.titleAccent}
               </span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg font-medium leading-relaxed text-slate-200">
-              {data.intro}
+              {hero.intro}
             </p>
           </div>
 
@@ -224,15 +180,15 @@ export default function ErpVisualTemplate({
             style={layer(12)}
             className="mt-9 flex flex-wrap items-center justify-center gap-4"
           >
-            <a href="#contact" className="oasys-cta oasys-cta--primary">
-              <span>{heroPrimaryCta}</span>
+            <a href={hero.primaryCta.href} className="oasys-cta oasys-cta--primary">
+              <span>{hero.primaryCta.label}</span>
               <ArrowRight className="h-4 w-4" />
             </a>
             <a
-              href="#services"
+              href={hero.secondaryCta.href}
               className="oasys-cta oasys-cta--secondary !border-white/25 !bg-white/10 !text-white hover:!bg-white/20"
             >
-              <span>Explore Our Services</span>
+              <span>{hero.secondaryCta.label}</span>
               <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
@@ -246,15 +202,15 @@ export default function ErpVisualTemplate({
             className="m-0 text-3xl sm:text-4xl font-bold leading-tight text-[#0b1324]"
             style={{ fontFamily: "var(--font-heading)" }}
           >
-            The <span style={{ color: BLUE }}>{data.name}</span> Advantage
+            {advantages.headingPrefix}<span style={{ color: BLUE }}>{advantages.headingAccent}</span>{advantages.headingSuffix}
           </h2>
           <p className="m-0 max-w-md text-sm sm:text-base text-slate-600">
-            Built to unify finance, approvals, and multi-entity operations without manual workarounds.
+            {advantages.tagline}
           </p>
         </RevealSlide>
 
         <div className="grid grid-cols-1 md:grid-cols-6 gap-5">
-          {data.advantages.map((item, idx) => (
+          {advantages.items.map((item, idx) => (
             <RevealSlide
               key={item.title}
               delay={idx * 0.05}
@@ -272,7 +228,7 @@ export default function ErpVisualTemplate({
       </section>
 
       {/* ── 3. CHOOSE YOUR PLATFORM — SYNCED PHOTO + SELECTOR (ErpImplementationExperience Pattern) ── */}
-      {data.platforms && (
+      {platforms && (
         <section className="py-16 lg:py-20" style={{ background: MIST }}>
           <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-12 items-center">
             <RevealSlide x={-20} y={0} className="lg:col-span-5">
@@ -291,7 +247,7 @@ export default function ErpVisualTemplate({
                   >
                     <img
                       src={platformVisual}
-                      alt={`${data.name} enterprise operations`}
+                      alt={platforms.imageAlt}
                       className="h-full w-full object-cover"
                     />
                   </div>
@@ -311,7 +267,7 @@ export default function ErpVisualTemplate({
                           {selectedPlatform?.title}
                         </div>
                         <p className="m-0 text-xs sm:text-sm text-slate-200 leading-relaxed">
-                          {selectedPlatform?.meta || platformsCaption}
+                          {selectedPlatform?.meta || platforms.caption}
                         </p>
                       </motion.div>
                     </AnimatePresence>
@@ -326,15 +282,15 @@ export default function ErpVisualTemplate({
                   className="m-0 text-3xl sm:text-4xl font-bold leading-tight text-[#0b1324]"
                   style={{ fontFamily: "var(--font-heading)" }}
                 >
-                  {platformsHeading}
+                  {platforms.heading}
                 </h2>
                 <p className="mt-2.5 mb-0 text-sm sm:text-base text-slate-600 max-w-xl">
-                  {platformsCaption}
+                  {platforms.caption}
                 </p>
               </RevealSlide>
 
               <div className="flex flex-col gap-2.5">
-                {data.platforms.map((item, idx) => {
+                {platforms.items.map((item, idx) => {
                   const isActive = idx === activePlatform;
                   return (
                     <button
@@ -379,25 +335,25 @@ export default function ErpVisualTemplate({
               className="m-0 text-3xl sm:text-4xl font-bold leading-tight text-[#0b1324]"
               style={{ fontFamily: "var(--font-heading)" }}
             >
-              {challengesHeading}
+              {challenges.heading}
             </h2>
             <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-              Where most teams get slowed down—and how structured ERP workflows clear the bottleneck.
+              {challenges.subtitle}
             </p>
             <div className="mt-6 rounded-2xl bg-[#F4F7FC] border border-[#E1E8EF] p-5">
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={data.challenges[activeChallenge]?.title}
+                  key={challenges.items[activeChallenge]?.title}
                   initial={{ opacity: 0, x: 12 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -12 }}
                   transition={{ duration: 0.25 }}
                 >
                   <div className="text-base font-bold text-[#0B2039] mb-1.5">
-                    {data.challenges[activeChallenge]?.title}
+                    {challenges.items[activeChallenge]?.title}
                   </div>
                   <p className="m-0 text-sm text-slate-600 leading-relaxed">
-                    {data.challenges[activeChallenge]?.body}
+                    {challenges.items[activeChallenge]?.body}
                   </p>
                 </motion.div>
               </AnimatePresence>
@@ -405,7 +361,7 @@ export default function ErpVisualTemplate({
           </RevealSlide>
 
           <div className="lg:col-span-8 divide-y divide-slate-200 border-t border-b border-slate-200">
-            {data.challenges.map((c, idx) => {
+            {challenges.items.map((c, idx) => {
               const active = idx === activeChallenge;
               return (
                 <button
@@ -459,15 +415,15 @@ export default function ErpVisualTemplate({
                   className="m-0 text-3xl sm:text-4xl font-bold leading-tight text-white"
                   style={{ fontFamily: "var(--font-heading)" }}
                 >
-                  Our {data.name} Services
+                  {services.heading}
                 </h2>
                 <p className="m-0 mt-2.5 text-sm sm:text-base text-slate-300">
-                  End-to-end delivery from readiness assessment to ongoing support.
+                  {services.subtitle}
                 </p>
               </RevealSlide>
 
               <div className="divide-y divide-white/10 border-t border-b border-white/10">
-                {data.services.map((item, idx) => {
+                {services.items.map((item, idx) => {
                   const isActive = idx === activeService;
                   return (
                     <button
@@ -512,8 +468,8 @@ export default function ErpVisualTemplate({
                 style={{ perspective: "1200px" }}
               >
                 {[2, 1, 0].map((offset) => {
-                  const idx = (activeService + offset) % data.services.length;
-                  const item = data.services[idx];
+                  const idx = (activeService + offset) % services.items.length;
+                  const item = services.items[idx];
                   const isFront = offset === 0;
                   return (
                     <motion.div
@@ -573,7 +529,7 @@ export default function ErpVisualTemplate({
                   type="button"
                   onClick={() =>
                     setActiveService(
-                      (prev) => (prev - 1 + data.services.length) % data.services.length
+                      (prev) => (prev - 1 + services.items.length) % services.items.length
                     )
                   }
                   aria-label="Previous service"
@@ -582,12 +538,12 @@ export default function ErpVisualTemplate({
                   <ChevronLeft className="h-4 w-4" />
                 </button>
                 <span className="text-xs font-semibold text-slate-400 tabular-nums px-1">
-                  0{activeService + 1} / 0{data.services.length}
+                  0{activeService + 1} / 0{services.items.length}
                 </span>
                 <button
                   type="button"
                   onClick={() =>
-                    setActiveService((prev) => (prev + 1) % data.services.length)
+                    setActiveService((prev) => (prev + 1) % services.items.length)
                   }
                   aria-label="Next service"
                   className="h-9 w-9 rounded-full border border-white/20 bg-white/5 flex items-center justify-center text-white hover:bg-[#0085B8] hover:border-[#0085B8] transition-colors cursor-pointer"
@@ -601,7 +557,7 @@ export default function ErpVisualTemplate({
           {/* Minimal Horizontal Tab Bar for Core Capabilities (No extra boxes or duplicate images) */}
           <div className="mt-14 pt-10 border-t border-white/10">
             <div className="flex flex-wrap items-center gap-6 sm:gap-8 border-b border-white/10">
-              {data.capabilities.map((cap, idx) => {
+              {capabilities.items.map((cap, idx) => {
                 const isActive = idx === activeCapability;
                 return (
                   <button
@@ -631,7 +587,7 @@ export default function ErpVisualTemplate({
             <div className="pt-6 min-h-[84px]">
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={data.capabilities[activeCapability]?.title}
+                  key={capabilities.items[activeCapability]?.title}
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
@@ -639,11 +595,11 @@ export default function ErpVisualTemplate({
                   className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start"
                 >
                   <p className="lg:col-span-7 m-0 text-sm sm:text-base text-slate-200 leading-relaxed">
-                    {data.capabilities[activeCapability]?.body}
+                    {capabilities.items[activeCapability]?.body}
                   </p>
-                  {data.capabilities[activeCapability]?.meta && (
+                  {capabilities.items[activeCapability]?.meta && (
                     <p className="lg:col-span-5 m-0 text-xs sm:text-sm text-[#38bdf8] leading-relaxed">
-                      {data.capabilities[activeCapability].meta}
+                      {capabilities.items[activeCapability].meta}
                     </p>
                   )}
                 </motion.div>
@@ -661,10 +617,10 @@ export default function ErpVisualTemplate({
               className="m-0 text-3xl sm:text-4xl font-bold leading-tight text-white"
               style={{ fontFamily: "var(--font-heading)" }}
             >
-              Your Implementation Journey
+              {approach.heading}
             </h2>
             <p className="mt-2.5 mb-0 text-sm sm:text-base text-slate-300">
-              A clear, step-by-step path from discovery and solution design through go-live and continuous support.
+              {approach.subtitle}
             </p>
           </RevealSlide>
 
@@ -678,7 +634,7 @@ export default function ErpVisualTemplate({
       </section>
 
       {/* ── 7. INTELLIGENT AUTOMATION — human-centred dark editorial layout ── */}
-      {data.ai && (
+      {ai && (
         <section
           className="py-16 lg:py-24 text-white"
           style={{ background: "linear-gradient(180deg, #0b1830 0%, #08121f 100%)" }}
@@ -689,10 +645,10 @@ export default function ErpVisualTemplate({
                 className="m-0 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-tight text-white"
                 style={{ fontFamily: "var(--font-heading)" }}
               >
-                {aiHeading}
+                {ai.heading}
               </h2>
               <p className="mt-4 mb-0 text-base sm:text-lg text-slate-300 leading-relaxed">
-                {data.ai.intro}
+                {ai.intro}
               </p>
             </RevealSlide>
 
@@ -701,8 +657,8 @@ export default function ErpVisualTemplate({
               <RevealSlide x={-24} y={0} className="lg:col-span-5">
                 <figure className="relative m-0 h-full min-h-[320px] lg:min-h-[480px] overflow-hidden rounded-xl">
                   <img
-                    src={images.meeting}
-                    alt={`Finance and operations team working with ${data.name}`}
+                    src={resolveAsset(ai.photo)}
+                    alt={ai.photoAlt}
                     className="absolute inset-0 h-full w-full object-cover"
                     loading="lazy"
                   />
@@ -719,7 +675,7 @@ export default function ErpVisualTemplate({
                       className="block text-xl sm:text-2xl font-bold text-white leading-snug"
                       style={{ fontFamily: "var(--font-heading)" }}
                     >
-                      {data.ai.items[activeAi].title}
+                      {ai.items[activeAi].title}
                     </span>
                   </figcaption>
                 </figure>
@@ -728,7 +684,7 @@ export default function ErpVisualTemplate({
               {/* All capabilities visible; the selected one opens */}
               <div className="lg:col-span-7">
                 <ul className="m-0 p-0 list-none border-t border-white/15">
-                  {data.ai.items.map((aiItem, idx) => {
+                  {ai.items.map((aiItem, idx) => {
                     const isActive = idx === activeAi;
                     return (
                       <li key={aiItem.title} className="border-b border-white/15">
@@ -790,10 +746,10 @@ export default function ErpVisualTemplate({
               <h3
                 className="m-0 mb-6 text-sm font-semibold tracking-wide text-slate-400"
               >
-                Outcomes you can expect
+                {outcomes.heading}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-t border-white/15">
-                {data.outcomes.map((item, idx) => (
+                {outcomes.items.map((item, idx) => (
                   <RevealSlide
                     key={item.title}
                     delay={idx * 0.05}
@@ -829,10 +785,10 @@ export default function ErpVisualTemplate({
             className="m-0 text-3xl sm:text-4xl font-bold leading-tight text-[#0b1324]"
             style={{ fontFamily: "var(--font-heading)" }}
           >
-            {industriesHeading}
+            {industries.heading}
           </h2>
           <p className="m-0 text-sm sm:text-base text-slate-600 max-w-md">
-            Hover or click any panel to see how we tailor workflows for your sector.
+            {industries.subtitle}
           </p>
         </RevealSlide>
 
@@ -859,18 +815,16 @@ export default function ErpVisualTemplate({
                 className="m-0 text-3xl sm:text-4xl lg:text-[2.6rem] font-bold leading-tight text-white"
                 style={{ fontFamily: "var(--font-heading)" }}
               >
-                Why Choose Oasys for{" "}
-                <span style={{ color: "#38bdf8" }}>{data.name}</span>?
+                {reasons.headingPrefix}<span style={{ color: "#38bdf8" }}>{reasons.headingAccent}</span>{reasons.headingSuffix}
               </h2>
               <p className="mt-4 mb-8 text-base sm:text-lg text-slate-300 leading-relaxed max-w-md">
-                Structured governance, business-first design, and accountable delivery from
-                discovery through post-launch support.
+                {reasons.intro}
               </p>
 
               <figure className="relative m-0 overflow-hidden rounded-xl aspect-[16/10] bg-[#070e18]">
                 <img
                   src={whyOasysVisual}
-                  alt={`Why choose Oasys for ${data.name}`}
+                  alt={reasons.imageAlt}
                   className="absolute inset-0 h-full w-full object-cover"
                   loading="lazy"
                 />
@@ -900,7 +854,7 @@ export default function ErpVisualTemplate({
                         className="text-lg sm:text-xl font-bold text-white leading-snug"
                         style={{ fontFamily: "var(--font-heading)" }}
                       >
-                        {data.reasons[activeReason]?.title}
+                        {reasons.items[activeReason]?.title}
                       </div>
                     </motion.div>
                   </AnimatePresence>
@@ -910,7 +864,7 @@ export default function ErpVisualTemplate({
           </div>
 
           <ul className="lg:col-span-7 m-0 p-0 list-none border-t border-white/15">
-            {data.reasons.map((item, idx) => {
+            {reasons.items.map((item, idx) => {
               const isActive = idx === activeReason;
               return (
                 <motion.li
@@ -980,20 +934,20 @@ export default function ErpVisualTemplate({
 
       {/* ── 10. CONSISTENT FAQ ACCORDION ── */}
       <OasysFaqSection
-        faqs={data.faqs}
+        faqs={faq.items}
         background={MIST}
-        subtitle={faqSubtitle}
+        subtitle={faq.subtitle}
       />
 
       {/* ── 11. STANDARDIZED CONTACT FORM ── */}
       <OasysConsultationSection
         id="contact"
         theme="dark"
-        title={contactHeading}
-        description="Let’s Talk to an Expert"
-        services={contactServices}
-        submitLabel={submitLabel}
-        subjectPrefix={contactHeading || "ERP enquiry"}
+        title={contact.heading}
+        description={contact.description}
+        services={contact.services}
+        submitLabel={contact.submitLabel}
+        subjectPrefix={contact.heading || "ERP enquiry"}
       />
     </div>
   );

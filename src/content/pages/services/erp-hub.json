@@ -1,0 +1,208 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "erp-hub",
+  "slug": "erp-hub",
+  "route": "/services/erp-hub",
+  "category": "services",
+  "metadata": {
+    "title": "ERP Hub"
+  },
+  "sections": [
+    {
+      "id": "erp-hub-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "titleTop": "The Complete Enterprise ERP",
+        "titleAccent": "Practice & Consulting Hub",
+        "intro": "One technology partner for leading ERP platforms. Oasys sets up, connects, and manages SAP, Oracle, Microsoft Dynamics, Odoo, and Zoho systems built for your business.",
+        "image": {
+          "src": "https://images.unsplash.com/photo-1531973576160-7125cd663d86?auto=format&fit=crop&w=2200&q=88",
+          "alt": "Oasys enterprise ERP partner hub"
+        },
+        "ctas": [
+          {
+            "label": "Schedule Advisory Call",
+            "href": "#contact"
+          },
+          {
+            "label": "Explore All 6 Platforms",
+            "href": "#platforms"
+          },
+          {
+            "label": "Selection Matrix",
+            "href": "#matrix"
+          }
+        ]
+      }
+    },
+    {
+      "id": "erp-hub-stats",
+      "type": "stats",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "items": [
+          {
+            "value": "14+",
+            "label": "Years ERP Delivery"
+          },
+          {
+            "value": "500+",
+            "label": "Enterprise Clients"
+          },
+          {
+            "value": "600+",
+            "label": "Engineers & Consultants"
+          },
+          {
+            "value": "SAP Gold",
+            "label": "Partner Certified"
+          }
+        ]
+      }
+    },
+    {
+      "id": "erp-hub-platforms",
+      "type": "cards",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "heading": "Our 6 Enterprise ERP Practices",
+        "linkPrefix": "Explore ",
+        "linkSuffix": " →",
+        "items": [
+          {
+            "name": "SAP S/4HANA & ECC",
+            "description": "Fast real-time accounting, modern Fiori apps, and RISE/GROW cloud upgrades for enterprises and public agencies.",
+            "path": "/services/sap-solutions"
+          },
+          {
+            "name": "Oracle Fusion ERP & NetSuite",
+            "description": "Multi-company financial management, intercompany accounting, automated purchasing, and Oracle E-Business Suite upgrades.",
+            "path": "/services/erp-solutions/oracle-erp"
+          },
+          {
+            "name": "Microsoft Dynamics 365",
+            "description": "Dynamics 365 Finance & Supply Chain, Business Central, and Power Platform workflows built to work with Microsoft 365.",
+            "path": "/services/erp-solutions/microsoft-dynamics"
+          },
+          {
+            "name": "Odoo Enterprise & Community",
+            "description": "Flexible, cost-effective modular business apps uniting inventory, manufacturing, accounting, POS, and CRM.",
+            "path": "/services/erp-solutions/odoo-erp"
+          },
+          {
+            "name": "Zoho One & Zoho Finance",
+            "description": "Connected cloud apps for finance, inventory, sales, and HR designed for quick setup and easy daily use.",
+            "path": "/services/erp-solutions/zoho-erp"
+          },
+          {
+            "name": "Salesforce & CRM Integration",
+            "description": "Connect sales pipelines, customer support, and billing directly to your core ERP system.",
+            "path": "/services/erp-solutions/salesforce"
+          }
+        ]
+      }
+    },
+    {
+      "id": "erp-hub-advantages",
+      "type": "cards",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "heading": "The Multi-Platform Advantage",
+        "items": [
+          {
+            "title": "Unbiased Platform Advice",
+            "body": "We do not push a single vendor. We review your workflows, budget, and team skills to recommend the best fit: SAP, Oracle, Microsoft, Odoo, or Zoho."
+          },
+          {
+            "title": "Connect All Your Systems",
+            "body": "Link your core ERP with existing portals, legacy databases, banking gateways, and public service apps."
+          },
+          {
+            "title": "Proven Public & Private Scale",
+            "body": "Real deployments across 30 district offices, state civil supplies corporations, universities, and manufacturing companies."
+          },
+          {
+            "title": "End-to-End Support",
+            "body": "One partner for planning, licensing, data migration, customization, user training, and 24/7 support."
+          }
+        ]
+      }
+    },
+    {
+      "id": "erp-hub-matrix",
+      "type": "cards",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "heading": "Choosing the Right ERP Platform",
+        "intro": "Every organization works differently. We compare your workflows and requirements to help you pick the platform with the best return and smoothest rollout.",
+        "items": [
+          {
+            "title": "Large Multi-Entity Enterprises ($100M+)",
+            "body": "Recommended: SAP S/4HANA or Oracle Fusion Cloud ERP. Strong audit controls, multi-currency consolidation, and deep supply chain tools."
+          },
+          {
+            "title": "Mid-Market Organizations ($10M - $100M)",
+            "body": "Recommended: Microsoft Dynamics 365 or SAP Business One. Rich business features, built-in Microsoft Office/Teams integration, and faster rollout."
+          },
+          {
+            "title": "Agile & Growing Companies ($1M - $25M)",
+            "body": "Recommended: Odoo Enterprise or Zoho One. Lower software costs, quick 6-week setup, and a modern, easy-to-learn interface."
+          },
+          {
+            "title": "Government & Regulated Public Sector",
+            "body": "Recommended: SAP ERP or Custom Enterprise ERP. Built for budget tracking, digital file workflows (e-Office), and PSU compliance."
+          }
+        ]
+      }
+    },
+    {
+      "id": "erp-hub-faq",
+      "type": "faq",
+      "order": 6,
+      "enabled": true,
+      "content": {
+        "subtitle": "Clear answers on choosing, migrating, connecting, and supporting your ERP system.",
+        "items": [
+          {
+            "question": "How does Oasys help us choose between SAP, Oracle, and Microsoft Dynamics?",
+            "answer": "We run a 2-week Fit-Gap review looking at your process complexity, user count, current software, compliance needs, and total 5-year cost."
+          },
+          {
+            "question": "Can Oasys manage data migration from an obsolete legacy system?",
+            "answer": "Yes. We clean, map, and move your accounts, vendor lists, customer records, and open balances, checking totals against your old system."
+          },
+          {
+            "question": "Does Oasys support ongoing ERP maintenance after go-live?",
+            "answer": "Yes. We provide 24/7 support, dedicated functional and technical help, security updates, and ongoing improvements."
+          }
+        ]
+      }
+    },
+    {
+      "id": "erp-hub-contact",
+      "type": "cta",
+      "order": 7,
+      "enabled": true,
+      "content": {
+        "heading": "Schedule an Enterprise ERP Consultation",
+        "description": "Let’s Talk to an Expert",
+        "services": [
+          "SAP S/4HANA / SAP ERP",
+          "Oracle Fusion Cloud ERP / NetSuite",
+          "Microsoft Dynamics 365 / Business Central",
+          "Odoo Enterprise / Community",
+          "Zoho One ERP",
+          "Multi-Platform Selection & Advisory"
+        ],
+        "submitLabel": "Request Advisory Call",
+        "subjectPrefix": "ERP Consultation enquiry"
+      }
+    }
+  ]
+}

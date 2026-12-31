@@ -1,0 +1,362 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "sap",
+  "slug": "sap-solutions",
+  "route": "/services/sap-solutions",
+  "category": "services",
+  "metadata": {
+    "title": "SAP Solutions"
+  },
+  "sections": [
+    {
+      "id": "sap-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "headingLines": [
+          "Connected processes.",
+          "Intelligent enterprises."
+        ],
+        "description": "Transform your business with end-to-end SAP implementation, seamless integration and intelligent enterprise solutions that connect people, processes and technology.",
+        "primaryCta": {
+          "label": "Explore SAP Solutions",
+          "href": "#services"
+        },
+        "secondaryCta": {
+          "label": "Talk to an Expert",
+          "href": "#contact"
+        }
+      }
+    },
+    {
+      "id": "sap-overview",
+      "type": "intro",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "heading": "Tools become valuable when people can put them to work.",
+        "paragraph": "SAP gives your business powerful tools—Oasys helps your people put them to work. We set up SAP to simplify daily tasks, speed up reporting, and add practical AI features your teams actually need so your business stays ready for growth.",
+        "image": {
+          "src": "https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1800&q=86",
+          "alt": "Enterprise team planning SAP transformation"
+        }
+      }
+    },
+    {
+      "id": "sap-services",
+      "type": "cards",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "heading": "Choose your SAP service",
+        "items": [
+          {
+            "title": "SAP Consulting",
+            "body": "We align SAP with how your business actually works. From planning to process improvements, Oasys builds a practical SAP roadmap that cuts manual effort and delivers clear value.",
+            "image": "assets/images/deployment/discover.webp"
+          },
+          {
+            "title": "SAP Implementation",
+            "body": "Set up SAP around your real workflows. We plan, configure, connect, and launch SAP so your teams can work smoothly from day one.",
+            "image": "assets/images/deployment/architect.webp"
+          },
+          {
+            "title": "SAP Customization",
+            "body": "Tailor SAP ERP to your specific business rules. We improve workflows, cut repetitive tasks, and connect departments.",
+            "image": "assets/images/deployment/build.webp"
+          },
+          {
+            "title": "Custom Development",
+            "body": "Need something beyond standard SAP? We build custom apps, approval flows, reports, and connectors that fit cleanly into your setup.",
+            "image": "assets/images/deployment/validate.webp"
+          },
+          {
+            "title": "SAP Integration",
+            "body": "Connect SAP with the portals, databases, and tools your teams already use so data flows automatically without double entry.",
+            "image": "assets/images/deployment/integrate.webp"
+          },
+          {
+            "title": "SAP Migration",
+            "body": "Move your SAP systems and data safely. We handle data cleanup, system setup, testing, and post-launch checks.",
+            "image": "assets/images/deployment/deploy.webp"
+          },
+          {
+            "title": "Support & Maintenance",
+            "body": "Keep SAP running reliably with ongoing helpdesk support, bug fixes, performance tuning, and updates as your business grows.",
+            "image": "assets/images/deployment/optimize.webp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sap-stats",
+      "type": "stats",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "items": [
+          {
+            "value": "SAP Gold",
+            "label": "Certified Enterprise Practice"
+          },
+          {
+            "value": "14+",
+            "label": "Years Industry Experience"
+          },
+          {
+            "value": "500+",
+            "label": "Global Deployments"
+          },
+          {
+            "value": "600+",
+            "label": "Enterprise Engineers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sap-modules",
+      "type": "cards",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "heading": "Explore SAP modules",
+        "image": {
+          "src": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1800&q=86",
+          "alt": "SAP business data and analytics"
+        },
+        "items": [
+          {
+            "title": "SAP S/4HANA",
+            "body": "A modern ERP that connects all core operations in real time. Oasys sets up SAP S/4HANA around your workflows, connects your other apps, and supports your team through the move."
+          },
+          {
+            "title": "SAP Business One",
+            "body": "Built for growing businesses that outgrew spreadsheets and separate tools. It brings finance, sales, stock, and purchasing into one system tailored to your business."
+          },
+          {
+            "title": "SAP MM",
+            "body": "Keep purchasing, vendors, and inventory organized in one flow—from purchase request to stock receipt and invoice matching."
+          },
+          {
+            "title": "SAP SD",
+            "body": "Connect customer orders, deliveries, and billing in one smooth order-to-cash process."
+          },
+          {
+            "title": "SAP FICO",
+            "body": "Keep accounting, cost tracking, and financial reports connected so finance teams always have accurate, up-to-date numbers."
+          },
+          {
+            "title": "SAP PP",
+            "body": "Plan production, schedule factory runs, manage raw materials, and track manufacturing output more effectively."
+          },
+          {
+            "title": "SAP SCM",
+            "body": "Connect purchasing, production, warehousing, and delivery so goods move smoothly across your supply chain."
+          },
+          {
+            "title": "SAP HR",
+            "body": "Manage employee records, attendance, and payroll in one organized HR system."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sap-capabilities",
+      "type": "cards",
+      "order": 6,
+      "enabled": true,
+      "content": {
+        "heading": "SAP Add-on Functionalities & Business Capabilities",
+        "items": [
+          {
+            "title": "Finance & Accounting",
+            "body": "Manage financial data, accounting, reporting, and business finances.",
+            "image": "assets/images/deployment/discover.webp"
+          },
+          {
+            "title": "Procurement",
+            "body": "Simplify purchasing, vendor management, and procurement processes.",
+            "image": "assets/images/deployment/architect.webp"
+          },
+          {
+            "title": "Inventory Management",
+            "body": "Track stock levels, movements, availability, and inventory across locations.",
+            "image": "assets/images/deployment/build.webp"
+          },
+          {
+            "title": "Human Resources & Payroll",
+            "body": "Manage employees, attendance, payroll, and essential HR processes.",
+            "image": "assets/images/deployment/integrate.webp"
+          },
+          {
+            "title": "Sales & Distribution",
+            "body": "Manage sales orders, deliveries, billing, and distribution processes.",
+            "image": "assets/images/deployment/validate.webp"
+          },
+          {
+            "title": "Supply Chain Management",
+            "body": "Connect planning, procurement, inventory, logistics, and distribution processes.",
+            "image": "assets/images/deployment/deploy.webp"
+          },
+          {
+            "title": "Asset Management",
+            "body": "Track assets, maintenance, utilization, and lifecycle management efficiently.",
+            "image": "assets/images/deployment/optimize.webp"
+          },
+          {
+            "title": "Project Management",
+            "body": "Plan projects, track progress, resources, costs, and deliverables efficiently.",
+            "image": "assets/images/cybersecurity/why-oasys-hq.webp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sap-support",
+      "type": "intro",
+      "order": 7,
+      "enabled": true,
+      "content": {
+        "heading": "More Ways We Support Your SAP Setup",
+        "paragraph": "Beyond setting up SAP, we help your system deliver more value every day. We add practical AI and automation to cut manual work, train your staff so adoption sticks, and manage licensing and cloud hosting around how your business operates.",
+        "tags": [
+          "AI Implementation & Automation",
+          "Licensing",
+          "Hosting & Cloud",
+          "User Training & Adoption",
+          "Business Process Optimization"
+        ],
+        "image": {
+          "src": "https://images.unsplash.com/photo-1680992044138-ce4864c2b962?auto=format&fit=crop&w=1800&q=86",
+          "alt": "Cloud and infrastructure supporting SAP systems"
+        }
+      }
+    },
+    {
+      "id": "sap-industries",
+      "type": "cards",
+      "order": 8,
+      "enabled": true,
+      "content": {
+        "heading": "SAP built around operating reality.",
+        "items": [
+          {
+            "title": "Government & Public Sector",
+            "image": "assets/images/customer-success/smart-government.webp"
+          },
+          {
+            "title": "Education",
+            "image": "assets/images/customer-success/manufacturing.webp"
+          },
+          {
+            "title": "Manufacturing",
+            "image": "assets/images/customer-success/healthcare-ai.webp"
+          },
+          {
+            "title": "Real Estate & Construction",
+            "image": "assets/images/cybersecurity/industries/industry-education.webp"
+          },
+          {
+            "title": "Health Care & Pharma",
+            "image": "assets/images/customer-success/gis-intelligence.webp"
+          },
+          {
+            "title": "Logistics & Supply Chain",
+            "image": "assets/images/cybersecurity/why-oasys-hq.webp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sap-environments",
+      "type": "cta",
+      "order": 9,
+      "enabled": true,
+      "content": {
+        "heading": "SAP in complex operating environments.",
+        "description": "See how we deliver integrated SAP ERP systems across multi-site enterprises, universities, and government operations.",
+        "action": {
+          "label": "View All ERP & SAP Projects",
+          "href": "/services/erp-solutions"
+        },
+        "image": {
+          "src": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1800&q=86",
+          "alt": "Enterprise warehouse and logistics operations"
+        }
+      }
+    },
+    {
+      "id": "sap-faq",
+      "type": "faq",
+      "order": 10,
+      "enabled": true,
+      "content": {
+        "ctaText": "Still have questions? Our certified SAP specialists are ready with clear, practical answers.",
+        "items": [
+          {
+            "question": "What is SAP ERP and how can it benefit a business?",
+            "answer": "SAP ERP is an enterprise resource planning solution that connects key business functions such as finance, procurement, sales, supply chain, manufacturing, and operations. It helps organizations streamline processes, improve data visibility, and manage operations through an integrated platform."
+          },
+          {
+            "question": "What SAP services does Oasys Tech Solutions offer?",
+            "answer": "Oasys Tech Solutions provides SAP consulting, implementation, integration, customization, migration, support, and maintenance services designed around an organization's business processes and technology requirements."
+          },
+          {
+            "question": "How does SAP implementation work?",
+            "answer": "SAP implementation typically involves business requirement analysis, solution design, configuration, customization, integration, data migration, testing, user training, deployment, and post-go-live support."
+          },
+          {
+            "question": "Can SAP integrate with existing business applications?",
+            "answer": "Yes. SAP can integrate with existing enterprise applications, databases, cloud platforms, and third-party systems so data and workflows stay connected across departments."
+          },
+          {
+            "question": "What is SAP S/4HANA and why are businesses adopting it?",
+            "answer": "SAP S/4HANA is SAP's modern ERP platform designed to support integrated business processes, real-time data processing, analytics, and modern enterprise operations."
+          },
+          {
+            "question": "Can Oasys help with SAP migration from legacy ERP systems?",
+            "answer": "Yes. We assess existing systems and data, plan the migration, configure the target environment, integrate applications, test business processes, and support your team after launch."
+          },
+          {
+            "question": "How can SAP help automate business processes?",
+            "answer": "SAP supports automation across finance, procurement, sales, supply chain, inventory, and reporting—reducing manual effort and improving consistency."
+          },
+          {
+            "question": "Does Oasys provide ongoing SAP support and maintenance?",
+            "answer": "Yes. Our support includes troubleshooting, system monitoring, configuration assistance, integration support, performance tuning, and ongoing functional and technical help."
+          },
+          {
+            "question": "Which industries can benefit from SAP solutions?",
+            "answer": "SAP supports organizations across manufacturing, retail, logistics, distribution, healthcare, education, government, real estate, and professional services."
+          },
+          {
+            "question": "Why choose an SAP consulting and implementation partner?",
+            "answer": "An experienced SAP partner helps assess requirements, design an appropriate ERP architecture, manage implementation and integration, handle migration, train users, and provide long-term lifecycle support."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sap-contact",
+      "type": "cta",
+      "order": 11,
+      "enabled": true,
+      "content": {
+        "heading": "Ask about your SAP requirements.",
+        "description": "Let’s Talk to an Expert",
+        "services": [
+          "SAP Consulting",
+          "SAP Implementation",
+          "SAP S/4HANA Migration",
+          "SAP Business One",
+          "SAP Integration & Customisation",
+          "SAP Support & Maintenance"
+        ],
+        "submitLabel": "Submit SAP Enquiry",
+        "subjectPrefix": "SAP enquiry"
+      }
+    }
+  ]
+}

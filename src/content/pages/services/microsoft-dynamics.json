@@ -1,0 +1,453 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "microsoft-dynamics",
+  "slug": "microsoft-dynamics",
+  "route": "/services/erp-solutions/microsoft-dynamics",
+  "category": "services",
+  "metadata": {
+    "title": "Microsoft Dynamics 365 ERP"
+  },
+  "sections": [
+    {
+      "id": "microsoft-dynamics-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "titleTop": "Microsoft Dynamics 365 ERP",
+        "titleAccent": "Implementation, Migration & Support",
+        "intro": "Bring finance, purchasing, inventory, and operations together with Microsoft Dynamics 365 ERP. We help you pick the right apps, set up clear workflows, migrate your data, and train your team so everyone can work with confidence.",
+        "image": {
+          "src": "https://images.unsplash.com/photo-1664382953403-fc1ac77073a0?auto=format&fit=crop&w=2000&q=88",
+          "alt": "Operations professionals working in a warehouse"
+        },
+        "primaryCta": {
+          "label": "Discuss Your Dynamics Requirements",
+          "href": "#contact"
+        },
+        "secondaryCta": {
+          "label": "Explore Our Services",
+          "href": "#services"
+        }
+      }
+    },
+    {
+      "id": "microsoft-dynamics-advantages",
+      "type": "cards",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "heading": "The Microsoft Dynamics 365 ERP Advantage",
+        "items": [
+          {
+            "title": "Familiar Microsoft 365 Tools",
+            "body": "Connect ERP workflows directly with Excel, Outlook, and Teams so people can work in tools they already know."
+          },
+          {
+            "title": "Connected Finance & Operations",
+            "body": "Link purchasing, stock movements, orders, and accounting in one system so teams can trace every transaction."
+          },
+          {
+            "title": "Application Selection That Fits Your Business",
+            "body": "Pick Business Central or full enterprise apps based on your needs. We confirm exact apps and licences before starting."
+          },
+          {
+            "title": "Extensions Through Microsoft Power Platform",
+            "body": "Use Power Apps, Power Automate, and Power BI to build simple custom apps, automate approvals, and create clear reports."
+          },
+          {
+            "title": "Copilot Assistance Within Business Processes",
+            "body": "Use Copilot to search records, summarize data, and speed up routine work, with human review built in."
+          }
+        ]
+      }
+    },
+    {
+      "id": "microsoft-dynamics-platforms",
+      "type": "cards",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "heading": "Choose the Right Dynamics 365 Setup",
+        "caption": "Dynamics 365 Finance, Supply Chain Management & Business Central connected with Power Platform.",
+        "imageAlt": "Microsoft Dynamics 365 ERP enterprise architecture",
+        "items": [
+          {
+            "title": "Dynamics 365 Business Central",
+            "body": "Connects accounting, sales, purchasing, inventory, and projects in one ERP. Ideal for small and midsize businesses. We help pick the right features and licence.",
+            "meta": "Coverage: Financial management · Purchasing and inventory · Sales orders · Project accounting · Essentials and Premium licence selection"
+          },
+          {
+            "title": "Dynamics 365 Finance",
+            "body": "Manages accounting, budgets, cash flow, and reporting across multiple companies. Built for organizations with complex financial workflows.",
+            "meta": "Coverage: General ledger · Receivables and payables · Cash management · Budgeting · Fixed assets · Financial reporting and consolidation"
+          },
+          {
+            "title": "Dynamics 365 Supply Chain Management",
+            "body": "Connects purchasing, inventory, warehouses, and production so teams can plan materials, track stock, and manage factory output.",
+            "meta": "Coverage: Procurement · Demand and supply planning · Inventory and warehouses · Manufacturing · Asset maintenance"
+          },
+          {
+            "title": "Deployment & Licensing Selection",
+            "body": "We help choose the right apps, user licences, and hosting setup—whether Business Central online/on-premises or cloud-based Finance and Supply Chain Management.",
+            "meta": "Coverage: Cloud and on-premises assessment · Application and user licensing · Feature availability · Infrastructure responsibilities · Ongoing cost planning"
+          }
+        ]
+      }
+    },
+    {
+      "id": "microsoft-dynamics-challenges",
+      "type": "cards",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "heading": "Common Business Problems We Solve",
+        "items": [
+          {
+            "title": "Disconnected Systems & Data Silos",
+            "body": "Finance, sales and warehouse teams maintain separate records. Connect their processes so people can find the information they need without repeatedly comparing spreadsheets."
+          },
+          {
+            "title": "Manual Processes & Delayed Approvals",
+            "body": "Purchase requests and invoices wait in inboxes. Set clear approval routes, assign responsibilities and make pending work easier to track."
+          },
+          {
+            "title": "Slow Financial Closing & Reporting",
+            "body": "Month-end takes longer when balances and transactions need repeated checks. Organize accounting tasks and reports so teams can identify outstanding items earlier."
+          },
+          {
+            "title": "Limited Inventory & Cost Visibility",
+            "body": "Stock availability, purchase commitments and operating costs are difficult to review together. Give teams a clearer view of what is available, ordered and spent."
+          },
+          {
+            "title": "Growing Operational Complexity",
+            "body": "New locations, companies and product lines add more work. Establish consistent processes while allowing for the requirements of each business unit."
+          }
+        ]
+      }
+    },
+    {
+      "id": "microsoft-dynamics-services",
+      "type": "cards",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "heading": "Our Microsoft Dynamics 365 ERP Services",
+        "items": [
+          {
+            "title": "ERP Consulting & Readiness Assessment",
+            "body": "Start with a clear view of what your business needs. We review current processes, identify gaps and help you choose between Business Central, Finance and Supply Chain Management.",
+            "meta": "Coverage: Process review · Requirements workshops · Product comparison · Fit-gap assessment · Implementation roadmap"
+          },
+          {
+            "title": "Microsoft Dynamics 365 ERP Implementation",
+            "body": "Configure the selected applications around agreed workflows and controls. We define the scope, project responsibilities and acceptance criteria so your team can review progress at each stage.",
+            "meta": "Coverage: Solution design · Application configuration · Approval workflows · Access roles · Company and location setup · Rollout planning"
+          },
+          {
+            "title": "ERP Migration & Modernization",
+            "body": "Plan a move from Dynamics NAV, Dynamics AX or another ERP system. We assess your current version, data and customizations before defining the migration path and go-live approach.",
+            "meta": "Coverage: NAV to Business Central · AX modernization to Finance and Supply Chain Management · Legacy data migration · Data cleansing, mapping and validation"
+          },
+          {
+            "title": "ERP Integration Services",
+            "body": "Connect Microsoft ERP with the systems that support your business. We define which system owns each record, how information moves and how errors are handled.",
+            "meta": "Coverage: Microsoft 365 · Power Platform · CRM applications · E-commerce · Banking and payment interfaces · Third-party business systems"
+          },
+          {
+            "title": "Extensions & Workflow Automation",
+            "body": "Address requirements that standard configuration does not cover. We assess supported extensions and focused development, with attention to maintenance and future updates.",
+            "meta": "Coverage: Application extensions · Approval automation · Business rules · Document layouts · Operational reports"
+          },
+          {
+            "title": "Managed Services & ERP Support",
+            "body": "Keep users supported after launch with a defined support scope. We help investigate issues, review changes and prepare for Microsoft updates through agreed testing and release activities.",
+            "meta": "Coverage: Functional and technical support · Issue resolution · Change requests · Release readiness · Regression testing · User guidance"
+          },
+          {
+            "title": "ERP Health Checks & Optimization",
+            "body": "Review an existing Dynamics 365 setup to understand where work is slowing down. We assess recurring issues and unused capabilities, then recommend practical improvements.",
+            "meta": "Coverage: Configuration review · Process bottlenecks · Integration issues · Reporting improvements · Feature adoption"
+          },
+          {
+            "title": "Training & Change Management",
+            "body": "Help employees understand how their daily tasks will work in the new system. Training uses relevant business scenarios, with guidance for users, process owners and internal support teams.",
+            "meta": "Coverage: Role-based training · User guides · Process walkthroughs · Adoption support · Knowledge transfer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "microsoft-dynamics-capabilities",
+      "type": "cards",
+      "order": 6,
+      "enabled": true,
+      "content": {
+        "heading": "Core Microsoft Dynamics 365 ERP Capabilities",
+        "items": [
+          {
+            "title": "Financial Management",
+            "body": "Bring accounting records, payment obligations and cash information into a structured process. Help finance teams review balances, investigate differences and prepare management reports.",
+            "meta": "Capabilities: General ledger · Accounts payable and receivable · Cash and bank management · Fixed assets · Budgets · Consolidation"
+          },
+          {
+            "title": "Procurement & Supplier Management",
+            "body": "Track purchasing from the initial requirement through receipt and invoice processing. Set approval responsibilities and make supplier records and purchase commitments easier to review.",
+            "meta": "Capabilities: Supplier records · Purchase orders · Approvals · Goods receipts · Invoice matching · Purchasing reports"
+          },
+          {
+            "title": "Inventory & Warehouse Management",
+            "body": "Understand where stock is held and how it moves. Configure inventory and warehouse processes around your locations, product characteristics and fulfilment requirements.",
+            "meta": "Capabilities: Stock tracking · Batch or serial traceability · Replenishment · Transfers · Picking and put-away · Order fulfilment"
+          },
+          {
+            "title": "Manufacturing & Production Planning",
+            "body": "Connect material requirements, production orders and costs. We assess production complexity to determine whether Business Central Premium or Supply Chain Management is the better fit.",
+            "meta": "Capabilities: Bills of materials · Material planning · Production orders · Capacity planning · Production costing"
+          },
+          {
+            "title": "Sales & Order Management",
+            "body": "Keep order details, stock availability and invoicing connected. Give sales and operations teams a consistent process for handling customer orders through delivery and billing.",
+            "meta": "Capabilities: Quotations · Pricing · Sales orders · Shipment processing · Invoicing · Returns"
+          },
+          {
+            "title": "Project Management & Accounting",
+            "body": "Track project budgets, recorded work and costs to understand financial progress. Review billing and margins using the capabilities of your selected application.",
+            "meta": "Capabilities: Project budgets · Resource planning · Time and expenses · Project costs · Billing"
+          },
+          {
+            "title": "Financial Controls & Localization",
+            "body": "Set permissions, approval limits and traceable transaction records around your responsibilities. We assess local accounting and tax configuration needs during solution design.",
+            "meta": "Capabilities: Role-based access · Approval controls · Audit records · Local reporting · India localization"
+          },
+          {
+            "title": "Reporting & Business Intelligence",
+            "body": "Give each team reports that support its decisions. Combine application reporting with Power BI where needed, with clear definitions for figures and refresh schedules.",
+            "meta": "Capabilities: Financial statements · Operational reports · Management dashboards · KPIs · Power BI integration"
+          }
+        ]
+      }
+    },
+    {
+      "id": "microsoft-dynamics-ai",
+      "type": "cards",
+      "order": 7,
+      "enabled": true,
+      "content": {
+        "heading": "Intelligent Dynamics 365 Automation",
+        "intro": "We help you select useful automation and AI features based on the work your teams actually do. Availability varies by application, region, language, release and licence; some features may be in preview.",
+        "items": [
+          {
+            "title": "Invoice Processing Assistance",
+            "body": "Use supported Business Central AI features to assist with invoice details and matching. Route exceptions to the right person for review."
+          },
+          {
+            "title": "Bank Reconciliation Assistance",
+            "body": "Use Business Central Copilot to suggest matches between bank transactions and ledger entries. Finance users review the suggestions before completing reconciliation."
+          },
+          {
+            "title": "Demand & Inventory Forecasting",
+            "body": "Use available forecasting capabilities to support replenishment and planning. Review predictions alongside current demand, supplier constraints and business knowledge."
+          },
+          {
+            "title": "Workflow & Approval Automation",
+            "body": "Route requests, send reminders and trigger routine actions with configured workflows or Power Automate."
+          },
+          {
+            "title": "Copilot Search & Analysis",
+            "body": "Use supported Copilot tools to find records and assist with analysis. Check the underlying data before making decisions."
+          },
+          {
+            "title": "Agents for Selected Business Tasks",
+            "body": "Assess available agents for suitable tasks. Define permissions, review points and exception handling before use."
+          }
+        ]
+      }
+    },
+    {
+      "id": "microsoft-dynamics-outcomes",
+      "type": "cards",
+      "order": 8,
+      "enabled": true,
+      "content": {
+        "heading": "Measurable Outcomes",
+        "items": [
+          {
+            "title": "Clearer Financial Visibility",
+            "body": "Bring balances, receivables, payables and cash commitments into reports that help managers understand the business position."
+          },
+          {
+            "title": "Better Control Over Stock & Spending",
+            "body": "Review stock levels and purchase commitments together to support buying decisions and identify avoidable spending."
+          },
+          {
+            "title": "Less Repeated Manual Work",
+            "body": "Reduce duplicate entry through connected processes and direct routine approvals to the responsible people."
+          },
+          {
+            "title": "Better Prepared for Reviews & Audits",
+            "body": "Keep transaction histories, supporting records and approvals easier to find when finance teams or auditors need them."
+          },
+          {
+            "title": "Processes That Support Growth",
+            "body": "Use agreed templates and controls when adding locations, entities or users, while reviewing the needs of each rollout."
+          }
+        ]
+      }
+    },
+    {
+      "id": "microsoft-dynamics-approach",
+      "type": "process",
+      "order": 9,
+      "enabled": true,
+      "content": {
+        "heading": "Implementation Approach",
+        "items": [
+          {
+            "title": "Discover & Assess",
+            "body": "Review current processes, data quality, reporting needs, and the problems the project must solve."
+          },
+          {
+            "title": "Design & Plan",
+            "body": "Agree on scope, responsibilities, solution design, milestones, and rollout priorities with your business owners."
+          },
+          {
+            "title": "Configure & Integrate",
+            "body": "Set up the application, user roles, approval rules, and connections to other systems."
+          },
+          {
+            "title": "Migrate & Validate Data",
+            "body": "Clean and map agreed records, run trial loads, and reconcile results with the source systems."
+          },
+          {
+            "title": "Test & Train",
+            "body": "Test complete business scenarios, confirm user acceptance, and train teams on their daily tasks."
+          },
+          {
+            "title": "Go Live & Stabilize",
+            "body": "Follow an agreed cutover plan and provide focused support as teams complete their first transactions and reporting cycles."
+          },
+          {
+            "title": "Support & Improve",
+            "body": "Resolve issues, review adoption, and plan improvements and quarterly update testing after launch."
+          }
+        ]
+      }
+    },
+    {
+      "id": "microsoft-dynamics-industries",
+      "type": "cards",
+      "order": 10,
+      "enabled": true,
+      "content": {
+        "heading": "Industries We Support with Dynamics 365",
+        "items": [
+          {
+            "title": "Manufacturing",
+            "body": "Connect material purchasing, stock, production planning and cost tracking. Assess shop-floor and specialist manufacturing requirements during solution design."
+          },
+          {
+            "title": "Retail & Distribution",
+            "body": "Support purchasing, replenishment, warehouse operations and order fulfilment. Connect e-commerce or point-of-sale systems where required."
+          },
+          {
+            "title": "Logistics & Transportation",
+            "body": "Bring financial management, procurement and asset-related costs into view. Assess connections to transport and logistics applications."
+          },
+          {
+            "title": "Professional Services",
+            "body": "Track project budgets, time, expenses and billing. Select the right project capabilities for how your organization delivers and charges for work."
+          },
+          {
+            "title": "Financial Services",
+            "body": "Support internal accounting, purchasing, expenses and management reporting. Define integrations with specialist financial platforms."
+          },
+          {
+            "title": "Public Sector & Education",
+            "body": "Assess budgeting, purchasing, asset tracking and reporting requirements. Identify specialist administrative systems and additional functionality."
+          }
+        ]
+      }
+    },
+    {
+      "id": "microsoft-dynamics-reasons",
+      "type": "cards",
+      "order": 11,
+      "enabled": true,
+      "content": {
+        "heading": "Why Choose Oasys for Microsoft Dynamics 365 ERP?",
+        "items": [
+          {
+            "title": "Business Processes Come First",
+            "body": "We start with how your teams work, the problems they face and the results they need. These findings guide the solution scope."
+          },
+          {
+            "title": "Standard Capabilities Before Custom Development",
+            "body": "We assess what the selected application already supports. Where a gap remains, we explain the extension options and maintenance implications."
+          },
+          {
+            "title": "Clear Responsibilities & Project Reviews",
+            "body": "We define deliverables, owners and review points so your team can understand progress, resolve questions and make informed decisions."
+          },
+          {
+            "title": "Attention to Data & Integrations",
+            "body": "We treat data quality and system connections as core project work. Migration checks and integration testing help establish reliable business records."
+          },
+          {
+            "title": "A Defined Plan for Ongoing Support",
+            "body": "We agree how users will raise issues, how priorities will be handled and when additional changes need assessment."
+          }
+        ]
+      }
+    },
+    {
+      "id": "microsoft-dynamics-faq",
+      "type": "faq",
+      "order": 12,
+      "enabled": true,
+      "content": {
+        "subtitle": "Clear answers to common questions about Microsoft Dynamics 365 consulting, licensing, integration, and implementations.",
+        "items": [
+          {
+            "question": "Which is right for us: Business Central or Finance and Supply Chain Management?",
+            "answer": "Business Central is often a fit when you need connected accounting and operations in one application. Finance and Supply Chain Management suit more complex requirements. The choice depends on your processes, company structure, reporting and integrations, as well as size and budget."
+          },
+          {
+            "question": "What is the difference between Microsoft ERP and CRM?",
+            "answer": "ERP manages activities such as accounting, purchasing, inventory and production. CRM manages customer relationships, sales opportunities and service. A sales team can win an opportunity in CRM, then pass the order to ERP for stock fulfilment and invoicing through an integration."
+          },
+          {
+            "question": "Can we migrate from Dynamics NAV, Dynamics AX or another ERP?",
+            "answer": "Yes. A migration can be planned after assessing your existing version, customizations and data. NAV migrations generally lead to Business Central, while AX modernization typically involves Finance and Supply Chain Management."
+          },
+          {
+            "question": "Does Microsoft ERP support Indian accounting and tax requirements?",
+            "answer": "Business Central offers India localization with functionality including GST, TDS, TCS and e-invoicing. The applicable configuration, reporting and integrations must be checked against your business requirements."
+          },
+          {
+            "question": "What support is available after go-live?",
+            "answer": "Support can cover user questions, functional and technical issues, approved changes and update preparation. We agree service scope, support hours, escalation routes and responsibilities before the transition to ongoing support."
+          }
+        ]
+      }
+    },
+    {
+      "id": "microsoft-dynamics-contact",
+      "type": "cta",
+      "order": 13,
+      "enabled": true,
+      "content": {
+        "heading": "Discuss Your Dynamics 365 Requirements",
+        "description": "Let’s Talk to an Expert",
+        "services": [
+          "Dynamics 365 Finance & Supply Chain Implementation",
+          "Dynamics 365 Business Central Deployment",
+          "Legacy ERP to Dynamics 365 Migration",
+          "Power Platform & Microsoft 365 Integration",
+          "Managed Support & Optimization"
+        ],
+        "submitLabel": "Submit Dynamics 365 Enquiry"
+      }
+    }
+  ]
+}

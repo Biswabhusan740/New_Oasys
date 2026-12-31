@@ -1,0 +1,386 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "zoho-erp",
+  "slug": "zoho-erp",
+  "route": "/services/erp-solutions/zoho-erp",
+  "category": "services",
+  "metadata": {
+    "title": "Zoho ERP"
+  },
+  "sections": [
+    {
+      "id": "zoho-erp-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "titleTop": "Zoho ERP Consulting",
+        "titleAccent": "Implementation, Integration & Support",
+        "intro": "Oasys configures and connects Zoho Finance, Inventory, CRM, People, and Analytics into a unified cloud ERP tailored to how your teams work.",
+        "image": {
+          "src": "https://images.unsplash.com/photo-1531973576160-7125cd663d86?auto=format&fit=crop&w=2200&q=88",
+          "alt": "Modern enterprise operations powered by Zoho ERP"
+        },
+        "primaryCta": {
+          "label": "Discuss Your Zoho Requirements",
+          "href": "#contact"
+        },
+        "secondaryCta": {
+          "label": "Explore Our Services",
+          "href": "#services"
+        }
+      }
+    },
+    {
+      "id": "zoho-erp-advantages",
+      "type": "cards",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "heading": "The Zoho ERP Advantage",
+        "items": [
+          {
+            "title": "Unified Cloud Business Suite",
+            "body": "Connect accounting, inventory, purchasing, sales, and HR in one connected Zoho workspace without juggling separate tools."
+          },
+          {
+            "title": "Fast Rollout & Adoption",
+            "body": "Clean cloud interfaces and role-based dashboards help finance, sales, and operations teams adopt new workflows quickly."
+          },
+          {
+            "title": "GST & Indian Compliance Ready",
+            "body": "Built-in support for GST invoicing, e-way bills, TDS, and audit-ready financial reporting tailored for Indian businesses."
+          },
+          {
+            "title": "Custom Workflows with Zoho Creator",
+            "body": "Extend standard Zoho apps with custom approval flows, portals, and automated triggers without complex infrastructure."
+          },
+          {
+            "title": "Live Cross-Department Reporting",
+            "body": "Bring sales, inventory, and cash flow metrics into Zoho Analytics for clear management visibility."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zoho-erp-platforms",
+      "type": "cards",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "heading": "Which Zoho Suite Fits Your Operations?",
+        "caption": "Zoho Finance Plus, Zoho One & Zoho Creator configured for connected cloud operations.",
+        "imageAlt": "Zoho ERP enterprise architecture",
+        "items": [
+          {
+            "title": "Zoho Finance Plus",
+            "body": "Unifies Zoho Books, Inventory, Expense, Billing, and Checkout so finance, stock, and order fulfillment stay synchronized."
+          },
+          {
+            "title": "Zoho One",
+            "body": "An all-in-one operating system connecting CRM, Finance, HR, Projects, and Support across departments under one license."
+          },
+          {
+            "title": "Zoho Creator & Custom Apps",
+            "body": "Low-code custom applications, vendor portals, and industry-specific modules integrated directly with your Zoho data."
+          },
+          {
+            "title": "Zoho Analytics & BI",
+            "body": "Cross-app dashboards combining finance, sales pipeline, warehouse stock, and team productivity in real time."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zoho-erp-challenges",
+      "type": "cards",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "heading": "Common Business Challenges We Solve",
+        "items": [
+          {
+            "title": "Disconnected Spreadsheets & Apps",
+            "body": "Teams tracking invoices, stock, and customer orders in separate files create delays and reconciliation errors."
+          },
+          {
+            "title": "Manual Approval Bottlenecks",
+            "body": "Purchase orders, expense claims, and discounts stall when approvals happen over email or chat."
+          },
+          {
+            "title": "Limited Multi-Warehouse Visibility",
+            "body": "Growing distributors and manufacturers struggle to track stock levels across locations in real time."
+          },
+          {
+            "title": "Slow Month-End Closing",
+            "body": "Manual GST matching and bank reconciliation slow down financial reporting and compliance."
+          },
+          {
+            "title": "Gaps Between Sales & Finance",
+            "body": "Orders closed in CRM are re-entered manually into accounting and warehouse systems."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zoho-erp-services",
+      "type": "cards",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "heading": "Our Zoho ERP Services",
+        "items": [
+          {
+            "title": "Zoho ERP Consulting & Roadmap",
+            "body": "We review your workflows across finance, inventory, sales, and HR to map the right Zoho apps and rollout plan."
+          },
+          {
+            "title": "Zoho Books & Finance Setup",
+            "body": "Complete chart of accounts, GST configuration, bank feeds, automated invoicing, and multi-branch accounting setup."
+          },
+          {
+            "title": "Zoho Inventory & Order Management",
+            "body": "Multi-warehouse stock tracking, barcode/serial workflows, purchase orders, and automated fulfillment rules."
+          },
+          {
+            "title": "Zoho CRM & ERP Integration",
+            "body": "Connect Zoho CRM, Zoho Books, Zoho Inventory, payment gateways, shipping carriers, and third-party portals via APIs."
+          },
+          {
+            "title": "Custom Zoho Creator Extensions",
+            "body": "Build custom approval portals, field-service apps, and specialized reports tailored to your business rules."
+          },
+          {
+            "title": "Data Migration & Managed Support",
+            "body": "Clean migration from Tally, Excel, or legacy ERPs, followed by user training and ongoing functional support."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zoho-erp-capabilities",
+      "type": "cards",
+      "order": 6,
+      "enabled": true,
+      "content": {
+        "heading": "Core Zoho ERP Capabilities",
+        "items": [
+          {
+            "title": "Finance & Accounting",
+            "body": "General ledger, GST filing, accounts payable/receivable, bank reconciliation, and multi-currency billing."
+          },
+          {
+            "title": "Inventory & Warehousing",
+            "body": "Real-time stock levels, batch/serial tracking, reorder alerts, and multi-warehouse transfers."
+          },
+          {
+            "title": "Procurement & Vendors",
+            "body": "Vendor portals, purchase requests, three-way matching, and automated bill approvals."
+          },
+          {
+            "title": "Sales & CRM Pipeline",
+            "body": "Lead-to-order tracking, automated quotes, recurring subscriptions, and customer self-service portals."
+          },
+          {
+            "title": "HR & Payroll",
+            "body": "Employee onboarding, attendance, leave management, expense claims, and compliant payroll."
+          },
+          {
+            "title": "Project & Time Tracking",
+            "body": "Project budgets, timesheets, task milestones, and client billing in one connected workspace."
+          },
+          {
+            "title": "Workflow Automation",
+            "body": "Automated email alerts, webhook triggers, Deluge scripts, and multi-level approval rules."
+          },
+          {
+            "title": "Business Intelligence",
+            "body": "Scheduled management reports, cash flow forecasts, and live executive dashboards."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zoho-erp-ai",
+      "type": "cards",
+      "order": 7,
+      "enabled": true,
+      "content": {
+        "heading": "Smart Zoho Workflow Automation",
+        "intro": "Practical automation and AI-assisted insights across your Zoho workspace to reduce manual data entry and surface issues early.",
+        "items": [
+          {
+            "title": "Automated Bill & Receipt Scanning",
+            "body": "Extract vendor invoice details automatically and route bills for approval with minimal manual typing."
+          },
+          {
+            "title": "Smart Anomaly & Cash Alerts",
+            "body": "Flag unusual expenses, overdue receivables, and low-stock risks before they disrupt operations."
+          },
+          {
+            "title": "Guided Workflow Automation",
+            "body": "Trigger automatic stock reservations, dispatch notices, and payment reminders as orders progress."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zoho-erp-outcomes",
+      "type": "cards",
+      "order": 8,
+      "enabled": true,
+      "content": {
+        "heading": "Measurable Outcomes",
+        "items": [
+          {
+            "title": "Faster Order-to-Cash Cycles",
+            "body": "Sync quotes, sales orders, stock dispatch, and invoicing automatically without duplicate entry."
+          },
+          {
+            "title": "Accurate Multi-Location Inventory",
+            "body": "Know exact stock availability across warehouses and branches before promising delivery dates."
+          },
+          {
+            "title": "Audit-Ready Financial Control",
+            "body": "Maintain clear approval trails, GST records, and role-based permissions across finance teams."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zoho-erp-approach",
+      "type": "process",
+      "order": 9,
+      "enabled": true,
+      "content": {
+        "heading": "Implementation Approach",
+        "items": [
+          {
+            "title": "Discovery & Process Mapping",
+            "body": "Review existing Tally/Excel workflows, reporting needs, and team roles to define clear scope."
+          },
+          {
+            "title": "Configuration & Customization",
+            "body": "Set up Zoho apps, GST rules, approval flows, and Zoho Creator extensions around your operations."
+          },
+          {
+            "title": "Data Migration & Integration",
+            "body": "Import clean masters and opening balances, then connect CRM, banking, and shipping tools."
+          },
+          {
+            "title": "Training, Launch & Support",
+            "body": "Train department users on real tasks and provide ongoing post-launch support and enhancements."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zoho-erp-industries",
+      "type": "cards",
+      "order": 10,
+      "enabled": true,
+      "content": {
+        "heading": "Industries We Support with Zoho ERP",
+        "items": [
+          {
+            "title": "Manufacturing & Distribution",
+            "body": "Connect raw material purchasing, production tracking, multi-warehouse stock, and GST billing."
+          },
+          {
+            "title": "Retail & E-Commerce",
+            "body": "Sync online orders, POS billing, warehouse inventory, and automated shipping updates."
+          },
+          {
+            "title": "Professional & IT Services",
+            "body": "Unify client CRM, project milestones, timesheets, expense tracking, and recurring invoicing."
+          },
+          {
+            "title": "Healthcare & Pharma",
+            "body": "Manage batch/expiry inventory, supplier compliance, and multi-clinic financial reporting."
+          },
+          {
+            "title": "Logistics & Warehousing",
+            "body": "Track consignments, warehouse capacity, vendor bills, and client billing in one place."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zoho-erp-reasons",
+      "type": "cards",
+      "order": 11,
+      "enabled": true,
+      "content": {
+        "heading": "Why Choose Oasys for Zoho ERP?",
+        "items": [
+          {
+            "title": "End-to-End ERP Expertise",
+            "body": "Oasys brings 14+ years of enterprise ERP and integration experience to every Zoho rollout."
+          },
+          {
+            "title": "Clean Tally & Legacy Migration",
+            "body": "Structured data cleanup and reconciliation so opening balances and masters are accurate from day one."
+          },
+          {
+            "title": "Custom API & Portal Integrations",
+            "body": "Connect Zoho smoothly with your existing websites, payment gateways, and third-party software."
+          },
+          {
+            "title": "Dedicated Ongoing Support",
+            "body": "Structured post-go-live SLA, user training, and continuous workflow improvements as you grow."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zoho-erp-faq",
+      "type": "faq",
+      "order": 12,
+      "enabled": true,
+      "content": {
+        "subtitle": "Clear answers to common questions about Zoho Books, Zoho Inventory, Zoho One, migration, and support.",
+        "items": [
+          {
+            "question": "Is Zoho ERP suitable for growing mid-sized businesses?",
+            "answer": "Yes. Zoho Finance Plus and Zoho One scale cleanly from growing teams to multi-branch enterprises, covering accounting, inventory, CRM, HR, and custom apps."
+          },
+          {
+            "question": "Can Oasys migrate our data from Tally or Excel to Zoho Books & Inventory?",
+            "answer": "Yes. We clean, map, and migrate your chart of accounts, customer/vendor masters, item catalogs, and opening balances with full reconciliation checks."
+          },
+          {
+            "question": "Does Zoho ERP support Indian GST, e-invoicing, and TDS?",
+            "answer": "Yes. Zoho Books includes built-in support for GST returns, e-invoicing, e-way bills, and TDS compliance."
+          },
+          {
+            "question": "Can Zoho be customized for our specific approval and industry workflows?",
+            "answer": "Yes. Using Zoho Deluge workflows and Zoho Creator, we build custom approvals, vendor portals, and industry reports tailored to your processes."
+          },
+          {
+            "question": "What post-implementation support does Oasys provide?",
+            "answer": "We provide user training, troubleshooting, API monitoring, report updates, and ongoing functional support after launch."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zoho-erp-contact",
+      "type": "cta",
+      "order": 13,
+      "enabled": true,
+      "content": {
+        "heading": "Discuss Your Zoho ERP Requirements",
+        "description": "Let’s Talk to an Expert",
+        "services": [
+          "Zoho Books & Finance Plus Setup",
+          "Zoho One Full-Suite Implementation",
+          "Zoho Inventory & Order Management",
+          "Tally / Legacy ERP to Zoho Migration",
+          "Custom Zoho Creator & API Integration",
+          "Managed Support & Optimization"
+        ],
+        "submitLabel": "Submit Zoho Enquiry"
+      }
+    }
+  ]
+}
