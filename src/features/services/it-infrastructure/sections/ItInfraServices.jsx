@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { resolveAsset } from "@/assets/assetRegistry";
 import { getSection } from "@/services/content/pageContent";
 import { HEADING, page } from "../itInfra.data";
-import { ScrollReveal } from "../components/ItInfraScrollReveal";
+import { ScrollReveal } from "@/features/services/components/motion/ScrollReveal";
 import { ParallaxPhoto } from "../components/ItInfraParallaxPhoto";
 import { SectionTitle } from "../components/ItInfraSectionTitle";
 

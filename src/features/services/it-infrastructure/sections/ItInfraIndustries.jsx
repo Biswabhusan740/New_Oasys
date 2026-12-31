@@ -2,7 +2,7 @@ import OasysBrandFadeCard from "@/shared/components/OasysBrandFadeCard";
 import { resolveAsset } from "@/assets/assetRegistry";
 import { getSection } from "@/services/content/pageContent";
 import { page } from "../itInfra.data";
-import { ScrollReveal } from "../components/ItInfraScrollReveal";
+import { ScrollReveal } from "@/features/services/components/motion/ScrollReveal";
 import { SectionTitle } from "../components/ItInfraSectionTitle";
 
 const industriesContent = getSection(page, "infra-industries");

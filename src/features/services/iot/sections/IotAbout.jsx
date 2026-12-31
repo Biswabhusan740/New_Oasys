@@ -1,8 +1,8 @@
 import { resolveAsset } from "@/assets/assetRegistry";
 import { getSection } from "@/services/content/pageContent";
 import { HEADING, page } from "../iot.data";
-import { ScrollReveal } from "../components/IotScrollReveal";
-import { Lit } from "../components/IotLit";
+import { ScrollReveal } from "@/features/services/components/motion/ScrollReveal";
+import { Lit } from "@/features/services/components/motion/Lit";
 import { ParallaxPhoto } from "../components/IotParallaxPhoto";
 
 const aboutContent = getSection(page, "iot-about");

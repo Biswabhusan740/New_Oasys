@@ -1,7 +1,7 @@
 import { getSection } from "@/services/content/pageContent";
 import { HEADING, page } from "../iot.data";
-import { ScrollReveal } from "../components/IotScrollReveal";
-import { CountUp } from "../components/IotCountUp";
+import { ScrollReveal } from "@/features/services/components/motion/ScrollReveal";
+import { CountUp } from "@/features/services/components/motion/CountUp";
 
 const experienceContent = getSection(page, "iot-experience");
 

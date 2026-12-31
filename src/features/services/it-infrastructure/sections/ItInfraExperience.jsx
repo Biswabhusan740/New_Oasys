@@ -1,7 +1,7 @@
 import { getSection } from "@/services/content/pageContent";
 import { HEADING, page } from "../itInfra.data";
-import { ScrollReveal } from "../components/ItInfraScrollReveal";
-import { CountUp } from "../components/ItInfraCountUp";
+import { ScrollReveal } from "@/features/services/components/motion/ScrollReveal";
+import { CountUp } from "@/features/services/components/motion/CountUp";
 
 const experienceContent = getSection(page, "infra-experience");
 

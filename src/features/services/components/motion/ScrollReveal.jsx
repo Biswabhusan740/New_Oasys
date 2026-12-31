@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
-import { EASE } from "../itInfra.data";
+const EASE = [0.22, 1, 0.36, 1];
 
 export function ScrollReveal({ children, delay = 0, y = 26, className = "" }) {
   const reduce = useReducedMotion();

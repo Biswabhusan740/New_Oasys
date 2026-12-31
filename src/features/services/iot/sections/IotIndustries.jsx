@@ -1,7 +1,7 @@
 import { resolveAsset } from "@/assets/assetRegistry";
 import { getSection } from "@/services/content/pageContent";
 import { HEADING, page } from "../iot.data";
-import { ScrollReveal } from "../components/IotScrollReveal";
+import { ScrollReveal } from "@/features/services/components/motion/ScrollReveal";
 import { SectionTitle } from "../components/IotSectionTitle";
 
 const industriesContent = getSection(page, "iot-industries");

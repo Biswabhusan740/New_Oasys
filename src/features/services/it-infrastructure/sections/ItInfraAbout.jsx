@@ -1,8 +1,8 @@
 import { resolveAsset } from "@/assets/assetRegistry";
 import { getSection } from "@/services/content/pageContent";
 import { HEADING, page } from "../itInfra.data";
-import { ScrollReveal } from "../components/ItInfraScrollReveal";
-import { Lit } from "../components/ItInfraLit";
+import { ScrollReveal } from "@/features/services/components/motion/ScrollReveal";
+import { Lit } from "@/features/services/components/motion/Lit";
 import { ParallaxPhoto } from "../components/ItInfraParallaxPhoto";
 
 const aboutContent = getSection(page, "infra-about");

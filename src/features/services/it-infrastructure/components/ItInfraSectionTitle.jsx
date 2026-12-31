@@ -1,5 +1,5 @@
 import { HEADING } from "../itInfra.data";
-import { ScrollReveal } from "./ItInfraScrollReveal";
+import { ScrollReveal } from "@/features/services/components/motion/ScrollReveal";
 
 export function SectionTitle({ children, sub, light = false, center = false, className = "", mb = 0 }) {
   return (

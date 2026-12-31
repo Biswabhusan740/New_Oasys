@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, useInView, useReducedMotion } from "motion/react";
-import { EASE } from "../iot.data";
+const EASE = [0.22, 1, 0.36, 1];
 
 export function CountUp({ to, suffix = "" }) {
   const ref = useRef(null);
