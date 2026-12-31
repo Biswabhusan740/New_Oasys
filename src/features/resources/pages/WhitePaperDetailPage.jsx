@@ -15,9 +15,9 @@ import {
   Link2,
   Mail,
 } from "lucide-react";
-import { getWhitePaperBySlug } from "../../data/whitePapers";
-import useSmoothParallaxScroll from "../../hooks/useSmoothParallaxScroll";
-import WhitePaperBookCover from "../../components/resources/WhitePaperBookCover";
+import { getWhitePaperBySlug } from "../data/whitePapers";
+import useSmoothParallaxScroll from "@/hooks/useSmoothParallaxScroll";
+import WhitePaperBookCover from "../components/WhitePaperBookCover";
 import page from "@/content/pages/resources/white-paper-detail.json";
 import { getSection } from "@/services/content/pageContent";
 import "./whitepapers.css";

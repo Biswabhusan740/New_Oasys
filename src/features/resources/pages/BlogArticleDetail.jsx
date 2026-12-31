@@ -12,9 +12,9 @@ import {
   Twitter,
 } from "lucide-react";
 import { motion, useScroll } from "motion/react";
-import ResourceLayout from "../../components/ResourceChrome";
-import PostFaq from "../../components/common/PostFaq";
-import { blogContent } from "../../data/resourceCenter";
+import ResourceLayout from "../components/ResourceChrome";
+import PostFaq from "../components/PostFaq";
+import { blogContent } from "../data/resourceCenter";
 import page from "@/content/pages/resources/blog-detail.json";
 import { getSection } from "@/services/content/pageContent";
 

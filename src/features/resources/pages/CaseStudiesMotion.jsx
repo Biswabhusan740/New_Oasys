@@ -11,8 +11,8 @@ import {
 } from "motion/react";
 import Lenis from "lenis";
 import { ArrowDown } from "lucide-react";
-import { CASE_STUDIES } from "../../data/caseStudies";
-import { DotGlobe } from "../../components/GisDotGlobeHero";
+import { CASE_STUDIES } from "../data/caseStudies";
+import { DotGlobe } from "@/components/GisDotGlobeHero";
 
 const EASE = [0.22, 1, 0.36, 1];
 

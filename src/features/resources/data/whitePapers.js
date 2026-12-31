@@ -1,5 +1,5 @@
-import { getCollectionItems } from "../services/content/collectionContent";
-import { resolveAsset } from "../assets/assetRegistry";
+import { getCollectionItems } from "@/services/content/collectionContent";
+import { resolveAsset } from "@/assets/assetRegistry";
 
 export const WHITE_PAPER_HERO_IMAGE = resolveAsset("assets/images/whitepapers/wp-hero.webp");
 

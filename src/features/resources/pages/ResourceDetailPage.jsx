@@ -8,9 +8,9 @@ import {
   caseStudiesContent,
   pressContent,
   webinarsContent
-} from "../../data/resourceCenter";
-import { EditorialImage, Reveal, TextLink } from "../../components/Editorial";
-import ResourceLayout from "../../components/ResourceChrome";
+} from "../data/resourceCenter";
+import { EditorialImage, Reveal, TextLink } from "../components/Editorial";
+import ResourceLayout from "../components/ResourceChrome";
 import BlogArticleDetail from "./BlogArticleDetail";
 import PressReleaseDetail from "./PressReleaseDetail";
 import blogPage from "@/content/pages/resources/blog-detail.json";

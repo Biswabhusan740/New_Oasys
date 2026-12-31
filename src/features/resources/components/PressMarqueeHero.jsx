@@ -1,35 +1,35 @@
 import { ArrowRight } from "lucide-react";
-import { ThreeDMarquee } from "../ui/3d-marquee";
+import { ThreeDMarquee } from "./3d-marquee";
 
-import news01 from "../../assets/images/press-news/news-01.webp";
-import news02 from "../../assets/images/press-news/news-02.webp";
-import news03 from "../../assets/images/press-news/news-03.webp";
-import news04 from "../../assets/images/press-news/news-04.webp";
+import news01 from "@/assets/images/press-news/news-01.webp";
+import news02 from "@/assets/images/press-news/news-02.webp";
+import news03 from "@/assets/images/press-news/news-03.webp";
+import news04 from "@/assets/images/press-news/news-04.webp";
 
-import cs01 from "../../assets/images/case-studies/cs-01.webp";
-import cs02 from "../../assets/images/case-studies/cs-02.webp";
-import cs03 from "../../assets/images/case-studies/cs-03.webp";
-import cs04 from "../../assets/images/case-studies/cs-04.webp";
-import cs05 from "../../assets/images/case-studies/cs-05.webp";
-import cs06 from "../../assets/images/case-studies/cs-06.webp";
-import cs07 from "../../assets/images/case-studies/cs-07.webp";
-import cs08 from "../../assets/images/case-studies/cs-08.webp";
-import cs09 from "../../assets/images/case-studies/cs-09.webp";
-import cs10 from "../../assets/images/case-studies/cs-10.webp";
-import cs11 from "../../assets/images/case-studies/cs-11.webp";
-import cs12 from "../../assets/images/case-studies/cs-12.webp";
+import cs01 from "@/assets/images/case-studies/cs-01.webp";
+import cs02 from "@/assets/images/case-studies/cs-02.webp";
+import cs03 from "@/assets/images/case-studies/cs-03.webp";
+import cs04 from "@/assets/images/case-studies/cs-04.webp";
+import cs05 from "@/assets/images/case-studies/cs-05.webp";
+import cs06 from "@/assets/images/case-studies/cs-06.webp";
+import cs07 from "@/assets/images/case-studies/cs-07.webp";
+import cs08 from "@/assets/images/case-studies/cs-08.webp";
+import cs09 from "@/assets/images/case-studies/cs-09.webp";
+import cs10 from "@/assets/images/case-studies/cs-10.webp";
+import cs11 from "@/assets/images/case-studies/cs-11.webp";
+import cs12 from "@/assets/images/case-studies/cs-12.webp";
 
-import gis01 from "../../assets/images/gis-bento/gis-01.webp";
-import gis02 from "../../assets/images/gis-bento/gis-02.webp";
-import gis03 from "../../assets/images/gis-bento/gis-03.webp";
-import gis04 from "../../assets/images/gis-bento/gis-04.webp";
-import gis05 from "../../assets/images/gis-bento/gis-05.webp";
-import gis06 from "../../assets/images/gis-bento/gis-06.webp";
+import gis01 from "@/assets/images/gis-bento/gis-01.webp";
+import gis02 from "@/assets/images/gis-bento/gis-02.webp";
+import gis03 from "@/assets/images/gis-bento/gis-03.webp";
+import gis04 from "@/assets/images/gis-bento/gis-04.webp";
+import gis05 from "@/assets/images/gis-bento/gis-05.webp";
+import gis06 from "@/assets/images/gis-bento/gis-06.webp";
 
-import depDiscover from "../../assets/images/deployment/discover.webp";
-import depArchitect from "../../assets/images/deployment/architect.webp";
-import depBuild from "../../assets/images/deployment/build.webp";
-import depDeploy from "../../assets/images/deployment/deploy.webp";
+import depDiscover from "@/assets/images/deployment/discover.webp";
+import depArchitect from "@/assets/images/deployment/architect.webp";
+import depBuild from "@/assets/images/deployment/build.webp";
+import depDeploy from "@/assets/images/deployment/deploy.webp";
 
 // 100% local OASYS images led by the 4 Gemini IT News & Press Release editorial photos
 const OASYS_PRESS_IMAGES = [

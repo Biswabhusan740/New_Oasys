@@ -1,27 +1,27 @@
 [
   {
     "name": "page-resources",
-    "file": "src/pages/resources/ResourcesPage.jsx"
+    "file": "src/features/resources/pages/ResourcesPage.jsx"
   },
   {
     "name": "page-blog",
-    "file": "src/pages/resources/BlogPage.jsx"
+    "file": "src/features/resources/pages/BlogPage.jsx"
   },
   {
     "name": "page-case-studies",
-    "file": "src/pages/resources/CaseStudiesPage.jsx"
+    "file": "src/features/resources/pages/CaseStudiesPage.jsx"
   },
   {
     "name": "page-press",
-    "file": "src/pages/resources/PressPage.jsx"
+    "file": "src/features/resources/pages/PressPage.jsx"
   },
   {
     "name": "page-webinars",
-    "file": "src/pages/resources/WebinarsPage.jsx"
+    "file": "src/features/resources/pages/WebinarsPage.jsx"
   },
   {
     "name": "page-white-papers",
-    "file": "src/pages/resources/WhitePapersPage.jsx"
+    "file": "src/features/resources/pages/WhitePapersPage.jsx"
   },
   {
     "name": "home-blog-section",
@@ -45,7 +45,7 @@
   },
   {
     "name": "detail-blog-how-ai-is-transforming-odisha-grievance-redressal",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "blog"
     },
@@ -54,7 +54,7 @@
   },
   {
     "name": "detail-blog-zero-trust-architecture-for-state-data-centers",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "blog"
     },
@@ -63,7 +63,7 @@
   },
   {
     "name": "detail-blog-cadastral-mapping-with-satellite-computer-vision",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "blog"
     },
@@ -72,7 +72,7 @@
   },
   {
     "name": "detail-blog-reconciling-millions-of-academic-credentials-ocr",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "blog"
     },
@@ -81,7 +81,7 @@
   },
   {
     "name": "detail-blog-predictive-grain-warehouse-spoilage-telemetry",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "blog"
     },
@@ -90,7 +90,7 @@
   },
   {
     "name": "detail-blog-cmmi-level-5-statistical-process-control-in-practice",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "blog"
     },
@@ -99,7 +99,7 @@
   },
   {
     "name": "detail-blog-autonomous-sap-s4hana-copilots-in-heavy-manufacturing",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "blog"
     },
@@ -108,7 +108,7 @@
   },
   {
     "name": "detail-blog-defending-civic-infrastructure-threat-hunting",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "blog"
     },
@@ -117,7 +117,7 @@
   },
   {
     "name": "detail-blog-continuous-ai-governance-auditing-welfare-algorithms",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "blog"
     },
@@ -126,7 +126,7 @@
   },
   {
     "name": "detail-blog-architecting-micro-frontends-for-state-citizen-portals",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "blog"
     },
@@ -135,7 +135,7 @@
   },
   {
     "name": "detail-blog-modernizing-legacy-edistrict-portals-microservices",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "blog"
     },
@@ -144,7 +144,7 @@
   },
   {
     "name": "detail-blog-lorawan-mesh-telemetry-flash-flood-monitoring",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "blog"
     },
@@ -153,7 +153,7 @@
   },
   {
     "name": "detail-blog-cryptographic-key-rotation-in-state-pki",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "blog"
     },
@@ -162,7 +162,7 @@
   },
   {
     "name": "detail-blog-multi-tier-inventory-optimization-autonomous-copilots",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "blog"
     },
@@ -171,7 +171,7 @@
   },
   {
     "name": "detail-case-citizen-grievance-odisha",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "case-study"
     },
@@ -180,7 +180,7 @@
   },
   {
     "name": "detail-case-ouat-academic-credential-verification",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "case-study"
     },
@@ -189,7 +189,7 @@
   },
   {
     "name": "detail-case-sap-s4hana-civil-supplies-migration",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "case-study"
     },
@@ -198,7 +198,7 @@
   },
   {
     "name": "detail-case-university-centralized-erp-bput",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "case-study"
     },
@@ -207,7 +207,7 @@
   },
   {
     "name": "detail-case-bims-maritime-boat-information-system",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "case-study"
     },
@@ -216,7 +216,7 @@
   },
   {
     "name": "detail-case-esic-statewide-healthcare-automation",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "case-study"
     },
@@ -225,7 +225,7 @@
   },
   {
     "name": "detail-case-oswan-statewide-cloud-infrastructure",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "case-study"
     },
@@ -234,7 +234,7 @@
   },
   {
     "name": "detail-case-olic-predictive-water-resources-iot",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "case-study"
     },
@@ -243,7 +243,7 @@
   },
   {
     "name": "detail-case-cda-satellite-drone-encroachment-detection",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "case-study"
     },
@@ -252,7 +252,7 @@
   },
   {
     "name": "detail-case-odisha-prisons-e-custody-biometrics",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "case-study"
     },
@@ -261,7 +261,7 @@
   },
   {
     "name": "detail-case-state-critical-infrastructure-soc-siem",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "case-study"
     },
@@ -270,7 +270,7 @@
   },
   {
     "name": "detail-case-mksu-cultural-artist-dbt-portal",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "case-study"
     },
@@ -279,7 +279,7 @@
   },
   {
     "name": "detail-press-oasys-wins-odisha-e-governance-platform-contract",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "press"
     },
@@ -288,7 +288,7 @@
   },
   {
     "name": "detail-press-oasys-achieves-iso-27001-certification",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "press"
     },
@@ -297,7 +297,7 @@
   },
   {
     "name": "detail-press-oasys-partners-with-osrtc-for-ai-portal",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "press"
     },
@@ -306,7 +306,7 @@
   },
   {
     "name": "detail-press-oasys-appraised-cmmi-level-5",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "press"
     },
@@ -315,7 +315,7 @@
   },
   {
     "name": "detail-press-oasys-signs-modernisation-pact-ouat",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "press"
     },
@@ -324,7 +324,7 @@
   },
   {
     "name": "detail-press-oasys-expands-leadership-cto-appointment",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "press"
     },
@@ -333,7 +333,7 @@
   },
   {
     "name": "detail-webinar-1",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "webinar"
     },
@@ -342,7 +342,7 @@
   },
   {
     "name": "detail-webinar-2",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "webinar"
     },
@@ -351,7 +351,7 @@
   },
   {
     "name": "detail-webinar-3",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "webinar"
     },
@@ -360,7 +360,7 @@
   },
   {
     "name": "detail-webinar-4",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "webinar"
     },
@@ -371,7 +371,7 @@
   },
   {
     "name": "detail-webinar-5",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "webinar"
     },
@@ -382,7 +382,7 @@
   },
   {
     "name": "detail-webinar-6",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "webinar"
     },
@@ -393,43 +393,43 @@
   },
   {
     "name": "detail-whitepaper-how-to-scope-a-gis-field-survey",
-    "file": "src/pages/resources/WhitePaperDetailPage.jsx",
+    "file": "src/features/resources/pages/WhitePaperDetailPage.jsx",
     "route": "/white-papers/:slug",
     "url": "/white-papers/how-to-scope-a-gis-field-survey"
   },
   {
     "name": "detail-whitepaper-testing-ai-assistants-before-rollout",
-    "file": "src/pages/resources/WhitePaperDetailPage.jsx",
+    "file": "src/features/resources/pages/WhitePaperDetailPage.jsx",
     "route": "/white-papers/:slug",
     "url": "/white-papers/testing-ai-assistants-before-rollout"
   },
   {
     "name": "detail-whitepaper-moving-master-data-to-a-new-erp",
-    "file": "src/pages/resources/WhitePaperDetailPage.jsx",
+    "file": "src/features/resources/pages/WhitePaperDetailPage.jsx",
     "route": "/white-papers/:slug",
     "url": "/white-papers/moving-master-data-to-a-new-erp"
   },
   {
     "name": "detail-whitepaper-choosing-iot-sensors-for-remote-sites",
-    "file": "src/pages/resources/WhitePaperDetailPage.jsx",
+    "file": "src/features/resources/pages/WhitePaperDetailPage.jsx",
     "route": "/white-papers/:slug",
     "url": "/white-papers/choosing-iot-sensors-for-remote-sites"
   },
   {
     "name": "detail-whitepaper-finding-hidden-costs-in-cloud-storage",
-    "file": "src/pages/resources/WhitePaperDetailPage.jsx",
+    "file": "src/features/resources/pages/WhitePaperDetailPage.jsx",
     "route": "/white-papers/:slug",
     "url": "/white-papers/finding-hidden-costs-in-cloud-storage"
   },
   {
     "name": "detail-whitepaper-reviewing-access-to-critical-systems",
-    "file": "src/pages/resources/WhitePaperDetailPage.jsx",
+    "file": "src/features/resources/pages/WhitePaperDetailPage.jsx",
     "route": "/white-papers/:slug",
     "url": "/white-papers/reviewing-access-to-critical-systems"
   },
   {
     "name": "detail-career-missing-slug",
-    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "file": "src/features/resources/pages/ResourceDetailPage.jsx",
     "props": {
       "kind": "blog"
     },

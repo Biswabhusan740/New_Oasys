@@ -14,11 +14,11 @@ import {
   Search,
   X,
 } from "lucide-react";
-import { PRESS_RELEASES, MEDIA_CONTACT } from "../../data/pressReleases";
-import { pressContent } from "../../data/resourceCenter";
-import ResourceLayout from "../../components/ResourceChrome";
-import PressMarqueeHero from "../../components/resources/PressMarqueeHero";
-import MediaCoverageBanner from "../../components/resources/MediaCoverageBanner";
+import { PRESS_RELEASES, MEDIA_CONTACT } from "../data/pressReleases";
+import { pressContent } from "../data/resourceCenter";
+import ResourceLayout from "../components/ResourceChrome";
+import PressMarqueeHero from "../components/PressMarqueeHero";
+import MediaCoverageBanner from "../components/MediaCoverageBanner";
 
 import { getSection } from "@/services/content/pageContent";
 import page_press from "@/content/pages/resources/press-releases.json";

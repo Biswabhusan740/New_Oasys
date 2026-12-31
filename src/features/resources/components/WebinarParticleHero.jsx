@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
-import useSiena from "../common/customHooks/useSiena";
+import useSiena from "@/common/customHooks/useSiena";
 
 export default function WebinarParticleHero({
   activeTopic = "All",

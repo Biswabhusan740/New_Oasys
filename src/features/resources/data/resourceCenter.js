@@ -2,7 +2,7 @@ import { BLOG_CATEGORIES, BLOG_POSTS } from "./blog";
 import { CASE_STUDIES, SECTORS } from "./caseStudies";
 import { PRESS_RELEASES } from "./pressReleases";
 import { WEBINARS } from "./webinars";
-import { JOB_OPENINGS } from "./careersData";
+import { JOB_OPENINGS } from "@/data/careersData";
 const toImage = (src, alt) => ({ src, alt });
 const currentBlogPosts = BLOG_POSTS;
 const featuredPost = currentBlogPosts.find((post) => post.featured);

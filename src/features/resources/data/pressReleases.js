@@ -1,5 +1,5 @@
-import { getCollectionItems } from "../services/content/collectionContent";
-import { resolveAsset } from "../assets/assetRegistry";
+import { getCollectionItems } from "@/services/content/collectionContent";
+import { resolveAsset } from "@/assets/assetRegistry";
 /**
  * src/data/pressReleases.js
  * Company announcements: project wins, government partnerships, certification milestones, leadership appointments.

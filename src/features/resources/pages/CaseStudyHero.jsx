@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { CASE_STUDIES } from "../../data/caseStudies";
+import { CASE_STUDIES } from "../data/caseStudies";
 import page from "@/content/pages/resources/case-study-detail.json";
 import { getSection } from "@/services/content/pageContent";
 

@@ -17,8 +17,8 @@ import {
   Grid,
   ListFilter,
 } from "lucide-react";
-import { CASE_STUDIES, SECTORS } from "../../data/caseStudies";
-import ResourceLayout from "../../components/ResourceChrome";
+import { CASE_STUDIES, SECTORS } from "../data/caseStudies";
+import ResourceLayout from "../components/ResourceChrome";
 import { CubertoHero, GetInTouchCta, ScrollMarquee, SplitLines, useSmoothScroll } from "./CaseStudiesMotion";
 
 import { getSection } from "@/services/content/pageContent";

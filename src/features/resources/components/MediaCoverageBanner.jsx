@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
-import mediaCameraImg from "../../assets/images/press-news/media-camera.webp";
-import oasysLogo from "../../assets/images/brand_logo.png";
+import mediaCameraImg from "@/assets/images/press-news/media-camera.webp";
+import oasysLogo from "@/assets/images/brand_logo.png";
 
 export default function MediaCoverageBanner({
   title = "Media Coverage",

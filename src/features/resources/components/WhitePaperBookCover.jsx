@@ -1,4 +1,4 @@
-import oasysLogo from "../../assets/images/brand_logo.png";
+import oasysLogo from "@/assets/images/brand_logo.png";
 
 /**
  * Splits a whitepaper title into a crisp navy lead and OASYS orange accent line

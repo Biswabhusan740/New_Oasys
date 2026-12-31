@@ -10,9 +10,9 @@ import { ArrowRight, FileText, Search } from "lucide-react";
 import {
   WHITE_PAPER_TOPICS,
   WHITE_PAPERS,
-} from "../../data/whitePapers";
-import useSmoothParallaxScroll from "../../hooks/useSmoothParallaxScroll";
-import WhitePaperBookCover from "../../components/resources/WhitePaperBookCover";
+} from "../data/whitePapers";
+import useSmoothParallaxScroll from "@/hooks/useSmoothParallaxScroll";
+import WhitePaperBookCover from "../components/WhitePaperBookCover";
 import { getSection } from "@/services/content/pageContent";
 import { fillText } from "@/services/content/textTemplate";
 import page_white_papers from "@/content/pages/resources/white-papers.json";

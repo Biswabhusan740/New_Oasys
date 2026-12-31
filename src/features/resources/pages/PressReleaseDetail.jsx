@@ -11,11 +11,11 @@ import {
   Phone,
   Play,
 } from "lucide-react";
-import ResourceLayout from "../../components/ResourceChrome";
+import ResourceLayout from "../components/ResourceChrome";
 import { resolveAsset } from "@/assets/assetRegistry";
 import page from "@/content/pages/resources/press-detail.json";
 import { getSection } from "@/services/content/pageContent";
-import { MEDIA_CONTACT, PRESS_RELEASES } from "../../data/pressReleases";
+import { MEDIA_CONTACT, PRESS_RELEASES } from "../data/pressReleases";
 
 function formatPressDate(isoDate) {
   const d = new Date(isoDate);

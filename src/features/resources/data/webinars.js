@@ -1,5 +1,5 @@
-import { getCollectionItems } from "../services/content/collectionContent";
-import { resolveAsset } from "../assets/assetRegistry";
+import { getCollectionItems } from "@/services/content/collectionContent";
+import { resolveAsset } from "@/assets/assetRegistry";
 /**
  * src/data/webinars.js
  * Technical practitioner sessions: live deep dives and on-demand recordings.

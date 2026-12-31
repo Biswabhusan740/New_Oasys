@@ -1,5 +1,5 @@
-import { getCollectionItems } from "../services/content/collectionContent";
-import { resolveAsset } from "../assets/assetRegistry";
+import { getCollectionItems } from "@/services/content/collectionContent";
+import { resolveAsset } from "@/assets/assetRegistry";
 /**
  * src/data/blog.js
  * Technical thinking, field observations and documented outcomes from Oasys practitioners.

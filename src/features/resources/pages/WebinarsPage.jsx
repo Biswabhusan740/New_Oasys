@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
-import { webinarsContent } from "../../data/resourceCenter";
-import { SectionIntro } from "../../components/Editorial";
-import ResourceLayout from "../../components/ResourceChrome";
-import WebinarParticleHero from "../../components/WebinarParticleHero";
-import useSiena from "../../common/customHooks/useSiena";
+import { webinarsContent } from "../data/resourceCenter";
+import { SectionIntro } from "../components/Editorial";
+import ResourceLayout from "../components/ResourceChrome";
+import WebinarParticleHero from "../components/WebinarParticleHero";
+import useSiena from "@/common/customHooks/useSiena";
 
 import { getSection } from "@/services/content/pageContent";
 import { fillText } from "@/services/content/textTemplate";

@@ -1,7 +1,7 @@
 import { motion, AnimatePresence, useScroll, useTransform } from "motion/react";
 import { useMemo, useState, useEffect, useRef } from "react";
-import { blogContent } from "../../data/resourceCenter";
-import ResourceLayout from "../../components/ResourceChrome";
+import { blogContent } from "../data/resourceCenter";
+import ResourceLayout from "../components/ResourceChrome";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { resolveAsset } from "@/assets/assetRegistry";
 import { getSection } from "@/services/content/pageContent";

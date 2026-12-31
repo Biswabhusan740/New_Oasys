@@ -1,5 +1,5 @@
-import { getCollectionItems } from "../services/content/collectionContent";
-import { resolveAsset } from "../assets/assetRegistry";
+import { getCollectionItems } from "@/services/content/collectionContent";
+import { resolveAsset } from "@/assets/assetRegistry";
 /**
  * src/data/caseStudies.js
  * Documented engineering outcomes with named clients, measured results and technical specifics.
