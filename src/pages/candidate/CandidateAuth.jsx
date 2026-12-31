@@ -5,6 +5,13 @@ import { JOB_OPENINGS } from "../../data/careersData";
 import { ArrowLeft, Briefcase, CheckCircle2 } from "lucide-react";
 import loginBgImg from "../../assets/images/careers/oasys-career-login-bg.jpg";
 import "./candidateAuth.css";
+import page from "@/content/pages/careers/candidate-auth.json";
+import { getSection } from "@/services/content/pageContent";
+
+const nav = getSection(page, "candidate-auth-navigation");
+const signUp = getSection(page, "candidate-auth-sign-up");
+const signIn = getSection(page, "candidate-auth-sign-in");
+const overlay = getSection(page, "candidate-auth-overlay");
 
 export default function CandidateAuth({ onLoginSuccess }) {
   const navigate = useNavigate();
@@ -43,10 +50,10 @@ export default function CandidateAuth({ onLoginSuccess }) {
     e.preventDefault();
     const errs = {};
     if (!signInData.email || !/^\S+@\S+\.\S+$/.test(signInData.email)) {
-      errs.signInEmail = "Please enter a valid email";
+      errs.signInEmail = signIn.messages.emailInvalid;
     }
     if (!signInData.password || signInData.password.length < 4) {
-      errs.signInPassword = "Password is required";
+      errs.signInPassword = signIn.messages.passwordRequired;
     }
 
     if (Object.keys(errs).length > 0) {
@@ -67,13 +74,13 @@ export default function CandidateAuth({ onLoginSuccess }) {
     e.preventDefault();
     const errs = {};
     if (!signUpData.fullName.trim()) {
-      errs.signUpName = "Name is required";
+      errs.signUpName = signUp.messages.nameRequired;
     }
     if (!signUpData.email || !/^\S+@\S+\.\S+$/.test(signUpData.email)) {
-      errs.signUpEmail = "Please enter a valid email";
+      errs.signUpEmail = signUp.messages.emailInvalid;
     }
     if (!signUpData.password || signUpData.password.length < 6) {
-      errs.signUpPassword = "Password must be at least 6 characters";
+      errs.signUpPassword = signUp.messages.passwordTooShort;
     }
 
     if (Object.keys(errs).length > 0) {
@@ -138,12 +145,12 @@ export default function CandidateAuth({ onLoginSuccess }) {
           className="sliding-auth-back-btn"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Return to {jobId ? "Job Details" : "Careers"}</span>
+          <span>{nav.backLabelPrefix}{jobId ? nav.backLabelJob : nav.backLabelCareers}</span>
         </Link>
 
         <div className="sliding-auth-brand-badge">
           <span className="sliding-auth-badge-dot" />
-          <span>OASYS Career Portal</span>
+          <span>{nav.brandBadge}</span>
         </div>
       </div>
 
@@ -157,14 +164,14 @@ export default function CandidateAuth({ onLoginSuccess }) {
            ================================================================= */}
         <div className="auth-form-container sign-up-form-container">
           <form onSubmit={handleSignUpSubmit} className="auth-form-content">
-            <h1 className="auth-form-title">Create Account</h1>
+            <h1 className="auth-form-title">{signUp.title}</h1>
 
             {/* Social Buttons: G, f, GitHub, in */}
             <div className="auth-social-row">
               <button
                 type="button"
                 className="auth-social-btn"
-                aria-label="Google sign up"
+                aria-label={signUp.socialAriaLabels.google}
                 onClick={() => setSignUpData((p) => ({ ...p, email: "candidate@gmail.com", fullName: "Google Candidate" }))}
               >
                 G
@@ -172,7 +179,7 @@ export default function CandidateAuth({ onLoginSuccess }) {
               <button
                 type="button"
                 className="auth-social-btn"
-                aria-label="Facebook sign up"
+                aria-label={signUp.socialAriaLabels.facebook}
                 onClick={() => setSignUpData((p) => ({ ...p, email: "candidate@facebook.com", fullName: "Facebook Candidate" }))}
               >
                 f
@@ -180,7 +187,7 @@ export default function CandidateAuth({ onLoginSuccess }) {
               <button
                 type="button"
                 className="auth-social-btn"
-                aria-label="GitHub sign up"
+                aria-label={signUp.socialAriaLabels.github}
                 onClick={() => setSignUpData((p) => ({ ...p, email: "dev@github.com", fullName: "GitHub Engineer" }))}
               >
                 <svg viewBox="0 0 24 24" fill="currentColor">
@@ -190,19 +197,19 @@ export default function CandidateAuth({ onLoginSuccess }) {
               <button
                 type="button"
                 className="auth-social-btn"
-                aria-label="LinkedIn sign up"
+                aria-label={signUp.socialAriaLabels.linkedin}
                 onClick={() => setSignUpData((p) => ({ ...p, email: "candidate@linkedin.com", fullName: "LinkedIn Candidate" }))}
               >
                 in
               </button>
             </div>
 
-            <span className="auth-subtitle">Register with E-mail</span>
+            <span className="auth-subtitle">{signUp.subtitle}</span>
 
             <div className="auth-input-group">
               <input
                 type="text"
-                placeholder="Name"
+                placeholder={signUp.fields.fullName.placeholder}
                 value={signUpData.fullName}
                 onChange={(e) => {
                   setSignUpData({ ...signUpData, fullName: e.target.value });
@@ -216,7 +223,7 @@ export default function CandidateAuth({ onLoginSuccess }) {
 
               <input
                 type="email"
-                placeholder="Enter E-mail"
+                placeholder={signUp.fields.email.placeholder}
                 value={signUpData.email}
                 onChange={(e) => {
                   setSignUpData({ ...signUpData, email: e.target.value });
@@ -230,7 +237,7 @@ export default function CandidateAuth({ onLoginSuccess }) {
 
               <input
                 type="password"
-                placeholder="Enter Password"
+                placeholder={signUp.fields.password.placeholder}
                 value={signUpData.password}
                 onChange={(e) => {
                   setSignUpData({ ...signUpData, password: e.target.value });
@@ -244,18 +251,18 @@ export default function CandidateAuth({ onLoginSuccess }) {
             </div>
 
             <button type="submit" className="auth-btn-solid">
-              SIGN UP
+              {signUp.submitLabel}
             </button>
 
             {/* Mobile Switch Link */}
             <div className="auth-mobile-switch-row md:hidden">
-              <span>Already have an account?</span>
+              <span>{signUp.mobileSwitchPrompt}</span>
               <button
                 type="button"
                 onClick={() => setIsSignUp(false)}
                 className="auth-mobile-switch-btn"
               >
-                Sign In
+                {signUp.mobileSwitchLabel}
               </button>
             </div>
           </form>
@@ -266,14 +273,14 @@ export default function CandidateAuth({ onLoginSuccess }) {
            ================================================================= */}
         <div className="auth-form-container sign-in-form-container">
           <form onSubmit={handleSignInSubmit} className="auth-form-content">
-            <h1 className="auth-form-title">Sign In</h1>
+            <h1 className="auth-form-title">{signIn.title}</h1>
 
             {/* Social Buttons: G, f, GitHub, in */}
             <div className="auth-social-row">
               <button
                 type="button"
                 className="auth-social-btn"
-                aria-label="Google sign in"
+                aria-label={signIn.socialAriaLabels.google}
                 onClick={() => setSignInData({ email: "candidate@oasys.gov", password: "Password123" })}
               >
                 G
@@ -281,7 +288,7 @@ export default function CandidateAuth({ onLoginSuccess }) {
               <button
                 type="button"
                 className="auth-social-btn"
-                aria-label="Facebook sign in"
+                aria-label={signIn.socialAriaLabels.facebook}
                 onClick={() => setSignInData({ email: "candidate@oasys.gov", password: "Password123" })}
               >
                 f
@@ -289,7 +296,7 @@ export default function CandidateAuth({ onLoginSuccess }) {
               <button
                 type="button"
                 className="auth-social-btn"
-                aria-label="GitHub sign in"
+                aria-label={signIn.socialAriaLabels.github}
                 onClick={() => setSignInData({ email: "engineer@oasys.gov", password: "Password123" })}
               >
                 <svg viewBox="0 0 24 24" fill="currentColor">
@@ -299,19 +306,19 @@ export default function CandidateAuth({ onLoginSuccess }) {
               <button
                 type="button"
                 className="auth-social-btn"
-                aria-label="LinkedIn sign in"
+                aria-label={signIn.socialAriaLabels.linkedin}
                 onClick={() => setSignInData({ email: "specialist@oasys.gov", password: "Password123" })}
               >
                 in
               </button>
             </div>
 
-            <span className="auth-subtitle">Sign in With Email & Password</span>
+            <span className="auth-subtitle">{signIn.subtitle}</span>
 
             <div className="auth-input-group">
               <input
                 type="email"
-                placeholder="Enter E-mail"
+                placeholder={signIn.fields.email.placeholder}
                 value={signInData.email}
                 onChange={(e) => {
                   setSignInData({ ...signInData, email: e.target.value });
@@ -325,7 +332,7 @@ export default function CandidateAuth({ onLoginSuccess }) {
 
               <input
                 type="password"
-                placeholder="Enter Password"
+                placeholder={signIn.fields.password.placeholder}
                 value={signInData.password}
                 onChange={(e) => {
                   setSignInData({ ...signInData, password: e.target.value });
@@ -342,26 +349,26 @@ export default function CandidateAuth({ onLoginSuccess }) {
               href="#forgot"
               onClick={(e) => {
                 e.preventDefault();
-                alert("Password reset instructions will be sent to your registered email.");
+                alert(signIn.forgotPasswordAlert);
               }}
               className="auth-forgot-link"
             >
-              Forget Password?
+              {signIn.forgotPasswordLabel}
             </a>
 
             <button type="submit" className="auth-btn-solid">
-              SIGN IN
+              {signIn.submitLabel}
             </button>
 
             {/* Mobile Switch Link */}
             <div className="auth-mobile-switch-row md:hidden">
-              <span>Don't have an account?</span>
+              <span>{signIn.mobileSwitchPrompt}</span>
               <button
                 type="button"
                 onClick={() => setIsSignUp(true)}
                 className="auth-mobile-switch-btn"
               >
-                Sign Up
+                {signIn.mobileSwitchLabel}
               </button>
             </div>
           </form>
@@ -374,9 +381,9 @@ export default function CandidateAuth({ onLoginSuccess }) {
           <div className="auth-overlay">
             {/* Left Subpanel: visible when overlay is on the left (Sign Up mode) */}
             <div className="auth-overlay-panel auth-overlay-left">
-              <h1 className="auth-overlay-title">Welcome Back!</h1>
+              <h1 className="auth-overlay-title">{overlay.signInPanel.title}</h1>
               <p className="auth-overlay-desc">
-                Sign in with your email & password to access your candidate portal
+                {overlay.signInPanel.description}
               </p>
               <button
                 type="button"
@@ -386,15 +393,15 @@ export default function CandidateAuth({ onLoginSuccess }) {
                   setErrors({});
                 }}
               >
-                SIGN IN
+                {overlay.signInPanel.buttonLabel}
               </button>
             </div>
 
             {/* Right Subpanel: visible when overlay is on the right (Sign In mode) */}
             <div className="auth-overlay-panel auth-overlay-right">
-              <h1 className="auth-overlay-title">Welcome to OASYS</h1>
+              <h1 className="auth-overlay-title">{overlay.signUpPanel.title}</h1>
               <p className="auth-overlay-desc">
-                Create an account to apply and join our engineering teams
+                {overlay.signUpPanel.description}
               </p>
               <button
                 type="button"
@@ -404,7 +411,7 @@ export default function CandidateAuth({ onLoginSuccess }) {
                   setErrors({});
                 }}
               >
-                SIGN UP
+                {overlay.signUpPanel.buttonLabel}
               </button>
             </div>
           </div>

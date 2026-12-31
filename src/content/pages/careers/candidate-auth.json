@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "candidate-auth",
+  "slug": "auth",
+  "route": "/contact/careers/auth",
+  "category": "careers",
+  "metadata": {
+    "title": "Candidate Sign In / Sign Up"
+  },
+  "sections": [
+    {
+      "id": "candidate-auth-navigation",
+      "type": "intro",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "backLabelPrefix": "Return to ",
+        "backLabelJob": "Job Details",
+        "backLabelCareers": "Careers",
+        "brandBadge": "OASYS Career Portal"
+      }
+    },
+    {
+      "id": "candidate-auth-sign-up",
+      "type": "form",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "title": "Create Account",
+        "socialAriaLabels": {
+          "google": "Google sign up",
+          "facebook": "Facebook sign up",
+          "github": "GitHub sign up",
+          "linkedin": "LinkedIn sign up"
+        },
+        "subtitle": "Register with E-mail",
+        "fields": {
+          "fullName": {
+            "placeholder": "Name"
+          },
+          "email": {
+            "placeholder": "Enter E-mail"
+          },
+          "password": {
+            "placeholder": "Enter Password"
+          }
+        },
+        "submitLabel": "SIGN UP",
+        "mobileSwitchPrompt": "Already have an account?",
+        "mobileSwitchLabel": "Sign In",
+        "messages": {
+          "nameRequired": "Name is required",
+          "emailInvalid": "Please enter a valid email",
+          "passwordTooShort": "Password must be at least 6 characters"
+        }
+      }
+    },
+    {
+      "id": "candidate-auth-sign-in",
+      "type": "form",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "title": "Sign In",
+        "socialAriaLabels": {
+          "google": "Google sign in",
+          "facebook": "Facebook sign in",
+          "github": "GitHub sign in",
+          "linkedin": "LinkedIn sign in"
+        },
+        "subtitle": "Sign in With Email & Password",
+        "fields": {
+          "email": {
+            "placeholder": "Enter E-mail"
+          },
+          "password": {
+            "placeholder": "Enter Password"
+          }
+        },
+        "forgotPasswordLabel": "Forget Password?",
+        "forgotPasswordAlert": "Password reset instructions will be sent to your registered email.",
+        "submitLabel": "SIGN IN",
+        "mobileSwitchPrompt": "Don't have an account?",
+        "mobileSwitchLabel": "Sign Up",
+        "messages": {
+          "emailInvalid": "Please enter a valid email",
+          "passwordRequired": "Password is required"
+        }
+      }
+    },
+    {
+      "id": "candidate-auth-overlay",
+      "type": "cta",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "signInPanel": {
+          "title": "Welcome Back!",
+          "description": "Sign in with your email & password to access your candidate portal",
+          "buttonLabel": "SIGN IN"
+        },
+        "signUpPanel": {
+          "title": "Welcome to OASYS",
+          "description": "Create an account to apply and join our engineering teams",
+          "buttonLabel": "SIGN UP"
+        }
+      }
+    }
+  ]
+}

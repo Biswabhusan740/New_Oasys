@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "candidate-portal",
+  "slug": "portal",
+  "category": "careers",
+  "metadata": {
+    "title": "Candidate Portal"
+  },
+  "sections": [
+    {
+      "id": "candidate-portal-notices",
+      "type": "intro",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "resumeUpdatedPrefix": "Resume updated to ",
+        "appliedBanner": {
+          "title": "Application Submitted Successfully",
+          "description": "Our hiring team has received your application. You can track its progress below.",
+          "dismissLabel": "Dismiss"
+        }
+      }
+    },
+    {
+      "id": "candidate-portal-header",
+      "type": "hero",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "welcomePrefix": "Welcome, ",
+        "activeCandidateLabel": "Active Candidate",
+        "exploreRolesCta": {
+          "label": "Explore Roles",
+          "href": "/contact/careers"
+        },
+        "accountMenuAriaLabel": "Candidate Account Menu",
+        "menu": {
+          "changePhotoTitle": "Change Profile Photo",
+          "idPrefix": "ID: ",
+          "copiedPrefix": "Copied ",
+          "profileEdit": "Profile Edit",
+          "changeResume": "Change Resume",
+          "resumeUploadFallback": "Upload",
+          "applicationsApplied": "Applications Applied",
+          "withdrawApplication": "Withdraw Application",
+          "signOut": "Sign Out"
+        },
+        "tabs": {
+          "applications": "Applications",
+          "interviews": "Upcoming Interviews",
+          "profile": "My Profile"
+        }
+      }
+    },
+    {
+      "id": "candidate-portal-applications",
+      "type": "collection-list",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "empty": {
+          "title": "No Active Applications",
+          "description": "You haven't applied to any roles yet. Browse our open engineering jobs to get started.",
+          "cta": {
+            "label": "Browse Open Positions",
+            "href": "/contact/careers"
+          }
+        },
+        "locationLabel": "Location: ",
+        "appliedOnLabel": " • Applied on: ",
+        "withdrawLabel": "Withdraw",
+        "statusHeading": "Application Status",
+        "stagePrefix": "Stage 0",
+        "closedStepLabel": "Closed",
+        "pipelineSteps": [
+          {
+            "status": "APPLIED",
+            "label": "Applied"
+          },
+          {
+            "status": "APPLICATION_RECEIVED",
+            "label": "Received"
+          },
+          {
+            "status": "UNDER_REVIEW",
+            "label": "Under Review"
+          },
+          {
+            "status": "INTERVIEW_SCHEDULED",
+            "label": "Interview"
+          },
+          {
+            "status": "INTERVIEW_COMPLETED",
+            "label": "Interviewed"
+          },
+          {
+            "status": "OFFER_RELEASED",
+            "label": "Offer / Decision"
+          }
+        ],
+        "statusBadges": {
+          "OFFER_RELEASED": "Offer Released",
+          "REJECTED": "Application Closed",
+          "WITHDRAWN": "Withdrawn",
+          "INTERVIEW_SCHEDULED": "Interview Scheduled",
+          "UNDER_REVIEW": "Under Review",
+          "default": "Application Received"
+        },
+        "withdrawnPrefix": "Application was withdrawn by candidate on ",
+        "withdrawnDateFallback": "recent date",
+        "nextInterview": {
+          "heading": "Next Interview Round",
+          "interviewerPrefix": "Interviewer: ",
+          "joinCtaLabel": "Join Video Meeting"
+        }
+      }
+    },
+    {
+      "id": "candidate-portal-interviews",
+      "type": "collection-list",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "empty": {
+          "title": "No Upcoming Interviews",
+          "description": "Once your application is shortlisted, your interview schedule and video call links will show up here."
+        },
+        "scheduledForLabel": "Scheduled for: ",
+        "interviewerLabel": " • Interviewer: ",
+        "joinCtaLabel": "Join Meeting",
+        "prepareHeading": "What to Prepare",
+        "notesHeading": "Notes from Your Interviewer"
+      }
+    },
+    {
+      "id": "candidate-portal-profile",
+      "type": "intro",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "title": "Your Profile Details",
+        "description": "Your personal, education, and work details on file with OASYS.",
+        "editCtaLabel": "Edit Profile",
+        "contactHeading": "Contact & Address",
+        "educationHeading": "Education & Work History",
+        "labels": {
+          "fullName": "Full Name",
+          "email": "Email Address",
+          "phone": "Phone Number",
+          "currentAddress": "Current Address",
+          "permanentAddress": "Permanent Address",
+          "highestQualification": "Highest Qualification",
+          "university": "College / University",
+          "graduation": "Graduation Year & Score",
+          "experienceLevel": "Experience Level",
+          "resume": "Uploaded Resume"
+        },
+        "sameAsPresentAddress": "Same as Present Address",
+        "graduationPrefix": "Class of ",
+        "fresherLabel": "Fresher (0–2 Years)",
+        "experienceLabel": "Experience: ",
+        "noticePeriodLabel": " • Notice Period: "
+      }
+    }
+  ]
+}

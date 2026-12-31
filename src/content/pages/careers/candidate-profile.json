@@ -1,0 +1,383 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "candidate-profile",
+  "slug": "onboarding",
+  "route": "/contact/careers/onboarding",
+  "category": "careers",
+  "metadata": {
+    "title": "Complete Your Profile"
+  },
+  "sections": [
+    {
+      "id": "candidate-profile-header",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "backPrefix": "← Back to ",
+        "backTargets": {
+          "dashboard": "Dashboard",
+          "openRoles": "Open Roles",
+          "position": "Position",
+          "careers": "Careers"
+        },
+        "title": "Complete Your Profile",
+        "subtitle": "OASYS Careers • Direct Team Review",
+        "defaultCandidateName": "Candidate",
+        "idPrefix": "ID: ",
+        "applyingForPrefix": "Applying for ",
+        "breadcrumbAriaLabel": "Progress Breadcrumb",
+        "activeBadge": "Active"
+      }
+    },
+    {
+      "id": "candidate-profile-steps",
+      "type": "process",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "steps": [
+          {
+            "num": 1,
+            "label": "Personal & Contact",
+            "desc": "Name, phone, email, and address"
+          },
+          {
+            "num": 2,
+            "label": "Education & Academics",
+            "desc": "Degree, college, and graduation year"
+          },
+          {
+            "num": 3,
+            "label": "Experience & Tenure",
+            "desc": "Work history or fresher status"
+          },
+          {
+            "num": 4,
+            "label": "Resume & Documents",
+            "desc": "Upload your resume and confirm"
+          }
+        ]
+      }
+    },
+    {
+      "id": "candidate-profile-step-personal",
+      "type": "form",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "fields": {
+          "fullName": {
+            "label": "Full Legal Name *",
+            "placeholder": "Full Name"
+          },
+          "email": {
+            "label": "Email Address *",
+            "placeholder": "email@example.com"
+          },
+          "mobile": {
+            "label": "Primary Mobile *",
+            "placeholder": "+91 98765 43210"
+          },
+          "presentStreet": {
+            "label": "House / Building / Street Address *",
+            "placeholder": "Flat 402, Outer Ring Road, Bellandur"
+          },
+          "presentCity": {
+            "label": "City *",
+            "placeholder": "Bengaluru"
+          },
+          "presentState": {
+            "label": "State *",
+            "placeholder": "Karnataka"
+          },
+          "presentPincode": {
+            "label": "Postal Pincode *",
+            "placeholder": "560103"
+          },
+          "permStreet": {
+            "label": "Permanent Street Address *"
+          },
+          "permCity": {
+            "label": "City *"
+          },
+          "permState": {
+            "label": "State *"
+          },
+          "permPincode": {
+            "label": "Pincode *"
+          },
+          "linkedIn": {
+            "label": "LinkedIn Profile URL",
+            "placeholder": "https://linkedin.com/in/username"
+          },
+          "portfolio": {
+            "label": "GitHub / Technical Portfolio",
+            "placeholder": "https://github.com/username"
+          }
+        },
+        "currentAddressHeading": {
+          "title": "Current Address",
+          "description": "Where you currently live."
+        },
+        "permanentAddressHeading": {
+          "title": "Permanent Address",
+          "description": "Your permanent home address."
+        },
+        "sameAsPresentLabel": "Same as Present Address",
+        "sameAsPresentNotice": {
+          "prefix": "Permanent address is set to match present residence:",
+          "cityFallback": "Present City",
+          "changeLabel": "Specify Different Address"
+        },
+        "linksHeading": {
+          "title": "Profile & Portfolio Links",
+          "description": "LinkedIn, GitHub, or portfolio links (optional)."
+        },
+        "messages": {
+          "fullName": "Full legal name is required",
+          "mobile": "Mobile number is required",
+          "email": "Email address is required",
+          "presentStreet": "Street address is required",
+          "presentCity": "City is required",
+          "presentState": "State is required",
+          "presentPincode": "Postal / ZIP code is required",
+          "permStreet": "Permanent street address is required",
+          "permCity": "Permanent city is required",
+          "permState": "Permanent state is required",
+          "permPincode": "Permanent postal code is required"
+        }
+      }
+    },
+    {
+      "id": "candidate-profile-step-education",
+      "type": "form",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "fields": {
+          "highestDegree": {
+            "label": "Highest Degree Program *",
+            "options": [
+              {
+                "value": "Bachelor of Technology (B.Tech)",
+                "label": "Bachelor of Technology (B.Tech)"
+              },
+              {
+                "value": "Master of Technology (M.Tech)",
+                "label": "Master of Technology (M.Tech)"
+              },
+              {
+                "value": "Bachelor of Engineering (B.E.)",
+                "label": "Bachelor of Engineering (B.E.)"
+              },
+              {
+                "value": "Master of Computer Applications (MCA)",
+                "label": "Master of Computer Applications (MCA)"
+              },
+              {
+                "value": "Bachelor of Science (B.Sc)",
+                "label": "Bachelor of Science (B.Sc)"
+              },
+              {
+                "value": "Master of Science (M.Sc)",
+                "label": "Master of Science (M.Sc)"
+              },
+              {
+                "value": "Doctor of Philosophy (Ph.D)",
+                "label": "Doctor of Philosophy (Ph.D)"
+              },
+              {
+                "value": "Other Degree",
+                "label": "Other Degree"
+              }
+            ]
+          },
+          "specialization": {
+            "label": "Specialization / Branch of Study *",
+            "placeholder": "e.g. Computer Science, AI & Systems"
+          },
+          "university": {
+            "label": "Institution / University Name *",
+            "placeholder": "Indian Institute of Technology / NIT / University Name"
+          },
+          "passingYear": {
+            "label": "Graduation Year *",
+            "placeholder": "2024"
+          },
+          "gradeScore": {
+            "label": "Score / Grade *",
+            "placeholder": "8.8",
+            "gradeTypeOptions": [
+              {
+                "value": "CGPA",
+                "label": "CGPA"
+              },
+              {
+                "value": "Percentage",
+                "label": "Percentage %"
+              }
+            ]
+          }
+        },
+        "additionalQualifications": {
+          "title": "Additional Qualifications",
+          "optionalLabel": "(Optional)",
+          "description": "Add another degree, diploma, or technical certification if you'd like.",
+          "addLabel": "+ Add More Qualification",
+          "itemPrefix": "Qualification #",
+          "removeLabel": "Remove",
+          "placeholders": {
+            "degree": "Degree / Diploma / Certification Name",
+            "specialization": "Specialization / Field",
+            "university": "Institution / University",
+            "passingYear": "Year",
+            "gradeScore": "Score / CGPA"
+          }
+        },
+        "messages": {
+          "highestDegree": "Degree/Program is required",
+          "specialization": "Specialization/Branch is required",
+          "university": "Institution / University is required",
+          "passingYear": "Passing year is required",
+          "gradeScore": "CGPA or percentage score is required"
+        }
+      }
+    },
+    {
+      "id": "candidate-profile-step-experience",
+      "type": "form",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "trackLabels": {
+          "fresher": "Fresher Track",
+          "experienced": "Experienced"
+        },
+        "fresherNotice": {
+          "title": "Fresher Track Selected",
+          "description": "No past work references needed. We will evaluate your skills and core fundamentals."
+        },
+        "fields": {
+          "currentCompany": {
+            "label": "Current / Last Organization *",
+            "placeholder": "Organization Name"
+          },
+          "designation": {
+            "label": "Official Designation *",
+            "placeholder": "e.g. Senior Software Architect"
+          },
+          "yearsOfExperience": {
+            "label": "Total Years of Experience",
+            "placeholder": "e.g. 5 Years"
+          },
+          "noticePeriod": {
+            "label": "Notice Period",
+            "placeholderOption": "Select Notice Period",
+            "options": [
+              {
+                "value": "Immediate Joiner",
+                "label": "Immediate Joiner"
+              },
+              {
+                "value": "15 Days",
+                "label": "15 Days"
+              },
+              {
+                "value": "30 Days",
+                "label": "30 Days"
+              },
+              {
+                "value": "60 Days",
+                "label": "60 Days"
+              },
+              {
+                "value": "90 Days",
+                "label": "90 Days"
+              }
+            ]
+          },
+          "rolesResponsibilities": {
+            "label": "Key Responsibilities *",
+            "placeholder": "Key technologies, systems managed, and engineering leadership..."
+          },
+          "refName": {
+            "label": "Contact Full Name *",
+            "placeholder": "Ramesh Chandra"
+          },
+          "refDesignation": {
+            "label": "Designation & Organization *",
+            "placeholder": "Engineering Director, TCS"
+          },
+          "refPhone": {
+            "label": "Phone Number *",
+            "placeholder": "+91 98765 00000"
+          },
+          "refEmail": {
+            "label": "Official Email *",
+            "placeholder": "reference@company.com"
+          }
+        },
+        "referenceHeading": {
+          "title": "Work Reference *",
+          "description": "Contact details for a former manager or team lead."
+        },
+        "messages": {
+          "currentCompany": "Organization name is required",
+          "designation": "Job designation is required",
+          "rolesResponsibilities": "Roles & responsibilities description is required",
+          "refName": "Reference contact name is required",
+          "refDesignation": "Reference designation is required",
+          "refPhone": "Reference phone is required",
+          "refEmail": "Reference email is required"
+        }
+      }
+    },
+    {
+      "id": "candidate-profile-step-documents",
+      "type": "form",
+      "order": 6,
+      "enabled": true,
+      "content": {
+        "uploadPrompt": "Click to choose file or drop PDF / DOCX document here",
+        "currentAttachmentLabel": "Current attachment: ",
+        "attachedLabel": "✓ Attached",
+        "declaration": "I confirm that all education, work history, and address details I provided are accurate and can be verified during onboarding.",
+        "messages": {
+          "resume": "Please attach or upload your curriculum vitae (PDF/DOCX)",
+          "declaration": "Please confirm the accuracy declaration before submitting"
+        }
+      }
+    },
+    {
+      "id": "candidate-profile-navigation",
+      "type": "cta",
+      "order": 7,
+      "enabled": true,
+      "content": {
+        "previousLabel": "Previous Stage",
+        "returnToDashboardLabel": "Return to Dashboard",
+        "returnToCareersLabel": "Return to Careers",
+        "proceedPrefix": "Proceed to ",
+        "proceedSuffix": " →",
+        "submitLabel": "Save & Submit →",
+        "arrow": "←"
+      }
+    },
+    {
+      "id": "candidate-profile-created-popup",
+      "type": "empty-state",
+      "order": 8,
+      "enabled": true,
+      "content": {
+        "title": "Profile Created Successfully",
+        "welcomePrefix": "Welcome to ",
+        "brandName": "OASYS Career",
+        "welcomeSuffix": "! Your candidate profile has been created and saved.",
+        "signInCtaLabel": "Sign In Now",
+        "redirectPrefix": "Redirecting to Sign In page in ",
+        "redirectSuffix": "..."
+      }
+    }
+  ]
+}

@@ -84,7 +84,7 @@
       "dynamic": false,
       "contentFile": "pages/careers/candidate-auth.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "candidate-profile",
@@ -95,7 +95,7 @@
       "dynamic": false,
       "contentFile": "pages/careers/candidate-profile.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "leadership-management",
@@ -744,7 +744,7 @@
       "dynamic": false,
       "contentFile": "pages/careers/candidate-portal.json",
       "status": "unrouted",
-      "contentStatus": "pending",
+      "contentStatus": "ready",
       "note": "Imported in Router.jsx but no route renders it; /contact/careers/portal renders CareersJobsPage. Cleanup candidate."
     }
   ],

@@ -3,6 +3,17 @@ import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import { CandidateService } from "../../services/candidateService";
 import { JOB_OPENINGS } from "../../data/careersData";
+import page from "@/content/pages/careers/candidate-profile.json";
+import { getSection } from "@/services/content/pageContent";
+
+const header = getSection(page, "candidate-profile-header");
+const stepsContent = getSection(page, "candidate-profile-steps");
+const personal = getSection(page, "candidate-profile-step-personal");
+const education = getSection(page, "candidate-profile-step-education");
+const experience = getSection(page, "candidate-profile-step-experience");
+const documents = getSection(page, "candidate-profile-step-documents");
+const nav = getSection(page, "candidate-profile-navigation");
+const createdPopup = getSection(page, "candidate-profile-created-popup");
 
 export default function CandidateProfileWizard({ onComplete }) {
   const navigate = useNavigate();
@@ -97,55 +108,55 @@ export default function CandidateProfileWizard({ onComplete }) {
     const errs = {};
 
     if (step === 1) {
-      if (!formData.personal.fullName.trim()) errs.fullName = "Full legal name is required";
-      if (!formData.personal.mobile.trim()) errs.mobile = "Mobile number is required";
-      if (!formData.personal.email.trim()) errs.email = "Email address is required";
+      if (!formData.personal.fullName.trim()) errs.fullName = personal.messages.fullName;
+      if (!formData.personal.mobile.trim()) errs.mobile = personal.messages.mobile;
+      if (!formData.personal.email.trim()) errs.email = personal.messages.email;
 
       const pres = formData.personal.presentAddress;
-      if (!pres.street?.trim()) errs.presentStreet = "Street address is required";
-      if (!pres.city?.trim()) errs.presentCity = "City is required";
-      if (!pres.state?.trim()) errs.presentState = "State is required";
-      if (!pres.pincode?.trim()) errs.presentPincode = "Postal / ZIP code is required";
+      if (!pres.street?.trim()) errs.presentStreet = personal.messages.presentStreet;
+      if (!pres.city?.trim()) errs.presentCity = personal.messages.presentCity;
+      if (!pres.state?.trim()) errs.presentState = personal.messages.presentState;
+      if (!pres.pincode?.trim()) errs.presentPincode = personal.messages.presentPincode;
 
       const perm = formData.personal.permanentAddress;
       if (!perm.sameAsPresent) {
-        if (!perm.street?.trim()) errs.permStreet = "Permanent street address is required";
-        if (!perm.city?.trim()) errs.permCity = "Permanent city is required";
-        if (!perm.state?.trim()) errs.permState = "Permanent state is required";
-        if (!perm.pincode?.trim()) errs.permPincode = "Permanent postal code is required";
+        if (!perm.street?.trim()) errs.permStreet = personal.messages.permStreet;
+        if (!perm.city?.trim()) errs.permCity = personal.messages.permCity;
+        if (!perm.state?.trim()) errs.permState = personal.messages.permState;
+        if (!perm.pincode?.trim()) errs.permPincode = personal.messages.permPincode;
       }
     }
 
     if (step === 2) {
-      if (!formData.education.highestDegree.trim()) errs.highestDegree = "Degree/Program is required";
-      if (!formData.education.specialization.trim()) errs.specialization = "Specialization/Branch is required";
-      if (!formData.education.university.trim()) errs.university = "Institution / University is required";
-      if (!formData.education.passingYear.trim()) errs.passingYear = "Passing year is required";
-      if (!formData.education.gradeScore.trim()) errs.gradeScore = "CGPA or percentage score is required";
+      if (!formData.education.highestDegree.trim()) errs.highestDegree = education.messages.highestDegree;
+      if (!formData.education.specialization.trim()) errs.specialization = education.messages.specialization;
+      if (!formData.education.university.trim()) errs.university = education.messages.university;
+      if (!formData.education.passingYear.trim()) errs.passingYear = education.messages.passingYear;
+      if (!formData.education.gradeScore.trim()) errs.gradeScore = education.messages.gradeScore;
     }
 
     if (step === 3) {
       if (!formData.experience.isFresher) {
-        if (!formData.experience.currentCompany.trim()) errs.currentCompany = "Organization name is required";
-        if (!formData.experience.designation.trim()) errs.designation = "Job designation is required";
+        if (!formData.experience.currentCompany.trim()) errs.currentCompany = experience.messages.currentCompany;
+        if (!formData.experience.designation.trim()) errs.designation = experience.messages.designation;
         if (!formData.experience.rolesResponsibilities.trim()) {
-          errs.rolesResponsibilities = "Roles & responsibilities description is required";
+          errs.rolesResponsibilities = experience.messages.rolesResponsibilities;
         }
 
         const ref = formData.experience.reference;
-        if (!ref.name?.trim()) errs.refName = "Reference contact name is required";
-        if (!ref.designation?.trim()) errs.refDesignation = "Reference designation is required";
-        if (!ref.phone?.trim()) errs.refPhone = "Reference phone is required";
-        if (!ref.email?.trim()) errs.refEmail = "Reference email is required";
+        if (!ref.name?.trim()) errs.refName = experience.messages.refName;
+        if (!ref.designation?.trim()) errs.refDesignation = experience.messages.refDesignation;
+        if (!ref.phone?.trim()) errs.refPhone = experience.messages.refPhone;
+        if (!ref.email?.trim()) errs.refEmail = experience.messages.refEmail;
       }
     }
 
     if (step === 4) {
       if (!formData.documents.resumeName.trim()) {
-        errs.resume = "Please attach or upload your curriculum vitae (PDF/DOCX)";
+        errs.resume = documents.messages.resume;
       }
       if (!isDeclared) {
-        errs.declaration = "Please confirm the accuracy declaration before submitting";
+        errs.declaration = documents.messages.declaration;
       }
     }
 
@@ -237,12 +248,7 @@ export default function CandidateProfileWizard({ onComplete }) {
     }
   };
 
-  const steps = [
-    { num: 1, label: "Personal & Contact", desc: "Name, phone, email, and address" },
-    { num: 2, label: "Education & Academics", desc: "Degree, college, and graduation year" },
-    { num: 3, label: "Experience & Tenure", desc: "Work history or fresher status" },
-    { num: 4, label: "Resume & Documents", desc: "Upload your resume and confirm" },
-  ];
+  const steps = stepsContent.steps;
 
   return (
     <div className="min-h-screen bg-white text-slate-900 pt-24 sm:pt-28 pb-12 sm:pb-16 px-6 sm:px-10 lg:px-16 xl:px-20">
@@ -256,29 +262,29 @@ export default function CandidateProfileWizard({ onComplete }) {
                 onClick={handleBack}
                 className="text-xs font-bold text-slate-500 hover:text-[#0085B8] uppercase tracking-widest transition inline-flex items-center gap-1 leading-none cursor-pointer mb-1"
               >
-                ← Back to {onComplete || from === "portal" ? "Dashboard" : from === "jobs" ? "Open Roles" : jobId ? "Position" : "Careers"}
+                {header.backPrefix}{onComplete || from === "portal" ? header.backTargets.dashboard : from === "jobs" ? header.backTargets.openRoles : jobId ? header.backTargets.position : header.backTargets.careers}
               </button>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight leading-tight">
-                Complete Your Profile
+                {header.title}
               </h1>
               <p className="text-sm text-slate-500 font-normal leading-relaxed">
-                OASYS Careers • Direct Team Review
+                {header.subtitle}
               </p>
             </div>
 
             {/* Candidate Identity Meta (Text Only, No Pill/Circle) */}
             <div className="flex flex-col sm:items-end gap-0.5 text-left sm:text-right pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
               <span className="text-sm font-bold text-[#0F2A45]">
-                {currentUser?.fullName || "Candidate"}
+                {currentUser?.fullName || header.defaultCandidateName}
               </span>
               {currentUser?.candidateId && (
                 <span className="text-xs font-semibold text-[#0085B8]">
-                  ID: {currentUser.candidateId}
+                  {header.idPrefix}{currentUser.candidateId}
                 </span>
               )}
               {targetJob && (
                 <div className="text-xs text-slate-600 font-medium">
-                  Applying for <strong className="font-bold text-slate-900">{targetJob.title}</strong> ({targetJob.location})
+                  {header.applyingForPrefix}<strong className="font-bold text-slate-900">{targetJob.title}</strong> ({targetJob.location})
                 </div>
               )}
             </div>
@@ -287,7 +293,7 @@ export default function CandidateProfileWizard({ onComplete }) {
           {/* =================================================================
              TOP BREADCRUMB PROGRESS TRACKER (COMPACT, SLEEK, NO BIG CARDS)
              ================================================================= */}
-          <nav aria-label="Progress Breadcrumb" className="pt-1">
+          <nav aria-label={header.breadcrumbAriaLabel} className="pt-1">
             <ol className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm">
               {steps.map((st, idx) => {
                 const isActive = currentStep === st.num;
@@ -308,7 +314,7 @@ export default function CandidateProfileWizard({ onComplete }) {
                         <span>{st.label}</span>
                         {isActive && (
                           <span className="text-[9px] font-mono uppercase tracking-wider bg-[#0085B8] text-white px-1.5 py-0.5 rounded-full leading-none">
-                            Active
+                            {header.activeBadge}
                           </span>
                         )}
                       </button>
@@ -336,7 +342,7 @@ export default function CandidateProfileWizard({ onComplete }) {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   <div className="space-y-2">
                     <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">
-                      Full Legal Name *
+                      {personal.fields.fullName.label}
                     </label>
                     <input
                       type="text"
@@ -347,7 +353,7 @@ export default function CandidateProfileWizard({ onComplete }) {
                           personal: { ...formData.personal, fullName: e.target.value },
                         })
                       }
-                      placeholder="Full Name"
+                      placeholder={personal.fields.fullName.placeholder}
                       className="w-full h-12 px-4 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0085B8] focus:ring-2 focus:ring-[#0085B8]/10 transition outline-none"
                     />
                     {stepErrors.fullName && <p className="text-xs text-rose-500 leading-tight">{stepErrors.fullName}</p>}
@@ -355,7 +361,7 @@ export default function CandidateProfileWizard({ onComplete }) {
 
                   <div className="space-y-2">
                     <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">
-                      Email Address *
+                      {personal.fields.email.label}
                     </label>
                     <input
                       type="email"
@@ -366,7 +372,7 @@ export default function CandidateProfileWizard({ onComplete }) {
                           personal: { ...formData.personal, email: e.target.value },
                         })
                       }
-                      placeholder="email@example.com"
+                      placeholder={personal.fields.email.placeholder}
                       className="w-full h-12 px-4 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0085B8] focus:ring-2 focus:ring-[#0085B8]/10 transition outline-none"
                     />
                     {stepErrors.email && <p className="text-xs text-rose-500 leading-tight">{stepErrors.email}</p>}
@@ -374,7 +380,7 @@ export default function CandidateProfileWizard({ onComplete }) {
 
                   <div className="space-y-2">
                     <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">
-                      Primary Mobile *
+                      {personal.fields.mobile.label}
                     </label>
                     <input
                       type="tel"
@@ -385,7 +391,7 @@ export default function CandidateProfileWizard({ onComplete }) {
                           personal: { ...formData.personal, mobile: e.target.value },
                         })
                       }
-                      placeholder="+91 98765 43210"
+                      placeholder={personal.fields.mobile.placeholder}
                       className="w-full h-12 px-4 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0085B8] focus:ring-2 focus:ring-[#0085B8]/10 transition outline-none"
                     />
                     {stepErrors.mobile && <p className="text-xs text-rose-500 leading-tight">{stepErrors.mobile}</p>}
@@ -396,18 +402,18 @@ export default function CandidateProfileWizard({ onComplete }) {
               {/* Present Address */}
               <div className="pt-8 border-t border-slate-200 space-y-6">
                 <div className="space-y-1">
-                  <h3 className="text-xl font-black text-slate-950 tracking-tight leading-tight">Current Address</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">Where you currently live.</p>
+                  <h3 className="text-xl font-black text-slate-950 tracking-tight leading-tight">{personal.currentAddressHeading.title}</h3>
+                  <p className="text-xs text-slate-500 leading-relaxed">{personal.currentAddressHeading.description}</p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
                   <div className="md:col-span-12 space-y-2">
                     <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">
-                      House / Building / Street Address *
+                      {personal.fields.presentStreet.label}
                     </label>
                     <input
                       type="text"
-                      placeholder="Flat 402, Outer Ring Road, Bellandur"
+                      placeholder={personal.fields.presentStreet.placeholder}
                       value={formData.personal.presentAddress.street}
                       onChange={(e) =>
                         setFormData({
@@ -425,11 +431,11 @@ export default function CandidateProfileWizard({ onComplete }) {
 
                   <div className="md:col-span-4 space-y-2">
                     <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">
-                      City *
+                      {personal.fields.presentCity.label}
                     </label>
                     <input
                       type="text"
-                      placeholder="Bengaluru"
+                      placeholder={personal.fields.presentCity.placeholder}
                       value={formData.personal.presentAddress.city}
                       onChange={(e) =>
                         setFormData({
@@ -447,11 +453,11 @@ export default function CandidateProfileWizard({ onComplete }) {
 
                   <div className="md:col-span-4 space-y-2">
                     <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">
-                      State *
+                      {personal.fields.presentState.label}
                     </label>
                     <input
                       type="text"
-                      placeholder="Karnataka"
+                      placeholder={personal.fields.presentState.placeholder}
                       value={formData.personal.presentAddress.state}
                       onChange={(e) =>
                         setFormData({
@@ -469,11 +475,11 @@ export default function CandidateProfileWizard({ onComplete }) {
 
                   <div className="md:col-span-4 space-y-2">
                     <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">
-                      Postal Pincode *
+                      {personal.fields.presentPincode.label}
                     </label>
                     <input
                       type="text"
-                      placeholder="560103"
+                      placeholder={personal.fields.presentPincode.placeholder}
                       value={formData.personal.presentAddress.pincode}
                       onChange={(e) =>
                         setFormData({
@@ -495,8 +501,8 @@ export default function CandidateProfileWizard({ onComplete }) {
               <div className="pt-8 border-t border-slate-200 space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-1">
-                    <h3 className="text-xl font-black text-slate-950 tracking-tight leading-tight">Permanent Address</h3>
-                    <p className="text-xs text-slate-500 leading-relaxed">Your permanent home address.</p>
+                    <h3 className="text-xl font-black text-slate-950 tracking-tight leading-tight">{personal.permanentAddressHeading.title}</h3>
+                    <p className="text-xs text-slate-500 leading-relaxed">{personal.permanentAddressHeading.description}</p>
                   </div>
 
                   {/* Perfectly Aligned Pill Checkbox */}
@@ -508,7 +514,7 @@ export default function CandidateProfileWizard({ onComplete }) {
                       className="w-4 h-4 rounded border-slate-300 text-[#0085B8] accent-[#0085B8] cursor-pointer"
                     />
                     <span className="text-xs font-bold uppercase tracking-wider text-slate-700 leading-none">
-                      Same as Present Address
+                      {personal.sameAsPresentLabel}
                     </span>
                   </label>
                 </div>
@@ -516,10 +522,10 @@ export default function CandidateProfileWizard({ onComplete }) {
                 {formData.personal.permanentAddress.sameAsPresent ? (
                   <div className="p-4 bg-slate-50/80 border border-slate-200/80 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <p className="text-xs text-slate-600 leading-relaxed">
-                      Permanent address is set to match present residence:{" "}
+                      {personal.sameAsPresentNotice.prefix}{" "}
                       <strong className="text-slate-900 font-semibold">
                         {formData.personal.presentAddress.street ? `${formData.personal.presentAddress.street}, ` : ""}
-                        {formData.personal.presentAddress.city || "Present City"}
+                        {formData.personal.presentAddress.city || personal.sameAsPresentNotice.cityFallback}
                         {formData.personal.presentAddress.state ? `, ${formData.personal.presentAddress.state}` : ""}
                         {formData.personal.presentAddress.pincode ? ` - ${formData.personal.presentAddress.pincode}` : ""}
                       </strong>
@@ -529,14 +535,14 @@ export default function CandidateProfileWizard({ onComplete }) {
                       onClick={() => handleSameAddressToggle(false)}
                       className="text-xs font-bold text-[#0085B8] uppercase tracking-wider shrink-0 cursor-pointer"
                     >
-                      Specify Different Address
+                      {personal.sameAsPresentNotice.changeLabel}
                     </button>
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-12 gap-6 pt-2">
                     <div className="md:col-span-12 space-y-2">
                       <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">
-                        Permanent Street Address *
+                        {personal.fields.permStreet.label}
                       </label>
                       <input
                         type="text"
@@ -555,7 +561,7 @@ export default function CandidateProfileWizard({ onComplete }) {
                       {stepErrors.permStreet && <p className="text-xs text-rose-500 leading-tight">{stepErrors.permStreet}</p>}
                     </div>
                     <div className="md:col-span-4 space-y-2">
-                      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">City *</label>
+                      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">{personal.fields.permCity.label}</label>
                       <input
                         type="text"
                         value={formData.personal.permanentAddress.city}
@@ -573,7 +579,7 @@ export default function CandidateProfileWizard({ onComplete }) {
                       {stepErrors.permCity && <p className="text-xs text-rose-500 leading-tight">{stepErrors.permCity}</p>}
                     </div>
                     <div className="md:col-span-4 space-y-2">
-                      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">State *</label>
+                      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">{personal.fields.permState.label}</label>
                       <input
                         type="text"
                         value={formData.personal.permanentAddress.state}
@@ -591,7 +597,7 @@ export default function CandidateProfileWizard({ onComplete }) {
                       {stepErrors.permState && <p className="text-xs text-rose-500 leading-tight">{stepErrors.permState}</p>}
                     </div>
                     <div className="md:col-span-4 space-y-2">
-                      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">Pincode *</label>
+                      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">{personal.fields.permPincode.label}</label>
                       <input
                         type="text"
                         value={formData.personal.permanentAddress.pincode}
@@ -615,17 +621,17 @@ export default function CandidateProfileWizard({ onComplete }) {
               {/* Technical Links */}
               <div className="pt-8 border-t border-slate-200 space-y-6">
                 <div className="space-y-1">
-                  <h3 className="text-xl font-black text-slate-950 tracking-tight leading-tight">Profile & Portfolio Links</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">LinkedIn, GitHub, or portfolio links (optional).</p>
+                  <h3 className="text-xl font-black text-slate-950 tracking-tight leading-tight">{personal.linksHeading.title}</h3>
+                  <p className="text-xs text-slate-500 leading-relaxed">{personal.linksHeading.description}</p>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">
-                      LinkedIn Profile URL
+                      {personal.fields.linkedIn.label}
                     </label>
                     <input
                       type="url"
-                      placeholder="https://linkedin.com/in/username"
+                      placeholder={personal.fields.linkedIn.placeholder}
                       value={formData.personal.linkedIn}
                       onChange={(e) =>
                         setFormData({
@@ -638,11 +644,11 @@ export default function CandidateProfileWizard({ onComplete }) {
                   </div>
                   <div className="space-y-2">
                     <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">
-                      GitHub / Technical Portfolio
+                      {personal.fields.portfolio.label}
                     </label>
                     <input
                       type="url"
-                      placeholder="https://github.com/username"
+                      placeholder={personal.fields.portfolio.placeholder}
                       value={formData.personal.portfolio}
                       onChange={(e) =>
                         setFormData({
@@ -664,7 +670,7 @@ export default function CandidateProfileWizard({ onComplete }) {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div className="space-y-2">
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">
-                    Highest Degree Program *
+                    {education.fields.highestDegree.label}
                   </label>
                   <select
                     value={formData.education.highestDegree}
@@ -676,25 +682,20 @@ export default function CandidateProfileWizard({ onComplete }) {
                     }
                     className="w-full h-12 px-4 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:border-[#0085B8] outline-none transition appearance-none"
                   >
-                    <option value="Bachelor of Technology (B.Tech)">Bachelor of Technology (B.Tech)</option>
-                    <option value="Master of Technology (M.Tech)">Master of Technology (M.Tech)</option>
-                    <option value="Bachelor of Engineering (B.E.)">Bachelor of Engineering (B.E.)</option>
-                    <option value="Master of Computer Applications (MCA)">Master of Computer Applications (MCA)</option>
-                    <option value="Bachelor of Science (B.Sc)">Bachelor of Science (B.Sc)</option>
-                    <option value="Master of Science (M.Sc)">Master of Science (M.Sc)</option>
-                    <option value="Doctor of Philosophy (Ph.D)">Doctor of Philosophy (Ph.D)</option>
-                    <option value="Other Degree">Other Degree</option>
+                    {education.fields.highestDegree.options.map((o) => (
+                      <option key={o.value} value={o.value}>{o.label}</option>
+                    ))}
                   </select>
                   {stepErrors.highestDegree && <p className="text-xs text-rose-500 leading-tight">{stepErrors.highestDegree}</p>}
                 </div>
 
                 <div className="space-y-2">
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">
-                    Specialization / Branch of Study *
+                    {education.fields.specialization.label}
                   </label>
                   <input
                     type="text"
-                    placeholder="e.g. Computer Science, AI & Systems"
+                    placeholder={education.fields.specialization.placeholder}
                     value={formData.education.specialization}
                     onChange={(e) =>
                       setFormData({
@@ -709,11 +710,11 @@ export default function CandidateProfileWizard({ onComplete }) {
 
                 <div className="md:col-span-2 space-y-2">
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">
-                    Institution / University Name *
+                    {education.fields.university.label}
                   </label>
                   <input
                     type="text"
-                    placeholder="Indian Institute of Technology / NIT / University Name"
+                    placeholder={education.fields.university.placeholder}
                     value={formData.education.university}
                     onChange={(e) =>
                       setFormData({
@@ -728,11 +729,11 @@ export default function CandidateProfileWizard({ onComplete }) {
 
                 <div className="space-y-2">
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">
-                    Graduation Year *
+                    {education.fields.passingYear.label}
                   </label>
                   <input
                     type="number"
-                    placeholder="2024"
+                    placeholder={education.fields.passingYear.placeholder}
                     value={formData.education.passingYear}
                     onChange={(e) =>
                       setFormData({
@@ -747,12 +748,12 @@ export default function CandidateProfileWizard({ onComplete }) {
 
                 <div className="space-y-2">
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">
-                    Score / Grade *
+                    {education.fields.gradeScore.label}
                   </label>
                   <div className="flex gap-3">
                     <input
                       type="text"
-                      placeholder="8.8"
+                      placeholder={education.fields.gradeScore.placeholder}
                       value={formData.education.gradeScore}
                       onChange={(e) =>
                         setFormData({
@@ -772,8 +773,9 @@ export default function CandidateProfileWizard({ onComplete }) {
                       }
                       className="w-32 h-12 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:border-[#0085B8] outline-none transition appearance-none"
                     >
-                      <option value="CGPA">CGPA</option>
-                      <option value="Percentage">Percentage %</option>
+                      {education.fields.gradeScore.gradeTypeOptions.map((o) => (
+                        <option key={o.value} value={o.value}>{o.label}</option>
+                      ))}
                     </select>
                   </div>
                   {stepErrors.gradeScore && <p className="text-xs text-rose-500 leading-tight">{stepErrors.gradeScore}</p>}
@@ -785,11 +787,11 @@ export default function CandidateProfileWizard({ onComplete }) {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <h4 className="text-sm font-extrabold text-[#0F2A45]">
-                      Additional Qualifications{" "}
-                      <span className="text-xs font-semibold text-slate-400">(Optional)</span>
+                      {education.additionalQualifications.title}{" "}
+                      <span className="text-xs font-semibold text-slate-400">{education.additionalQualifications.optionalLabel}</span>
                     </h4>
                     <p className="text-xs text-slate-500 leading-relaxed mt-0.5">
-                      Add another degree, diploma, or technical certification if you&apos;d like.
+                      {education.additionalQualifications.description}
                     </p>
                   </div>
 
@@ -815,7 +817,7 @@ export default function CandidateProfileWizard({ onComplete }) {
                     }
                     className="inline-flex items-center gap-1.5 rounded-full border border-[#0085B8] bg-[#0085B8]/5 px-4 py-2 text-xs font-bold text-[#0085B8] hover:bg-[#0085B8] hover:text-white transition cursor-pointer"
                   >
-                    <span>+ Add More Qualification</span>
+                    <span>{education.additionalQualifications.addLabel}</span>
                   </button>
                 </div>
 
@@ -826,7 +828,7 @@ export default function CandidateProfileWizard({ onComplete }) {
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-extrabold uppercase tracking-wider text-[#0F2A45]">
-                        Qualification #{qIdx + 2}
+                        {education.additionalQualifications.itemPrefix}{qIdx + 2}
                       </span>
                       <button
                         type="button"
@@ -844,14 +846,14 @@ export default function CandidateProfileWizard({ onComplete }) {
                         }
                         className="text-xs font-bold text-rose-600 hover:text-rose-700 cursor-pointer"
                       >
-                        Remove
+                        {education.additionalQualifications.removeLabel}
                       </button>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <input
                         type="text"
-                        placeholder="Degree / Diploma / Certification Name"
+                        placeholder={education.additionalQualifications.placeholders.degree}
                         value={qual.degree}
                         onChange={(e) => {
                           const next = [...formData.education.additionalQualifications];
@@ -865,7 +867,7 @@ export default function CandidateProfileWizard({ onComplete }) {
                       />
                       <input
                         type="text"
-                        placeholder="Specialization / Field"
+                        placeholder={education.additionalQualifications.placeholders.specialization}
                         value={qual.specialization}
                         onChange={(e) => {
                           const next = [...formData.education.additionalQualifications];
@@ -879,7 +881,7 @@ export default function CandidateProfileWizard({ onComplete }) {
                       />
                       <input
                         type="text"
-                        placeholder="Institution / University"
+                        placeholder={education.additionalQualifications.placeholders.university}
                         value={qual.university}
                         onChange={(e) => {
                           const next = [...formData.education.additionalQualifications];
@@ -894,7 +896,7 @@ export default function CandidateProfileWizard({ onComplete }) {
                       <div className="flex gap-3">
                         <input
                           type="text"
-                          placeholder="Year"
+                          placeholder={education.additionalQualifications.placeholders.passingYear}
                           value={qual.passingYear}
                           onChange={(e) => {
                             const next = [...formData.education.additionalQualifications];
@@ -908,7 +910,7 @@ export default function CandidateProfileWizard({ onComplete }) {
                         />
                         <input
                           type="text"
-                          placeholder="Score / CGPA"
+                          placeholder={education.additionalQualifications.placeholders.gradeScore}
                           value={qual.gradeScore}
                           onChange={(e) => {
                             const next = [...formData.education.additionalQualifications];
@@ -946,7 +948,7 @@ export default function CandidateProfileWizard({ onComplete }) {
                         : "text-slate-500 hover:text-slate-900"
                       }`}
                   >
-                    Fresher Track
+                    {experience.trackLabels.fresher}
                   </button>
                   <button
                     type="button"
@@ -961,16 +963,16 @@ export default function CandidateProfileWizard({ onComplete }) {
                         : "text-slate-500 hover:text-slate-900"
                       }`}
                   >
-                    Experienced
+                    {experience.trackLabels.experienced}
                   </button>
                 </div>
               </div>
 
               {formData.experience.isFresher ? (
                 <div className="py-8 text-center space-y-2">
-                  <p className="text-base font-black text-slate-950 leading-snug">Fresher Track Selected</p>
+                  <p className="text-base font-black text-slate-950 leading-snug">{experience.fresherNotice.title}</p>
                   <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
-                    No past work references needed. We will evaluate your skills and core fundamentals.
+                    {experience.fresherNotice.description}
                   </p>
                 </div>
               ) : (
@@ -978,11 +980,11 @@ export default function CandidateProfileWizard({ onComplete }) {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">
-                        Current / Last Organization *
+                        {experience.fields.currentCompany.label}
                       </label>
                       <input
                         type="text"
-                        placeholder="Organization Name"
+                        placeholder={experience.fields.currentCompany.placeholder}
                         value={formData.experience.currentCompany}
                         onChange={(e) =>
                           setFormData({
@@ -997,11 +999,11 @@ export default function CandidateProfileWizard({ onComplete }) {
 
                     <div className="space-y-2">
                       <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">
-                        Official Designation *
+                        {experience.fields.designation.label}
                       </label>
                       <input
                         type="text"
-                        placeholder="e.g. Senior Software Architect"
+                        placeholder={experience.fields.designation.placeholder}
                         value={formData.experience.designation}
                         onChange={(e) =>
                           setFormData({
@@ -1016,11 +1018,11 @@ export default function CandidateProfileWizard({ onComplete }) {
 
                     <div className="space-y-2">
                       <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">
-                        Total Years of Experience
+                        {experience.fields.yearsOfExperience.label}
                       </label>
                       <input
                         type="text"
-                        placeholder="e.g. 5 Years"
+                        placeholder={experience.fields.yearsOfExperience.placeholder}
                         value={formData.experience.yearsOfExperience}
                         onChange={(e) =>
                           setFormData({
@@ -1034,7 +1036,7 @@ export default function CandidateProfileWizard({ onComplete }) {
 
                     <div className="space-y-2">
                       <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">
-                        Notice Period
+                        {experience.fields.noticePeriod.label}
                       </label>
                       <select
                         value={formData.experience.noticePeriod}
@@ -1046,22 +1048,20 @@ export default function CandidateProfileWizard({ onComplete }) {
                         }
                         className="w-full h-12 px-4 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:border-[#0085B8] outline-none transition"
                       >
-                        <option value="">Select Notice Period</option>
-                        <option value="Immediate Joiner">Immediate Joiner</option>
-                        <option value="15 Days">15 Days</option>
-                        <option value="30 Days">30 Days</option>
-                        <option value="60 Days">60 Days</option>
-                        <option value="90 Days">90 Days</option>
+                        <option value="">{experience.fields.noticePeriod.placeholderOption}</option>
+                        {experience.fields.noticePeriod.options.map((o) => (
+                          <option key={o.value} value={o.value}>{o.label}</option>
+                        ))}
                       </select>
                     </div>
 
                     <div className="md:col-span-2 space-y-2">
                       <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">
-                        Key Responsibilities *
+                        {experience.fields.rolesResponsibilities.label}
                       </label>
                       <textarea
                         rows={3}
-                        placeholder="Key technologies, systems managed, and engineering leadership..."
+                        placeholder={experience.fields.rolesResponsibilities.placeholder}
                         value={formData.experience.rolesResponsibilities}
                         onChange={(e) =>
                           setFormData({
@@ -1080,18 +1080,18 @@ export default function CandidateProfileWizard({ onComplete }) {
                   {/* Reference Details */}
                   <div className="pt-6 border-t border-slate-200 space-y-4">
                     <div className="space-y-1">
-                      <h4 className="text-base font-black text-slate-950 leading-tight">Work Reference *</h4>
-                      <p className="text-xs text-slate-500 leading-relaxed">Contact details for a former manager or team lead.</p>
+                      <h4 className="text-base font-black text-slate-950 leading-tight">{experience.referenceHeading.title}</h4>
+                      <p className="text-xs text-slate-500 leading-relaxed">{experience.referenceHeading.description}</p>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-2">
                         <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">
-                          Contact Full Name *
+                          {experience.fields.refName.label}
                         </label>
                         <input
                           type="text"
-                          placeholder="Ramesh Chandra"
+                          placeholder={experience.fields.refName.placeholder}
                           value={formData.experience.reference.name}
                           onChange={(e) =>
                             setFormData({
@@ -1109,11 +1109,11 @@ export default function CandidateProfileWizard({ onComplete }) {
 
                       <div className="space-y-2">
                         <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">
-                          Designation & Organization *
+                          {experience.fields.refDesignation.label}
                         </label>
                         <input
                           type="text"
-                          placeholder="Engineering Director, TCS"
+                          placeholder={experience.fields.refDesignation.placeholder}
                           value={formData.experience.reference.designation}
                           onChange={(e) =>
                             setFormData({
@@ -1131,11 +1131,11 @@ export default function CandidateProfileWizard({ onComplete }) {
 
                       <div className="space-y-2">
                         <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">
-                          Phone Number *
+                          {experience.fields.refPhone.label}
                         </label>
                         <input
                           type="tel"
-                          placeholder="+91 98765 00000"
+                          placeholder={experience.fields.refPhone.placeholder}
                           value={formData.experience.reference.phone}
                           onChange={(e) =>
                             setFormData({
@@ -1153,11 +1153,11 @@ export default function CandidateProfileWizard({ onComplete }) {
 
                       <div className="space-y-2">
                         <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider leading-none">
-                          Official Email *
+                          {experience.fields.refEmail.label}
                         </label>
                         <input
                           type="email"
-                          placeholder="reference@company.com"
+                          placeholder={experience.fields.refEmail.placeholder}
                           value={formData.experience.reference.email}
                           onChange={(e) =>
                             setFormData({
@@ -1191,11 +1191,11 @@ export default function CandidateProfileWizard({ onComplete }) {
                     className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                   />
                   <p className="text-sm font-extrabold text-slate-900 leading-snug">
-                    Click to choose file or drop PDF / DOCX document here
+                    {documents.uploadPrompt}
                   </p>
                   <p className="text-xs text-slate-400 mt-1 font-medium leading-normal">
-                    Current attachment: <span className="text-[#0085B8] font-bold">{formData.documents.resumeName}</span>
-                    {uploadSuccess && <span className="text-emerald-600 font-bold ml-2">✓ Attached</span>}
+                    {documents.currentAttachmentLabel}<span className="text-[#0085B8] font-bold">{formData.documents.resumeName}</span>
+                    {uploadSuccess && <span className="text-emerald-600 font-bold ml-2">{documents.attachedLabel}</span>}
                   </p>
                 </div>
                 {stepErrors.resume && <p className="text-xs text-rose-500 leading-tight">{stepErrors.resume}</p>}
@@ -1211,7 +1211,7 @@ export default function CandidateProfileWizard({ onComplete }) {
                     className="w-4 h-4 mt-0.5 rounded border-slate-300 text-[#0085B8] accent-[#0085B8] cursor-pointer shrink-0"
                   />
                   <span className="text-xs text-slate-600 leading-relaxed font-normal">
-                    I confirm that all education, work history, and address details I provided are accurate and can be verified during onboarding.
+                    {documents.declaration}
                   </span>
                 </label>
                 {stepErrors.declaration && <p className="text-xs text-rose-500 leading-tight">{stepErrors.declaration}</p>}
@@ -1226,7 +1226,7 @@ export default function CandidateProfileWizard({ onComplete }) {
               onClick={handleBack}
               className="text-xs font-bold text-slate-600 hover:text-slate-950 uppercase tracking-wider transition cursor-pointer leading-none py-2 px-1"
             >
-              ← {currentStep > 1 ? "Previous Stage" : (onComplete ? "Return to Dashboard" : "Return to Careers")}
+              {nav.arrow} {currentStep > 1 ? nav.previousLabel : (onComplete ? nav.returnToDashboardLabel : nav.returnToCareersLabel)}
             </button>
 
             <button
@@ -1234,7 +1234,7 @@ export default function CandidateProfileWizard({ onComplete }) {
               onClick={handleNext}
               className="oasys-cta oasys-cta--primary !py-3 !px-8 text-xs font-black uppercase tracking-wider"
             >
-              <span>{currentStep === 4 ? "Save & Submit →" : `Proceed to ${steps[currentStep].label} →`}</span>
+              <span>{currentStep === 4 ? nav.submitLabel : `${nav.proceedPrefix}${steps[currentStep].label}${nav.proceedSuffix}`}</span>
             </button>
           </div>
         </main>
@@ -1261,11 +1261,11 @@ export default function CandidateProfileWizard({ onComplete }) {
                   "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)",
               }}
             >
-              Profile Created Successfully
+              {createdPopup.title}
             </h2>
 
             <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-              Welcome to <span className="font-bold text-[#0F2A45]">OASYS Career</span>! Your candidate profile has been created and saved.
+              {createdPopup.welcomePrefix}<span className="font-bold text-[#0F2A45]">{createdPopup.brandName}</span>{createdPopup.welcomeSuffix}
             </p>
 
             <div className="mt-6 flex flex-col items-center gap-3">
@@ -1274,16 +1274,16 @@ export default function CandidateProfileWizard({ onComplete }) {
                 onClick={goToSignIn}
                 className="oasys-cta oasys-cta--primary !py-2.5 !px-6 text-xs font-bold uppercase tracking-wider cursor-pointer"
               >
-                <span>Sign In Now</span>
+                <span>{createdPopup.signInCtaLabel}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
               <p className="m-0 text-xs text-slate-500">
-                Redirecting to Sign In page in{" "}
+                {createdPopup.redirectPrefix}
                 <span className="font-bold text-[#F16a22]">
                   {redirectCountdown}s
                 </span>
-                ...
+                {createdPopup.redirectSuffix}
               </p>
             </div>
           </div>

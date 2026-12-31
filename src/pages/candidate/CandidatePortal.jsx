@@ -15,15 +15,17 @@ import { CandidateService } from "../../services/candidateService";
 import CandidateAuth from "./CandidateAuth";
 import CandidateProfileWizard from "./CandidateProfileWizard";
 
-// Pipeline Status Definitions
-const STATUS_STEPS = [
-  { key: "APPLIED", label: "Applied" },
-  { key: "APPLICATION_RECEIVED", label: "Received" },
-  { key: "UNDER_REVIEW", label: "Under Review" },
-  { key: "INTERVIEW_SCHEDULED", label: "Interview" },
-  { key: "INTERVIEW_COMPLETED", label: "Interviewed" },
-  { key: "OFFER_RELEASED", label: "Offer / Decision" },
-];
+import page from "@/content/pages/careers/candidate-portal.json";
+import { getSection } from "@/services/content/pageContent";
+
+const notices = getSection(page, "candidate-portal-notices");
+const header = getSection(page, "candidate-portal-header");
+const apps = getSection(page, "candidate-portal-applications");
+const interviewsContent = getSection(page, "candidate-portal-interviews");
+const profileContent = getSection(page, "candidate-portal-profile");
+
+// Pipeline Status Definitions (keys drive logic; labels come from page content)
+const STATUS_STEPS = apps.pipelineSteps.map((st) => ({ key: st.status, label: st.label }));
 
 export default function CandidatePortal() {
   const navigate = useNavigate();
@@ -68,7 +70,7 @@ export default function CandidatePortal() {
     if (!file) return;
     const updatedProfile = CandidateService.updateResume(file.name);
     setProfile(updatedProfile);
-    setResumeToast(`Resume updated to ${file.name}`);
+    setResumeToast(`${notices.resumeUpdatedPrefix}${file.name}`);
     setTimeout(() => setResumeToast(""), 3000);
   };
 
@@ -122,17 +124,17 @@ export default function CandidatePortal() {
   const getStatusBadge = (status) => {
     switch (status) {
       case "OFFER_RELEASED":
-        return <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">Offer Released</span>;
+        return <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">{apps.statusBadges.OFFER_RELEASED}</span>;
       case "REJECTED":
-        return <span className="text-xs font-extrabold uppercase tracking-wider text-rose-600 bg-rose-50 px-3 py-1 rounded-full border border-rose-200">Application Closed</span>;
+        return <span className="text-xs font-extrabold uppercase tracking-wider text-rose-600 bg-rose-50 px-3 py-1 rounded-full border border-rose-200">{apps.statusBadges.REJECTED}</span>;
       case "WITHDRAWN":
-        return <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">Withdrawn</span>;
+        return <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">{apps.statusBadges.WITHDRAWN}</span>;
       case "INTERVIEW_SCHEDULED":
-        return <span className="text-xs font-extrabold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">Interview Scheduled</span>;
+        return <span className="text-xs font-extrabold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">{apps.statusBadges.INTERVIEW_SCHEDULED}</span>;
       case "UNDER_REVIEW":
-        return <span className="text-xs font-extrabold uppercase tracking-wider text-amber-700 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">Under Review</span>;
+        return <span className="text-xs font-extrabold uppercase tracking-wider text-amber-700 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">{apps.statusBadges.UNDER_REVIEW}</span>;
       default:
-        return <span className="text-xs font-extrabold uppercase tracking-wider text-sky-700 bg-sky-50 px-3 py-1 rounded-full border border-sky-200">Application Received</span>;
+        return <span className="text-xs font-extrabold uppercase tracking-wider text-sky-700 bg-sky-50 px-3 py-1 rounded-full border border-sky-200">{apps.statusBadges.default}</span>;
     }
   };
 
@@ -191,17 +193,17 @@ export default function CandidatePortal() {
           <div className="pb-6 border-b border-emerald-200 flex items-center justify-between gap-4">
             <div>
               <p className="text-sm font-extrabold text-emerald-950 uppercase tracking-wider">
-                Application Submitted Successfully
+                {notices.appliedBanner.title}
               </p>
               <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
-                Our hiring team has received your application. You can track its progress below.
+                {notices.appliedBanner.description}
               </p>
             </div>
             <button
               onClick={() => setShowAppliedBanner(false)}
               className="text-xs text-slate-400 hover:text-slate-800 font-bold uppercase tracking-wider transition cursor-pointer"
             >
-              Dismiss
+              {notices.appliedBanner.dismissLabel}
             </button>
           </div>
         )}
@@ -212,21 +214,21 @@ export default function CandidatePortal() {
         <header className="pb-8 border-b border-slate-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-1.5">
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0F2A45] tracking-tight">
-              Welcome, {currentUser.fullName}
+              {header.welcomePrefix}{currentUser.fullName}
             </h1>
             <p className="text-sm text-slate-600 font-normal leading-relaxed">
               {currentUser.email} • {currentUser.mobile} •{" "}
-              <span className="text-emerald-600 font-semibold">Active Candidate</span>
+              <span className="text-emerald-600 font-semibold">{header.activeCandidateLabel}</span>
             </p>
           </div>
 
           {/* Top-Right Wide Candidate Profile Trigger + Dropdown */}
           <div className="flex flex-wrap items-center gap-4 self-start lg:self-auto" ref={profileMenuRef}>
             <Link
-              to="/contact/careers"
+              to={header.exploreRolesCta.href}
               className="oasys-cta oasys-cta--primary !py-2.5 !px-6 !text-xs font-black uppercase tracking-wider"
             >
-              <span>Explore Roles</span>
+              <span>{header.exploreRolesCta.label}</span>
             </Link>
 
             <div className="relative">
@@ -234,7 +236,7 @@ export default function CandidatePortal() {
                 type="button"
                 onClick={() => setIsProfileMenuOpen((prev) => !prev)}
                 aria-expanded={isProfileMenuOpen}
-                aria-label="Candidate Account Menu"
+                aria-label={header.accountMenuAriaLabel}
                 className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-gradient-to-br from-[#0085B8] to-[#00bbde] text-xs font-extrabold text-white shadow-sm hover:ring-2 hover:ring-[#0085B8]/30 transition cursor-pointer overflow-hidden"
               >
                 {avatarUrl ? (
@@ -256,7 +258,7 @@ export default function CandidatePortal() {
                       <button
                         type="button"
                         onClick={() => avatarInputRef.current?.click()}
-                        title="Change Profile Photo"
+                        title={header.menu.changePhotoTitle}
                         className="h-10 w-10 shrink-0 rounded-full overflow-hidden border border-[#0085B8]/30 bg-gradient-to-br from-[#0085B8] to-[#00bbde] text-xs font-extrabold text-white cursor-pointer"
                       >
                         {avatarUrl ? (
@@ -281,7 +283,7 @@ export default function CandidatePortal() {
                           onClick={handleCopyCandidateId}
                           className="mt-1 text-sm font-bold text-[#0085B8] hover:underline cursor-pointer"
                         >
-                          {copiedId ? `Copied ${candidateCode}` : `ID: ${candidateCode}`}
+                          {copiedId ? `${header.menu.copiedPrefix}${candidateCode}` : `${header.menu.idPrefix}${candidateCode}`}
                         </button>
                       </div>
                     </div>
@@ -297,7 +299,7 @@ export default function CandidatePortal() {
                       }}
                       className="block w-full rounded-xl px-3 py-2 text-left text-sm font-semibold text-[#0F2A45] hover:bg-slate-50 hover:text-[#0085B8] transition cursor-pointer"
                     >
-                      Profile Edit
+                      {header.menu.profileEdit}
                     </button>
 
                     <button
@@ -305,9 +307,9 @@ export default function CandidatePortal() {
                       onClick={() => resumeInputRef.current?.click()}
                       className="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm font-semibold text-[#0F2A45] hover:bg-slate-50 hover:text-[#0085B8] transition cursor-pointer"
                     >
-                      <span>Change Resume</span>
+                      <span>{header.menu.changeResume}</span>
                       <span className="max-w-[110px] truncate text-[11px] font-normal text-slate-400">
-                        {profile?.documents?.resumeName || "Upload"}
+                        {profile?.documents?.resumeName || header.menu.resumeUploadFallback}
                       </span>
                     </button>
 
@@ -322,7 +324,7 @@ export default function CandidatePortal() {
                       }}
                       className="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm font-semibold text-[#0F2A45] hover:bg-slate-50 hover:text-[#0085B8] transition cursor-pointer"
                     >
-                      <span>Applications Applied</span>
+                      <span>{header.menu.applicationsApplied}</span>
                       <span className="text-xs font-bold text-[#0085B8]">
                         {activeApplications.length}
                       </span>
@@ -342,7 +344,7 @@ export default function CandidatePortal() {
                       }}
                       className="block w-full rounded-xl px-3 py-2 text-left text-sm font-semibold text-[#F16a22] hover:bg-orange-50 transition cursor-pointer"
                     >
-                      Withdraw Application
+                      {header.menu.withdrawApplication}
                     </button>
 
                     <div className="my-1 border-t border-slate-100" />
@@ -352,7 +354,7 @@ export default function CandidatePortal() {
                       onClick={handleLogout}
                       className="block w-full rounded-xl px-3 py-2 text-left text-sm font-semibold text-rose-600 hover:bg-rose-50 transition cursor-pointer"
                     >
-                      Sign Out
+                      {header.menu.signOut}
                     </button>
                   </div>
                 </div>
@@ -373,7 +375,7 @@ export default function CandidatePortal() {
                 : "border-transparent text-slate-400 hover:text-slate-800"
             }`}
           >
-            Applications ({applications.length})
+            {header.tabs.applications} ({applications.length})
           </button>
           <button
             onClick={() => setActiveTab("interviews")}
@@ -383,7 +385,7 @@ export default function CandidatePortal() {
                 : "border-transparent text-slate-400 hover:text-slate-800"
             }`}
           >
-            Upcoming Interviews ({interviews.length})
+            {header.tabs.interviews} ({interviews.length})
           </button>
           <button
             onClick={() => setActiveTab("profile")}
@@ -393,7 +395,7 @@ export default function CandidatePortal() {
                 : "border-transparent text-slate-400 hover:text-slate-800"
             }`}
           >
-            My Profile
+            {header.tabs.profile}
           </button>
         </nav>
 
@@ -404,16 +406,16 @@ export default function CandidatePortal() {
           <div ref={applicationsSectionRef} className="space-y-12">
             {applications.length === 0 ? (
               <div className="py-16 text-center space-y-4">
-                <h3 className="text-xl font-extrabold text-slate-900 tracking-tight">No Active Applications</h3>
+                <h3 className="text-xl font-extrabold text-slate-900 tracking-tight">{apps.empty.title}</h3>
                 <p className="text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
-                  You haven&apos;t applied to any roles yet. Browse our open engineering jobs to get started.
+                  {apps.empty.description}
                 </p>
                 <div className="pt-2">
                   <Link
-                    to="/contact/careers"
+                    to={apps.empty.cta.href}
                     className="oasys-cta oasys-cta--primary !py-3 !px-8 text-xs font-bold uppercase tracking-wider"
                   >
-                    <span>Browse Open Positions</span>
+                    <span>{apps.empty.cta.label}</span>
                   </Link>
                 </div>
               </div>
@@ -435,7 +437,7 @@ export default function CandidatePortal() {
                           {app.jobTitle}
                         </h2>
                         <p className="text-sm text-slate-500 font-medium">
-                          Location: {app.location} • Applied on: {app.appliedDate}
+                          {apps.locationLabel}{app.location}{apps.appliedOnLabel}{app.appliedDate}
                         </p>
                       </div>
 
@@ -446,7 +448,7 @@ export default function CandidatePortal() {
                             onClick={() => setWithdrawingAppId(app.id)}
                             className="text-xs text-slate-400 hover:text-rose-600 font-bold uppercase tracking-wider transition cursor-pointer"
                           >
-                            Withdraw
+                            {apps.withdrawLabel}
                           </button>
                         )}
                       </div>
@@ -456,7 +458,7 @@ export default function CandidatePortal() {
                     {!isWithdrawn ? (
                       <div className="space-y-3 pt-2">
                         <p className="text-[11px] font-extrabold uppercase tracking-widest text-slate-400">
-                          Application Status
+                          {apps.statusHeading}
                         </p>
                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 pt-1">
                           {STATUS_STEPS.map((st, i) => {
@@ -477,7 +479,7 @@ export default function CandidatePortal() {
                                 />
                                 <div className="space-y-0.5">
                                   <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
-                                    Stage 0{i + 1}
+                                    {apps.stagePrefix}{i + 1}
                                   </p>
                                   <p
                                     className={`text-xs ${
@@ -490,7 +492,7 @@ export default function CandidatePortal() {
                                         : "font-normal text-slate-400"
                                     }`}
                                   >
-                                    {isCurrent && isRejected ? "Closed" : st.label}
+                                    {isCurrent && isRejected ? apps.closedStepLabel : st.label}
                                   </p>
                                 </div>
                               </div>
@@ -500,7 +502,7 @@ export default function CandidatePortal() {
                       </div>
                     ) : (
                       <p className="text-xs text-slate-400 font-medium italic">
-                        Application was withdrawn by candidate on {app.withdrawnDate || "recent date"}.
+                        {apps.withdrawnPrefix}{app.withdrawnDate || apps.withdrawnDateFallback}.
                       </p>
                     )}
 
@@ -509,13 +511,13 @@ export default function CandidatePortal() {
                       <div className="pt-6 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                         <div className="space-y-1">
                           <span className="text-[11px] font-bold text-[#0085B8] uppercase tracking-widest">
-                            Next Interview Round
+                            {apps.nextInterview.heading}
                           </span>
                           <p className="text-base font-extrabold text-slate-950">
                             {app.interview.type} • {app.interview.date} at {app.interview.time}
                           </p>
                           <p className="text-xs text-slate-500">
-                            Interviewer: {app.interview.interviewer}
+                            {apps.nextInterview.interviewerPrefix}{app.interview.interviewer}
                           </p>
                         </div>
                         <a
@@ -524,7 +526,7 @@ export default function CandidatePortal() {
                           rel="noopener noreferrer"
                           className="oasys-cta oasys-cta--primary !py-2.5 !px-6 text-xs font-bold uppercase tracking-wider"
                         >
-                          <span>Join Video Meeting</span>
+                          <span>{apps.nextInterview.joinCtaLabel}</span>
                         </a>
                       </div>
                     )}
@@ -542,9 +544,9 @@ export default function CandidatePortal() {
           <div className="space-y-12">
             {interviews.length === 0 ? (
               <div className="py-16 text-center space-y-3">
-                <h3 className="text-xl font-extrabold text-slate-900 tracking-tight">No Upcoming Interviews</h3>
+                <h3 className="text-xl font-extrabold text-slate-900 tracking-tight">{interviewsContent.empty.title}</h3>
                 <p className="text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
-                  Once your application is shortlisted, your interview schedule and video call links will show up here.
+                  {interviewsContent.empty.description}
                 </p>
               </div>
             ) : (
@@ -554,7 +556,7 @@ export default function CandidatePortal() {
                     <div className="space-y-1">
                       <h2 className="text-2xl font-extrabold text-slate-950 tracking-tight">{iv.jobTitle}</h2>
                       <p className="text-sm text-slate-500 font-medium">
-                        Scheduled for: <strong className="text-slate-900">{iv.date} at {iv.time}</strong> • Interviewer: {iv.interviewer}
+                        {interviewsContent.scheduledForLabel}<strong className="text-slate-900">{iv.date} at {iv.time}</strong>{interviewsContent.interviewerLabel}{iv.interviewer}
                       </p>
                     </div>
 
@@ -564,13 +566,13 @@ export default function CandidatePortal() {
                       rel="noopener noreferrer"
                       className="oasys-cta oasys-cta--primary !py-3 !px-7 text-xs font-bold uppercase tracking-wider"
                     >
-                      <span>Join Meeting</span>
+                      <span>{interviewsContent.joinCtaLabel}</span>
                     </a>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm">
                     <div className="space-y-1">
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">What to Prepare</p>
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">{interviewsContent.prepareHeading}</p>
                       <ul className="text-xs text-slate-600 space-y-1 pl-4 list-disc">
                         {iv.documentsRequired?.map((d, i) => (
                           <li key={i}>{d}</li>
@@ -580,7 +582,7 @@ export default function CandidatePortal() {
 
                     {iv.notes && (
                       <div className="space-y-1">
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Notes from Your Interviewer</p>
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">{interviewsContent.notesHeading}</p>
                         <p className="text-xs text-slate-600 leading-relaxed font-normal">{iv.notes}</p>
                       </div>
                     )}
@@ -598,16 +600,16 @@ export default function CandidatePortal() {
           <div className="space-y-12">
             <div className="flex items-center justify-between pb-4 border-b border-slate-200">
               <div>
-                <h2 className="text-2xl font-black text-slate-950 tracking-tight">Your Profile Details</h2>
+                <h2 className="text-2xl font-black text-slate-950 tracking-tight">{profileContent.title}</h2>
                 <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-                  Your personal, education, and work details on file with OASYS.
+                  {profileContent.description}
                 </p>
               </div>
               <button
                 onClick={() => setIsEditingProfile(true)}
                 className="oasys-cta oasys-cta--primary !py-2.5 !px-6 text-xs font-bold uppercase tracking-wider"
               >
-                <span>Edit Profile</span>
+                <span>{profileContent.editCtaLabel}</span>
               </button>
             </div>
 
@@ -615,30 +617,30 @@ export default function CandidatePortal() {
               {/* Contact & Residential */}
               <div className="space-y-6">
                 <h3 className="text-xs font-black uppercase tracking-widest text-[#0085B8] leading-none">
-                  Contact & Address
+                  {profileContent.contactHeading}
                 </h3>
                 <div className="space-y-5">
                   <div className="space-y-1">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block leading-tight">
-                      Full Name
+                      {profileContent.labels.fullName}
                     </span>
                     <p className="text-sm font-bold text-slate-900 leading-normal">{profile?.personal?.fullName}</p>
                   </div>
                   <div className="space-y-1">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block leading-tight">
-                      Email Address
+                      {profileContent.labels.email}
                     </span>
                     <p className="text-sm font-medium text-slate-800 leading-normal">{profile?.personal?.email}</p>
                   </div>
                   <div className="space-y-1">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block leading-tight">
-                      Phone Number
+                      {profileContent.labels.phone}
                     </span>
                     <p className="text-sm font-medium text-slate-800 leading-normal">{profile?.personal?.mobile}</p>
                   </div>
                   <div className="space-y-1">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block leading-tight">
-                      Current Address
+                      {profileContent.labels.currentAddress}
                     </span>
                     <p className="text-sm text-slate-700 leading-relaxed font-normal">
                       {profile?.personal?.presentAddress?.street}, {profile?.personal?.presentAddress?.city},{" "}
@@ -647,11 +649,11 @@ export default function CandidatePortal() {
                   </div>
                   <div className="space-y-1">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block leading-tight">
-                      Permanent Address
+                      {profileContent.labels.permanentAddress}
                     </span>
                     <p className="text-sm text-slate-700 leading-relaxed font-normal">
                       {profile?.personal?.permanentAddress?.sameAsPresent
-                        ? "Same as Present Address"
+                        ? profileContent.sameAsPresentAddress
                         : `${profile?.personal?.permanentAddress?.street}, ${profile?.personal?.permanentAddress?.city}, ${profile?.personal?.permanentAddress?.state} - ${profile?.personal?.permanentAddress?.pincode}`}
                     </p>
                   </div>
@@ -661,42 +663,42 @@ export default function CandidatePortal() {
               {/* Academic & Professional Tenure */}
               <div className="space-y-6">
                 <h3 className="text-xs font-black uppercase tracking-widest text-[#0085B8] leading-none">
-                  Education & Work History
+                  {profileContent.educationHeading}
                 </h3>
                 <div className="space-y-5">
                   <div className="space-y-1">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block leading-tight">
-                      Highest Qualification
+                      {profileContent.labels.highestQualification}
                     </span>
                     <p className="text-sm font-bold text-slate-900 leading-normal">{profile?.education?.highestDegree}</p>
                   </div>
                   <div className="space-y-1">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block leading-tight">
-                      College / University
+                      {profileContent.labels.university}
                     </span>
                     <p className="text-sm font-medium text-slate-800 leading-normal">{profile?.education?.university}</p>
                   </div>
                   <div className="space-y-1">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block leading-tight">
-                      Graduation Year & Score
+                      {profileContent.labels.graduation}
                     </span>
                     <p className="text-sm font-medium text-slate-800 leading-normal">
-                      Class of {profile?.education?.passingYear} • {profile?.education?.gradeScore} ({profile?.education?.gradeType})
+                      {profileContent.graduationPrefix}{profile?.education?.passingYear} • {profile?.education?.gradeScore} ({profile?.education?.gradeType})
                     </p>
                   </div>
                   <div className="space-y-1">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block leading-tight">
-                      Experience Level
+                      {profileContent.labels.experienceLevel}
                     </span>
                     {profile?.experience?.isFresher ? (
-                      <p className="text-sm font-bold text-emerald-600 leading-normal">Fresher (0–2 Years)</p>
+                      <p className="text-sm font-bold text-emerald-600 leading-normal">{profileContent.fresherLabel}</p>
                     ) : (
                       <div className="space-y-1.5 pt-0.5">
                         <p className="text-sm font-bold text-slate-900 leading-tight">
                           {profile?.experience?.designation} at {profile?.experience?.currentCompany}
                         </p>
                         <p className="text-xs text-slate-600 font-medium leading-normal">
-                          Experience: {profile?.experience?.yearsOfExperience} • Notice Period: {profile?.experience?.noticePeriod}
+                          {profileContent.experienceLabel}{profile?.experience?.yearsOfExperience}{profileContent.noticePeriodLabel}{profile?.experience?.noticePeriod}
                         </p>
                         <p className="text-xs text-slate-500 leading-relaxed italic">
                           "{profile?.experience?.rolesResponsibilities}"
@@ -706,7 +708,7 @@ export default function CandidatePortal() {
                   </div>
                   <div className="space-y-1">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block leading-tight">
-                      Uploaded Resume
+                      {profileContent.labels.resume}
                     </span>
                     <p className="text-sm font-medium text-blue-600 leading-normal">{profile?.documents?.resumeName}</p>
                   </div>
