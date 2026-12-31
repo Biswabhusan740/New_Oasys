@@ -1,79 +1,79 @@
 [
   {
     "name": "b5-e-governance",
-    "file": "src/pages/egovernance/EGovernancePage.jsx"
+    "file": "src/features/services/e-governance/EGovernancePage.jsx"
   },
   {
     "name": "b5-cybersecurity",
-    "file": "src/pages/cybersecurity/CyberSecurityPage.jsx"
+    "file": "src/features/services/cybersecurity/CyberSecurityPage.jsx"
   },
   {
     "name": "b5-digital-transformation",
-    "file": "src/pages/digital-transformation/DigitalTransformationPage.jsx"
+    "file": "src/features/services/digital-transformation/DigitalTransformationPage.jsx"
   },
   {
     "name": "b5-cloud-computing",
-    "file": "src/pages/cloud/CloudPage.jsx"
+    "file": "src/features/services/cloud/CloudPage.jsx"
   },
   {
     "name": "b5-product-engineering",
-    "file": "src/pages/product-engineering/ProductEngineeringPage.jsx"
+    "file": "src/features/services/product-engineering/ProductEngineeringPage.jsx"
   },
   {
     "name": "b5-software-development",
-    "file": "src/pages/software-development/SoftwareDevelopmentPage.jsx"
+    "file": "src/features/services/software-development/SoftwareDevelopmentPage.jsx"
   },
   {
     "name": "b5-services",
-    "file": "src/pages/enterprise-services/pages/ServicesIndex.jsx"
+    "file": "src/features/services/overview/ServicesIndex.jsx"
   },
   {
     "name": "b5-erp",
-    "file": "src/pages/enterprise-services/pages/ErpPage.jsx"
+    "file": "src/features/services/erp/ErpPage.jsx"
   },
   {
     "name": "b5-erp-hub",
-    "file": "src/pages/enterprise-services/pages/ErpHubPage.jsx"
+    "file": "src/features/services/erp/ErpHubPage.jsx"
   },
   {
     "name": "b5-oracle-erp",
-    "file": "src/pages/enterprise-services/pages/OracleErpPage.jsx"
+    "file": "src/features/services/erp/OracleErpPage.jsx"
   },
   {
     "name": "b5-microsoft-dynamics",
-    "file": "src/pages/enterprise-services/pages/MicrosoftDynamicsPage.jsx"
+    "file": "src/features/services/erp/MicrosoftDynamicsPage.jsx"
   },
   {
     "name": "b5-odoo-erp",
-    "file": "src/pages/enterprise-services/pages/OdooErpPage.jsx"
+    "file": "src/features/services/erp/OdooErpPage.jsx"
   },
   {
     "name": "b5-zoho-erp",
-    "file": "src/pages/enterprise-services/pages/ZohoErpPage.jsx"
+    "file": "src/features/services/erp/ZohoErpPage.jsx"
   },
   {
     "name": "b5-sap",
-    "file": "src/pages/enterprise-services/pages/SapPage.jsx"
+    "file": "src/features/services/sap/SapPage.jsx"
   },
   {
     "name": "b5-sap-s4hana",
-    "file": "src/pages/enterprise-services/pages/SapS4HanaPage.jsx"
+    "file": "src/features/services/sap/SapS4HanaPage.jsx"
   },
   {
     "name": "b5-artificial-intelligence",
-    "file": "src/pages/enterprise-services/pages/AiPage.jsx"
+    "file": "src/features/services/artificial-intelligence/AiPage.jsx"
   },
   {
     "name": "b5-iot",
-    "file": "src/pages/enterprise-services/pages/IotPage.jsx"
+    "file": "src/features/services/iot/IotPage.jsx"
   },
   {
     "name": "b5-it-infrastructure",
-    "file": "src/pages/enterprise-services/pages/ItInfraPage.jsx"
+    "file": "src/features/services/it-infrastructure/ItInfraPage.jsx"
   },
   {
     "name": "b5-gis",
-    "file": "src/pages/enterprise-services/pages/GisPage.jsx"
+    "file": "src/features/services/gis/GisPage.jsx"
   },
   {
     "name": "b5-products",
