@@ -70,7 +70,7 @@ All counts below were measured from the repository (see `scripts/audit-content.j
 |---|---|
 | **B0 (done)** | Branch, audit, baseline, validation scripts |
 | **B1 (done)** | `src/content/` skeleton: manifest (every route mapped), schemas, section-type registry, content service (local/API providers + adapter) |
-| B2 | Global content: navigation, mega menu, mobile nav, footer, company info/contact details, enquiry form. Resolves drift items 3, 5, 6 |
+| **B2 (done)** | Global content: navigation, mega menu, mobile nav, footer, company info/contact details, enquiry form. Resolves drift items 3, 5, 6 (see §12) |
 | B3 | Collections: blogs, case studies, press, webinars, white papers, jobs |
 | B4 | Company pages (home, about, leadership, contact, CSR, awards, technology); reconcile CMS snapshots |
 | B5 | Products (8 pages) |
@@ -293,3 +293,22 @@ All counts below were measured from the repository (see `scripts/audit-content.j
 | 131 | `/terms-of-service` | page | TermsPage | terms-of-service |
 | 132 | `/terms-and-conditions` | page | TermsPage | terms-of-service |
 | 133 | `*` | dynamic | NotFoundPage | 404 |
+
+
+## 12. B2 update: global content (2026-12-31)
+
+**What changed:** seven files in `src/content/global/` (`navigation`, `mega-menu`, `mobile-navigation`, `footer`, `company-information`, `contact-details`, `enquiry-form`) are now the only source for Navbar, MegaMenu, MobileDrawer, Footer/FooterCoastal, EnquiryForm, the Contact page's contact tiles and the Office map. No `common-faqs.json`: no FAQ text is shared between pages.
+
+**Discovery that shaped the migration (verified by reading the code, then by SSR output):**
+- Navbar always rendered a static list; the `TOP_NAV` snapshot was ignored.
+- MegaMenu and MobileDrawer rendered the CMS snapshots after running title-matching heuristics (`utils/menuUtils.js`, ~150 lines inside the components). The JSON files hold the **result** of that mapping, so the heuristics are no longer needed for rendering; their output was produced by running the original code on the snapshots.
+- Footer ignored its CMS menu tree entirely (the footer columns were hardcoded), took socials/certs/copy from the settings snapshot, and silently discarded the CMS Twitter URL because of a name-matching bug (conflict C2).
+- `page-contact.json` remains unrendered (audit §5).
+
+**Duplication removed:** the main phone number and general email now exist once (`contact-details.json`); the Contact page, 10 office records, footer, mobile drawer and enquiry form all reference it. Social links: one canonical list (footer) instead of three. Navigation: mega menu / mobile / footer / top bar remain separate files because their structures intentionally differ. Remaining copies of the phone/email are inside the legal-page prose (B7).
+
+**Verification performed:** production build; schema + cross-reference validation; route check including 85 internal destinations in global JSON; asset check; 4 unit tests; and a new byte-level SSR comparison (`npm run snapshot:ssr`) of Navbar, MegaMenu (open), MobileDrawer (open), Footer, EnquiryForm, OfficeMap and ContactPage taken before and after the change: **identical HTML** (React's `<!-- -->` text-node separators ignored for the two components whose adjacent text nodes were re-split). **Not verified:** pixel rendering, hover/scroll/GSAP behaviour, the footer reveal, mega-menu transitions, drawer accordion interaction, and a real form submission, because no browser is available here.
+
+**Bundle:** main chunk 327.1 kB to 336.7 kB (+9.5 kB raw, +0.5 kB gzip), since global JSON is bundled eagerly (required to render header/footer on the first frame). The 11 CMS snapshots are still bundled for the API adapter.
+
+**Conflicts:** see `docs/CONTENT_CONFLICTS.md` (16 entries, 7 open).
