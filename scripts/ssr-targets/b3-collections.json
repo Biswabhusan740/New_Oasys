@@ -1,0 +1,451 @@
+[
+  {
+    "name": "page-resources",
+    "file": "src/pages/resources/ResourcesPage.jsx"
+  },
+  {
+    "name": "page-blog",
+    "file": "src/pages/resources/BlogPage.jsx"
+  },
+  {
+    "name": "page-case-studies",
+    "file": "src/pages/resources/CaseStudiesPage.jsx"
+  },
+  {
+    "name": "page-press",
+    "file": "src/pages/resources/PressPage.jsx"
+  },
+  {
+    "name": "page-webinars",
+    "file": "src/pages/resources/WebinarsPage.jsx"
+  },
+  {
+    "name": "page-white-papers",
+    "file": "src/pages/resources/WhitePapersPage.jsx"
+  },
+  {
+    "name": "home-blog-section",
+    "file": "src/components/BlogSec.jsx"
+  },
+  {
+    "name": "page-careers",
+    "file": "src/pages/contact/CareersPage.jsx"
+  },
+  {
+    "name": "page-careers-jobs",
+    "file": "src/pages/candidate/CareersJobsPage.jsx"
+  },
+  {
+    "name": "page-candidate-auth",
+    "file": "src/pages/candidate/CandidateAuth.jsx"
+  },
+  {
+    "name": "page-candidate-wizard",
+    "file": "src/pages/candidate/CandidateProfileWizard.jsx"
+  },
+  {
+    "name": "detail-blog-how-ai-is-transforming-odisha-grievance-redressal",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "blog"
+    },
+    "route": "/blog/:slug",
+    "url": "/blog/how-ai-is-transforming-odisha-grievance-redressal"
+  },
+  {
+    "name": "detail-blog-zero-trust-architecture-for-state-data-centers",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "blog"
+    },
+    "route": "/blog/:slug",
+    "url": "/blog/zero-trust-architecture-for-state-data-centers"
+  },
+  {
+    "name": "detail-blog-cadastral-mapping-with-satellite-computer-vision",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "blog"
+    },
+    "route": "/blog/:slug",
+    "url": "/blog/cadastral-mapping-with-satellite-computer-vision"
+  },
+  {
+    "name": "detail-blog-reconciling-millions-of-academic-credentials-ocr",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "blog"
+    },
+    "route": "/blog/:slug",
+    "url": "/blog/reconciling-millions-of-academic-credentials-ocr"
+  },
+  {
+    "name": "detail-blog-predictive-grain-warehouse-spoilage-telemetry",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "blog"
+    },
+    "route": "/blog/:slug",
+    "url": "/blog/predictive-grain-warehouse-spoilage-telemetry"
+  },
+  {
+    "name": "detail-blog-cmmi-level-5-statistical-process-control-in-practice",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "blog"
+    },
+    "route": "/blog/:slug",
+    "url": "/blog/cmmi-level-5-statistical-process-control-in-practice"
+  },
+  {
+    "name": "detail-blog-autonomous-sap-s4hana-copilots-in-heavy-manufacturing",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "blog"
+    },
+    "route": "/blog/:slug",
+    "url": "/blog/autonomous-sap-s4hana-copilots-in-heavy-manufacturing"
+  },
+  {
+    "name": "detail-blog-defending-civic-infrastructure-threat-hunting",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "blog"
+    },
+    "route": "/blog/:slug",
+    "url": "/blog/defending-civic-infrastructure-threat-hunting"
+  },
+  {
+    "name": "detail-blog-continuous-ai-governance-auditing-welfare-algorithms",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "blog"
+    },
+    "route": "/blog/:slug",
+    "url": "/blog/continuous-ai-governance-auditing-welfare-algorithms"
+  },
+  {
+    "name": "detail-blog-architecting-micro-frontends-for-state-citizen-portals",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "blog"
+    },
+    "route": "/blog/:slug",
+    "url": "/blog/architecting-micro-frontends-for-state-citizen-portals"
+  },
+  {
+    "name": "detail-blog-modernizing-legacy-edistrict-portals-microservices",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "blog"
+    },
+    "route": "/blog/:slug",
+    "url": "/blog/modernizing-legacy-edistrict-portals-microservices"
+  },
+  {
+    "name": "detail-blog-lorawan-mesh-telemetry-flash-flood-monitoring",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "blog"
+    },
+    "route": "/blog/:slug",
+    "url": "/blog/lorawan-mesh-telemetry-flash-flood-monitoring"
+  },
+  {
+    "name": "detail-blog-cryptographic-key-rotation-in-state-pki",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "blog"
+    },
+    "route": "/blog/:slug",
+    "url": "/blog/cryptographic-key-rotation-in-state-pki"
+  },
+  {
+    "name": "detail-blog-multi-tier-inventory-optimization-autonomous-copilots",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "blog"
+    },
+    "route": "/blog/:slug",
+    "url": "/blog/multi-tier-inventory-optimization-autonomous-copilots"
+  },
+  {
+    "name": "detail-case-citizen-grievance-odisha",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "case-study"
+    },
+    "route": "/case-studies/:slug",
+    "url": "/case-studies/citizen-grievance-odisha"
+  },
+  {
+    "name": "detail-case-ouat-academic-credential-verification",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "case-study"
+    },
+    "route": "/case-studies/:slug",
+    "url": "/case-studies/ouat-academic-credential-verification"
+  },
+  {
+    "name": "detail-case-sap-s4hana-civil-supplies-migration",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "case-study"
+    },
+    "route": "/case-studies/:slug",
+    "url": "/case-studies/sap-s4hana-civil-supplies-migration"
+  },
+  {
+    "name": "detail-case-university-centralized-erp-bput",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "case-study"
+    },
+    "route": "/case-studies/:slug",
+    "url": "/case-studies/university-centralized-erp-bput"
+  },
+  {
+    "name": "detail-case-bims-maritime-boat-information-system",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "case-study"
+    },
+    "route": "/case-studies/:slug",
+    "url": "/case-studies/bims-maritime-boat-information-system"
+  },
+  {
+    "name": "detail-case-esic-statewide-healthcare-automation",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "case-study"
+    },
+    "route": "/case-studies/:slug",
+    "url": "/case-studies/esic-statewide-healthcare-automation"
+  },
+  {
+    "name": "detail-case-oswan-statewide-cloud-infrastructure",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "case-study"
+    },
+    "route": "/case-studies/:slug",
+    "url": "/case-studies/oswan-statewide-cloud-infrastructure"
+  },
+  {
+    "name": "detail-case-olic-predictive-water-resources-iot",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "case-study"
+    },
+    "route": "/case-studies/:slug",
+    "url": "/case-studies/olic-predictive-water-resources-iot"
+  },
+  {
+    "name": "detail-case-cda-satellite-drone-encroachment-detection",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "case-study"
+    },
+    "route": "/case-studies/:slug",
+    "url": "/case-studies/cda-satellite-drone-encroachment-detection"
+  },
+  {
+    "name": "detail-case-odisha-prisons-e-custody-biometrics",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "case-study"
+    },
+    "route": "/case-studies/:slug",
+    "url": "/case-studies/odisha-prisons-e-custody-biometrics"
+  },
+  {
+    "name": "detail-case-state-critical-infrastructure-soc-siem",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "case-study"
+    },
+    "route": "/case-studies/:slug",
+    "url": "/case-studies/state-critical-infrastructure-soc-siem"
+  },
+  {
+    "name": "detail-case-mksu-cultural-artist-dbt-portal",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "case-study"
+    },
+    "route": "/case-studies/:slug",
+    "url": "/case-studies/mksu-cultural-artist-dbt-portal"
+  },
+  {
+    "name": "detail-press-oasys-wins-odisha-e-governance-platform-contract",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "press"
+    },
+    "route": "/press/:slug",
+    "url": "/press/oasys-wins-odisha-e-governance-platform-contract"
+  },
+  {
+    "name": "detail-press-oasys-achieves-iso-27001-certification",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "press"
+    },
+    "route": "/press/:slug",
+    "url": "/press/oasys-achieves-iso-27001-certification"
+  },
+  {
+    "name": "detail-press-oasys-partners-with-osrtc-for-ai-portal",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "press"
+    },
+    "route": "/press/:slug",
+    "url": "/press/oasys-partners-with-osrtc-for-ai-portal"
+  },
+  {
+    "name": "detail-press-oasys-appraised-cmmi-level-5",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "press"
+    },
+    "route": "/press/:slug",
+    "url": "/press/oasys-appraised-cmmi-level-5"
+  },
+  {
+    "name": "detail-press-oasys-signs-modernisation-pact-ouat",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "press"
+    },
+    "route": "/press/:slug",
+    "url": "/press/oasys-signs-modernisation-pact-ouat"
+  },
+  {
+    "name": "detail-press-oasys-expands-leadership-cto-appointment",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "press"
+    },
+    "route": "/press/:slug",
+    "url": "/press/oasys-expands-leadership-cto-appointment"
+  },
+  {
+    "name": "detail-webinar-1",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "webinar"
+    },
+    "route": "/webinar/:slug",
+    "url": "/webinar/1"
+  },
+  {
+    "name": "detail-webinar-2",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "webinar"
+    },
+    "route": "/webinar/:slug",
+    "url": "/webinar/2"
+  },
+  {
+    "name": "detail-webinar-3",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "webinar"
+    },
+    "route": "/webinar/:slug",
+    "url": "/webinar/3"
+  },
+  {
+    "name": "detail-webinar-4",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "webinar"
+    },
+    "route": "/webinar/:slug",
+    "url": "/webinar/4"
+  },
+  {
+    "name": "detail-webinar-5",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "webinar"
+    },
+    "route": "/webinar/:slug",
+    "url": "/webinar/5"
+  },
+  {
+    "name": "detail-webinar-6",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "webinar"
+    },
+    "route": "/webinar/:slug",
+    "url": "/webinar/6"
+  },
+  {
+    "name": "detail-whitepaper-how-to-scope-a-gis-field-survey",
+    "file": "src/pages/resources/WhitePaperDetailPage.jsx",
+    "route": "/white-papers/:slug",
+    "url": "/white-papers/how-to-scope-a-gis-field-survey"
+  },
+  {
+    "name": "detail-whitepaper-testing-ai-assistants-before-rollout",
+    "file": "src/pages/resources/WhitePaperDetailPage.jsx",
+    "route": "/white-papers/:slug",
+    "url": "/white-papers/testing-ai-assistants-before-rollout"
+  },
+  {
+    "name": "detail-whitepaper-moving-master-data-to-a-new-erp",
+    "file": "src/pages/resources/WhitePaperDetailPage.jsx",
+    "route": "/white-papers/:slug",
+    "url": "/white-papers/moving-master-data-to-a-new-erp"
+  },
+  {
+    "name": "detail-whitepaper-choosing-iot-sensors-for-remote-sites",
+    "file": "src/pages/resources/WhitePaperDetailPage.jsx",
+    "route": "/white-papers/:slug",
+    "url": "/white-papers/choosing-iot-sensors-for-remote-sites"
+  },
+  {
+    "name": "detail-whitepaper-finding-hidden-costs-in-cloud-storage",
+    "file": "src/pages/resources/WhitePaperDetailPage.jsx",
+    "route": "/white-papers/:slug",
+    "url": "/white-papers/finding-hidden-costs-in-cloud-storage"
+  },
+  {
+    "name": "detail-whitepaper-reviewing-access-to-critical-systems",
+    "file": "src/pages/resources/WhitePaperDetailPage.jsx",
+    "route": "/white-papers/:slug",
+    "url": "/white-papers/reviewing-access-to-critical-systems"
+  },
+  {
+    "name": "detail-career-missing-slug",
+    "file": "src/pages/resources/ResourceDetailPage.jsx",
+    "props": {
+      "kind": "blog"
+    },
+    "route": "/blog/:slug",
+    "url": "/blog/does-not-exist"
+  },
+  {
+    "name": "page-careers-slug-sovereign-ai-systems-architect",
+    "file": "src/pages/contact/CareersPage.jsx",
+    "route": "/contact/careers/:slug",
+    "url": "/contact/careers/sovereign-ai-systems-architect"
+  },
+  {
+    "name": "page-careers-slug-principal-cloud-kubernetes-engineer",
+    "file": "src/pages/contact/CareersPage.jsx",
+    "route": "/contact/careers/:slug",
+    "url": "/contact/careers/principal-cloud-kubernetes-engineer"
+  },
+  {
+    "name": "page-careers-slug-lead-sap-s4hana-consultant",
+    "file": "src/pages/contact/CareersPage.jsx",
+    "route": "/contact/careers/:slug",
+    "url": "/contact/careers/lead-sap-s4hana-consultant"
+  }
+]

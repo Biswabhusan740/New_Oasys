@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Collection",
-  "description": "Reusable records (blogs, case studies, press releases, webinars, white papers, jobs). Items need a stable id and slug; item bodies are collection specific.",
+  "description": "Base for all collections: reusable records with a stable 'id' and 'title'. 'slug' is required by the per-collection schemas whose records have a public URL. Each collection adds its own fields in <name>.schema.json (collections are not forced into one shape).",
   "type": "object",
   "required": [
     "schemaVersion",
@@ -29,7 +29,6 @@
         "type": "object",
         "required": [
           "id",
-          "slug",
           "title"
         ],
         "properties": {
@@ -44,9 +43,6 @@
           "title": {
             "type": "string",
             "minLength": 1
-          },
-          "media": {
-            "$ref": "media.schema.json"
           }
         }
       }

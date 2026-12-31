@@ -1,0 +1,100 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Job opening records",
+  "description": "Public job listing content only (no candidate data). Used by the careers pages, candidate portal and application wizard. domainId references the career domains defined with the careers page (pending page-level extraction).",
+  "allOf": [
+    {
+      "$ref": "collection.schema.json"
+    }
+  ],
+  "properties": {
+    "collection": {
+      "const": "jobs"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "domainId",
+          "jobCode",
+          "title",
+          "department",
+          "location",
+          "workModel",
+          "experience",
+          "employmentType",
+          "image",
+          "featured",
+          "summary",
+          "responsibilities",
+          "requirements",
+          "skills"
+        ],
+        "properties": {
+          "domainId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "jobCode": {
+            "type": "string",
+            "minLength": 1
+          },
+          "department": {
+            "type": "string",
+            "minLength": 1
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1
+          },
+          "workModel": {
+            "type": "string",
+            "minLength": 1
+          },
+          "experience": {
+            "type": "string",
+            "minLength": 1
+          },
+          "employmentType": {
+            "type": "string",
+            "minLength": 1
+          },
+          "image": {
+            "type": "string",
+            "pattern": "^(assets/|/|https?://).+"
+          },
+          "featured": {
+            "type": "boolean"
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "responsibilities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

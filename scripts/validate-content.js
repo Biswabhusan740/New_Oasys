@@ -28,6 +28,7 @@ const manifest = read(manifestFile);
 const sectionTypes = Object.keys(read(path.join(SCHEMAS, "section-types.json"))?.types || {});
 const mappedFiles = new Set();
 let ready = 0, pending = 0;
+const collectionCounts = {};
 if (manifest) {
   validate(manifest, "manifest.schema.json").forEach((m) => err(manifestFile, m));
   const ids = new Set();
@@ -61,18 +62,29 @@ for (const f of walk(path.join(CONTENT, "pages"))) {
   const rel = path.relative(CONTENT, f);
   if (!mappedFiles.has(rel)) err(f, "orphaned content file (not referenced by manifest.json)");
 }
+// Collections: per-collection schema (falls back to the base), unique ids/slugs, route relationships, collection rules.
+const COLLECTION_DETAIL_PAGE = { blogs: "blog-detail", "case-studies": "case-study-detail", "press-releases": "press-detail", webinars: "webinar-detail", "white-papers": "white-paper-detail" };
+const NEEDS_FEATURED = ["blogs"]; // resource center throws at load if no blog post is featured
 for (const f of walk(path.join(CONTENT, "collections"))) {
   const c = read(f);
   if (!c) continue;
-  validate(c, "collection.schema.json").forEach((m) => err(f, m));
-  if (c.collection !== path.basename(f, ".json")) err(f, `collection "${c.collection}" does not match file name`);
+  const name = path.basename(f, ".json");
+  const schemaFile = fs.existsSync(path.join(SCHEMAS, `${name}.schema.json`)) ? `${name}.schema.json` : "collection.schema.json";
+  validate(c, schemaFile).forEach((m) => err(f, m));
+  if (c.collection !== name) err(f, `collection "${c.collection}" does not match file name`);
   const ids = new Set(), slugs = new Set();
   for (const it of c.items || []) {
     if (ids.has(it.id)) err(f, `duplicate item id "${it.id}"`);
-    if (slugs.has(it.slug)) err(f, `duplicate item slug "${it.slug}"`);
-    ids.add(it.id); slugs.add(it.slug);
+    if (it.slug && slugs.has(it.slug)) err(f, `duplicate item slug "${it.slug}"`);
+    ids.add(it.id); if (it.slug) slugs.add(it.slug);
   }
+  if (!(c.items || []).length) err(f, "collection is empty");
+  if (NEEDS_FEATURED.includes(name) && !c.items.some((i) => i.featured)) err(f, "needs at least one featured record");
+  const detail = COLLECTION_DETAIL_PAGE[name];
+  if (detail && manifest && !manifest.pages.some((p) => p.id === detail)) err(f, `detail template page "${detail}" missing from manifest`);
+  collectionCounts[name] = c.items?.length ?? 0;
 }
+
 const GLOBAL_SCHEMAS = {
   "navigation.json": "navigation.schema.json",
   "mobile-navigation.json": "navigation.schema.json",
@@ -118,6 +130,7 @@ for (const n of ["navigation.json", "mobile-navigation.json"]) if (globals[n]) {
 if (globals["mega-menu.json"]) dupIds(globals["mega-menu.json"].cards, gf("mega-menu.json"), "card");
 if (ci) { dupIds(ci.socials, gf("company-information.json"), "social"); dupIds(ci.certifications, gf("company-information.json"), "certification"); }
 
+console.log(`collections: ${Object.entries(collectionCounts).map(([k, v]) => `${k}=${v}`).join(", ")}`);
 console.log(`validate-content: ${all.length} JSON files parsed; manifest ${manifest?.pages.length ?? 0} pages (${ready} ready, ${pending} pending extraction)`);
 if (errors.length) { console.error(`\n${errors.length} problem(s):\n - ` + errors.join("\n - ")); process.exit(1); }
 console.log("validate-content: OK");

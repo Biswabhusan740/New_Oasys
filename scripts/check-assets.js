@@ -12,6 +12,12 @@ const verbose = process.argv.includes("--verbose");
 const walk = (d) => (fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith(".json") ? [path.join(d, e.name)] : [])) : []);
 const files = [...walk(path.join(SRC, "content")).filter((f) => !f.includes("/schemas/")), ...walk(path.join(SRC, "data/cms"))];
 
+// Registry: every "assets/..." key referenced from content must be registered, and every registered file must exist.
+const registrySrc = fs.readFileSync(path.join(SRC, "assets/assetRegistry.js"), "utf8");
+const registryKeys = new Set([...registrySrc.matchAll(/^  "(assets\/[^"]+)":/gm)].map((m) => m[1]));
+const registryErrors = [];
+for (const k of registryKeys) if (!fs.existsSync(path.join(SRC, k))) registryErrors.push(`assetRegistry.js: registered file missing: ${k}`);
+for (const m of registrySrc.matchAll(/^import \w+ from "\.\/([^"]+)";/gm)) if (!registryKeys.has("assets/" + m[1])) registryErrors.push(`assetRegistry.js: import ./${m[1]} has no registry entry`);
 let checked = 0;
 const missing = [];
 const legacy = []; // pre-existing gaps in legacy CMS snapshots: reported, not failing
@@ -24,13 +30,16 @@ function visit(v, file, where) {
     else if (s.startsWith("assets/")) target = path.join(SRC, s);
     if (!target) return;
     checked++;
+    if (s.startsWith("assets/") && !registryKeys.has(s)) missing.push(`${path.relative(ROOT, file)} ${where}: ${s} is not registered in src/assets/assetRegistry.js`);
     if (!fs.existsSync(target)) (file.includes("/data/cms/") ? legacy : missing).push(`${path.relative(ROOT, file)} ${where}: ${s}`);
   } else if (Array.isArray(v)) v.forEach((x, i) => visit(x, file, `${where}[${i}]`));
   else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) visit(x, file, where ? `${where}.${k}` : k);
 }
 for (const f of files) visit(JSON.parse(fs.readFileSync(f, "utf8")), f, "");
+console.log(`check-assets: registry has ${registryKeys.size} assets;`);
 console.log(`check-assets: scanned ${files.length} JSON files, ${checked} local asset references`);
 if (legacy.length) console.warn(`WARNING: ${legacy.length} pre-existing missing reference(s) in legacy CMS snapshots (baseline, not caused by the refactor):\n - ` + legacy.join("\n - "));
+missing.push(...registryErrors);
 if (missing.length) {
   console.error(`${missing.length} missing asset reference(s):\n - ` + missing.join("\n - "));
   process.exit(1);

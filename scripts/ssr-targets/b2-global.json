@@ -1,0 +1,41 @@
+[
+  {
+    "name": "Navbar",
+    "file": "src/components/Navbar.jsx",
+    "props": {
+      "open": false,
+      "scrolled": false,
+      "navState": "top"
+    }
+  },
+  {
+    "name": "MegaMenu",
+    "file": "src/components/MegaMenu.jsx",
+    "props": {
+      "open": true
+    }
+  },
+  {
+    "name": "MobileDrawer",
+    "file": "src/components/MobileDrawer.jsx",
+    "props": {
+      "open": true
+    }
+  },
+  {
+    "name": "Footer",
+    "file": "src/components/Footer.jsx"
+  },
+  {
+    "name": "EnquiryForm",
+    "file": "src/components/contact/EnquiryForm.jsx"
+  },
+  {
+    "name": "OfficeMap",
+    "file": "src/components/contact/OfficeMap.jsx"
+  },
+  {
+    "name": "ContactPage",
+    "file": "src/pages/ContactPage.jsx"
+  }
+]
