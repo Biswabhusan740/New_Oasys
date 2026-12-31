@@ -6,7 +6,13 @@
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",
-    "preview": "vite preview --host"
+    "preview": "vite preview --host",
+    "validate:content": "node scripts/validate-content.js",
+    "check:routes": "node scripts/check-routes.js",
+    "check:assets": "node scripts/check-assets.js",
+    "audit:content": "node scripts/audit-content.js",
+    "test": "node --test tests/content-service.test.mjs",
+    "validate": "npm run validate:content && npm run check:routes"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
