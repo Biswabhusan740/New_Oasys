@@ -79,6 +79,23 @@
         }
       },
       "additionalProperties": false
+    },
+    "cmsContract": {
+      "type": "object",
+      "description": "Pages still served through the legacy CMS API contract (Redux websiteThunk -> /api/v1/pages/public/<name>). 'endpoint' is the contract path; 'envelope' holds its top-level scalar fields. Each section with a 'cmsKey' is the verbatim DTO subtree under that key. services/content/cmsContract.js rebuilds the exact legacy response from this file.",
+      "required": [
+        "endpoint",
+        "envelope"
+      ],
+      "properties": {
+        "endpoint": {
+          "type": "string"
+        },
+        "envelope": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false

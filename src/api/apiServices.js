@@ -1,7 +1,7 @@
 import axios from "axios";
 
 /**
- * The site is fully static: all CMS content lives in src/data/cms/*.json and all
+ * The site is fully static: menu/footer CMS snapshots live in src/data/cms/*.json, page content in src/content/pages, and all
  * media in public/api/v1/storage/**. GET requests to the former backend endpoints
  * are answered from those bundled snapshots, so no backend is needed to host it.
  * (Only the contact-form POST still goes over the network.)
@@ -12,10 +12,11 @@ import menuTopNav from "../data/cms/menu-location-TOP_NAV.json";
 import menuMega from "../data/cms/menu-location-MEGA_MENU.json";
 import menuMobile from "../data/cms/menu-location-MOBILE_DRAWER.json";
 import menuFooter from "../data/cms/menu-location-FOOTER.json";
-import pageLanding from "../data/cms/page-landing.json";
-import pageAbout from "../data/cms/page-about.json";
+import pageHome from "../content/pages/company/home.json";
+import pageAbout from "../content/pages/company/about.json";
 import pageContact from "../data/cms/page-contact.json";
-import pageLeadership from "../data/cms/page-leadership-management.json";
+import pageLeadership from "../content/pages/company/leadership-management.json";
+import { cmsContractRoutes } from "../services/content/cmsContract";
 import settingsFooter from "../data/cms/settings-footer.json";
 
 const STATIC_GET = {
@@ -25,11 +26,11 @@ const STATIC_GET = {
   "/api/v1/menus/public/location/MEGA_MENU": menuMega,
   "/api/v1/menus/public/location/MOBILE_DRAWER": menuMobile,
   "/api/v1/menus/public/location/FOOTER": menuFooter,
-  "/api/v1/pages/public/landing": pageLanding,
-  "/api/v1/pages/public/about": pageAbout,
   "/api/v1/pages/public/contact": pageContact,
-  "/api/v1/pages/public/leadership-management": pageLeadership,
   "/api/v1/settings/public/footer": settingsFooter,
+  // Home / About / Leadership: editorial content lives in content/pages/company/*.json (page.cmsContract);
+  // the legacy response shape is rebuilt from it so Redux consumers are unchanged.
+  ...cmsContractRoutes([pageHome, pageAbout, pageLeadership]),
 };
 
 const normalisePath = (url = "") => {

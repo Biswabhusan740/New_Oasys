@@ -20,8 +20,9 @@ test("contentService resolves manifest entries and rejects unknown/pending conte
   assert.equal(svc.getPageEntry("home").route, "/");
   assert.equal(svc.getPageEntry("nope"), null);
   await assert.rejects(() => svc.getPage("nope"), { name: "ContentNotFoundError" });
-  // Every page is still 'pending' extraction in B1, so no JSON file exists yet.
-  await assert.rejects(() => svc.getPage("home"), { name: "ContentNotFoundError" });
+  // Migrated pages resolve; pages still 'pending' extraction have no JSON file yet.
+  assert.equal((await svc.getPage("home")).pageId, "home");
+  await assert.rejects(() => svc.getPage("careers"), { name: "ContentNotFoundError" });
   await assert.rejects(() => svc.getCollection("does-not-exist"), { name: "ContentNotFoundError" });
   assert.equal((await svc.getCollection("blogs")).items.length, 14);
   await assert.rejects(() => svc.getGlobal("does-not-exist"), { name: "ContentNotFoundError" });

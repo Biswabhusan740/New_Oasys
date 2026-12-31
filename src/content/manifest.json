@@ -11,7 +11,7 @@
       "dynamic": false,
       "contentFile": "pages/company/home.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "about",
@@ -22,7 +22,7 @@
       "dynamic": false,
       "contentFile": "pages/company/about.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "csr",
@@ -106,7 +106,7 @@
       "dynamic": false,
       "contentFile": "pages/company/leadership-management.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "e-governance",

@@ -28,6 +28,10 @@
     },
     "content": {
       "type": "object"
+    },
+    "cmsKey": {
+      "type": "string",
+      "description": "Key of this section's DTO in the legacy CMS page response (see page.cmsContract)."
     }
   },
   "additionalProperties": false
