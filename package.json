@@ -12,11 +12,12 @@
     "check:assets": "node scripts/check-assets.js",
     "check:imports": "node scripts/check-imports.js",
     "check:boundaries": "node scripts/check-feature-boundaries.js",
+    "check:undefined": "node scripts/check-undefined.js",
     "audit:content": "node scripts/audit-content.js",
     "test": "node --test tests/content-service.test.mjs tests/collections.test.mjs tests/cms-contract.test.mjs",
     "snapshot:ssr": "node scripts/ssr-snapshot.js",
     "snapshot:compare": "node scripts/ssr-compare.js",
-    "validate": "npm run validate:content && npm run check:routes && npm run check:imports && npm run check:boundaries"
+    "validate": "npm run validate:content && npm run check:routes && npm run check:imports && npm run check:boundaries && npm run check:undefined"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
