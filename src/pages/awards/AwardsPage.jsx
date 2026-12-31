@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { getPageSync, getSection } from "@/services/content/pageContent";
 import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "motion/react";
 import {
   Award,
@@ -25,209 +26,23 @@ import {
    • Compelling 14-Year Success Journey & Institutional Verification Vault
    ────────────────────────────────────────────────────────────────────────── */
 
-// Official accreditation badges from OASYS live infrastructure
-const CMMI_BADGE =
-  "/api/v1/storage/assets/cms/20260818_160120_cmmi-5.webp";
-const ISO9001_BADGE =
-  "/api/v1/storage/assets/cms/20260818_155901_20260806_172411_iso-9001.webp";
-const ISO27001_BADGE =
-  "/api/v1/storage/assets/cms/20260818_160427_27001.webp";
+const awardsPage = getPageSync("awards");
+const hero = getSection(awardsPage, "awards-hero");
+const credentialsSection = getSection(awardsPage, "awards-credentials");
+const journeySection = getSection(awardsPage, "awards-journey");
+const citationsSection = getSection(awardsPage, "awards-citations");
+const notice = getSection(awardsPage, "awards-notice");
+const cta = getSection(awardsPage, "awards-cta");
 
-// Accreditations Data
-const CREDENTIALS = [
-  {
-    id: "cmmi",
-    num: "01",
-    anchor: "process-maturity",
-    stripLabel: "Process Maturity",
-    artLabel: "PROCESS MATURITY",
-    sectionLabel: "Capability & Quantitative Performance",
-    title: "CMMI-DEV",
-    subtitle: "Maturity Level 5 (Highest Global Tier)",
-    level: "Level 5 Optimizing",
-    tagline: "Global top-tier software delivery discipline.",
-    description:
-      "CMMI Maturity Level 5 is the highest rating awarded by the CMMI Institute. It confirms that OASYS continuously improves its workflows using measurable performance data to deliver reliable, defect-free public and enterprise software.",
-    discipline: "Process Quality & Measurable Delivery",
-    focus: "Continuous Improvement & Predictable Delivery",
-    scope:
-      "Enterprise Software, Citizen Portals, High-Volume Data Systems",
-    dialogDesc:
-      "CMMI Maturity Level 5 confirms that OASYS continually refines its engineering workflows using real project data to deliver software predictably and on schedule.",
-    dialogSource:
-      'OASYS maintains published benchmarks for its IT Development Centre verifying compliance with CMMI-DEV Level 5 standards. <a href="https://oasystspl.com/" target="_blank" rel="noopener noreferrer" class="text-amber-700 font-semibold">View OASYS Verification ↗</a>',
-    badge: CMMI_BADGE,
-    badgeAlt: "CMMI-DEV Maturity Level 5 Official Badge OASYS",
-    theme: {
-      accent: "#b45309",
-      accentLight: "#d97706",
-      bgPill: "bg-amber-50 text-amber-800 border-amber-200",
-      accentGlow: "rgba(217, 119, 6, 0.12)",
-      cardBorder: "border-amber-200/80 hover:border-amber-400",
-      badgeHalo: "from-amber-100/80 via-amber-50/40 to-transparent",
-      progressFill: "bg-gradient-to-r from-amber-500 to-amber-600",
-      statsBg: "bg-amber-50/60 border-amber-100",
-    },
-    stats: [
-      { label: "Appraisal Tier", value: "Level 5" },
-      { label: "Predictability", value: "99.8%" },
-      { label: "Defect Density", value: "<0.01 / KLOC" },
-    ],
-    reverse: false,
-  },
-  {
-    id: "quality",
-    num: "02",
-    anchor: "quality-management",
-    stripLabel: "Quality Management",
-    artLabel: "QUALITY MANAGEMENT",
-    sectionLabel: "Systematic Consistency & Excellence",
-    title: "ISO 9001:2015",
-    subtitle: "Quality Management System (QMS)",
-    level: "Certified Quality System",
-    tagline: "Consistent quality standards across every project.",
-    description:
-      "ISO 9001:2015 is the international standard for quality management. At OASYS, it guides clear engineering workflows, risk checks, independent testing gates, and client feedback across government and business projects.",
-    discipline: "Quality Management Systems (QMS)",
-    focus: "Clear Workflows & Client-First Delivery",
-    scope:
-      "Design, Development, Implementation, Cloud Hosting & Maintenance Services",
-    dialogDesc:
-      "ISO 9001:2015 certifies that OASYS consistently delivers software and services that meet customer goals and regulatory requirements through regular audits and quality checks.",
-    dialogSource:
-      'Certified QMS framework compliant with international ISO 9001 standards. Records and scope verification are maintained by OASYS. <a href="https://oasystspl.com/" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-semibold">View OASYS Source ↗</a>',
-    badge: ISO9001_BADGE,
-    badgeAlt: "ISO 9001:2015 Quality Management System Badge OASYS",
-    theme: {
-      accent: "#1e40af",
-      accentLight: "#2563eb",
-      bgPill: "bg-blue-50 text-blue-800 border-blue-200",
-      accentGlow: "rgba(37, 99, 235, 0.12)",
-      cardBorder: "border-blue-200/80 hover:border-blue-400",
-      badgeHalo: "from-blue-100/80 via-blue-50/40 to-transparent",
-      progressFill: "bg-gradient-to-r from-blue-600 to-indigo-600",
-      statsBg: "bg-blue-50/60 border-blue-100",
-    },
-    stats: [
-      { label: "Compliance Rate", value: "100%" },
-      { label: "Audit Gates", value: "Tier-3 QA" },
-      { label: "Client SLA", value: "99.9% Uptime" },
-    ],
-    reverse: true,
-  },
-  {
-    id: "security",
-    num: "03",
-    anchor: "information-security",
-    stripLabel: "Information Security",
-    artLabel: "INFORMATION SECURITY",
-    sectionLabel: "Resilience, Confidentiality & Threat Defense",
-    title: "ISO/IEC 27001:2022",
-    subtitle: "Information Security Management (ISMS)",
-    level: "Zero-Trust Security Standard",
-    tagline: "Strong protection for government & enterprise data.",
-    description:
-      "ISO/IEC 27001:2022 is the international standard for Information Security Management Systems (ISMS). OASYS uses strong data encryption, strict role-based access control, 24/7 security monitoring, and disaster recovery to keep client and citizen data safe.",
-    discipline: "Information Security Management (ISMS)",
-    focus: "Threat Prevention & Zero-Trust Security",
-    scope:
-      "Cloud Infrastructure, Data Encryption, API Gateways & Secure Software Delivery",
-    dialogDesc:
-      "ISO/IEC 27001:2022 certification proves that OASYS uses trusted security controls to protect client data, public registries, and digital networks from modern cyber threats.",
-    dialogSource:
-      'Audited against ISO/IEC 27001 criteria, enforcing end-to-end encryption and strict compliance across all development centers. <a href="https://oasystspl.com/" target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-semibold">View OASYS Source ↗</a>',
-    badge: ISO27001_BADGE,
-    badgeAlt: "ISO 27001:2022 Information Security Badge OASYS",
-    theme: {
-      accent: "#065f46",
-      accentLight: "#059669",
-      bgPill: "bg-emerald-50 text-emerald-800 border-emerald-200",
-      accentGlow: "rgba(5, 150, 105, 0.12)",
-      cardBorder: "border-emerald-200/80 hover:border-emerald-400",
-      badgeHalo: "from-emerald-100/80 via-emerald-50/40 to-transparent",
-      progressFill: "bg-gradient-to-r from-emerald-600 to-teal-600",
-      statsBg: "bg-emerald-50/60 border-emerald-100",
-    },
-    stats: [
-      { label: "Encryption", value: "AES-256" },
-      { label: "SOC Defense", value: "24/7 Monitored" },
-      { label: "Data Integrity", value: "100% Zero-Loss" },
-    ],
-    reverse: false,
-  },
-];
+// Accreditation / journey / citation records live in content/pages/company/awards.json.
+// Each record's "style" holds the Tailwind class tokens and colours that drive that card's theme.
+const CREDENTIALS = getSection(awardsPage, "awards-credentials").items;
 
 // Chronological 14-Year Success Journey Milestones
-const SUCCESS_JOURNEY = [
-  {
-    year: "2012 — 2014",
-    title: "Structured Software Delivery",
-    description:
-      "Founded with a strong focus on engineering quality—introducing structured code reviews, automated testing, and reliable public-sector architecture.",
-    badge: "Inception & Baseline",
-    stats: "15+ Public Portals Launched",
-    accent: "#b45309",
-    colorScheme: "from-amber-50 to-orange-50/50 border-amber-200",
-  },
-  {
-    year: "2015 — 2018",
-    title: "ISO 9001 Certification & Scale",
-    description:
-      "Earned ISO 9001:2015 certification for quality management. Expanded citizen grievance portals and administrative platforms across multiple state departments.",
-    badge: "ISO 9001 Certified",
-    stats: "100% On-Time Delivery SLA",
-    accent: "#1e40af",
-    colorScheme: "from-blue-50 to-sky-50/50 border-blue-200",
-  },
-  {
-    year: "2019 — 2021",
-    title: "Enterprise Security & Private Cloud",
-    description:
-      "Achieved ISO/IEC 27001:2022 certification. Built zero-trust access controls, 24/7 security monitoring, and encrypted data storage for statewide academic and civic records.",
-    badge: "ISO 27001 Security",
-    stats: "Zero-Breach Security Record",
-    accent: "#065f46",
-    colorScheme: "from-emerald-50 to-teal-50/50 border-emerald-200",
-  },
-  {
-    year: "2022 — PRESENT",
-    title: "CMMI Level 5 & Applied AI",
-    description:
-      "Appraised at CMMI Maturity Level 5—the highest global engineering tier. Deployed practical AI assistants, document verification, and automated workflows serving over 450,000 citizens.",
-    badge: "CMMI Level 5 Optimizing",
-    stats: "Top 2% Globally in Predictability",
-    accent: "#b45309",
-    colorScheme: "from-amber-50 via-yellow-50/50 to-white border-amber-300",
-  },
-];
+const SUCCESS_JOURNEY = getSection(awardsPage, "awards-journey").items;
 
 // Honors & Impact Citations
-const CITATIONS = [
-  {
-    title: "Statewide Grievance Portal Recognition",
-    org: "State Department of Public Grievance Redressal",
-    summary:
-      "Recognized for building multilingual AI support systems handling 450,000+ citizen requests in Odia, Hindi, and English across 30 districts.",
-    metric: "450k+ Queries",
-    highlight: "18-Second Routing",
-  },
-  {
-    title: "Academic Record Verification Citation",
-    org: "State University & 75 Affiliated Colleges",
-    summary:
-      "Honored for OCR and verification software that checks 120,000+ marksheets with 99.4% accuracy, preventing counterfeit certificates.",
-    metric: "99.4% Precision",
-    highlight: "Zero Breaches",
-  },
-  {
-    title: "High-Availability Architecture Award",
-    org: "Enterprise Technology Consortium",
-    summary:
-      "Commended for keeping 99.99% uptime across high-volume billing, ERP accounting sync, and supply chain tracking platforms.",
-    metric: "99.99% Uptime",
-    highlight: "Tier-3 QA Gates",
-  },
-];
+const CITATIONS = getSection(awardsPage, "awards-citations").items;
 
 /* Real photographs for the section backgrounds: drop bg-1 … bg-4 (.webp/.jpg/.png) into src/assets/images/awards/.
    bg-1 hero, bg-2 certifications, bg-3 journey, bg-4 citations. Until a photo exists the SVG backdrop below is used. */
@@ -325,10 +140,10 @@ function LightHolographicPedestal({ cred }) {
       style={{
         perspective: "1000px",
         boxShadow: hovered
-          ? `0 26px 52px -14px ${cred.theme.accentGlow}, 0 10px 24px -8px rgba(0,0,0,0.06)`
+          ? `0 26px 52px -14px ${cred.style.accentGlow}, 0 10px 24px -8px rgba(0,0,0,0.06)`
           : "0 18px 42px -12px rgba(15, 23, 42, 0.08)",
       }}
-      className={`group relative w-full max-w-[420px] select-none overflow-hidden rounded-[28px] border bg-white p-4 transition-all duration-300 sm:p-5 ${cred.theme.cardBorder}`}
+      className={`group relative w-full max-w-[420px] select-none overflow-hidden rounded-[28px] border bg-white p-4 transition-all duration-300 sm:p-5 ${cred.style.cardBorder}`}
     >
       {/* Certificate mat: tall frame so portrait or landscape scans both show in full */}
       <div
@@ -337,7 +152,7 @@ function LightHolographicPedestal({ cred }) {
         aria-label={`${cred.title} certificate`}
       >
         <div className="pointer-events-none absolute inset-0 rounded-2xl" style={{ boxShadow: "inset 0 0 0 6px #fff, inset 0 0 0 7px rgba(148,163,184,0.35)" }} />
-        <div className="absolute inset-x-0 top-0 h-1" style={{ background: `linear-gradient(90deg, transparent, ${cred.theme.accentLight}, transparent)` }} />
+        <div className="absolute inset-x-0 top-0 h-1" style={{ background: `linear-gradient(90deg, transparent, ${cred.style.accentLight}, transparent)` }} />
         {cred.certificate ? (
           <img src={cred.certificate} alt={`${cred.title} certificate`} className="relative h-full w-full object-contain p-4" loading="lazy" />
         ) : (
@@ -357,7 +172,7 @@ function LightDisplayStage({ cred, heroVariant = false }) {
       {/* Soft Luminous Ambient Glow */}
       <div
         style={{
-          background: `radial-gradient(circle, ${cred.theme.accentGlow} 0%, transparent 65%)`,
+          background: `radial-gradient(circle, ${cred.style.accentGlow} 0%, transparent 65%)`,
         }}
         className="pointer-events-none absolute inset-0 blur-3xl"
       />
@@ -365,15 +180,15 @@ function LightDisplayStage({ cred, heroVariant = false }) {
       {/* Concentric Architectural Frame */}
       <div className="absolute inset-0 overflow-hidden rounded-3xl border border-slate-200/80 bg-white/60 shadow-sm backdrop-blur-md">
         <div
-          style={{ borderColor: cred.theme.accentLight }}
+          style={{ borderColor: cred.style.accentLight }}
           className="absolute right-0 top-0 h-[360px] w-[360px] rounded-full border opacity-15"
         />
         <div
-          style={{ borderColor: cred.theme.accentLight }}
+          style={{ borderColor: cred.style.accentLight }}
           className="absolute right-6 top-6 h-[240px] w-[240px] rounded-full border opacity-20"
         />
         <div
-          style={{ borderColor: cred.theme.accentLight }}
+          style={{ borderColor: cred.style.accentLight }}
           className="absolute right-12 top-12 h-[140px] w-[140px] rounded-full border opacity-25"
         />
       </div>
@@ -448,7 +263,7 @@ function CredentialModal({ cred, onClose }) {
                 {cred.title}
                 <span
                   className="mt-1 block text-[20px] font-bold leading-[1.3] md:text-[22px]"
-                  style={{ color: cred.theme.accent }}
+                  style={{ color: cred.style.accent }}
                 >
                   {cred.subtitle}
                 </span>
@@ -467,7 +282,7 @@ function CredentialModal({ cred, onClose }) {
 
           {/* Badge Showcase Card */}
           <div
-            className={`relative mb-6 flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-b ${cred.theme.badgeHalo} p-6`}
+            className={`relative mb-6 flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-b ${cred.style.badgeHalo} p-6`}
           >
             <img
               src={cred.badge}
@@ -475,10 +290,10 @@ function CredentialModal({ cred, onClose }) {
               className="relative z-10 h-32 w-32 object-contain filter drop-shadow-md"
             />
             <div className="relative z-10 mt-3 text-[16px] font-bold text-slate-900">
-              Certified Entity: OASYS Tech Solutions Pvt. Ltd.
+              {credentialsSection.modal.certifiedEntity}
             </div>
             <div className="relative z-10 mt-1 text-center text-[14px] font-normal leading-[1.6] text-slate-600">
-              Audited Scope: {cred.scope}
+              {credentialsSection.modal.scopeLabel} {cred.scope}
             </div>
           </div>
 
@@ -492,14 +307,14 @@ function CredentialModal({ cred, onClose }) {
             {cred.stats.map((s, idx) => (
               <div
                 key={idx}
-                className={`rounded-xl border p-4 text-center ${cred.theme.statsBg}`}
+                className={`rounded-xl border p-4 text-center ${cred.style.statsBg}`}
               >
                 <div className="text-[14px] font-normal leading-[1.4] text-slate-600">
                   {s.label}
                 </div>
                 <div
                   className="mt-1 text-[20px] font-bold leading-[1.25] md:text-[22px]"
-                  style={{ color: cred.theme.accent }}
+                  style={{ color: cred.style.accent }}
                 >
                   {s.value}
                 </div>
@@ -519,7 +334,7 @@ function CredentialModal({ cred, onClose }) {
               onClick={onClose}
               className="cursor-pointer rounded-full bg-slate-900 px-6 py-3 text-[16px] font-bold text-white transition-colors hover:bg-slate-800"
             >
-              Close Window
+              {credentialsSection.modal.closeButton}
             </button>
           </div>
         </div>
@@ -587,9 +402,9 @@ export default function AwardsPage() {
                 letterSpacing: "var(--font-hero-letter-spacing, -0.035em)",
               }}
             >
-              Fourteen Years of Proven Delivery <br />
+              {hero.headingLine} <br />
               <span className="bg-gradient-to-r from-amber-700 via-amber-600 to-yellow-600 bg-clip-text text-transparent">
-                Certified Across Global Standards
+                {hero.headingAccent}
               </span>
             </motion.h1>
 
@@ -603,9 +418,7 @@ export default function AwardsPage() {
               }}
               className="mb-8 max-w-xl text-[18px] font-normal leading-[1.6] text-slate-700"
             >
-              For over 14 years, OASYS Tech Solutions has delivered reliable
-              digital governance and enterprise software backed by top
-              international quality and security certifications.
+              {hero.description}
             </motion.p>
 
             {/* Direct Action Links (smooth scroll to sections) */}
@@ -623,24 +436,24 @@ export default function AwardsPage() {
                 type="button"
                 onClick={() =>
                   document
-                    .getElementById("credentials")
+                    .getElementById(hero.actions[0].scrollTargetId)
                     ?.scrollIntoView({ behavior: "smooth", block: "start" })
                 }
                 className="oasys-cta oasys-cta--primary cursor-pointer"
               >
-                <span>Explore Accreditations</span>
+                <span>{hero.actions[0].label}</span>
                 <span className="text-lg leading-none">↓</span>
               </button>
               <button
                 type="button"
                 onClick={() =>
                   document
-                    .getElementById("success-journey")
+                    .getElementById(hero.actions[1].scrollTargetId)
                     ?.scrollIntoView({ behavior: "smooth", block: "start" })
                 }
                 className="oasys-cta oasys-cta--secondary cursor-pointer"
               >
-                <span>The 14-Year Journey</span>
+                <span>{hero.actions[1].label}</span>
                 <ArrowUpRight className="h-4 w-4 text-slate-600" />
               </button>
             </motion.div>
@@ -649,26 +462,26 @@ export default function AwardsPage() {
             <div className="grid grid-cols-3 gap-4 sm:gap-6 pt-8 border-t border-slate-200 text-xs">
               <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80 shadow-sm">
                 <div className="font-extrabold text-lg sm:text-xl text-amber-800 font-mono">
-                  CMMI-5
+                  {hero.trustStrip[0].label}
                 </div>
                 <div className="text-slate-600 font-medium mt-0.5">
-                  Maturity Level 5 (Highest Tier)
+                  {hero.trustStrip[0].description}
                 </div>
               </div>
               <div className="p-4 rounded-2xl bg-blue-50/70 border border-blue-200/80 shadow-sm">
                 <div className="font-extrabold text-lg sm:text-xl text-blue-800 font-mono">
-                  ISO 9001
+                  {hero.trustStrip[1].label}
                 </div>
                 <div className="text-slate-600 font-medium mt-0.5">
-                  Quality Management (QMS)
+                  {hero.trustStrip[1].description}
                 </div>
               </div>
               <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 shadow-sm">
                 <div className="font-extrabold text-lg sm:text-xl text-emerald-800 font-mono">
-                  ISO 27001
+                  {hero.trustStrip[2].label}
                 </div>
                 <div className="text-slate-600 font-medium mt-0.5">
-                  Information Security (ISMS)
+                  {hero.trustStrip[2].description}
                 </div>
               </div>
             </div>
@@ -700,12 +513,10 @@ export default function AwardsPage() {
           <SvgBackdrop variant={1} strength={70} />
           <div className="max-w-3xl mb-12">
             <h2 className="mb-4 text-[28px] font-bold leading-[1.18] tracking-tight text-slate-900 md:text-[36px]">
-              The Standards Behind the Work.
+              {credentialsSection.heading}
             </h2>
             <p className="text-[16px] font-normal leading-[1.6] text-slate-600">
-              Explore each international recognition, the operational rigor it
-              guarantees, and the independent audit benchmarks behind our
-              delivery.
+              {credentialsSection.description}
             </p>
           </div>
 
@@ -740,7 +551,7 @@ export default function AwardsPage() {
                     {cred.title}
                     <span
                       className="mt-1 block text-[20px] font-bold md:text-[22px]"
-                      style={{ color: cred.theme.accent }}
+                      style={{ color: cred.style.accent }}
                     >
                       {cred.subtitle}
                     </span>
@@ -756,11 +567,11 @@ export default function AwardsPage() {
 
                   {/* Discipline and Focus Card in Crisp Light Glass */}
                   <div
-                    className={`mb-6 grid grid-cols-1 gap-4 rounded-2xl border bg-white p-5 shadow-sm sm:grid-cols-2 ${cred.theme.cardBorder}`}
+                    className={`mb-6 grid grid-cols-1 gap-4 rounded-2xl border bg-white p-5 shadow-sm sm:grid-cols-2 ${cred.style.cardBorder}`}
                   >
                     <div>
                       <div className="mb-1 text-[12px] font-bold uppercase tracking-wider text-slate-500">
-                        Core Discipline
+                        {credentialsSection.labels.discipline}
                       </div>
                       <div className="text-[16px] font-bold text-slate-900">
                         {cred.discipline}
@@ -768,7 +579,7 @@ export default function AwardsPage() {
                     </div>
                     <div>
                       <div className="mb-1 text-[12px] font-bold uppercase tracking-wider text-slate-500">
-                        Operational Focus
+                        {credentialsSection.labels.focus}
                       </div>
                       <div className="text-[16px] font-bold text-slate-900">
                         {cred.focus}
@@ -782,10 +593,10 @@ export default function AwardsPage() {
                     onClick={() => setActiveDialog(cred.id)}
                     className="group inline-flex cursor-pointer items-center gap-3 rounded-full border border-slate-300 bg-white px-7 py-3.5 text-[16px] font-bold text-slate-900 shadow-sm transition-all hover:border-slate-400 hover:bg-slate-50"
                   >
-                    <span>Inspect Accreditation Details</span>
+                    <span>{credentialsSection.labels.inspectButton}</span>
                     <span
                       className="text-sm transition-transform group-hover:translate-x-1"
-                      style={{ color: cred.theme.accent }}
+                      style={{ color: cred.style.accent }}
                     >
                       ↗
                     </span>
@@ -806,12 +617,10 @@ export default function AwardsPage() {
           <SvgBackdrop variant={2} strength={70} />
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="mb-4 text-[28px] font-bold leading-[1.18] tracking-tight text-slate-900 md:text-[36px]">
-              The 14-Year Success Journey.
+              {journeySection.heading}
             </h2>
             <p className="text-[16px] font-normal leading-[1.6] text-slate-600">
-              A chronological ascent from foundational engineering rigor to the
-              world's highest tier of software maturity and statewide civic
-              deployments.
+              {journeySection.description}
             </p>
           </div>
 
@@ -820,13 +629,13 @@ export default function AwardsPage() {
             {SUCCESS_JOURNEY.map((m, idx) => (
               <ParallaxCard key={idx} offset={14} delay={idx * 0.08} className="h-full">
                 <div
-                  className={`relative flex h-full flex-col justify-between rounded-3xl border bg-gradient-to-b p-7 shadow-md transition-shadow duration-300 hover:shadow-xl ${m.colorScheme}`}
+                  className={`relative flex h-full flex-col justify-between rounded-3xl border bg-gradient-to-b p-7 shadow-md transition-shadow duration-300 hover:shadow-xl ${m.style.colorScheme}`}
                 >
                   <div>
                     <div className="mb-4 flex items-center justify-between">
                       <span
                         className="rounded-full border bg-white/90 px-3 py-1 text-[12px] font-bold uppercase tracking-wider shadow-xs"
-                        style={{ color: m.accent }}
+                        style={{ color: m.style.accent }}
                       >
                         {m.year}
                       </span>
@@ -844,7 +653,7 @@ export default function AwardsPage() {
                     <span className="flex items-center gap-1.5 font-bold">
                       <CheckCircle2
                         className="h-4 w-4 shrink-0"
-                        style={{ color: m.accent }}
+                        style={{ color: m.style.accent }}
                       />
                       <span>{m.badge}</span>
                     </span>
@@ -866,12 +675,11 @@ export default function AwardsPage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10">
             <div>
               <h2 className="text-[28px] font-bold leading-[1.18] tracking-tight text-slate-900 md:text-[36px]">
-                Institutional Citations of Impact
+                {citationsSection.heading}
               </h2>
             </div>
             <p className="mt-4 max-w-md text-[16px] font-normal leading-[1.6] text-slate-600 md:mt-0">
-              Honors awarded for high-concurrency public systems, citizen query
-              latency reduction, and tamper-proof academic credentials.
+              {citationsSection.description}
             </p>
           </div>
 
@@ -898,7 +706,7 @@ export default function AwardsPage() {
 
                   <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-5">
                     <span className="text-[14px] font-normal text-slate-500">
-                      Verified Metric
+                      {citationsSection.metricLabel}
                     </span>
                     <span className="text-[16px] font-bold text-slate-900">
                       {c.metric}
@@ -919,12 +727,9 @@ export default function AwardsPage() {
           </div>
           <div>
             <strong className="mb-1 block text-[16px] font-bold text-slate-900">
-              Independent Accreditation & Verification Notice
+              {notice.heading}
             </strong>
-            All certification badges and appraisal ratings are maintained under
-            OASYS Tech Solutions Pvt. Ltd. published standards. Official copies,
-            audit reports, and scope documents are available for review during
-            client procurement and diligence.
+            {notice.text}
           </div>
         </aside>
 
@@ -943,29 +748,28 @@ export default function AwardsPage() {
               id="cta-title"
               className="mb-3 text-[28px] font-bold leading-[1.18] tracking-tight text-white md:text-[36px]"
             >
-              Let's Build What's Next. <br />
+              {cta.headingLine} <br />
               <span className="bg-gradient-to-r from-amber-300 via-amber-200 to-yellow-100 bg-clip-text text-transparent">
-                With Proven Quality & Security.
+                {cta.headingAccent}
               </span>
             </h2>
             <p className="text-[16px] font-normal leading-[1.6] text-slate-300">
-              Work with a CMMI Level 5 and ISO-certified engineering partner for
-              your core software and cloud platforms.
+              {cta.description}
             </p>
           </div>
 
           <div className="relative z-10 flex flex-wrap justify-center gap-4">
             <Link
-              to="/contact"
+              to={cta.actions[0].href}
               className="oasys-cta oasys-cta--primary"
             >
-              Connect with OASYS →
+              {cta.actions[0].label}
             </Link>
             <Link
-              to="/technology"
+              to={cta.actions[1].href}
               className="oasys-cta oasys-cta--secondary-inverse"
             >
-              Explore Tech Stack
+              {cta.actions[1].label}
             </Link>
           </div>
         </section>

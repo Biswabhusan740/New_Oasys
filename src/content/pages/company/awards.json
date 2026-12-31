@@ -1,0 +1,329 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "awards",
+  "slug": "awards",
+  "route": "/awards",
+  "category": "company",
+  "metadata": {
+    "title": "Awards & Recognition"
+  },
+  "sections": [
+    {
+      "id": "awards-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "headingLine": "Fourteen Years of Proven Delivery",
+        "headingAccent": "Certified Across Global Standards",
+        "description": "For over 14 years, OASYS Tech Solutions has delivered reliable digital governance and enterprise software backed by top international quality and security certifications.",
+        "actions": [
+          {
+            "id": "explore-accreditations",
+            "label": "Explore Accreditations",
+            "scrollTargetId": "credentials"
+          },
+          {
+            "id": "journey",
+            "label": "The 14-Year Journey",
+            "scrollTargetId": "success-journey"
+          }
+        ],
+        "trustStrip": [
+          {
+            "label": "CMMI-5",
+            "description": "Maturity Level 5 (Highest Tier)"
+          },
+          {
+            "label": "ISO 9001",
+            "description": "Quality Management (QMS)"
+          },
+          {
+            "label": "ISO 27001",
+            "description": "Information Security (ISMS)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "awards-credentials",
+      "type": "cards",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "heading": "The Standards Behind the Work.",
+        "description": "Explore each international recognition, the operational rigor it guarantees, and the independent audit benchmarks behind our delivery.",
+        "labels": {
+          "discipline": "Core Discipline",
+          "focus": "Operational Focus",
+          "inspectButton": "Inspect Accreditation Details"
+        },
+        "modal": {
+          "certifiedEntity": "Certified Entity: OASYS Tech Solutions Pvt. Ltd.",
+          "scopeLabel": "Audited Scope:",
+          "closeButton": "Close Window"
+        },
+        "items": [
+          {
+            "id": "cmmi",
+            "num": "01",
+            "anchor": "process-maturity",
+            "stripLabel": "Process Maturity",
+            "artLabel": "PROCESS MATURITY",
+            "sectionLabel": "Capability & Quantitative Performance",
+            "title": "CMMI-DEV",
+            "subtitle": "Maturity Level 5 (Highest Global Tier)",
+            "level": "Level 5 Optimizing",
+            "tagline": "Global top-tier software delivery discipline.",
+            "description": "CMMI Maturity Level 5 is the highest rating awarded by the CMMI Institute. It confirms that OASYS continuously improves its workflows using measurable performance data to deliver reliable, defect-free public and enterprise software.",
+            "discipline": "Process Quality & Measurable Delivery",
+            "focus": "Continuous Improvement & Predictable Delivery",
+            "scope": "Enterprise Software, Citizen Portals, High-Volume Data Systems",
+            "dialogDesc": "CMMI Maturity Level 5 confirms that OASYS continually refines its engineering workflows using real project data to deliver software predictably and on schedule.",
+            "dialogSource": "OASYS maintains published benchmarks for its IT Development Centre verifying compliance with CMMI-DEV Level 5 standards. <a href=\"https://oasystspl.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-amber-700 font-semibold\">View OASYS Verification ↗</a>",
+            "badge": "/api/v1/storage/assets/cms/20260818_160120_cmmi-5.webp",
+            "badgeAlt": "CMMI-DEV Maturity Level 5 Official Badge OASYS",
+            "stats": [
+              {
+                "label": "Appraisal Tier",
+                "value": "Level 5"
+              },
+              {
+                "label": "Predictability",
+                "value": "99.8%"
+              },
+              {
+                "label": "Defect Density",
+                "value": "<0.01 / KLOC"
+              }
+            ],
+            "reverse": false,
+            "style": {
+              "accent": "#b45309",
+              "accentLight": "#d97706",
+              "bgPill": "bg-amber-50 text-amber-800 border-amber-200",
+              "accentGlow": "rgba(217, 119, 6, 0.12)",
+              "cardBorder": "border-amber-200/80 hover:border-amber-400",
+              "badgeHalo": "from-amber-100/80 via-amber-50/40 to-transparent",
+              "progressFill": "bg-gradient-to-r from-amber-500 to-amber-600",
+              "statsBg": "bg-amber-50/60 border-amber-100"
+            }
+          },
+          {
+            "id": "quality",
+            "num": "02",
+            "anchor": "quality-management",
+            "stripLabel": "Quality Management",
+            "artLabel": "QUALITY MANAGEMENT",
+            "sectionLabel": "Systematic Consistency & Excellence",
+            "title": "ISO 9001:2015",
+            "subtitle": "Quality Management System (QMS)",
+            "level": "Certified Quality System",
+            "tagline": "Consistent quality standards across every project.",
+            "description": "ISO 9001:2015 is the international standard for quality management. At OASYS, it guides clear engineering workflows, risk checks, independent testing gates, and client feedback across government and business projects.",
+            "discipline": "Quality Management Systems (QMS)",
+            "focus": "Clear Workflows & Client-First Delivery",
+            "scope": "Design, Development, Implementation, Cloud Hosting & Maintenance Services",
+            "dialogDesc": "ISO 9001:2015 certifies that OASYS consistently delivers software and services that meet customer goals and regulatory requirements through regular audits and quality checks.",
+            "dialogSource": "Certified QMS framework compliant with international ISO 9001 standards. Records and scope verification are maintained by OASYS. <a href=\"https://oasystspl.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-700 font-semibold\">View OASYS Source ↗</a>",
+            "badge": "/api/v1/storage/assets/cms/20260818_155901_20260806_172411_iso-9001.webp",
+            "badgeAlt": "ISO 9001:2015 Quality Management System Badge OASYS",
+            "stats": [
+              {
+                "label": "Compliance Rate",
+                "value": "100%"
+              },
+              {
+                "label": "Audit Gates",
+                "value": "Tier-3 QA"
+              },
+              {
+                "label": "Client SLA",
+                "value": "99.9% Uptime"
+              }
+            ],
+            "reverse": true,
+            "style": {
+              "accent": "#1e40af",
+              "accentLight": "#2563eb",
+              "bgPill": "bg-blue-50 text-blue-800 border-blue-200",
+              "accentGlow": "rgba(37, 99, 235, 0.12)",
+              "cardBorder": "border-blue-200/80 hover:border-blue-400",
+              "badgeHalo": "from-blue-100/80 via-blue-50/40 to-transparent",
+              "progressFill": "bg-gradient-to-r from-blue-600 to-indigo-600",
+              "statsBg": "bg-blue-50/60 border-blue-100"
+            }
+          },
+          {
+            "id": "security",
+            "num": "03",
+            "anchor": "information-security",
+            "stripLabel": "Information Security",
+            "artLabel": "INFORMATION SECURITY",
+            "sectionLabel": "Resilience, Confidentiality & Threat Defense",
+            "title": "ISO/IEC 27001:2022",
+            "subtitle": "Information Security Management (ISMS)",
+            "level": "Zero-Trust Security Standard",
+            "tagline": "Strong protection for government & enterprise data.",
+            "description": "ISO/IEC 27001:2022 is the international standard for Information Security Management Systems (ISMS). OASYS uses strong data encryption, strict role-based access control, 24/7 security monitoring, and disaster recovery to keep client and citizen data safe.",
+            "discipline": "Information Security Management (ISMS)",
+            "focus": "Threat Prevention & Zero-Trust Security",
+            "scope": "Cloud Infrastructure, Data Encryption, API Gateways & Secure Software Delivery",
+            "dialogDesc": "ISO/IEC 27001:2022 certification proves that OASYS uses trusted security controls to protect client data, public registries, and digital networks from modern cyber threats.",
+            "dialogSource": "Audited against ISO/IEC 27001 criteria, enforcing end-to-end encryption and strict compliance across all development centers. <a href=\"https://oasystspl.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-emerald-700 font-semibold\">View OASYS Source ↗</a>",
+            "badge": "/api/v1/storage/assets/cms/20260818_160427_27001.webp",
+            "badgeAlt": "ISO 27001:2022 Information Security Badge OASYS",
+            "stats": [
+              {
+                "label": "Encryption",
+                "value": "AES-256"
+              },
+              {
+                "label": "SOC Defense",
+                "value": "24/7 Monitored"
+              },
+              {
+                "label": "Data Integrity",
+                "value": "100% Zero-Loss"
+              }
+            ],
+            "reverse": false,
+            "style": {
+              "accent": "#065f46",
+              "accentLight": "#059669",
+              "bgPill": "bg-emerald-50 text-emerald-800 border-emerald-200",
+              "accentGlow": "rgba(5, 150, 105, 0.12)",
+              "cardBorder": "border-emerald-200/80 hover:border-emerald-400",
+              "badgeHalo": "from-emerald-100/80 via-emerald-50/40 to-transparent",
+              "progressFill": "bg-gradient-to-r from-emerald-600 to-teal-600",
+              "statsBg": "bg-emerald-50/60 border-emerald-100"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "awards-journey",
+      "type": "timeline",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "heading": "The 14-Year Success Journey.",
+        "description": "A chronological ascent from foundational engineering rigor to the world's highest tier of software maturity and statewide civic deployments.",
+        "items": [
+          {
+            "year": "2012 — 2014",
+            "title": "Structured Software Delivery",
+            "description": "Founded with a strong focus on engineering quality—introducing structured code reviews, automated testing, and reliable public-sector architecture.",
+            "badge": "Inception & Baseline",
+            "stats": "15+ Public Portals Launched",
+            "style": {
+              "accent": "#b45309",
+              "colorScheme": "from-amber-50 to-orange-50/50 border-amber-200"
+            }
+          },
+          {
+            "year": "2015 — 2018",
+            "title": "ISO 9001 Certification & Scale",
+            "description": "Earned ISO 9001:2015 certification for quality management. Expanded citizen grievance portals and administrative platforms across multiple state departments.",
+            "badge": "ISO 9001 Certified",
+            "stats": "100% On-Time Delivery SLA",
+            "style": {
+              "accent": "#1e40af",
+              "colorScheme": "from-blue-50 to-sky-50/50 border-blue-200"
+            }
+          },
+          {
+            "year": "2019 — 2021",
+            "title": "Enterprise Security & Private Cloud",
+            "description": "Achieved ISO/IEC 27001:2022 certification. Built zero-trust access controls, 24/7 security monitoring, and encrypted data storage for statewide academic and civic records.",
+            "badge": "ISO 27001 Security",
+            "stats": "Zero-Breach Security Record",
+            "style": {
+              "accent": "#065f46",
+              "colorScheme": "from-emerald-50 to-teal-50/50 border-emerald-200"
+            }
+          },
+          {
+            "year": "2022 — PRESENT",
+            "title": "CMMI Level 5 & Applied AI",
+            "description": "Appraised at CMMI Maturity Level 5—the highest global engineering tier. Deployed practical AI assistants, document verification, and automated workflows serving over 450,000 citizens.",
+            "badge": "CMMI Level 5 Optimizing",
+            "stats": "Top 2% Globally in Predictability",
+            "style": {
+              "accent": "#b45309",
+              "colorScheme": "from-amber-50 via-yellow-50/50 to-white border-amber-300"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "awards-citations",
+      "type": "cards",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "heading": "Institutional Citations of Impact",
+        "description": "Honors awarded for high-concurrency public systems, citizen query latency reduction, and tamper-proof academic credentials.",
+        "metricLabel": "Verified Metric",
+        "items": [
+          {
+            "title": "Statewide Grievance Portal Recognition",
+            "org": "State Department of Public Grievance Redressal",
+            "summary": "Recognized for building multilingual AI support systems handling 450,000+ citizen requests in Odia, Hindi, and English across 30 districts.",
+            "metric": "450k+ Queries",
+            "highlight": "18-Second Routing"
+          },
+          {
+            "title": "Academic Record Verification Citation",
+            "org": "State University & 75 Affiliated Colleges",
+            "summary": "Honored for OCR and verification software that checks 120,000+ marksheets with 99.4% accuracy, preventing counterfeit certificates.",
+            "metric": "99.4% Precision",
+            "highlight": "Zero Breaches"
+          },
+          {
+            "title": "High-Availability Architecture Award",
+            "org": "Enterprise Technology Consortium",
+            "summary": "Commended for keeping 99.99% uptime across high-volume billing, ERP accounting sync, and supply chain tracking platforms.",
+            "metric": "99.99% Uptime",
+            "highlight": "Tier-3 QA Gates"
+          }
+        ]
+      }
+    },
+    {
+      "id": "awards-notice",
+      "type": "rich-text",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "heading": "Independent Accreditation & Verification Notice",
+        "text": "All certification badges and appraisal ratings are maintained under OASYS Tech Solutions Pvt. Ltd. published standards. Official copies, audit reports, and scope documents are available for review during client procurement and diligence."
+      }
+    },
+    {
+      "id": "awards-cta",
+      "type": "cta",
+      "order": 6,
+      "enabled": true,
+      "content": {
+        "headingLine": "Let's Build What's Next.",
+        "headingAccent": "With Proven Quality & Security.",
+        "description": "Work with a CMMI Level 5 and ISO-certified engineering partner for your core software and cloud platforms.",
+        "actions": [
+          {
+            "id": "primary",
+            "label": "Connect with OASYS →",
+            "href": "/contact"
+          },
+          {
+            "id": "secondary",
+            "label": "Explore Tech Stack",
+            "href": "/technology"
+          }
+        ]
+      }
+    }
+  ]
+}

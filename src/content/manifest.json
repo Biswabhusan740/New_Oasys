@@ -207,7 +207,7 @@
       "dynamic": false,
       "contentFile": "pages/company/awards.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "services",
