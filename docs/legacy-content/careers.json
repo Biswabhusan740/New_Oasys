@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0.0",
+  "page": "careers",
+  "archiveKind": "unrendered-legacy-content",
+  "warning": "HISTORICAL REFERENCE ONLY. Not imported by the frontend, not part of the content service, not served by any CMS export. Values were never displayed on the live page. Do not publish without content-owner approval.",
+  "records": [
+    {
+      "section": "careers-pathways",
+      "recordId": "early-career",
+      "field": "description",
+      "value": "Write real production code with close mentorship for fresh graduates and engineers with 0-2 years of experience.",
+      "originalSource": "portraitPathways in src/pages/contact/CareersPage.jsx at commit 6c9349e (pre-B6)",
+      "extractedTo": "not extracted: never rendered by the pathway cards",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-copy",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "careers-pathways",
+      "recordId": "early-career",
+      "field": "badge",
+      "value": "0 - 2 Years",
+      "originalSource": "portraitPathways in src/pages/contact/CareersPage.jsx at commit 6c9349e (pre-B6)",
+      "extractedTo": "not extracted: never rendered by the pathway cards",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-copy",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "careers-pathways",
+      "recordId": "experienced",
+      "field": "description",
+      "value": "Lead teams building secure cloud platforms, SAP S/4HANA upgrades, and high-traffic systems.",
+      "originalSource": "portraitPathways in src/pages/contact/CareersPage.jsx at commit 6c9349e (pre-B6)",
+      "extractedTo": "not extracted: never rendered by the pathway cards",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-copy",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "careers-pathways",
+      "recordId": "experienced",
+      "field": "badge",
+      "value": "2+ Years / Lead",
+      "originalSource": "portraitPathways in src/pages/contact/CareersPage.jsx at commit 6c9349e (pre-B6)",
+      "extractedTo": "not extracted: never rendered by the pathway cards",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-copy",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "careers-pathways",
+      "recordId": "internship",
+      "field": "description",
+      "value": "Work with senior engineers on private AI models, sensor data automation, and security tools.",
+      "originalSource": "portraitPathways in src/pages/contact/CareersPage.jsx at commit 6c9349e (pre-B6)",
+      "extractedTo": "not extracted: never rendered by the pathway cards",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-copy",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "careers-pathways",
+      "recordId": "internship",
+      "field": "badge",
+      "value": "3 - 6 Months",
+      "originalSource": "portraitPathways in src/pages/contact/CareersPage.jsx at commit 6c9349e (pre-B6)",
+      "extractedTo": "not extracted: never rendered by the pathway cards",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-copy",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "careers-pathways",
+      "recordId": "location",
+      "field": "description",
+      "value": "Find open engineering roles in Chennai, Bengaluru, Hyderabad, and Delhi NCR.",
+      "originalSource": "portraitPathways in src/pages/contact/CareersPage.jsx at commit 6c9349e (pre-B6)",
+      "extractedTo": "not extracted: never rendered by the pathway cards",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-copy",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "careers-pathways",
+      "recordId": "location",
+      "field": "badge",
+      "value": "4 Metro Hubs",
+      "originalSource": "portraitPathways in src/pages/contact/CareersPage.jsx at commit 6c9349e (pre-B6)",
+      "extractedTo": "not extracted: never rendered by the pathway cards",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-copy",
+      "publicationStatus": "not-published"
+    }
+  ]
+}

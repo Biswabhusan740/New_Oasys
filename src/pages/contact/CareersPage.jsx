@@ -34,21 +34,23 @@ import {
   Bookmark,
   Star
 } from "lucide-react";
-import heroTeamBgImg from "../../assets/images/careers/hero-sovereign-team-wide.webp";
-import careersHeroGlossy from "../../assets/images/careers/careers-hero-glossy.webp";
-import teamPhotoImg from "../../assets/images/careers/oasys-team-collaboration.jpg";
-import heroGemini from "../../assets/images/careers/hero-gemini-4k.webp";
-import heroCampus from "../../assets/images/contact/hero-campus-4k.webp";
-import leader1 from "../../assets/images/leaders/leader-1.jpg";
-import leader2 from "../../assets/images/leaders/leader-2.jpg";
-import leader3 from "../../assets/images/leaders/leader-3.jpg";
-import leader4 from "../../assets/images/leaders/leader-4.jpg";
-import leader5 from "../../assets/images/leaders/leader-5.jpg";
-import leader6 from "../../assets/images/leaders/leader-6.jpg";
-import officeLab from "../../assets/images/contact/office-innovation-lab.jpg";
-import officeCommand from "../../assets/images/contact/office-command-center.jpg";
+import { getSection } from "@/services/content/pageContent";
+import page_careers from "@/content/pages/careers/careers.json";
+import { resolveAsset } from "@/assets/assetRegistry";
 import "./careers.css";
 const JOBS_PER_PAGE = 6;
+const page = page_careers;
+const heroSec = getSection(page, "careers-hero");
+const searchSec = getSection(page, "careers-search");
+const pathwaysSec = getSection(page, "careers-pathways");
+const cultureSec = getSection(page, "careers-culture");
+const buildersSec = getSection(page, "careers-builders");
+const socialSec = getSection(page, "careers-social");
+const generalCta = getSection(page, "careers-general-cta");
+const jobDetail = getSection(page, "careers-job-detail");
+const applyModal = getSection(page, "careers-apply-modal");
+const termsDialog = getSection(page, "careers-terms-dialog");
+const applyFields = applyModal.fields;
 export default function CareersPage() {
   const { slug } = useParams();
   const navigate = useNavigate();
@@ -107,115 +109,16 @@ export default function CareersPage() {
   const [showMoreEmployees, setShowMoreEmployees] = useState(false);
   const [selectedDevioBuilder, setSelectedDevioBuilder] = useState(null);
 
-  const portraitPathways = [
-    {
-      id: "early-career",
-      title: "Early Career",
-      tagline: "Learn by building real software",
-      description: "Write real production code with close mentorship for fresh graduates and engineers with 0-2 years of experience.",
-      badge: "0 - 2 Years",
-      role: "Graduate Engineer",
-      workContext: "Guided mentorship",
-      tools: ["React", "Python", "Go", "Docker"],
-      stats: { rating: "4.8", duration: "7 days", rate: "Merit" },
-      category: "graduates",
-      banner: heroGemini,
-      avatar: leader6,
-      actionText: "Get in touch",
-    },
-    {
-      id: "experienced",
-      title: "Experienced",
-      tagline: "Lead large-scale software projects",
-      description: "Lead teams building secure cloud platforms, SAP S/4HANA upgrades, and high-traffic systems.",
-      badge: "2+ Years / Lead",
-      role: "Principal Architect",
-      workContext: "Direct leadership",
-      tools: ["Cloud", "K8s", "Rust", "SAP"],
-      stats: { rating: "4.9", duration: "14 days", rate: "Lead" },
-      category: "experienced",
-      banner: heroCampus,
-      avatar: leader1,
-      actionText: "Get in touch",
-    },
-    {
-      id: "internship",
-      title: "Internship",
-      tagline: "Hands-on research internships",
-      description: "Work with senior engineers on private AI models, sensor data automation, and security tools.",
-      badge: "3 - 6 Months",
-      role: "Research Fellow",
-      workContext: "Private AI Labs",
-      tools: ["PyTorch", "CUDA", "LLMs", "RAG"],
-      stats: { rating: "4.7", duration: "3-6 mos", rate: "PPO" },
-      category: "internships",
-      banner: officeLab,
-      avatar: leader3,
-      actionText: "Get in touch",
-    },
-    {
-      id: "location",
-      title: "Explore by Location",
-      tagline: "Engineering hubs across India",
-      description: "Find open engineering roles in Chennai, Bengaluru, Hyderabad, and Delhi NCR.",
-      badge: "4 Metro Hubs",
-      role: "Squad Hubs",
-      workContext: "Hybrid work",
-      tools: ["Chennai", "BLR", "HYD", "NCR"],
-      stats: { rating: "4.9", duration: "Immediate", rate: "35+ Roles" },
-      category: "location",
-      banner: officeCommand,
-      avatar: leader2,
-      actionText: "Explore Hubs",
-    },
-  ];
+  const portraitPathways = pathwaysSec.cards.map((card) => ({
+    ...card,
+    banner: resolveAsset(card.banner),
+    avatar: resolveAsset(card.avatar),
+  }));
 
-  const devioBuilders = [
-    {
-      id: "arjun",
-      name: "ARJUN PARTHIBAN",
-      role: "Principal Systems Architect",
-      quote: "At OASYS, we build platforms that power public services across entire states. Engineers work directly on real systems without layers of red tape.",
-      image: leader1,
-      themeClass: "devio-card-pink",
-      cardHeight: "tall",
-      experience: "12+ Yrs",
-      focus: "High-Traffic Distributed Systems",
-    },
-    {
-      id: "divya",
-      name: "DIVYA MEHRA",
-      role: "Associate Director, Cloud & SRE",
-      quote: "The scale of our work is huge. Millions of citizens rely every day on the public digital services our team keeps running.",
-      image: leader2,
-      themeClass: "devio-card-blue",
-      cardHeight: "short",
-      experience: "10+ Yrs",
-      focus: "Always-On Multi-Region Cloud Systems",
-    },
-    {
-      id: "vikram",
-      name: "VIKRAMADITYA RAO",
-      role: "Lead AI Research Engineer",
-      quote: "At OASYS, engineers have real freedom to build. We run private, on-site AI models that keep government data safe while solving tough problems.",
-      image: leader3,
-      themeClass: "devio-card-cream",
-      cardHeight: "tall",
-      experience: "8+ Yrs",
-      focus: "On-Site LLMs & Private Search (RAG)",
-    },
-    {
-      id: "kavita",
-      name: "KAVITA NAMBIAR",
-      role: "Senior SAP Practice Lead",
-      quote: "Clients trust OASYS because our teams care about quality. On every major system upgrade, solid engineering comes first.",
-      image: leader4,
-      themeClass: "devio-card-yellow",
-      cardHeight: "short",
-      experience: "14+ Yrs",
-      focus: "Large-Scale Enterprise System Upgrades",
-    },
-  ];
+  const devioBuilders = buildersSec.builders.map((builder) => ({
+    ...builder,
+    image: resolveAsset(builder.image),
+  }));
 
   const heroSlides = [
     {
@@ -399,7 +302,7 @@ export default function CareersPage() {
   const handleSubmitApplication = (e) => {
     e.preventDefault();
     if (!agreedToTerms) {
-      alert("Please agree to the Terms & Conditions before submitting.");
+      alert(applyModal.messages.termsRequired);
       return;
     }
     setIsSubmitting(true);
@@ -425,7 +328,7 @@ export default function CareersPage() {
               onClick={handleBackToAllRoles}
             >
               <ArrowLeft className="h-4 w-4" />
-              <span>Back to all opportunities</span>
+              <span>{jobDetail.backLabel}</span>
             </button>
             <span className="job-detail-breadcrumb-sep">/</span>
             <span className="job-detail-breadcrumb-dept">{selectedJobDetail.department}</span>
@@ -434,11 +337,11 @@ export default function CareersPage() {
           </div>
 
           <Link
-            to="/contact/careers/portal"
+            to={jobDetail.portalLink.href}
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-sky-500/10 hover:bg-sky-500/20 text-sky-400 border border-sky-500/30 transition shrink-0 ml-3"
           >
             <Briefcase className="w-3.5 h-3.5" />
-            <span>Candidate Portal</span>
+            <span>{jobDetail.portalLink.label}</span>
           </Link>
         </div>
 
@@ -451,7 +354,7 @@ export default function CareersPage() {
               <div className="sticky-header-left">
                 <div className="skills-required-label">
                   <Code2 className="h-4 w-4 text-blue-600" />
-                  <span>Skills Required:</span>
+                  <span>{jobDetail.skillsRequiredLabel}</span>
                 </div>
 
                 <div className="skills-badges-wrap">
@@ -485,11 +388,11 @@ export default function CareersPage() {
                   className="oasys-cta oasys-cta--primary !min-h-0 !py-3.5 !px-8 !text-sm !no-underline"
                   onClick={() => handleOpenApply(selectedJobDetail)}
                 >
-                  <span>Apply for this position</span>
+                  <span>{jobDetail.applyLabel}</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </button>
                 <span className="text-xs text-slate-500 font-medium text-center">
-                  Takes 2 mins · 48h response
+                  {jobDetail.applyNote}
                 </span>
               </div>
             </div>
@@ -499,12 +402,12 @@ export default function CareersPage() {
             }
             <div className="domain-hero-banner">
               <img
-                src={teamPhotoImg}
-                alt="OASYS Engineering Team"
+                src={resolveAsset(jobDetail.banner.image)}
+                alt={jobDetail.banner.alt}
               />
               <div className="domain-banner-scrim">
                 <h3>{selectedJobDetail.title}</h3>
-                <p>Work directly with our engineering leads and product teams in {selectedJobDetail.location}</p>
+                <p>{jobDetail.banner.subtitlePrefix}{selectedJobDetail.location}</p>
               </div>
             </div>
 
@@ -513,12 +416,12 @@ export default function CareersPage() {
             }
             <div className="job-details-body-independent">
               <div className="independent-section">
-                <h2 className="independent-heading">About the Role</h2>
+                <h2 className="independent-heading">{jobDetail.headings.about}</h2>
                 <p className="independent-paragraph">{selectedJobDetail.summary}</p>
               </div>
 
               <div className="independent-section">
-                <h2 className="independent-heading">What You&apos;ll Do</h2>
+                <h2 className="independent-heading">{jobDetail.headings.responsibilities}</h2>
                 <ul className="independent-checklist">
                   {selectedJobDetail.responsibilities.map((resp, rIdx) => <li key={rIdx}>
                     <span className="oasys-bullet mt-1" aria-hidden="true" />
@@ -528,7 +431,7 @@ export default function CareersPage() {
               </div>
 
               <div className="independent-section">
-                <h2 className="independent-heading">What We&apos;re Looking For</h2>
+                <h2 className="independent-heading">{jobDetail.headings.requirements}</h2>
                 <ul className="independent-checklist">
                   {selectedJobDetail.requirements.map((req, reqIdx) => <li key={reqIdx}>
                     <span className="oasys-bullet mt-1" aria-hidden="true" />
@@ -543,10 +446,9 @@ export default function CareersPage() {
             }
             <div className="job-details-bottom-banner">
               <div className="job-bottom-banner-text">
-                <h3>Ready to build software that matters?</h3>
+                <h3>{jobDetail.bottomBanner.heading}</h3>
                 <p>
-                  Send your application straight to our hiring team and engineering leads.
-                  Every application is reviewed by a person within 48 business hours.
+                  {jobDetail.bottomBanner.description}
                 </p>
               </div>
               <button
@@ -554,7 +456,7 @@ export default function CareersPage() {
                 className="oasys-cta oasys-cta--primary !py-3.5 !px-8 !text-base"
                 onClick={() => handleOpenApply(selectedJobDetail)}
               >
-                <span>Apply for this position</span>
+                <span>{jobDetail.applyLabel}</span>
                 <ArrowUpRight className="h-5 w-5" />
               </button>
             </div>
@@ -611,10 +513,10 @@ export default function CareersPage() {
                 }}
               >
                 <span className="block text-[#0F2A45]">
-                  Shape Your Career at OASYS
+                  {heroSec.headline}
                 </span>
                 <span className="block bg-gradient-to-r from-[#0085B8] to-[#00bbde] bg-clip-text text-transparent mt-1.5">
-                  Engineer India's Digital Future
+                  {heroSec.accent}
                 </span>
               </h1>
 
@@ -625,26 +527,26 @@ export default function CareersPage() {
                     "var(--font-body, Calibri, 'Calibri Web', Candara, 'Segoe UI', Arial, sans-serif)",
                 }}
               >
-                Join small, focused teams building secure, reliable software across e-Governance, AI, cloud, cybersecurity, and business platforms.
+                {heroSec.subcopy}
               </p>
 
               <div className="pt-2 flex flex-wrap items-center gap-4">
                 <Link
-                  to="/contact/careers/jobs"
+                  to={heroSec.primaryCta.href}
                   className="oasys-cta oasys-cta--primary"
                 >
-                  <span>Open Roles</span>
+                  <span>{heroSec.primaryCta.label}</span>
                   <span className="circle" aria-hidden="true">
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </Link>
 
                 <Link
-                  to={currentUser ? "/contact/careers/jobs" : "/contact/careers/auth"}
+                  to={currentUser ? heroSec.accountCta.signedInHref : heroSec.accountCta.signedOutHref}
                   className="inline-flex items-center gap-2 rounded-full border border-[#0F2A45]/20 bg-white px-5 py-3 text-sm font-bold text-[#0F2A45] shadow-sm transition-all hover:border-[#0085B8] hover:text-[#0085B8]"
                 >
                   <span>
-                    {currentUser ? "Candidate Account" : "Sign In to Candidate Account"}
+                    {currentUser ? heroSec.accountCta.signedInLabel : heroSec.accountCta.signedOutLabel}
                   </span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -663,8 +565,8 @@ export default function CareersPage() {
               >
                 <div className="relative overflow-hidden rounded-[14px]">
                   <img
-                    src={careersHeroGlossy}
-                    alt="OASYS Engineering & Leadership Team Collaborating"
+                    src={resolveAsset(heroSec.image.src)}
+                    alt={heroSec.image.alt}
                     className="block w-full h-[280px] sm:h-[360px] lg:h-[420px] object-cover object-center"
                   />
                   {/* Subtle Top Specular Gloss Sheen */}
@@ -692,7 +594,7 @@ export default function CareersPage() {
             <Search className="w-5 h-5 text-blue-600" />
             <input
               type="text"
-              placeholder="Search by skill, practice, or role (e.g. Cloud, AI, SAP)..."
+              placeholder={searchSec.placeholder}
               value={heroSkillInput}
               onChange={(e) => setHeroSkillInput(e.target.value)}
             />
@@ -706,17 +608,14 @@ export default function CareersPage() {
               value={heroLocationSelect}
               onChange={(e) => setHeroLocationSelect(e.target.value)}
             >
-              <option value="All Locations">All Hub Locations</option>
-              <option value="Chennai">Chennai HQ</option>
-              <option value="Bengaluru">Bengaluru AI Hub</option>
-              <option value="Hyderabad">Hyderabad Cloud Practice</option>
-              <option value="Delhi NCR">Delhi NCR E-Governance</option>
-              <option value="Remote">Hybrid / Remote</option>
+              {searchSec.locationOptions.map((opt) => (
+                <option key={opt.value} value={opt.value}>{opt.label}</option>
+              ))}
             </select>
           </div>
 
           <button type="submit" className="oasys-cta oasys-cta--primary !rounded-full !py-2.5 !px-6 !min-h-0 text-xs font-bold uppercase tracking-wider cursor-pointer shadow-md shadow-blue-600/20">
-            <span>Find Roles</span>
+            <span>{searchSec.submitLabel}</span>
             <span className="circle !w-5 !h-5"><ArrowRight className="w-3 h-3" /></span>
           </button>
         </form>
@@ -730,10 +629,10 @@ export default function CareersPage() {
           {/* Header: Small heading and floating button removed as requested */}
           <div className="oasys-pathways-header">
             <h2 className="oasys-pathways-title">
-              Build Software That Serves Millions
+              {pathwaysSec.heading}
             </h2>
             <p className="oasys-pathways-desc">
-              Pick your path. Join focused teams building public digital services, private AI systems, and modern business software.
+              {pathwaysSec.description}
             </p>
           </div>
 
@@ -758,7 +657,7 @@ export default function CareersPage() {
                   <div className="oasys-portrait-banner-fade" />
 
                   {/* Top-Right Bookmark Button */}
-                  <div className="oasys-portrait-bookmark-btn" title="Save track">
+                  <div className="oasys-portrait-bookmark-btn" title={pathwaysSec.bookmarkTitle}>
                     <Bookmark className="w-4 h-4 text-slate-700" />
                   </div>
 
@@ -800,7 +699,7 @@ export default function CareersPage() {
                             </span>
                           ))}
                         </div>
-                        <span className="oasys-tools-label">Tools</span>
+                        <span className="oasys-tools-label">{pathwaysSec.toolsLabel}</span>
                       </div>
                     </div>
                   </div>
@@ -816,21 +715,21 @@ export default function CareersPage() {
                           <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500 inline mr-1" />
                           <span>{card.stats.rating}</span>
                         </div>
-                        <div className="oasys-stat-sub">rating</div>
+                        <div className="oasys-stat-sub">{pathwaysSec.statLabels.rating}</div>
                       </div>
 
                       <div className="oasys-stat-sep" />
 
                       <div className="oasys-stat-item">
                         <div className="oasys-stat-val">{card.stats.duration}</div>
-                        <div className="oasys-stat-sub">duration</div>
+                        <div className="oasys-stat-sub">{pathwaysSec.statLabels.duration}</div>
                       </div>
 
                       <div className="oasys-stat-sep" />
 
                       <div className="oasys-stat-item">
                         <div className="oasys-stat-val">{card.stats.rate}</div>
-                        <div className="oasys-stat-sub">rate</div>
+                        <div className="oasys-stat-sub">{pathwaysSec.statLabels.rate}</div>
                       </div>
                     </div>
 
@@ -858,52 +757,27 @@ export default function CareersPage() {
       <section className="oasys-culture-section">
         <div className="oasys-culture-header">
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
-            Life on Our Engineering Teams
+            {cultureSec.heading}
           </h2>
           <p className="text-sm text-slate-600 mt-2">
-            We support engineers at every stage with hands-on learning, peer mentoring, and real ownership.
+            {cultureSec.description}
           </p>
         </div>
 
         <div className="oasys-culture-grid">
-          {/* Card 1: Restart@OASYS */}
-          <div className="oasys-culture-card">
-            <div className="oasys-culture-img-wrap">
-              <img src={officeCommand} alt="Restart With OASYS" />
+          {cultureSec.cards.map((card) => (
+            <div key={card.title} className="oasys-culture-card">
+              <div className="oasys-culture-img-wrap">
+                <img src={resolveAsset(card.image)} alt={card.alt} />
+              </div>
+              <div className="oasys-culture-body">
+                <h3 className="oasys-culture-title">{card.title}</h3>
+                <p className="oasys-culture-text">
+                  {card.text}
+                </p>
+              </div>
             </div>
-            <div className="oasys-culture-body">
-              <h3 className="oasys-culture-title">Career Re-Entry Program</h3>
-              <p className="oasys-culture-text">
-                A supportive program for experienced engineers returning after a career break, with dedicated mentors, flexible pacing, and smooth team onboarding.
-              </p>
-            </div>
-          </div>
-
-          {/* Card 2: Learning Experience (O-LEX) */}
-          <div className="oasys-culture-card">
-            <div className="oasys-culture-img-wrap">
-              <img src={officeLab} alt="Learning Experience at OASYS" />
-            </div>
-            <div className="oasys-culture-body">
-              <h3 className="oasys-culture-title">Hands-On Tech Labs</h3>
-              <p className="oasys-culture-text">
-                Practical labs where you can test on-site LLMs, manage Kubernetes clusters, and build secure cloud setups.
-              </p>
-            </div>
-          </div>
-
-          {/* Card 3: Culture & Squad Autonomy */}
-          <div className="oasys-culture-card">
-            <div className="oasys-culture-img-wrap">
-              <img src={teamPhotoImg} alt="OASYS Squad Culture" />
-            </div>
-            <div className="oasys-culture-body">
-              <h3 className="oasys-culture-title">Fair Growth & Real Ownership</h3>
-              <p className="oasys-culture-text">
-                A flat structure with no red tape. Teams make technical decisions directly with clients and engineering leads.
-              </p>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 
@@ -916,19 +790,19 @@ export default function CareersPage() {
         <div className="devio-builders-header">
           <div className="devio-header-left">
             <h2 className="devio-header-title">
-              <span className="devio-header-title-bold">THE BUILDERS</span>
-              <span className="devio-header-title-light">YOU'VE BEEN SEARCHING FOR</span>
+              <span className="devio-header-title-bold">{buildersSec.titleBold}</span>
+              <span className="devio-header-title-light">{buildersSec.titleLight}</span>
             </h2>
           </div>
           <div className="devio-header-right">
             <p className="devio-header-desc">
-              Skip the slow corporate layers and build systems that truly matter. Work side by side with top team leads, architects, and AI engineers. No barriers. Full ownership.
+              {buildersSec.description}
             </p>
             <Link
-              to="/contact/careers/jobs"
+              to={buildersSec.cta.href}
               className="devio-header-cta"
             >
-              FIND YOUR TEAM
+              {buildersSec.cta.label}
             </Link>
           </div>
         </div>
@@ -954,7 +828,7 @@ export default function CareersPage() {
               onClick={() => setSelectedDevioBuilder(builder)}
               role="button"
               tabIndex={0}
-              aria-label={`View story of ${builder.name}`}
+              aria-label={`${buildersSec.cardAriaLabelPrefix}${builder.name}`}
             >
               <div className="devio-arch-text">
                 <h4 className="devio-arch-name">{builder.name}</h4>
@@ -971,7 +845,7 @@ export default function CareersPage() {
               </div>
 
               <div className="devio-arch-badge-hint">
-                Read Story ↗
+                {buildersSec.readStoryHint}
               </div>
             </motion.div>
           ))}
@@ -1001,7 +875,7 @@ export default function CareersPage() {
             <button
               onClick={() => setSelectedDevioBuilder(null)}
               className="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-900/10 hover:bg-slate-900/25 text-slate-900 flex items-center justify-center font-bold text-lg transition cursor-pointer"
-              aria-label="Close"
+              aria-label={buildersSec.modal.closeAriaLabel}
             >
               ✕
             </button>
@@ -1025,7 +899,7 @@ export default function CareersPage() {
           <div className="p-8 bg-white">
             <div className="mb-6">
               <div className="text-xs font-bold uppercase tracking-wider text-blue-600 mb-2">
-                In Their Own Words
+                {buildersSec.modal.quoteLabel}
               </div>
               <blockquote className="text-base text-slate-700 italic leading-relaxed border-l-4 border-blue-600 pl-4 py-1">
                 "{selectedDevioBuilder.quote}"
@@ -1035,7 +909,7 @@ export default function CareersPage() {
             <div className="grid grid-cols-2 gap-4 py-4 border-t border-slate-100 text-sm">
               <div>
                 <span className="block text-xs font-semibold text-slate-400 uppercase tracking-wider">
-                  Focus Area
+                  {buildersSec.modal.focusLabel}
                 </span>
                 <span className="font-bold text-slate-800">
                   {selectedDevioBuilder.focus}
@@ -1043,7 +917,7 @@ export default function CareersPage() {
               </div>
               <div>
                 <span className="block text-xs font-semibold text-slate-400 uppercase tracking-wider">
-                  Experience
+                  {buildersSec.modal.experienceLabel}
                 </span>
                 <span className="font-bold text-slate-800">
                   {selectedDevioBuilder.experience}
@@ -1057,7 +931,7 @@ export default function CareersPage() {
                 onClick={() => setSelectedDevioBuilder(null)}
                 className="px-5 py-2.5 rounded-full text-slate-600 font-semibold text-xs uppercase tracking-wider hover:bg-slate-100 transition cursor-pointer"
               >
-                Close
+                {buildersSec.modal.closeLabel}
               </button>
               <button
                 type="button"
@@ -1067,7 +941,7 @@ export default function CareersPage() {
                 }}
                 className="px-6 py-2.5 rounded-full bg-blue-600 text-white font-bold text-xs uppercase tracking-wider hover:bg-blue-700 shadow-md transition cursor-pointer"
               >
-                View Open Roles
+                {buildersSec.modal.rolesLabel}
               </button>
             </div>
           </div>
@@ -1083,22 +957,22 @@ export default function CareersPage() {
         <div className="oasys-social-strip-inner">
           <div className="oasys-social-strip-info">
             <h3 className="oasys-social-strip-title">
-              Follow our journey on <span className="oasys-social-hashtag">#LifeAtOASYS</span>
+              {socialSec.titlePrefix}<span className="oasys-social-hashtag">{socialSec.hashtag}</span>
             </h3>
             <p className="oasys-social-strip-desc">
-              Engineer stories, project milestones, tech deep-dives, and office life across India.
+              {socialSec.description}
             </p>
           </div>
 
           <div className="oasys-social-strip-actions">
             {/* Real Official LinkedIn Action Card */}
             <a
-              href="https://www.linkedin.com/company/oasys"
+              href={socialSec.links[0].href}
               target="_blank"
               rel="noopener noreferrer"
               className="oasys-social-brand-card oasys-social-brand--linkedin"
-              aria-label="Follow OASYS on LinkedIn"
-              title="Follow OASYS on LinkedIn"
+              aria-label={socialSec.links[0].ariaLabel}
+              title={socialSec.links[0].title}
             >
               <div className="oasys-social-brand-logo">
                 <svg viewBox="0 0 54 54" className="w-12 h-12 rounded-xl shadow-md">
@@ -1110,9 +984,9 @@ export default function CareersPage() {
                 </svg>
               </div>
               <div className="oasys-social-brand-meta">
-                <span className="oasys-social-brand-name">LinkedIn</span>
+                <span className="oasys-social-brand-name">{socialSec.links[0].name}</span>
                 <span className="oasys-social-brand-action">
-                  <span>Follow @OASYS</span>
+                  <span>{socialSec.links[0].action}</span>
                   <span className="oasys-social-brand-arrow">↗</span>
                 </span>
               </div>
@@ -1120,12 +994,12 @@ export default function CareersPage() {
 
             {/* Real Official Instagram Action Card */}
             <a
-              href="https://www.instagram.com/lifeatoasys"
+              href={socialSec.links[1].href}
               target="_blank"
               rel="noopener noreferrer"
               className="oasys-social-brand-card oasys-social-brand--instagram"
-              aria-label="Follow OASYS on Instagram"
-              title="Follow #LifeAtOASYS on Instagram"
+              aria-label={socialSec.links[1].ariaLabel}
+              title={socialSec.links[1].title}
             >
               <div className="oasys-social-brand-logo">
                 <svg viewBox="0 0 54 54" className="w-12 h-12 rounded-xl shadow-md">
@@ -1151,9 +1025,9 @@ export default function CareersPage() {
                 </svg>
               </div>
               <div className="oasys-social-brand-meta">
-                <span className="oasys-social-brand-name">Instagram</span>
+                <span className="oasys-social-brand-name">{socialSec.links[1].name}</span>
                 <span className="oasys-social-brand-action">
-                  <span>Follow @lifeatoasys</span>
+                  <span>{socialSec.links[1].action}</span>
                   <span className="oasys-social-brand-arrow">↗</span>
                 </span>
               </div>
@@ -1167,9 +1041,9 @@ export default function CareersPage() {
      ================================================================= */}
   <section className="publication-width">
     <div className="careers-general-cta">
-      <h2>Don’t see your exact role listed?</h2>
+      <h2>{generalCta.heading}</h2>
       <p>
-        We&apos;re always looking for great systems architects, AI engineers, and team leads. Send us your profile and start a conversation.
+        {generalCta.description}
       </p>
       <div className="cta-actions">
         <button
@@ -1177,14 +1051,14 @@ export default function CareersPage() {
           className="oasys-cta oasys-cta--primary !py-3 !px-7 !text-sm"
           onClick={() => handleOpenApply()}
         >
-          <span>Submit General Profile</span>
+          <span>{generalCta.primaryLabel}</span>
           <ArrowUpRight className="h-4 w-4" />
         </button>
         <a
-          href="mailto:careers@oasystspl.com"
+          href={generalCta.secondaryHref}
           className="oasys-cta oasys-cta--secondary !py-3 !px-6 !text-sm !no-underline"
         >
-          <span>Email Talent Team</span>
+          <span>{generalCta.secondaryLabel}</span>
         </a>
       </div>
     </div>
@@ -1254,7 +1128,7 @@ export default function CareersPage() {
                 <div className="career-modal-header">
                   <div className="modal-header-text">
                     <h3>
-                      {activeApplyJob ? `Apply: ${activeApplyJob.title}` : "Submit General Application"}
+                      {activeApplyJob ? `${applyModal.titlePrefix}${activeApplyJob.title}` : applyModal.generalTitle}
                     </h3>
                     <div className="modal-header-meta">
                       {activeApplyJob ? (
@@ -1265,7 +1139,7 @@ export default function CareersPage() {
                           <span>{activeApplyJob.location}</span>
                         </>
                       ) : (
-                        <span>OASYS Careers · All Engineering Teams</span>
+                        <span>{applyModal.generalMeta}</span>
                       )}
                     </div>
                   </div>
@@ -1274,7 +1148,7 @@ export default function CareersPage() {
                     type="button"
                     className="modal-close-btn"
                     onClick={handleCloseModal}
-                    aria-label="Close modal"
+                    aria-label={applyModal.closeAriaLabel}
                   >
                     <X className="h-5 w-5" />
                   </button>
@@ -1287,11 +1161,10 @@ export default function CareersPage() {
                       <div className="success-check-circle">
                         <Check className="h-9 w-9 stroke-[3]" />
                       </div>
-                      <h3>Application Submitted Successfully!</h3>
+                      <h3>{applyModal.success.heading}</h3>
                       <p>
-                        Thank you, <b>{CandidateService.getCurrentUser()?.fullName || formData.fullName}</b>. We have received your application for{" "}
-                        <b>{activeApplyJob ? activeApplyJob.title : "General Engineering Consideration"}</b>.
-                        You can track your application status, interviews, and offers anytime in your Candidate Portal.
+                        {applyModal.success.thankPrefix}<b>{CandidateService.getCurrentUser()?.fullName || formData.fullName}</b>{applyModal.success.receivedPrefix}{" "}
+                        <b>{activeApplyJob ? activeApplyJob.title : applyModal.success.generalRole}</b>{applyModal.success.trackNote}
                       </p>
                       <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-4">
                         <button
@@ -1302,14 +1175,14 @@ export default function CareersPage() {
                             navigate("/contact/careers/portal");
                           }}
                         >
-                          <span>Open Candidate Portal →</span>
+                          <span>{applyModal.success.portalLabel}</span>
                         </button>
                         <button
                           type="button"
                           className="px-5 py-2.5 rounded-full border border-slate-700 hover:bg-slate-800 text-sm font-semibold text-slate-300 transition cursor-pointer"
                           onClick={handleCloseModal}
                         >
-                          <span>Close</span>
+                          <span>{applyModal.success.closeLabel}</span>
                         </button>
                       </div>
                     </div>
@@ -1319,7 +1192,7 @@ export default function CareersPage() {
                         {/* Position Selector */}
                         <div className="career-field form-group-full">
                           <label>
-                            Position Applying For <span className="required">*</span>
+                            {applyFields.position.label}<span className="required">*</span>
                           </label>
                           <select
                             value={activeApplyJob?.id || "general"}
@@ -1328,7 +1201,7 @@ export default function CareersPage() {
                               setActiveApplyJob(found || null);
                             }}
                           >
-                            <option value="general">General Application / Future Opportunities</option>
+                            <option value="general">{applyFields.position.generalOption}</option>
                             {JOB_OPENINGS.map((j) => (
                               <option key={j.id} value={j.id}>
                                 {j.title} ({j.department})
@@ -1340,13 +1213,13 @@ export default function CareersPage() {
                         {/* Full Name */}
                         <div className="career-field">
                           <label htmlFor="field-name">
-                            Full Name <span className="required">*</span>
+                            {applyFields.fullName.label}<span className="required">*</span>
                           </label>
                           <input
                             id="field-name"
                             type="text"
                             required
-                            placeholder="e.g. Aditi Mohanty"
+                            placeholder={applyFields.fullName.placeholder}
                             value={formData.fullName}
                             onChange={(e) =>
                               setFormData({ ...formData, fullName: e.target.value })
@@ -1357,13 +1230,13 @@ export default function CareersPage() {
                         {/* Email */}
                         <div className="career-field">
                           <label htmlFor="field-email">
-                            Email Address <span className="required">*</span>
+                            {applyFields.email.label}<span className="required">*</span>
                           </label>
                           <input
                             id="field-email"
                             type="email"
                             required
-                            placeholder="aditi.mohanty@example.com"
+                            placeholder={applyFields.email.placeholder}
                             value={formData.email}
                             onChange={(e) =>
                               setFormData({ ...formData, email: e.target.value })
@@ -1374,13 +1247,13 @@ export default function CareersPage() {
                         {/* Phone */}
                         <div className="career-field">
                           <label htmlFor="field-phone">
-                            Phone Number <span className="required">*</span>
+                            {applyFields.phone.label}<span className="required">*</span>
                           </label>
                           <input
                             id="field-phone"
                             type="tel"
                             required
-                            placeholder="+91 98765 43210"
+                            placeholder={applyFields.phone.placeholder}
                             value={formData.phone}
                             onChange={(e) =>
                               setFormData({ ...formData, phone: e.target.value })
@@ -1391,13 +1264,13 @@ export default function CareersPage() {
                         {/* Location */}
                         <div className="career-field">
                           <label htmlFor="field-location">
-                            Current City & State <span className="required">*</span>
+                            {applyFields.location.label}<span className="required">*</span>
                           </label>
                           <input
                             id="field-location"
                             type="text"
                             required
-                            placeholder="e.g. Bhubaneswar, Odisha"
+                            placeholder={applyFields.location.placeholder}
                             value={formData.location}
                             onChange={(e) =>
                               setFormData({ ...formData, location: e.target.value })
@@ -1408,7 +1281,7 @@ export default function CareersPage() {
                         {/* Relevant Experience */}
                         <div className="career-field">
                           <label htmlFor="field-exp">
-                            Relevant Experience <span className="required">*</span>
+                            {applyFields.experience.label}<span className="required">*</span>
                           </label>
                           <select
                             id="field-exp"
@@ -1417,18 +1290,16 @@ export default function CareersPage() {
                               setFormData({ ...formData, experience: e.target.value })
                             }
                           >
-                            <option value="1-3 years">1 - 3 Years</option>
-                            <option value="3-5 years">3 - 5 Years</option>
-                            <option value="5-8 years">5 - 8 Years</option>
-                            <option value="8-12 years">8 - 12 Years</option>
-                            <option value="12+ years">12+ Years</option>
+                            {applyFields.experience.options.map((opt) => (
+                              <option key={opt.value} value={opt.value}>{opt.label}</option>
+                            ))}
                           </select>
                         </div>
 
                         {/* Notice Period */}
                         <div className="career-field">
                           <label htmlFor="field-notice">
-                            Notice Period <span className="required">*</span>
+                            {applyFields.noticePeriod.label}<span className="required">*</span>
                           </label>
                           <select
                             id="field-notice"
@@ -1437,21 +1308,19 @@ export default function CareersPage() {
                               setFormData({ ...formData, noticePeriod: e.target.value })
                             }
                           >
-                            <option value="Immediate">Immediate</option>
-                            <option value="15 Days">15 Days</option>
-                            <option value="30 Days">30 Days</option>
-                            <option value="60 Days">60 Days</option>
-                            <option value="90 Days">90 Days</option>
+                            {applyFields.noticePeriod.options.map((opt) => (
+                              <option key={opt.value} value={opt.value}>{opt.label}</option>
+                            ))}
                           </select>
                         </div>
 
                         {/* Current Company */}
                         <div className="career-field">
-                          <label htmlFor="field-company">Current Organization / Employer</label>
+                          <label htmlFor="field-company">{applyFields.currentCompany.label}</label>
                           <input
                             id="field-company"
                             type="text"
-                            placeholder="e.g. Tata Consultancy Services"
+                            placeholder={applyFields.currentCompany.placeholder}
                             value={formData.currentCompany}
                             onChange={(e) =>
                               setFormData({ ...formData, currentCompany: e.target.value })
@@ -1461,11 +1330,11 @@ export default function CareersPage() {
 
                         {/* Portfolio / GitHub / LinkedIn */}
                         <div className="career-field">
-                          <label htmlFor="field-portfolio">GitHub / LinkedIn / Portfolio URL</label>
+                          <label htmlFor="field-portfolio">{applyFields.portfolioUrl.label}</label>
                           <input
                             id="field-portfolio"
                             type="url"
-                            placeholder="https://github.com/username or linkedin.com/in/..."
+                            placeholder={applyFields.portfolioUrl.placeholder}
                             value={formData.portfolioUrl}
                             onChange={(e) =>
                               setFormData({ ...formData, portfolioUrl: e.target.value })
@@ -1476,7 +1345,7 @@ export default function CareersPage() {
                         {/* Resume File Upload */}
                         <div className="career-field form-group-full">
                           <label>
-                            Upload CV / Resume (PDF or DOCX, max 5MB) <span className="required">*</span>
+                            {applyFields.resume.label}<span className="required">*</span>
                           </label>
                           <div
                             className="resume-upload-zone"
@@ -1488,18 +1357,18 @@ export default function CareersPage() {
                               accept=".pdf,.doc,.docx"
                               required={!resumeFile}
                               onChange={handleFileChange}
-                              aria-label="Upload resume"
+                              aria-label={applyFields.resume.ariaLabel}
                             />
                             <div className="upload-icon-box">
                               <Upload className="h-5 w-5" />
                             </div>
                             <div className="upload-text-main">
-                              {resumeFile ? resumeFile.name : "Click to select or drag & drop your resume"}
+                              {resumeFile ? resumeFile.name : applyFields.resume.prompt}
                             </div>
                             <div className="upload-text-sub">
                               {resumeFile
-                                ? `${(resumeFile.size / (1024 * 1024)).toFixed(2)} MB · Click to change`
-                                : "PDF, DOC, DOCX up to 5MB"}
+                                ? `${(resumeFile.size / (1024 * 1024)).toFixed(2)}${applyFields.resume.changeSuffix}`
+                                : applyFields.resume.hint}
                             </div>
                           </div>
                         </div>
@@ -1507,12 +1376,12 @@ export default function CareersPage() {
                         {/* Cover Note */}
                         <div className="career-field form-group-full">
                           <label htmlFor="field-cover">
-                            Short Note / Key Highlights
+                            {applyFields.coverNote.label}
                           </label>
                           <textarea
                             id="field-cover"
                             rows={3}
-                            placeholder="Share 2-3 projects you're proud of, systems you've built, or why you'd like to join OASYS..."
+                            placeholder={applyFields.coverNote.placeholder}
                             value={formData.coverNote}
                             onChange={(e) =>
                               setFormData({ ...formData, coverNote: e.target.value })
@@ -1530,7 +1399,7 @@ export default function CareersPage() {
                             onChange={(e) => setAgreedToTerms(e.target.checked)}
                           />
                           <label htmlFor="terms-checkbox" className="terms-label-text">
-                            I agree to the{" "}
+                            {applyModal.terms.agreePrefix}{" "}
                             <button
                               type="button"
                               className="terms-inline-link"
@@ -1540,10 +1409,9 @@ export default function CareersPage() {
                                 setShowTermsDialog(true);
                               }}
                             >
-                              Terms & Conditions
+                              {applyModal.terms.linkLabel}
                             </button>{" "}
-                            and allow OASYS to use my profile, contact details, and resume
-                            to review my application and contact me about jobs.
+                            {applyModal.terms.agreeSuffix}
                           </label>
                         </div>
                       </div>
@@ -1551,7 +1419,7 @@ export default function CareersPage() {
                       {/* Modal Footer */}
                       <div className="career-modal-footer">
                         <div className="modal-privacy-note">
-                          <span>🔒 Your data is stored encrypted and never shared with third parties.</span>
+                          <span>{applyModal.privacyNote}</span>
                         </div>
 
                         <div className="modal-action-buttons">
@@ -1560,7 +1428,7 @@ export default function CareersPage() {
                             className="oasys-cta oasys-cta--secondary !py-2.5 !px-5 !text-sm"
                             onClick={handleCloseModal}
                           >
-                            <span>Cancel</span>
+                            <span>{applyModal.cancelLabel}</span>
                           </button>
                           <button
                             type="submit"
@@ -1571,7 +1439,7 @@ export default function CareersPage() {
                               cursor: agreedToTerms ? "pointer" : "not-allowed",
                             }}
                           >
-                            <span>{isSubmitting ? "Submitting Application..." : "Submit Application"}</span>
+                            <span>{isSubmitting ? applyModal.submittingLabel : applyModal.submitLabel}</span>
                             <ArrowRight className="h-4 w-4" />
                           </button>
                         </div>
@@ -1595,23 +1463,12 @@ export default function CareersPage() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
               >
-                <h4>Candidate Data Terms & Conditions</h4>
-                <p>
-                  <b>1. How We Use Your Info:</b> We only use the details you share here to review
-                  you for current and future roles at OASYS Tech Solutions.
-                </p>
-                <p>
-                  <b>2. Privacy:</b> Only our hiring team and relevant engineering leads can see
-                  your contact details, resume, links, and answers.
-                </p>
-                <p>
-                  <b>3. Data Security:</b> OASYS follows national privacy laws and ISO 27001
-                  security standards. We never sell or share candidate data with third parties.
-                </p>
-                <p>
-                  <b>4. Deleting Your Data:</b> You can ask us to update or delete your records
-                  anytime by emailing <code>careers@oasystspl.com</code>.
-                </p>
+                <h4>{termsDialog.heading}</h4>
+                {termsDialog.clauses.map((clause) => (
+                  <p key={clause.label}>
+                    <b>{clause.label}</b>{clause.text}{clause.email && <code>{clause.email}</code>}{clause.textSuffix}
+                  </p>
+                ))}
 
                 <div className="mt-6 flex justify-end">
                   <button
@@ -1622,7 +1479,7 @@ export default function CareersPage() {
                       setShowTermsDialog(false);
                     }}
                   >
-                    <span>I Understand & Agree</span>
+                    <span>{termsDialog.agreeLabel}</span>
                   </button>
                 </div>
               </motion.div>

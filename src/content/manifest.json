@@ -57,7 +57,7 @@
       "dynamic": true,
       "contentFile": "pages/careers/careers.json",
       "status": "active",
-      "contentStatus": "pending",
+      "contentStatus": "ready",
       "detailRoutes": [
         "/contact/careers/:slug"
       ]
@@ -73,7 +73,7 @@
       "dynamic": false,
       "contentFile": "pages/careers/jobs.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "candidate-auth",

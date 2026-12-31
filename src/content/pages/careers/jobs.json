@@ -1,0 +1,156 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "jobs",
+  "slug": "jobs",
+  "route": "/contact/careers/jobs",
+  "category": "careers",
+  "metadata": {
+    "title": "Open Roles"
+  },
+  "references": {
+    "collections": [
+      "jobs"
+    ]
+  },
+  "sections": [
+    {
+      "id": "jobs-header",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "backLink": {
+          "label": "← Back to Careers Overview",
+          "href": "/contact/careers"
+        },
+        "openRolesNote": "12 Open Engineering Roles",
+        "searchPlaceholder": "Search roles, skills...",
+        "account": {
+          "ariaLabel": "Account Menu",
+          "fallbackInitials": "OA",
+          "guestName": "Guest Candidate",
+          "guestTagline": "Explore & apply directly",
+          "idPrefix": "ID: ",
+          "profileEdit": {
+            "label": "Profile Edit",
+            "href": "/contact/careers/onboarding?from=jobs"
+          },
+          "applicationsLabel": "Applications Applied",
+          "withdrawLabel": "Withdraw Application",
+          "signOutLabel": "Sign Out",
+          "signIn": {
+            "label": "Sign In / Create Account",
+            "href": "/contact/careers/auth"
+          }
+        },
+        "notification": {
+          "successPrefix": "Application for \"",
+          "successMid": "\" submitted! (ID: ",
+          "successSuffix": ")",
+          "dismissLabel": "Dismiss"
+        }
+      }
+    },
+    {
+      "id": "jobs-filters",
+      "type": "form",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "heading": "Filters",
+        "clearLabel": "Clear filters",
+        "locationTitle": "Location",
+        "locationSearchPlaceholder": "Search locations",
+        "areaTitle": "Area of Interest",
+        "experienceTitle": "Experience Level",
+        "jobTypeTitle": "Job Type"
+      }
+    },
+    {
+      "id": "jobs-results",
+      "type": "collection-list",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "resultsSuffix": " Results",
+        "sortLabel": "Sort by",
+        "sortOptions": [
+          {
+            "value": "newest",
+            "label": "Newest"
+          },
+          {
+            "value": "exp-low",
+            "label": "Experience: Low to High"
+          },
+          {
+            "value": "exp-high",
+            "label": "Experience: High to Low"
+          },
+          {
+            "value": "title",
+            "label": "Title (A - Z)"
+          }
+        ],
+        "emptyState": {
+          "heading": "No opportunities found matching your criteria",
+          "description": "Try clearing or modifying your filter selections to see more open roles.",
+          "resetLabel": "Reset All Filters"
+        },
+        "card": {
+          "experiencePrefix": "Experience: ",
+          "requiredSkillLabel": "Required Skill:",
+          "expandAriaLabel": "Expand job details",
+          "collapseAriaLabel": "Collapse job details",
+          "allSkillsLabel": "All Required Skills:",
+          "viewSpecLabel": "View Full Specification",
+          "quickApplyLabel": "Quick Apply"
+        },
+        "pagination": {
+          "previousAriaLabel": "Previous page",
+          "nextAriaLabel": "Next page"
+        }
+      }
+    },
+    {
+      "id": "jobs-status-modal",
+      "type": "empty-state",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "heading": "Your Applications",
+        "candidateIdPrefix": "Candidate ID: ",
+        "closeAriaLabel": "Close",
+        "emptyHeading": "No Applications Yet",
+        "emptyDescription": "Browse open roles and apply to any position to track your application status here.",
+        "appliedPrefix": " • Applied ",
+        "statusFallback": "Applied",
+        "withdrawLabel": "Withdraw",
+        "interviewPrefix": "Interview: ",
+        "interviewAt": " at",
+        "joinInterviewLabel": "Join Interview",
+        "editProfile": {
+          "label": "Edit Profile",
+          "href": "/contact/careers/onboarding"
+        },
+        "doneLabel": "Done"
+      }
+    },
+    {
+      "id": "jobs-spec-modal",
+      "type": "rich-text",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "locationPrefix": "Location: ",
+        "experienceMid": " • Experience: ",
+        "summaryHeading": "Role Summary",
+        "skillsHeading": "Key Competencies & Technical Skills",
+        "workHeading": "How We Work",
+        "workText": "Work directly with team leads with no red tape, fair twice-yearly reviews, and large-scale public and business projects.",
+        "closeLabel": "Close",
+        "applyLabel": "Apply Now →"
+      }
+    }
+  ]
+}

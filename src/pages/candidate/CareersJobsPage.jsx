@@ -25,6 +25,15 @@ import {
 import { JOB_OPENINGS } from "../../data/careersData";
 import { CandidateService } from "../../services/candidateService";
 import "../contact/careers.css";
+import { getSection } from "@/services/content/pageContent";
+import page_jobs from "@/content/pages/careers/jobs.json";
+
+const page = page_jobs;
+const headerSec = getSection(page, "jobs-header");
+const filtersSec = getSection(page, "jobs-filters");
+const resultsSec = getSection(page, "jobs-results");
+const statusModal = getSection(page, "jobs-status-modal");
+const specModal = getSection(page, "jobs-spec-modal");
 
 const JOBS_PER_PAGE = 6;
 
@@ -278,7 +287,7 @@ export default function CareersJobsPage() {
     }
     const res = CandidateService.applyForJob(job);
     setApplications(CandidateService.getApplications());
-    setApplySuccessMessage(`Application for "${job.title}" submitted! (ID: ${candidateId})`);
+    setApplySuccessMessage(`${headerSec.notification.successPrefix}${job.title}${headerSec.notification.successMid}${candidateId}${headerSec.notification.successSuffix}`);
     setTimeout(() => {
       setApplySuccessMessage("");
     }, 6000);
@@ -316,15 +325,15 @@ export default function CareersJobsPage() {
           {/* Left: Brand & Return to Careers */}
           <div className="flex items-center gap-6">
             <Link
-              to="/contact/careers"
+              to={headerSec.backLink.href}
               className="text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-[#0085B8] transition inline-flex items-center gap-1.5 py-1"
             >
-              ← Back to Careers Overview
+              {headerSec.backLink.label}
             </Link>
             <div className="hidden md:flex items-center gap-2 pl-4 border-l border-slate-200">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
               <span className="text-xs font-semibold text-slate-600">
-                12 Open Engineering Roles
+                {headerSec.openRolesNote}
               </span>
             </div>
           </div>
@@ -336,7 +345,7 @@ export default function CareersJobsPage() {
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
               <input
                 type="text"
-                placeholder="Search roles, skills..."
+                placeholder={headerSec.searchPlaceholder}
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
@@ -365,7 +374,7 @@ export default function CareersJobsPage() {
                     ? "border-[#0085B8] ring-2 ring-[#0085B8]/25"
                     : "border-slate-200 hover:border-[#0085B8] shadow-sm"
                 } bg-gradient-to-tr from-[#0085B8] to-[#00bbde] text-white font-bold text-xs`}
-                aria-label="Account Menu"
+                aria-label={headerSec.account.ariaLabel}
                 aria-expanded={isAccountMenuOpen}
               >
                 {currentUser?.fullName ? (
@@ -376,7 +385,7 @@ export default function CareersJobsPage() {
                     .substring(0, 2)
                     .toUpperCase()
                 ) : (
-                  "OA"
+                  headerSec.account.fallbackInitials
                 )}
               </button>
 
@@ -393,24 +402,24 @@ export default function CareersJobsPage() {
                     {/* Simple Candidate Header (Small ID, No Card) */}
                     <div className="px-4 py-3 border-b border-slate-100">
                       <h4 className="text-sm font-bold text-[#0F2A45] truncate">
-                        {currentUser?.fullName || "Guest Candidate"}
+                        {currentUser?.fullName || headerSec.account.guestName}
                       </h4>
                       <p className="text-xs text-slate-500 truncate mt-0.5">
-                        {currentUser?.email || "Explore & apply directly"}
+                        {currentUser?.email || headerSec.account.guestTagline}
                       </p>
                       <p className="text-sm font-bold text-[#0085B8] mt-1.5">
-                        ID: {candidateId}
+                        {headerSec.account.idPrefix}{candidateId}
                       </p>
                     </div>
 
                     {/* Clean Text-Only Navigation Options (No Icons) */}
                     <div className="py-1.5 px-2 space-y-0.5">
                       <Link
-                        to="/contact/careers/onboarding?from=jobs"
+                        to={headerSec.account.profileEdit.href}
                         onClick={() => setIsAccountMenuOpen(false)}
                         className="block px-3 py-2 rounded-xl text-sm font-semibold text-[#0F2A45] hover:text-[#0085B8] hover:bg-slate-50 transition text-left w-full"
                       >
-                        Profile Edit
+                        {headerSec.account.profileEdit.label}
                       </Link>
 
                       <button
@@ -421,7 +430,7 @@ export default function CareersJobsPage() {
                         }}
                         className="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-semibold text-[#0F2A45] hover:text-[#0085B8] hover:bg-slate-50 transition text-left w-full cursor-pointer"
                       >
-                        <span>Applications Applied</span>
+                        <span>{headerSec.account.applicationsLabel}</span>
                         <span className="text-xs font-bold text-[#0085B8]">
                           {applications.length}
                         </span>
@@ -436,7 +445,7 @@ export default function CareersJobsPage() {
                           }}
                           className="block px-3 py-2 rounded-xl text-sm font-semibold text-[#F16a22] hover:bg-orange-50 transition text-left w-full cursor-pointer"
                         >
-                          Withdraw Application
+                          {headerSec.account.withdrawLabel}
                         </button>
                       )}
                     </div>
@@ -449,15 +458,15 @@ export default function CareersJobsPage() {
                           onClick={handleLogout}
                           className="block w-full px-3 py-2 text-left text-sm font-semibold text-rose-600 hover:bg-rose-50 rounded-xl transition cursor-pointer"
                         >
-                          Sign Out
+                          {headerSec.account.signOutLabel}
                         </button>
                       ) : (
                         <Link
-                          to="/contact/careers/auth"
+                          to={headerSec.account.signIn.href}
                           onClick={() => setIsAccountMenuOpen(false)}
                           className="flex items-center justify-center gap-2 w-full py-2 bg-[#0085B8] hover:bg-[#006890] text-white text-xs font-bold rounded-xl transition shadow-md shadow-blue-500/20"
                         >
-                          <span>Sign In / Create Account</span>
+                          <span>{headerSec.account.signIn.label}</span>
                         </Link>
                       )}
                     </div>
@@ -481,7 +490,7 @@ export default function CareersJobsPage() {
             onClick={() => setApplySuccessMessage("")}
             className="text-xs font-bold text-emerald-700 hover:text-emerald-900 cursor-pointer"
           >
-            Dismiss
+            {headerSec.notification.dismissLabel}
           </button>
         </div>
       )}
@@ -494,14 +503,14 @@ export default function CareersJobsPage() {
           {/* --- LEFT SIDEBAR: FILTERS --- */}
           <aside className="accenture-filters-sidebar">
             <div className="filters-header">
-              <h3>Filters</h3>
+              <h3>{filtersSec.heading}</h3>
               {hasActiveFilters && (
                 <button
                   type="button"
                   className="clear-filters-btn"
                   onClick={handleClearFilters}
                 >
-                  <span>Clear filters</span>
+                  <span>{filtersSec.clearLabel}</span>
                   <RotateCcw className="h-3.5 w-3.5" />
                 </button>
               )}
@@ -514,7 +523,7 @@ export default function CareersJobsPage() {
                 className="filter-accordion-header"
                 onClick={() => setIsLocationOpen(!isLocationOpen)}
               >
-                <span className="filter-title">Location</span>
+                <span className="filter-title">{filtersSec.locationTitle}</span>
                 {isLocationOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
               </button>
 
@@ -524,7 +533,7 @@ export default function CareersJobsPage() {
                     <Search className="h-3.5 w-3.5 text-slate-400" />
                     <input
                       type="text"
-                      placeholder="Search locations"
+                      placeholder={filtersSec.locationSearchPlaceholder}
                       value={locationSearch}
                       onChange={(e) => setLocationSearch(e.target.value)}
                     />
@@ -560,7 +569,7 @@ export default function CareersJobsPage() {
                 className="filter-accordion-header"
                 onClick={() => setIsAreaOpen(!isAreaOpen)}
               >
-                <span className="filter-title">Area of Interest</span>
+                <span className="filter-title">{filtersSec.areaTitle}</span>
                 {isAreaOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
               </button>
 
@@ -592,7 +601,7 @@ export default function CareersJobsPage() {
                 className="filter-accordion-header"
                 onClick={() => setIsExpOpen(!isExpOpen)}
               >
-                <span className="filter-title">Experience Level</span>
+                <span className="filter-title">{filtersSec.experienceTitle}</span>
                 {isExpOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
               </button>
 
@@ -624,7 +633,7 @@ export default function CareersJobsPage() {
                 className="filter-accordion-header"
                 onClick={() => setIsJobTypeOpen(!isJobTypeOpen)}
               >
-                <span className="filter-title">Job Type</span>
+                <span className="filter-title">{filtersSec.jobTypeTitle}</span>
                 {isJobTypeOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
               </button>
 
@@ -655,20 +664,19 @@ export default function CareersJobsPage() {
             {/* Header: Results Count & Sort Dropdown */}
             <div className="results-top-bar">
               <div className="results-count-text">
-                <span className="count-number">{filteredJobs.length}</span> Results
+                <span className="count-number">{filteredJobs.length}</span>{resultsSec.resultsSuffix}
               </div>
 
               <div className="results-sort-wrapper">
-                <label htmlFor="sort-select">Sort by</label>
+                <label htmlFor="sort-select">{resultsSec.sortLabel}</label>
                 <select
                   id="sort-select"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
                 >
-                  <option value="newest">Newest</option>
-                  <option value="exp-low">Experience: Low to High</option>
-                  <option value="exp-high">Experience: High to Low</option>
-                  <option value="title">Title (A - Z)</option>
+                  {resultsSec.sortOptions.map((opt) => (
+                    <option key={opt.value} value={opt.value}>{opt.label}</option>
+                  ))}
                 </select>
               </div>
             </div>
@@ -678,14 +686,14 @@ export default function CareersJobsPage() {
               {paginatedJobs.length === 0 ? (
                 <div className="no-results-state">
                   <Briefcase className="h-12 w-12 text-slate-400 mb-3" />
-                  <h4>No opportunities found matching your criteria</h4>
-                  <p>Try clearing or modifying your filter selections to see more open roles.</p>
+                  <h4>{resultsSec.emptyState.heading}</h4>
+                  <p>{resultsSec.emptyState.description}</p>
                   <button
                     type="button"
                     className="oasys-cta oasys-cta--secondary !py-2.5 !px-6 !text-sm mt-4"
                     onClick={handleClearFilters}
                   >
-                    <span>Reset All Filters</span>
+                    <span>{resultsSec.emptyState.resetLabel}</span>
                   </button>
                 </div>
               ) : (
@@ -709,11 +717,11 @@ export default function CareersJobsPage() {
                             <span className="meta-dot">|</span>
                             <span>{job.employmentType || "Full-time"}</span>
                             <span className="meta-dot">|</span>
-                            <span>Experience: {job.experience}</span>
+                            <span>{resultsSec.card.experiencePrefix}{job.experience}</span>
                           </div>
 
                           <div className="job-card-required-skill">
-                            <span className="required-skill-label">Required Skill:</span>
+                            <span className="required-skill-label">{resultsSec.card.requiredSkillLabel}</span>
                             <span className="required-skill-value">
                               {job.skills.slice(0, 3).join(", ")}
                             </span>
@@ -731,7 +739,7 @@ export default function CareersJobsPage() {
                           <button
                             type="button"
                             className={`accenture-plus-btn ${isExpanded ? "active" : ""}`}
-                            aria-label={isExpanded ? "Collapse job details" : "Expand job details"}
+                            aria-label={isExpanded ? resultsSec.card.collapseAriaLabel : resultsSec.card.expandAriaLabel}
                           >
                             {isExpanded ? <Minus className="h-5 w-5" /> : <Plus className="h-5 w-5" />}
                           </button>
@@ -752,7 +760,7 @@ export default function CareersJobsPage() {
                               <p className="drawer-summary">{job.summary}</p>
 
                               <div className="drawer-skills-row">
-                                <span className="drawer-skills-title">All Required Skills:</span>
+                                <span className="drawer-skills-title">{resultsSec.card.allSkillsLabel}</span>
                                 <div className="drawer-skills-tags">
                                   {job.skills.map((s) => (
                                     <span key={s} className="drawer-skill-tag">
@@ -768,7 +776,7 @@ export default function CareersJobsPage() {
                                   className="oasys-cta oasys-cta--secondary !py-2.5 !px-5 !text-xs cursor-pointer"
                                   onClick={() => setSelectedJobForModal(job)}
                                 >
-                                  <span>View Full Specification</span>
+                                  <span>{resultsSec.card.viewSpecLabel}</span>
                                   <ArrowRight className="h-3.5 w-3.5" />
                                 </button>
                                 <button
@@ -776,7 +784,7 @@ export default function CareersJobsPage() {
                                   className="oasys-cta oasys-cta--primary !py-2.5 !px-6 !text-xs cursor-pointer"
                                   onClick={() => handleQuickApply(job)}
                                 >
-                                  <span>Quick Apply</span>
+                                  <span>{resultsSec.card.quickApplyLabel}</span>
                                   <ArrowUpRight className="h-3.5 w-3.5" />
                                 </button>
                               </div>
@@ -798,7 +806,7 @@ export default function CareersJobsPage() {
                   className="pagination-arrow-btn"
                   disabled={currentPage === 1}
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                  aria-label="Previous page"
+                  aria-label={resultsSec.pagination.previousAriaLabel}
                 >
                   ←
                 </button>
@@ -824,7 +832,7 @@ export default function CareersJobsPage() {
                   className="pagination-arrow-btn"
                   disabled={currentPage === totalPages}
                   onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                  aria-label="Next page"
+                  aria-label={resultsSec.pagination.nextAriaLabel}
                 >
                   →
                 </button>
@@ -850,16 +858,16 @@ export default function CareersJobsPage() {
               <div className="px-6 py-5 border-b border-slate-200 flex items-center justify-between bg-white">
                 <div>
                   <h3 className="text-lg font-extrabold text-[#0F2A45]">
-                    Your Applications
+                    {statusModal.heading}
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    Candidate ID: <span className="font-semibold text-[#0085B8]">{candidateId}</span>
+                    {statusModal.candidateIdPrefix}<span className="font-semibold text-[#0085B8]">{candidateId}</span>
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsStatusModalOpen(false)}
-                  aria-label="Close"
+                  aria-label={statusModal.closeAriaLabel}
                   className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer"
                 >
                   <X className="w-4 h-4" />
@@ -872,10 +880,10 @@ export default function CareersJobsPage() {
                   <div className="py-12 text-center space-y-2">
                     <Briefcase className="w-9 h-9 text-slate-300 mx-auto" />
                     <h4 className="text-sm font-bold text-[#0F2A45]">
-                      No Applications Yet
+                      {statusModal.emptyHeading}
                     </h4>
                     <p className="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">
-                      Browse open roles and apply to any position to track your application status here.
+                      {statusModal.emptyDescription}
                     </p>
                   </div>
                 ) : (
@@ -890,7 +898,7 @@ export default function CareersJobsPage() {
                               {app.jobTitle}
                             </h4>
                             <p className="text-xs text-slate-500 mt-0.5">
-                              {app.location} • Applied {app.appliedDate}
+                              {app.location}{statusModal.appliedPrefix}{app.appliedDate}
                             </p>
                           </div>
 
@@ -904,7 +912,7 @@ export default function CareersJobsPage() {
                                   : "bg-[#0085B8]/10 text-[#0085B8]"
                               }`}
                             >
-                              {app.status ? app.status.replace(/_/g, " ") : "Applied"}
+                              {app.status ? app.status.replace(/_/g, " ") : statusModal.statusFallback}
                             </span>
 
                             {!isWithdrawn && (
@@ -913,7 +921,7 @@ export default function CareersJobsPage() {
                                 onClick={() => handleWithdrawConfirm(app.id)}
                                 className="text-xs font-semibold text-slate-500 hover:text-rose-600 transition cursor-pointer"
                               >
-                                Withdraw
+                                {statusModal.withdrawLabel}
                               </button>
                             )}
                           </div>
@@ -922,7 +930,7 @@ export default function CareersJobsPage() {
                         {app.interview && (
                           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600">
                             <span>
-                              Interview: <strong className="text-[#0F2A45]">{app.interview.date}</strong> at{" "}
+                              {statusModal.interviewPrefix}<strong className="text-[#0F2A45]">{app.interview.date}</strong>{statusModal.interviewAt}{" "}
                               <strong className="text-[#0F2A45]">{app.interview.time}</strong>
                             </span>
                             {app.interview.meetingLink && (
@@ -932,7 +940,7 @@ export default function CareersJobsPage() {
                                 rel="noreferrer"
                                 className="inline-flex items-center gap-1 font-bold text-[#0085B8] hover:underline"
                               >
-                                <span>Join Interview</span>
+                                <span>{statusModal.joinInterviewLabel}</span>
                                 <ExternalLink className="w-3 h-3" />
                               </a>
                             )}
@@ -947,17 +955,17 @@ export default function CareersJobsPage() {
               {/* Modal Footer */}
               <div className="px-6 py-4 border-t border-slate-200 bg-slate-50/60 flex items-center justify-between">
                 <Link
-                  to="/contact/careers/onboarding"
+                  to={statusModal.editProfile.href}
                   className="text-xs font-bold text-[#0085B8] hover:underline"
                 >
-                  Edit Profile
+                  {statusModal.editProfile.label}
                 </Link>
                 <button
                   type="button"
                   onClick={() => setIsStatusModalOpen(false)}
                   className="oasys-cta oasys-cta--primary !py-2 !px-5 !text-xs"
                 >
-                  <span>Done</span>
+                  <span>{statusModal.doneLabel}</span>
                 </button>
               </div>
             </motion.div>
@@ -983,7 +991,7 @@ export default function CareersJobsPage() {
                     {selectedJobForModal.title}
                   </h3>
                   <p className="text-xs text-slate-500">
-                    Location: {selectedJobForModal.location} • Experience: {selectedJobForModal.experience}
+                    {specModal.locationPrefix}{selectedJobForModal.location}{specModal.experienceMid}{selectedJobForModal.experience}
                   </p>
                 </div>
                 <button
@@ -998,14 +1006,14 @@ export default function CareersJobsPage() {
               <div className="p-6 sm:p-8 overflow-y-auto space-y-6 text-sm text-slate-700 leading-relaxed">
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">
-                    Role Summary
+                    {specModal.summaryHeading}
                   </h4>
                   <p>{selectedJobForModal.summary}</p>
                 </div>
 
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">
-                    Key Competencies & Technical Skills
+                    {specModal.skillsHeading}
                   </h4>
                   <div className="flex flex-wrap gap-2">
                     {selectedJobForModal.skills.map((s) => (
@@ -1021,10 +1029,10 @@ export default function CareersJobsPage() {
 
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">
-                    How We Work
+                    {specModal.workHeading}
                   </h4>
                   <p className="text-xs text-slate-500">
-                    Work directly with team leads with no red tape, fair twice-yearly reviews, and large-scale public and business projects.
+                    {specModal.workText}
                   </p>
                 </div>
               </div>
@@ -1035,7 +1043,7 @@ export default function CareersJobsPage() {
                   onClick={() => setSelectedJobForModal(null)}
                   className="text-xs font-bold text-slate-500 hover:text-slate-800"
                 >
-                  Close
+                  {specModal.closeLabel}
                 </button>
                 <button
                   type="button"
@@ -1046,7 +1054,7 @@ export default function CareersJobsPage() {
                   }}
                   className="oasys-cta oasys-cta--primary !py-2.5 !px-6 !text-xs"
                 >
-                  <span>Apply Now →</span>
+                  <span>{specModal.applyLabel}</span>
                 </button>
               </div>
             </motion.div>
