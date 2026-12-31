@@ -30,7 +30,7 @@ import {
   clamp,
 } from "./DeploymentJourney/journey.constants";
 import { JourneyBackground } from "./DeploymentJourney/JourneyBackground";
-import { JourneyConnections } from "./DeploymentJourney/JourneyConnections";
+import { JourneyConnections, getCardEdgeIntersection } from "./DeploymentJourney/JourneyConnections";
 import { StageNode } from "./DeploymentJourney/StageNode";
 import { JourneyStoryCard } from "./DeploymentJourney/JourneyStoryCard";
 import { MobileJourney } from "./DeploymentJourney/MobileJourney";

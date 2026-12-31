@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { CONNECTOR_PORT_GAP, PREMIUM_EASE, clamp } from "./journey.constants";
 
-function getCardEdgeIntersection(
+export function getCardEdgeIntersection(
   node,
   card,
   container,
