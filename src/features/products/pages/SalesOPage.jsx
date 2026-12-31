@@ -10,6 +10,7 @@ import ProductWorkflowFlow from "@/shared/components/ProductWorkflowFlow";
 import AccordionGallery from "@/shared/components/AccordionGallery";
 import OasysFaqSection from "@/shared/components/OasysFaqSection";
 import OasysBrandFadeCard from "@/shared/components/OasysBrandFadeCard";
+import { SectionReveal, Eyebrow } from "../components/pageHelpers";
 
 const page = page_sales_o;
 const hero = getSection(page, "sales-o-hero");
@@ -22,24 +23,6 @@ const faq = getSection(page, "sales-o-faq");
 const cta = getSection(page, "sales-o-cta");
 
 const SALES_MODULE_IMAGES = modules.images;
-function SectionReveal({
-  children,
-  className = "",
-  delay = 0
-}) {
-  return <motion.div
-    className={className}
-    initial={{ opacity: 0, y: 32 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: "-80px" }}
-    transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
-  >
-    {children}
-  </motion.div>;
-}
-function Eyebrow() {
-  return null;
-}
 export default function SalesOPage() {
   const [openDemoModal, setOpenDemoModal] = useState(false);
   const [activeFeatureTab, setActiveFeatureTab] = useState(0);

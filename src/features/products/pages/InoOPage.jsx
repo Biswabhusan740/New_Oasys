@@ -9,6 +9,7 @@ import OasysFaqSection from "@/shared/components/OasysFaqSection";
 import OasysBrandFadeCard from "@/shared/components/OasysBrandFadeCard";
 import { getSection } from "@/services/content/pageContent";
 import page_ino_o from "@/content/pages/products/ino-o.json";
+import { SectionReveal, Eyebrow } from "../components/pageHelpers";
 
 const page = page_ino_o;
 const hero = getSection(page, "ino-o-hero");
@@ -21,24 +22,6 @@ const faq = getSection(page, "ino-o-faq");
 const cta = getSection(page, "ino-o-cta");
 
 const INO_MODULE_IMAGES = modules.images;
-function SectionReveal({
-  children,
-  className = "",
-  delay = 0
-}) {
-  return <motion.div
-    className={className}
-    initial={{ opacity: 0, y: 32 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: "-80px" }}
-    transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
-  >
-    {children}
-  </motion.div>;
-}
-function Eyebrow() {
-  return null;
-}
 export default function InoOPage() {
   const [openDemoModal, setOpenDemoModal] = useState(false);
   const [activeFeatureTab, setActiveFeatureTab] = useState(0);

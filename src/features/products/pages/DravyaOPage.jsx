@@ -9,6 +9,7 @@ import page_dravya_o from "@/content/pages/products/dravya-o.json";
 import ProductWorkflowFlow from "@/shared/components/ProductWorkflowFlow";
 import AccordionGallery from "@/shared/components/AccordionGallery";
 import OasysFaqSection from "@/shared/components/OasysFaqSection";
+import { SectionReveal, Eyebrow } from "../components/pageHelpers";
 
 const page = page_dravya_o;
 const hero = getSection(page, "dravya-o-hero");
@@ -20,24 +21,6 @@ const whyUse = getSection(page, "dravya-o-why-use");
 const brochure = getSection(page, "dravya-o-brochure");
 const faq = getSection(page, "dravya-o-faq");
 const cta = getSection(page, "dravya-o-cta");
-function SectionReveal({
-  children,
-  className = "",
-  delay = 0
-}) {
-  return <motion.div
-    className={className}
-    initial={{ opacity: 0, y: 32 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: "-80px" }}
-    transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
-  >
-    {children}
-  </motion.div>;
-}
-function Eyebrow() {
-  return null;
-}
 export default function DravyaOPage() {
   const [openDemoModal, setOpenDemoModal] = useState(false);
   const [activeWorkflowStep, setActiveWorkflowStep] = useState(0);

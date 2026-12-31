@@ -10,6 +10,7 @@ import OasysBrandFadeCard from "@/shared/components/OasysBrandFadeCard";
 import { getSection } from "@/services/content/pageContent";
 import page_vims_o from "@/content/pages/products/vims-o.json";
 import { resolveAsset } from "@/assets/assetRegistry";
+import { SectionReveal, Eyebrow } from "../components/pageHelpers";
 
 const page = page_vims_o;
 const hero = getSection(page, "vims-o-hero");
@@ -22,24 +23,6 @@ const faq = getSection(page, "vims-o-faq");
 const cta = getSection(page, "vims-o-cta");
 
 const VIMS_MODULE_IMAGES = modules.images;
-function SectionReveal({
-  children,
-  className = "",
-  delay = 0
-}) {
-  return <motion.div
-    className={className}
-    initial={{ opacity: 0, y: 32 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: "-80px" }}
-    transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
-  >
-    {children}
-  </motion.div>;
-}
-function Eyebrow() {
-  return null;
-}
 export default function VimsOPage() {
   const [openDemoModal, setOpenDemoModal] = useState(false);
   const [activeFeatureTab, setActiveFeatureTab] = useState(0);

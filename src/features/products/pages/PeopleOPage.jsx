@@ -9,6 +9,7 @@ import OasysFaqSection from "@/shared/components/OasysFaqSection";
 import OasysBrandFadeCard from "@/shared/components/OasysBrandFadeCard";
 import { getSection } from "@/services/content/pageContent";
 import page_people_o from "@/content/pages/products/people-o.json";
+import { SectionReveal, Eyebrow } from "../components/pageHelpers";
 
 const page = page_people_o;
 const intro = getSection(page, "people-o-intro");
@@ -27,24 +28,6 @@ const BRAND_BLUE = "#0085B8";
 const BRAND_BLUE_HOVER = "#006890";
 const TEXT_MUTED = "#64748b";
 const BORDER_LIGHT = "#e2e8f0";
-function SectionReveal({
-  children,
-  className = "",
-  delay = 0
-}) {
-  return <motion.div
-    className={className}
-    initial={{ opacity: 0, y: 32 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: "-80px" }}
-    transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
-  >
-    {children}
-  </motion.div>;
-}
-function Eyebrow() {
-  return null;
-}
 export default function PeopleOPage() {
   const [openDemoModal, setOpenDemoModal] = useState(false);
   const [activeFeatureTab, setActiveFeatureTab] = useState(0);
