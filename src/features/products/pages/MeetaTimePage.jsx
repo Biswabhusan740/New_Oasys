@@ -22,7 +22,6 @@ const modules = getSection(page, "meetatime-modules");
 const faq = getSection(page, "meetatime-faq");
 const cta = getSection(page, "meetatime-cta");
 
-const MEETATIME_MODULE_IMAGES = modules.images;
 export default function MeetaTimePage() {
   const [openDemoModal, setOpenDemoModal] = useState(false);
   const [activeFeatureTab, setActiveFeatureTab] = useState(0);

@@ -22,7 +22,6 @@ import "../../enterprise.css";
 
 const NAVY = "#0b1324";
 const BLUE = "#0085B8";
-const ACCENT_BLUE = "#1657ff";
 const MIST = "#f4f7fc";
 
 const CARD_ICONS = [Compass, Layers, Wrench, Cpu, ShieldCheck, CheckCircle2, Sparkles, Building2];

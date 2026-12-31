@@ -3,18 +3,8 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { User } from "lucide-react";
 import whoWeAreBg from "@/assets/images/WhoWeAre.png";
 
-const COLORS = {
-  background: "#F8FBFD",
-  blue: "#0088C8",
-  heading: "#071B2D",
-  body: "#425466",
-  border: "rgba(0, 136, 200, 0.12)",
-};
 
-const HEADING_LINES = [[{ text: "Our", accent: true }, { text: " Story" }]];
 
-const STORY_PARAGRAPH =
-  "OASYS partners with governments and enterprises to design and build the systems that hold up under real operational weight — AI platforms, SAP landscapes, cloud infrastructure, GIS intelligence, and enterprise applications engineered for scale. We are not a vendor delivering a project and moving on. We are the engineering partner organizations return to when the mandate is transformation that has to last, not a demo that has to impress.";
 
 
 const fadeUp = {
@@ -169,11 +159,7 @@ function ValuesRow({ overviewData }) {
   );
 }
 
-const DOT_PATTERN =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='2' cy='2' r='1.6' fill='%230088C8'/%3E%3C/svg%3E";
 
-const PLUS_PATTERN =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M6 2v8M2 6h8' stroke='%230088C8' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E";
 
 
 export default function WhoWeAreSection({overviewData}) {

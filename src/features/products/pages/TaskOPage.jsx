@@ -21,7 +21,6 @@ const modules = getSection(page, "task-o-modules");
 const faq = getSection(page, "task-o-faq");
 const cta = getSection(page, "task-o-cta");
 
-const TASK_MODULE_IMAGES = modules.images;
 export default function TaskOPage() {
   const [openDemoModal, setOpenDemoModal] = useState(false);
   const [activeFeatureTab, setActiveFeatureTab] = useState(0);

@@ -21,7 +21,6 @@ const modules = getSection(page, "ino-o-modules");
 const faq = getSection(page, "ino-o-faq");
 const cta = getSection(page, "ino-o-cta");
 
-const INO_MODULE_IMAGES = modules.images;
 export default function InoOPage() {
   const [openDemoModal, setOpenDemoModal] = useState(false);
   const [activeFeatureTab, setActiveFeatureTab] = useState(0);

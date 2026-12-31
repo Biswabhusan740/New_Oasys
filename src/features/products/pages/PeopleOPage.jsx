@@ -21,13 +21,6 @@ const brochure = getSection(page, "people-o-brochure");
 const faq = getSection(page, "people-o-faq");
 const cta = getSection(page, "people-o-cta");
 
-const PEOPLE_MODULE_IMAGES = modules.images;
-const INK_DARK = "#070c18";
-const INK_CARD = "#0d1527";
-const BRAND_BLUE = "#0085B8";
-const BRAND_BLUE_HOVER = "#006890";
-const TEXT_MUTED = "#64748b";
-const BORDER_LIGHT = "#e2e8f0";
 export default function PeopleOPage() {
   const [openDemoModal, setOpenDemoModal] = useState(false);
   const [activeFeatureTab, setActiveFeatureTab] = useState(0);

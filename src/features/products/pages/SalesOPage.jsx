@@ -22,7 +22,6 @@ const modules = getSection(page, "sales-o-modules");
 const faq = getSection(page, "sales-o-faq");
 const cta = getSection(page, "sales-o-cta");
 
-const SALES_MODULE_IMAGES = modules.images;
 export default function SalesOPage() {
   const [openDemoModal, setOpenDemoModal] = useState(false);
   const [activeFeatureTab, setActiveFeatureTab] = useState(0);

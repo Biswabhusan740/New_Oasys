@@ -18,13 +18,6 @@ const specModal = getSection(page, "jobs-spec-modal");
 const JOBS_PER_PAGE = 6;
 
 // Pipeline Status Definitions
-const PIPELINE_STAGES = [
-  { key: "APPLIED", label: "Applied" },
-  { key: "APPLICATION_RECEIVED", label: "Received" },
-  { key: "UNDER_REVIEW", label: "Under Review" },
-  { key: "INTERVIEW_SCHEDULED", label: "Interview" },
-  { key: "OFFER_RELEASED", label: "Offer / Decision" }
-];
 
 export default function CareersJobsPage() {
   const navigate = useNavigate();

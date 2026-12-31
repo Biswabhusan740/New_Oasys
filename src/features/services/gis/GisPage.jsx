@@ -1,13 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Lenis from "lenis";
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import OasysFaqSection from "@/shared/components/OasysFaqSection";
 import OasysConsultationSection from "../components/OasysConsultationSection";
@@ -58,20 +51,6 @@ const C = {
   greenDeep: "#0d2416",
   lime: "#d8db4c",
 };
-function ParallaxFrame({ children, distance = 24, className = "" }) {
-  const ref = useRef(null);
-  const reduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const smooth = useSpring(scrollYProgress, { stiffness: 55, damping: 24, mass: 0.65 });
-  const y = useTransform(smooth, [0, 1], [-distance, distance]);
-  return (
-    <div ref={ref} className={className}>
-      <motion.div style={reduceMotion ? undefined : { y, willChange: "transform" }} className="h-full w-full">
-        {children}
-      </motion.div>
-    </div>
-  );
-}
 
 function ScrollReveal({ children, delay = 0, y = 26, className = "" }) {
   const reduceMotion = useReducedMotion();
@@ -89,31 +68,6 @@ function ScrollReveal({ children, delay = 0, y = 26, className = "" }) {
 }
 
 /* Sticky photo window that swaps image + caption as the active item changes */
-function PhotoWindow({ items, active, height = 420 }) {
-  return (
-    <ParallaxFrame distance={22} className="relative overflow-hidden rounded-2xl border border-[#e2dcce] bg-white shadow-xl">
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={active}
-          initial={{ opacity: 0, scale: 0.98 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.98 }}
-          transition={{ duration: 0.35 }}
-          className="relative w-full overflow-hidden"
-          style={{ height }}
-        >
-          <img src={items[active].image} alt={items[active].alt || items[active].title} className="h-full w-full scale-[1.06] object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#111420]/85 via-[#111420]/20 to-transparent" />
-          <div className="absolute bottom-6 left-6 right-6 text-white">
-            <h4 className="m-0 text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-              {items[active].title}
-            </h4>
-          </div>
-        </motion.div>
-      </AnimatePresence>
-    </ParallaxFrame>
-  );
-}
 
 export function NumberedRows({ items, light = false }) {
   return <div className={`border-t ${light ? "border-white/20" : "border-black/15"}`}>

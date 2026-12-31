@@ -1,6 +1,4 @@
 
-const NAVY = "#0b1324";
-const ACCENT_BLUE = "#1657ff";
 const MIST = "#f4f7fc";
 
 import OasysFaqSection from "@/shared/components/OasysFaqSection";

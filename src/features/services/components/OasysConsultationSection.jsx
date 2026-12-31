@@ -12,15 +12,6 @@ import ciscoLogo from "@/assets/images/infra/logos/cisco.svg";
 import dellLogo from "@/assets/images/infra/logos/dell.svg";
 import "./OasysConsultationSection.css";
 
-const DEFAULT_SERVICES = [
-  "ERP Consulting",
-  "ERP Implementation",
-  "Custom ERP Development",
-  "ERP Customization",
-  "ERP System Integration",
-  "ERP Migration",
-  "ERP Support & Maintenance",
-];
 
 /* 10 real OASYS leaders revolving smoothly — alternating clockwise (cw) & anti-clockwise (ccw) */
 const ORBIT_TEAM = [

@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 import { useReducedMotion } from "motion/react";
-import { Droplets, Factory, Lightbulb } from "lucide-react";
 import OasysFaqSection from "@/shared/components/OasysFaqSection";
 import "../components/OasysConsultationSection";
 import { getSection } from "@/services/content/pageContent";
@@ -29,15 +28,8 @@ const FAQS = faqContent.items;
 
 /* ───────────────────────────── MOTION HELPERS ───────────────────────────── */
 
-const FIELD_NODES = [
-  { Icon: Droplets, y: 86, label: "Pumps" },
-  { Icon: Lightbulb, y: 220, label: "Lighting" },
-  { Icon: Factory, y: 354, label: "Industrial assets" },
-];
 
 /* Same process-step design used across the service pages: numbered tracker, one detail panel, angled photo */
-const PROCESS_SHAPE = "polygon(5% 11%, 7% 8.5%, 11% 7%, 74% 1.5%, 93% 0, 98% 3%, 100% 9%, 100% 84%, 97% 90%, 90% 96%, 80% 100%, 3% 100%, 0 97%, 1% 90%)";
-const PROCESS_ACCENT = "polygon(62% 0, 94% 0, 100% 0, 100% 12%, 96% 5%, 84% 2%, 70% 3%)";
 
 export function IotPage() {
   const reduceMotion = useReducedMotion();

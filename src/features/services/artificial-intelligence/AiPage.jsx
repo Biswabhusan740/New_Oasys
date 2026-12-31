@@ -8,7 +8,7 @@ import {
   useReducedMotion,
   AnimatePresence
 } from "motion/react";
-import { ArrowRight, Download, CheckCircle2, Layers, Cpu, Monitor, X, Send, ChevronRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, Download, CheckCircle2, X, Send, ChevronRight, ArrowUpRight } from "lucide-react";
 import LiquidGlassHero from "./components/LiquidGlassHero";
 import OasysFaqSection from "@/shared/components/OasysFaqSection";
 import { getSection } from "@/services/content/pageContent";
@@ -50,53 +50,6 @@ const C = {
   // refined hairline separator
   ruleSubtle: "#ede8df"
 };
-const ARCHITECTURE_TIERS_CONSOLE = [
-  {
-    tierId: "tier-1",
-    num: "TIER 01",
-    title: "Data Ingestion & Enterprise Connectors",
-    subtitle: "Unified Ingestion across Public Portals, Enterprise Databases & Hardware",
-    icon: Layers,
-    protocols: ["RTSP 30fps", "SAP RFC", "REST / gRPC", "Apache Kafka", "MQTT IoT"],
-    description: "Ingests raw organizational assets, video streams, and operational feeds while maintaining complete data isolation and encryption in transit.",
-    components: [
-      { name: "Government Policies & PDF Circulars", type: "Document Corpus", tag: "3,420+ Indexed Docs" },
-      { name: "SAP S/4HANA & Enterprise Databases", type: "Transactional Data", tag: "Read-Only Connector" },
-      { name: "Distributed CCTV & RTSP Video Feeds", type: "Computer Vision", tag: "140+ Stream Feeds" },
-      { name: "Citizen Portals & Departmental APIs", type: "Live Telemetry", tag: "0ms Egress Air-Gap" }
-    ]
-  },
-  {
-    tierId: "tier-2",
-    num: "TIER 02",
-    title: "Oasys Core AI Engine",
-    subtitle: "Private Model Hosting, Vector Search & Video Analytics",
-    icon: Cpu,
-    protocols: ["Milvus Vector DB", "TensorRT Engine", "Odia/Hindi Whisper", "Verified RAG"],
-    description: "The central intelligence layer: runs document search, speech recognition, and video analytics with strict accuracy controls.",
-    components: [
-      { name: "Document Search & RAG Engine", type: "Smart Search", tag: "100% Source Cited" },
-      { name: "YOLOv11 Edge Vision & VMS Processing", type: "Video Analytics", tag: "<18ms Per Frame" },
-      { name: "Multilingual Speech STT & TTS Pipeline", type: "Voice AI", tag: "11+ Indian Languages" },
-      { name: "3D Anti-Spoof Biometric Verification", type: "Identity Check", tag: "99.8% Accuracy" }
-    ]
-  },
-  {
-    tierId: "tier-3",
-    num: "TIER 03",
-    title: "User Apps & Governance Layer",
-    subtitle: "Audited Citizen Portals, Command Dashboards & Automated Workflows",
-    icon: Monitor,
-    protocols: ["Role-Based Access", "ISO 27001", "DPDP Act 2023", "Full Audit Log"],
-    description: "Delivers verified answers to citizens, operators, and leaders through clear interfaces with human oversight.",
-    components: [
-      { name: "Citizen Web, WhatsApp & IVR Assistants", type: "Public Access", tag: "450k+ Queries Handled" },
-      { name: "Urban Command & Control Room Cockpit", type: "Leadership Dashboard", tag: "Live Updates" },
-      { name: "Automated Ticket Triage & ERP Escalation", type: "Workflow Engine", tag: "62% Backlog Drop" },
-      { name: "Verified Audit & Compliance Log", type: "Governance", tag: "100% Traceable" }
-    ]
-  }
-];
 const aiPage = page_artificial_intelligence;
 const sec = (id) => getSection(aiPage, "artificial-intelligence-" + id);
 const withImage = (items) => items.map((item) => ({ ...item, image: resolveAsset(item.image) }));

@@ -22,7 +22,6 @@ const modules = getSection(page, "vims-o-modules");
 const faq = getSection(page, "vims-o-faq");
 const cta = getSection(page, "vims-o-cta");
 
-const VIMS_MODULE_IMAGES = modules.images;
 export default function VimsOPage() {
   const [openDemoModal, setOpenDemoModal] = useState(false);
   const [activeFeatureTab, setActiveFeatureTab] = useState(0);
