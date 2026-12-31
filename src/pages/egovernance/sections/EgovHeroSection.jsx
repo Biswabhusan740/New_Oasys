@@ -7,6 +7,10 @@ import {
   useReducedMotion,
 } from "motion/react";
 import EgovIcon from "../EgovIcon";
+import { getSection } from "@/services/content/pageContent";
+import page_e_governance from "@/content/pages/services/e-governance.json";
+
+const hero = getSection(page_e_governance, "e-governance-hero");
 
 export default function EgovHeroSection() {
   const heroRef = useRef(null);
@@ -47,7 +51,7 @@ export default function EgovHeroSection() {
           loop
           muted
           playsInline
-          poster="/egov/images/egovernance-hero-poster.webp"
+          poster={hero.video.poster}
           preload="metadata"
           ref={(el) => {
             if (el) {
@@ -56,7 +60,7 @@ export default function EgovHeroSection() {
             }
           }}
         >
-          <source src="/egov/videos/egovernance-hero.mp4" type="video/mp4" />
+          <source src={hero.video.src} type={hero.video.type} />
         </video>
       </motion.div>
 
@@ -70,34 +74,29 @@ export default function EgovHeroSection() {
           style={reduceMotion ? {} : { y: contentY, opacity: contentOpacity }}
         >
           <h1 className="egov-hero-title mx-auto text-white max-w-5xl">
-            <span className="block">Enhancing Public-Sector Governance</span>
-            <span className="egov-hero-gradient block mt-1">Engineered with Innovation</span>
+            <span className="block">{hero.headingLine}</span>
+            <span className="egov-hero-gradient block mt-1">{hero.headingAccent}</span>
           </h1>
 
           <p className="egov-hero-sub mx-auto mt-6 max-w-3xl text-base leading-7 text-white/80 sm:text-lg">
-            Our E-Governance services optimize interactions between citizens and government,
-            streamline business communications, improve employee workflows, and strengthen
-            collaboration across departments.
+            {hero.paragraphs[0]}
           </p>
 
           <p className="egov-hero-sub mx-auto mt-3.5 max-w-4xl text-base leading-7 text-white/75 sm:text-lg">
-            We understand the demands of modern governance and provide cutting-edge digital
-            solutions that bridge the gap between citizens and government institutions, helping
-            streamline operations, improve accessibility, and enhance service delivery.
+            {hero.paragraphs[1]}
           </p>
 
           <p className="egov-hero-sub mx-auto mt-3.5 max-w-4xl text-base leading-7 text-white/75 sm:text-lg">
-            We are committed to promoting transparency, efficiency, and accountability while
-            helping institutions deliver better services to citizens.
+            {hero.paragraphs[2]}
           </p>
 
           <div className="mt-8 flex justify-center">
             <a
               className="egov-hero-btn oasys-cta oasys-cta--primary justify-center !no-underline"
-              href="#egov-solutions"
+              href={hero.cta.href}
               style={{ textDecoration: "none" }}
             >
-              <span style={{ textDecoration: "none" }}>Explore Our E-Governance Solutions</span>
+              <span style={{ textDecoration: "none" }}>{hero.cta.label}</span>
               <EgovIcon name="arrow" size={18} />
             </a>
           </div>

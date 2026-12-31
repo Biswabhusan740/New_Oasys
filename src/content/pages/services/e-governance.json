@@ -1,0 +1,546 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "e-governance",
+  "slug": "e-governance",
+  "route": "/e-governance",
+  "category": "services",
+  "metadata": {
+    "title": "E-Governance"
+  },
+  "sections": [
+    {
+      "id": "e-governance-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "headingLine": "Enhancing Public-Sector Governance",
+        "headingAccent": "Engineered with Innovation",
+        "paragraphs": [
+          "Our E-Governance services optimize interactions between citizens and government, streamline business communications, improve employee workflows, and strengthen collaboration across departments.",
+          "We understand the demands of modern governance and provide cutting-edge digital solutions that bridge the gap between citizens and government institutions, helping streamline operations, improve accessibility, and enhance service delivery.",
+          "We are committed to promoting transparency, efficiency, and accountability while helping institutions deliver better services to citizens."
+        ],
+        "cta": {
+          "label": "Explore Our E-Governance Solutions",
+          "href": "#egov-solutions"
+        },
+        "video": {
+          "src": "/egov/videos/egovernance-hero.mp4",
+          "type": "video/mp4",
+          "poster": "/egov/images/egovernance-hero-poster.webp"
+        }
+      }
+    },
+    {
+      "id": "e-governance-interaction",
+      "type": "features",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "headingLine": "Elevating Government Interactions",
+        "headingAccent": "with Technology",
+        "description": "Discover how Oasys Tech Solution uses technology to improve government processes, making them more efficient, accessible, transparent, and responsive for all stakeholders.",
+        "items": [
+          {
+            "id": "citizen",
+            "code": "G2C",
+            "title": "Citizen Engagement",
+            "icon": "users",
+            "shortDescription": "Inclusive, accessible and citizen-centric services for all.",
+            "description": "Simplify access to government services through user-friendly digital platforms that enable citizens to access essential services quickly, conveniently, and efficiently."
+          },
+          {
+            "id": "business",
+            "code": "G2B",
+            "title": "Business Solutions",
+            "icon": "briefcase",
+            "shortDescription": "Simplified approvals and digital services for businesses.",
+            "description": "Streamline interactions between businesses and government institutions through efficient digital processes that support timely compliance, documentation, and government transactions."
+          },
+          {
+            "id": "employee",
+            "code": "G2E",
+            "title": "Employee Enablement",
+            "icon": "user-check",
+            "shortDescription": "Digital tools that empower an agile workforce.",
+            "description": "Empower government employees with innovative digital tools that improve productivity, simplify workflows, and allow them to focus on critical administrative responsibilities."
+          },
+          {
+            "id": "departments",
+            "code": "G2G",
+            "title": "Interdepartmental Coordination",
+            "icon": "network",
+            "shortDescription": "Seamless data sharing across departments.",
+            "description": "Strengthen collaboration between government departments and ministries through connected digital systems that improve information sharing, coordination, and operational efficiency."
+          },
+          {
+            "id": "transparency",
+            "code": "",
+            "title": "Transparent Governance",
+            "icon": "shield-check",
+            "shortDescription": "Real-time visibility, accountability and trust.",
+            "description": "Promote transparency and accountability through responsive digital services that strengthen trust and engagement between government institutions and citizens."
+          },
+          {
+            "id": "improvement",
+            "code": "",
+            "title": "Continuous Improvement",
+            "icon": "bar-chart",
+            "shortDescription": "Data-driven optimization for smarter governance.",
+            "description": "Continuously enhance our solutions in line with technological advancements, evolving governance requirements, and the changing needs of citizens and government institutions."
+          }
+        ],
+        "centerpiece": {
+          "src": "/egov/images/oasys-core-centerpiece.webp",
+          "alt": "OASYS CORE Digital Governance Platform Monument"
+        }
+      }
+    },
+    {
+      "id": "e-governance-portfolio",
+      "type": "cards",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "headingLine": "Project ",
+        "headingAccent": "portfolio",
+        "description": "A selection of government programme concepts and platforms shaped around real service needs.",
+        "items": [
+          {
+            "id": "bims-application",
+            "title": "BIMS Application",
+            "department": "Odisha Commerce & Transport Department",
+            "description": "A centralized Boat Information & Management System concept for real-time monitoring of boats, crew, routes, ownership and licensing.",
+            "image": "/egov/images/portfolio-bims.jpg",
+            "imageAlt": "Boat on the water at sunset",
+            "category": "Transport · Digital Platform"
+          },
+          {
+            "id": "esic-scheme-automation",
+            "title": "ESIC Scheme Automation",
+            "department": "Odisha Labour & ESI Department",
+            "description": "An integrated solution covering inventory management, reimbursement claims, patient registration and Aadhaar API connectivity for beneficiaries.",
+            "image": "/egov/images/portfolio-esic.jpg",
+            "imageAlt": "Digital public services represented by connected people",
+            "category": "Healthcare · Workflow Automation"
+          },
+          {
+            "id": "mksy-portal",
+            "title": "MKSY Portal",
+            "department": "Odisha Language, Literature & Culture Department",
+            "description": "A portal concept for transparent selection of eligible artists for monthly grants, with applications, grant disbursement via DBT and departmental social media management.",
+            "image": "/egov/images/portfolio-mksy.jpg",
+            "imageAlt": "Sand art welcoming visitors to Odisha",
+            "category": "Culture · Citizen Services"
+          },
+          {
+            "id": "oswan-state-cloud-network",
+            "title": "OSWAN State Cloud Network",
+            "department": "Odisha Electronics & Information Technology Department",
+            "description": "A resilient, high-capacity state-wide digital backbone connecting district collectorates, sub-divisions, blocks and gram panchayats with enterprise-grade security.",
+            "image": "/egov/images/digital-governance-core.jpg",
+            "imageAlt": "Statewide digital connectivity infrastructure",
+            "category": "Infrastructure · State WAN"
+          },
+          {
+            "id": "smart-citizen-grievance-redressal",
+            "title": "Smart Citizen Grievance Redressal",
+            "department": "Odisha General Administration & Public Grievance",
+            "description": "An intelligent public grievance intake and resolution platform ensuring rapid routing, time-bound departmental accountability, and citizen SMS feedback loops.",
+            "image": "/egov/images/governance-parliament.jpg",
+            "imageAlt": "Government administration center",
+            "category": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "e-governance-domains",
+      "type": "cards",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "centerImage": "/egov/images/lady-justice-blue-blur.webp",
+        "items": [
+          {
+            "id": "command",
+            "title": "Government Command",
+            "headline": "Statewide Command & Control Operations",
+            "description": "Unified crisis management, multi-departmental dispatch, and integrated situational awareness telemetry powering public administration across 45M+ citizens.",
+            "image": "/assets/images/enterprise/government-command-india.webp",
+            "style": {
+              "color": "#2563EB",
+              "colorLight": "#93C5FD",
+              "colorGlow": "rgba(37, 99, 235, 0.65)",
+              "imageBounds": {
+                "x": 145,
+                "y": -45,
+                "width": 640,
+                "height": 360
+              }
+            }
+          },
+          {
+            "id": "education",
+            "title": "Education",
+            "headline": "Digital Classroom & University Technology Ecosystem",
+            "description": "Next-generation smart classrooms, campus-wide IoT connectivity, digital credential verification, scholarship disbursement, and AI-enabled learning across 12,000+ institutions.",
+            "image": "/assets/images/enterprise/digital-education-classroom.jpg",
+            "style": {
+              "color": "#10B981",
+              "colorLight": "#6EE7B7",
+              "colorGlow": "rgba(16, 185, 129, 0.65)",
+              "imageBounds": {
+                "x": 420,
+                "y": 15,
+                "width": 680,
+                "height": 383
+              }
+            }
+          },
+          {
+            "id": "healthcare",
+            "title": "Healthcare",
+            "headline": "Modern Smart Hospital Command Center & Clinical Telemetry",
+            "description": "State-of-the-art hospital command operations linking 420+ facilities, electronic health records, real-time bed & ICU telemetry, ambulance GPS dispatch, and digital clinical registries.",
+            "image": "/assets/images/enterprise/hospital-healthcare-command-center.webp",
+            "style": {
+              "color": "#E11D48",
+              "colorLight": "#FDA4AF",
+              "colorGlow": "rgba(225, 29, 72, 0.65)",
+              "imageBounds": {
+                "x": 480,
+                "y": 265,
+                "width": 710,
+                "height": 400
+              }
+            }
+          },
+          {
+            "id": "urban",
+            "title": "Urban Services",
+            "headline": "Integrated Smart Cities & Municipal Governance",
+            "description": "Unified municipal operations command, intelligent traffic management, smart utilities monitoring, and automated property registration across metropolitan zones.",
+            "image": "/assets/images/enterprise/urban-services-smart-city.webp",
+            "style": {
+              "color": "#D97706",
+              "colorLight": "#FDE68A",
+              "colorGlow": "rgba(217, 119, 6, 0.65)",
+              "imageBounds": {
+                "x": 355,
+                "y": 504,
+                "width": 684,
+                "height": 385
+              }
+            }
+          },
+          {
+            "id": "cloud",
+            "title": "Cloud Infrastructure",
+            "headline": "Sovereign Enterprise Hybrid Cloud Architecture",
+            "description": "Mission-critical multi-region hybrid compute, automated zero-trust partitioning, and tier-IV compliant government cloud infrastructure with zero egress latency.",
+            "image": "/assets/images/enterprise/cloud-datacenter-racks.webp",
+            "style": {
+              "color": "#0284C7",
+              "colorLight": "#7DD3FC",
+              "colorGlow": "rgba(2, 132, 199, 0.65)",
+              "imageBounds": {
+                "x": 200,
+                "y": 635,
+                "width": 530,
+                "height": 298
+              }
+            }
+          },
+          {
+            "id": "cyber",
+            "title": "Cybersecurity",
+            "headline": "24/7 Security Operations & Autonomous Threat Defense",
+            "description": "AI-driven SOC telemetry monitoring state digital infrastructure against advanced persistent threats with micro-segmented perimeter containment.",
+            "image": "/assets/images/enterprise/cybersecurity-soc-center.webp",
+            "style": {
+              "color": "#06B6D4",
+              "colorLight": "#67E8F9",
+              "colorGlow": "rgba(6, 182, 212, 0.65)",
+              "imageBounds": {
+                "x": -97,
+                "y": 517,
+                "width": 660,
+                "height": 371
+              }
+            }
+          },
+          {
+            "id": "manufacturing",
+            "title": "Manufacturing",
+            "headline": "Industry 4.0 Smart Factory & Advanced Industrial Robotics",
+            "description": "Autonomous robotic assembly lines, high-frequency SCADA telemetry, edge AI predictive maintenance, and real-time OEE analytics transforming state manufacturing corridors.",
+            "image": "/assets/images/enterprise/manufacturing-smart-factory.webp",
+            "style": {
+              "color": "#EA580C",
+              "colorLight": "#FDBA74",
+              "colorGlow": "rgba(234, 88, 12, 0.65)",
+              "imageBounds": {
+                "x": -30,
+                "y": 265,
+                "width": 710,
+                "height": 400
+              }
+            }
+          },
+          {
+            "id": "citizen",
+            "title": "Citizen Services",
+            "headline": "Single-Window Public Delivery & Self-Service Kiosks",
+            "description": "Unified entitlement infrastructure delivering 240+ verified public services with sub-second biometric lookup, digital fee payments, and transparent SMS tracking.",
+            "image": "/assets/images/enterprise/india-command-control-center.webp",
+            "style": {
+              "color": "#7C3AED",
+              "colorLight": "#C4B5FD",
+              "colorGlow": "rgba(124, 58, 237, 0.65)",
+              "imageBounds": {
+                "x": -80,
+                "y": 55,
+                "width": 620,
+                "height": 348
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e-governance-process",
+      "type": "process",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "skipLabel": "Skip",
+        "skipTitle": "Right 42px: Click here to skip past section",
+        "steps": [
+          {
+            "id": "discovery-and-assessment",
+            "number": "01",
+            "title": "Discovery & Assessment",
+            "icon": "document",
+            "description": "Map stakeholders, existing systems, policy mandates, data flows and procurement constraints to build a clear picture of the current landscape.",
+            "image": "/egov/images/egovernance-hero-poster.webp"
+          },
+          {
+            "id": "strategy-and-design",
+            "number": "02",
+            "title": "Strategy & Design",
+            "icon": "layers",
+            "description": "Define citizen service journeys, system architecture, success metrics, security model and phased rollout priorities with all departments.",
+            "image": "/egov/images/digital-governance-core.jpg"
+          },
+          {
+            "id": "development-and-integration",
+            "number": "03",
+            "title": "Development & Integration",
+            "icon": "workflow",
+            "description": "Build in governed sprints with security, accessibility and interoperability built in from day one. API-first integration with existing departmental systems.",
+            "image": "/egov/images/governance-parliament.jpg"
+          },
+          {
+            "id": "pilot-and-deployment",
+            "number": "04",
+            "title": "Pilot & Deployment",
+            "icon": "network",
+            "description": "Pilot with a controlled user group, gather feedback, run structured testing, train staff and scale systematically across offices and districts.",
+            "image": "/egov/images/ashoka-governance.jpg"
+          },
+          {
+            "id": "support-and-improvement",
+            "number": "05",
+            "title": "Support & Improvement",
+            "icon": "chart",
+            "description": "Operate, monitor and continuously improve through SLA-led managed support, AMC, performance dashboards and regular enhancement releases.",
+            "image": "/egov/images/portfolio-bims.jpg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "e-governance-solutions",
+      "type": "cards",
+      "order": 6,
+      "enabled": true,
+      "content": {
+        "heading": "Our E-Governance Solutions",
+        "description": "Modular, secure digital platforms built to simplify public administration and improve citizen trust.",
+        "items": [
+          {
+            "id": "citizen-service-portals",
+            "icon": "Globe2",
+            "title": "Citizen Service Portals",
+            "description": "Unified single-window portals for certificates, licenses, grievances, and multilingual public services."
+          },
+          {
+            "id": "direct-benefit-transfer-dbt",
+            "icon": "FileCheck2",
+            "title": "Direct Benefit Transfer (DBT)",
+            "description": "Transparent beneficiary verification, automated approvals, and real-time fund disbursement tracking."
+          },
+          {
+            "id": "geospatial-and-land-governance",
+            "icon": "MapPin",
+            "title": "Geospatial & Land Governance",
+            "description": "GIS mapping, satellite & drone monitoring, and cadastral workflows for urban and revenue departments."
+          },
+          {
+            "id": "ai-and-document-automation",
+            "icon": "Cpu",
+            "title": "AI & Document Automation",
+            "description": "Automated file routing, OCR digitization, and smart triage to cut manual processing delays."
+          },
+          {
+            "id": "sovereign-cloud-and-cyber-defense",
+            "icon": "ShieldCheck",
+            "title": "Sovereign Cloud & Cyber Defense",
+            "description": "24/7 SOC monitoring, CERT-In & DPDP compliance, and secure India-hosted state data centers."
+          },
+          {
+            "id": "departmental-erp-and-hrms",
+            "icon": "Users",
+            "title": "Departmental ERP & HRMS",
+            "description": "Integrated finance, procurement, payroll, and asset workflows built for public-sector accountability."
+          }
+        ]
+      }
+    },
+    {
+      "id": "e-governance-industries",
+      "type": "cards",
+      "order": 7,
+      "enabled": true,
+      "content": {
+        "heading": "Industries & Public Bodies We Serve",
+        "description": "Trusted across state departments, municipal bodies, universities, and public-sector undertakings.",
+        "items": [
+          {
+            "id": "state-secretariats-and-ministries",
+            "icon": "Landmark",
+            "title": "State Secretariats & Ministries",
+            "description": "End-to-end digital governance, file lifecycle management, and inter-departmental coordination."
+          },
+          {
+            "id": "municipalities-and-smart-cities",
+            "icon": "Building2",
+            "title": "Municipalities & Smart Cities",
+            "description": "Property tax, building approvals, grievance redressal, and live urban command dashboards."
+          },
+          {
+            "id": "public-health-and-medical-councils",
+            "icon": "HeartPulse",
+            "title": "Public Health & Medical Councils",
+            "description": "Hospital workflow automation, practitioner registries, and statewide clinical data systems."
+          },
+          {
+            "id": "universities-and-education-boards",
+            "icon": "GraduationCap",
+            "title": "Universities & Education Boards",
+            "description": "Student lifecycle portals, examination systems, affiliation management, and scholarship disbursement."
+          },
+          {
+            "id": "civil-supplies-and-agriculture",
+            "icon": "Truck",
+            "title": "Civil Supplies & Agriculture",
+            "description": "Procurement tracking, warehouse IoT monitoring, and transparent PDS supply chain operations."
+          },
+          {
+            "id": "urban-development-authorities",
+            "icon": "MapPin",
+            "title": "Urban Development Authorities",
+            "description": "Land allotment, real estate registries, CAD/GIS boundary checks, and citizen service portals."
+          }
+        ]
+      }
+    },
+    {
+      "id": "e-governance-cta",
+      "type": "cta",
+      "order": 8,
+      "enabled": true,
+      "content": {
+        "heading": "Ready to Modernize Public Service Delivery?",
+        "description": "Speak with our e-governance architects to plan secure citizen portals, workflow automation, or sovereign cloud migrations.",
+        "cta": {
+          "label": "Schedule a Consultation",
+          "href": "#contact"
+        }
+      }
+    },
+    {
+      "id": "e-governance-faq",
+      "type": "faq",
+      "order": 9,
+      "enabled": true,
+      "content": {
+        "subtitle": "Need detail for an RFP, EOI or public-sector consultation?",
+        "searchPlaceholder": "Search e-Governance, GIGW, CERT-In, or state portals...",
+        "items": [
+          {
+            "id": "how-does-oasys-begin-a-government-digital-transformation-eng",
+            "question": "How does Oasys begin a government digital transformation engagement?",
+            "answer": "We begin with a structured discovery covering the service mandate, stakeholders, existing applications, data, integration dependencies and procurement constraints. This becomes a phased transformation roadmap with measurable outcomes."
+          },
+          {
+            "id": "can-new-platforms-integrate-with-existing-departmental-syste",
+            "question": "Can new platforms integrate with existing departmental systems?",
+            "answer": "Yes. The architecture is designed around secure APIs, standards-based data exchange and staged modernisation, helping departments retain useful systems while reducing silos over time."
+          },
+          {
+            "id": "how-are-security-privacy-and-auditability-addressed",
+            "question": "How are security, privacy and auditability addressed?",
+            "answer": "Security is treated as a delivery workstream from architecture through operations. Role-based access, encryption, logging, audit trails, vulnerability testing and deployment controls are defined according to the department's applicable policies."
+          },
+          {
+            "id": "does-oasys-support-projects-after-go-live",
+            "question": "Does Oasys support projects after go-live?",
+            "answer": "Yes. Engagements can include managed operations, SLA-based support, application maintenance, enhancements, monitoring, training and knowledge transfer for departmental teams."
+          },
+          {
+            "id": "can-delivery-be-phased-across-districts-or-offices",
+            "question": "Can delivery be phased across districts or offices?",
+            "answer": "Yes. Pilot-first rollouts help validate workflows, infrastructure and adoption before a controlled expansion across offices, districts or user groups."
+          }
+        ]
+      }
+    },
+    {
+      "id": "e-governance-brochure-form",
+      "type": "form",
+      "order": 10,
+      "enabled": true,
+      "content": {
+        "heading": "Discover what better public services can look like.",
+        "description": "Enter your details to access the Oasys E-Governance brochure and explore our approach, capabilities and delivery model.",
+        "brochureUrl": "/Oasys-E-Governance-Brochure.pdf",
+        "brochureName": "Oasys-E-Governance-Brochure.pdf",
+        "fields": [
+          {
+            "id": "name",
+            "name": "name",
+            "label": "Your name",
+            "type": "text",
+            "placeholder": "Enter your full name",
+            "required": true
+          },
+          {
+            "id": "email",
+            "name": "email",
+            "label": "Work email",
+            "type": "email",
+            "placeholder": "name@department.gov.in",
+            "required": true
+          }
+        ],
+        "submitLabel": "Download brochure",
+        "successMessage": "Your brochure download has started.",
+        "note": "Your details are not submitted or stored externally."
+      }
+    }
+  ]
+}

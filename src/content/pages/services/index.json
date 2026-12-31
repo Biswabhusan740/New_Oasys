@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "services",
+  "slug": "services",
+  "route": "/services",
+  "category": "services",
+  "metadata": {
+    "title": "Services"
+  },
+  "sections": [
+    {
+      "id": "services-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "headingLine": "Connected systems.",
+        "headingAccent": "Clearer operations.",
+        "description": "Explore how Oasys helps organizations run better software, data systems, cloud infrastructure, and daily operations.",
+        "image": {
+          "src": "https://images.unsplash.com/photo-1531973576160-7125cd663d86?auto=format&fit=crop&w=2200&q=88",
+          "alt": "Enterprise team collaborating in a modern workspace"
+        }
+      }
+    },
+    {
+      "id": "services-practices",
+      "type": "cards",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "heading": "Six core practices. One technology partner.",
+        "items": [
+          {
+            "id": "sap-solutions",
+            "name": "SAP Solutions",
+            "href": "/services/sap-solutions",
+            "image": "https://images.unsplash.com/photo-1647427060118-4911c9821b82?auto=format&fit=crop&w=2000&q=88"
+          },
+          {
+            "id": "erp-solutions",
+            "name": "ERP Solutions",
+            "href": "/services/erp-solutions",
+            "image": "https://images.unsplash.com/photo-1531973576160-7125cd663d86?auto=format&fit=crop&w=2200&q=88"
+          },
+          {
+            "id": "e-governance",
+            "name": "E-Governance",
+            "href": "/e-governance",
+            "image": "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=2000&q=88"
+          },
+          {
+            "id": "artificial-intelligence",
+            "name": "Artificial Intelligence",
+            "href": "/services/artificial-intelligence",
+            "image": "https://images.unsplash.com/photo-1686061593213-98dad7c599b9?auto=format&fit=crop&w=2000&q=88"
+          },
+          {
+            "id": "iot-solutions",
+            "name": "IoT Solutions",
+            "href": "/services/iot-solutions",
+            "image": "https://images.unsplash.com/photo-1496247749665-49cf5b1022e9?auto=format&fit=crop&w=2000&q=88"
+          },
+          {
+            "id": "it-infrastructure",
+            "name": "IT Infrastructure",
+            "href": "/services/it-infrastructure",
+            "image": "https://images.unsplash.com/photo-1691435828932-911a7801adfb?auto=format&fit=crop&w=2000&q=88"
+          }
+        ]
+      }
+    }
+  ]
+}

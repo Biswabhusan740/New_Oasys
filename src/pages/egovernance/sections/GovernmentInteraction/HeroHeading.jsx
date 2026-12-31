@@ -1,5 +1,9 @@
 import { motion } from "motion/react";
 import { Landmark } from "lucide-react";
+import { getSection } from "@/services/content/pageContent";
+import page_e_governance from "@/content/pages/services/e-governance.json";
+
+const heading = getSection(page_e_governance, "e-governance-interaction");
 
 /**
  * HeroHeading Component
@@ -26,8 +30,8 @@ export default function HeroHeading() {
         className="text-[32px] sm:text-[42px] lg:text-[48px] font-bold text-[#0F172A] leading-[1.15]"
         style={{ fontFamily: "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)" }}
       >
-        Elevating Government Interactions{" "}
-        <span className="text-[#0085B8]">with Technology</span>
+        {heading.headingLine}{" "}
+        <span className="text-[#0085B8]">{heading.headingAccent}</span>
       </motion.h2>
 
       {/* ─── Description: Consistent Line Gap & Editorial Leading ─── */}
@@ -39,8 +43,7 @@ export default function HeroHeading() {
         className="mt-3.5 text-[15px] sm:text-[16px] text-[#475569] leading-relaxed max-w-3xl mx-auto font-normal"
         style={{ fontFamily: "var(--font-body)" }}
       >
-        Discover how Oasys Tech Solution uses technology to improve government processes, making them
-        more efficient, accessible, transparent, and responsive for all stakeholders.
+        {heading.description}
       </motion.p>
     </div>
   );

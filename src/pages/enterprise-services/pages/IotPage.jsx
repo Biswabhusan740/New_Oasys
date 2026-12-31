@@ -27,24 +27,9 @@ import {
 } from "lucide-react";
 import OasysFaqSection from "../../../components/common/OasysFaqSection";
 import OasysConsultationSection from "../../../components/common/OasysConsultationSection";
-import iotHeroImg from "../../../assets/images/iot/iot-hero.jpg";
-import iotIrrigationImg from "../../../assets/images/iot/iot-irrigation.jpg";
-import iotSmartCityImg from "../../../assets/images/iot/iot-smart-city.jpg";
-import iotScadaImg from "../../../assets/images/iot/iot-scada.jpg";
-import iotFleetImg from "../../../assets/images/iot/iot-fleet.jpg";
-import iotEdgeImg from "../../../assets/images/iot/iot-edge.jpg";
-import dashImg from "../../../assets/images/journey/journey-dashboard.jpg";
-import infraNocImg from "../../../assets/images/infra/infra-noc.jpg";
-import infraNetworkImg from "../../../assets/images/infra/infra-network.jpg";
-import mfgImg from "../../../assets/images/customer-success/manufacturing.webp";
-import smartGovImg from "../../../assets/images/customer-success/smart-government.webp";
-import logoDell from "../../../assets/images/infra/logos/dell.svg";
-import logoHp from "../../../assets/images/infra/logos/hp.svg";
-import logoCisco from "../../../assets/images/infra/logos/cisco.svg";
-import logoMicrosoft from "../../../assets/images/infra/logos/microsoft.svg";
-import logoAws from "../../../assets/images/infra/logos/aws.svg";
-import logoOracle from "../../../assets/images/infra/logos/oracle.svg";
-import logoSap from "../../../assets/images/infra/logos/sap.svg";
+import { resolveAsset } from "@/assets/assetRegistry";
+import { getSection } from "@/services/content/pageContent";
+import page_iot from "@/content/pages/services/iot.json";
 import "./IotChevron.css";
 import "../enterprise.css";
 
@@ -52,31 +37,26 @@ import "../enterprise.css";
    told as a field-to-platform story: connect -> understand -> monitor -> prove -> deliver. */
 const EASE = [0.22, 1, 0.36, 1];
 const HEADING = { fontFamily: "var(--font-heading)" };
-const CMS = "/api/v1/storage/assets/cms/";
 
-/* ───────────────────────────── CONTENT (from the approved copy) ───────────────────────────── */
+/* ───────────────────────────── CONTENT (content/pages/services/iot.json) ───────────────────────────── */
 
-const EXPERIENCE = [
-  { to: 14, suffix: "+", unit: "Years", label: "Technology delivery experience" },
-  { to: 33, unit: "Locations", label: "Covered under the OLIC IoT pilot" },
-  { to: 4, unit: "CDA Parks", label: "Operating with live IoT-based lighting solutions" },
-  { text: "Government", unit: "Focus", label: "Experience across public-sector and multi-location projects" },
-];
+const page = page_iot;
+const heroContent = getSection(page, "iot-hero");
+const experienceContent = getSection(page, "iot-experience");
+const aboutContent = getSection(page, "iot-about");
+const servicesContent = getSection(page, "iot-services");
+const whyContent = getSection(page, "iot-why");
+const projectsContent = getSection(page, "iot-projects");
+const industriesContent = getSection(page, "iot-industries");
+const processContent = getSection(page, "iot-process");
+const clientsContent = getSection(page, "iot-clients");
+const partnersContent = getSection(page, "iot-partners");
+const faqContent = getSection(page, "iot-faq");
+const contactContent = getSection(page, "iot-contact");
 
-const ABOUT = [
-  "Organizations with distributed equipment often depend on manual inspections, delayed reports and disconnected systems. This limits visibility and makes faults harder to identify.",
-  "Oasys connects physical assets with sensors, communication networks and centralized applications. Our IoT solutions help teams monitor operations, receive alerts, control equipment and use field data more effectively.",
-  "We work with government departments, utilities, urban authorities, industrial organizations and institutions that need reliable visibility across multiple locations.",
-];
-
-const SERVICES = [
-  { title: "Industrial IoT and Equipment Monitoring", body: "Connect pumps, motors, electrical systems and operational equipment for real-time status, usage and fault monitoring.", image: iotScadaImg },
-  { title: "Smart Irrigation and Pump Automation", body: "Monitor pump health, energy consumption and water delivery while enabling centralized scheduling and remote operational control.", image: iotIrrigationImg },
-  { title: "Smart Lighting and Energy Monitoring", body: "Manage connected lighting assets through automated schedules, equipment-status alerts and centralized energy monitoring.", image: iotSmartCityImg },
-  { title: "Remote Monitoring and Control", body: "Give authorized teams a unified view of distributed assets through web and mobile dashboards, alerts and remote commands.", image: dashImg },
-  { title: "RFID and Connected Access", body: "Use RFID, QR, ANPR and connected access devices to improve asset identification, vehicle movement and controlled entry workflows.", image: iotFleetImg },
-  { title: "IoT Platforms and System Integration", body: "Integrate sensors, gateways, communication networks, dashboards and existing applications into one manageable environment.", image: iotEdgeImg },
-];
+const EXPERIENCE = experienceContent.items;
+const ABOUT = aboutContent.paragraphs;
+const SERVICES = servicesContent.items.map((s) => ({ ...s, image: resolveAsset(s.image) }));
 
 const BENTO_SPANS = [
   "md:col-span-2 lg:col-span-7 lg:row-span-2",
@@ -87,99 +67,15 @@ const BENTO_SPANS = [
   "lg:col-span-4",
 ];
 
-const WHY = [
-  { icon: Layers, label: "Field-to-Platform", title: "Field-to-Platform Capability", desc: "We bring together devices, connectivity, applications, dashboards and operational support." },
-  { icon: Landmark, label: "Government Experience", title: "Government Project Experience", desc: "Our teams understand multi-location deployment, reporting, coordination and public-sector implementation requirements." },
-  { icon: Workflow, label: "Integration", title: "Infrastructure and Application Integration", desc: "Oasys combines infrastructure expertise with software and system integration capabilities." },
-  { icon: LifeBuoy, label: "Operational Support", title: "Ongoing Operational Support", desc: "We support deployed systems through monitoring, issue management, field coordination and maintenance planning." },
-];
-
-const PROJECTS = [
-  {
-    tab: "OLIC",
-    metric: "33",
-    metricLabel: "lift irrigation sites",
-    title: "Giving OLIC Real-Time Visibility Across 33 Lift Irrigation Sites",
-    body: "Odisha Lift Irrigation Corporation needed better visibility into pumps operating across distributed Community Lift Irrigation Projects. Oasys implemented industrial three-phase monitoring, GSM and MQTT connectivity, a centralized portal, mobile access, operational alerts and remote pump controls. The 33-site pilot created a unified view of pump health, energy consumption, water dispatch and field asset status.",
-    image: iotIrrigationImg,
-    alt: "Remote lift irrigation pump station with monitoring equipment",
-  },
-  {
-    tab: "CDA lighting",
-    metric: "4",
-    metricLabel: "CDA parks, live",
-    title: "Making Park Lighting Smarter Across Four CDA Parks",
-    body: "Cuttack Development Authority required a more connected way to operate and monitor lighting infrastructure across multiple public parks. Oasys implemented IoT-based lighting solutions with centralized operational visibility and remote monitoring. The systems are live across four parks, giving teams a more structured way to oversee lighting assets and identify operational issues.",
-    image: iotSmartCityImg,
-    alt: "Connected park and street lighting at dusk",
-  },
-  {
-    tab: "CDA cameras",
-    metric: "155",
-    metricLabel: "cloud-connected cameras",
-    title: "Centralizing 155 Cloud-Connected Cameras for CDA",
-    body: "CDA needed to monitor surveillance infrastructure distributed across four public parks without relying only on individual on-site systems. Oasys deployed 155 cloud-connected cameras within a centralized monitoring environment. The live solution provides stronger cross-location visibility and simplifies the management of connected surveillance assets.",
-    image: infraNocImg,
-    alt: "Operators watching a centralized monitoring wall",
-  },
-];
-
-const INDUSTRIES = [
-  { name: "Government and Public Sector", desc: "Connected infrastructure for departments, development authorities and public-service organizations.", image: smartGovImg },
-  { name: "Water and Irrigation", desc: "Remote pump monitoring, automation, energy tracking and water-delivery visibility.", image: iotIrrigationImg },
-  { name: "Urban Development", desc: "Smart lighting, connected public spaces, digital infrastructure and centralized monitoring.", image: iotSmartCityImg },
-  { name: "Power and Utilities", desc: "Monitoring solutions for electrical equipment, energy usage and distributed operational assets.", image: iotScadaImg },
-  { name: "Ports and Transportation", desc: "RFID, vehicle identification, access automation and connected infrastructure monitoring.", image: iotFleetImg },
-  { name: "Manufacturing and Industry", desc: "Industrial IoT solutions for equipment visibility, asset monitoring and operational alerts.", image: mfgImg },
-  { name: "Education and Institutions", desc: "Connected campuses, infrastructure monitoring and centrally managed facilities.", image: infraNetworkImg },
-];
-
-const PROCESS = [
-  { title: "Assess", desc: "Understand the assets, field conditions, connectivity and operational objectives.", img: iotIrrigationImg },
-  { title: "Plan", desc: "Define the use case, deployment scope, responsibilities and success criteria.", img: dashImg },
-  { title: "Design", desc: "Select suitable devices, sensors, gateways, communication methods and platform architecture.", img: iotEdgeImg },
-  { title: "Connect", desc: "Install and configure field equipment, networking and secure data communication.", img: iotFleetImg },
-  { title: "Integrate", desc: "Bring device data, dashboards, alerts and existing applications into one operating environment.", img: iotScadaImg },
-  { title: "Support", desc: "Monitor performance, coordinate field issues and support the solution after deployment.", img: iotSmartCityImg },
-];
-
-const CLIENTS = [
-  { name: "Odisha Lift Irrigation Corporation", mark: "OLIC" },
-  { name: "Cuttack Development Authority", mark: "CDA" },
-  { name: "Odisha University of Agriculture and Technology", mark: "OUAT" },
-  { name: "GRIDCO Limited", mark: "GR" },
-  { name: "OPTCL", mark: "OP" },
-  { name: "Paradip Port Authority", mark: "PPA" },
-];
-
-const PARTNERS = [
-  { name: "Dell", logo: logoDell, label: "Dell" },
-  { name: "HP", logo: logoHp, label: "HP" },
-  { name: "Cisco", logo: logoCisco, label: "Cisco" },
-  { name: "Microsoft", logo: logoMicrosoft, label: "Microsoft" },
-  { name: "AWS", logo: logoAws },
-  { name: "Oracle", logo: logoOracle, label: "Oracle" },
-  { name: "SAP", logo: logoSap },
-];
-
+const WHY = whyContent.items.map((w) => ({ ...w, desc: w.description, image: resolveAsset(w.image) }));
+const PROJECTS = projectsContent.items.map((p) => ({ ...p, alt: p.imageAlt, image: resolveAsset(p.image) }));
+const INDUSTRIES = industriesContent.items.map((i) => ({ ...i, desc: i.description, image: resolveAsset(i.image) }));
+const PROCESS = processContent.steps.map((s) => ({ ...s, desc: s.description, img: resolveAsset(s.image) }));
+const CLIENTS = clientsContent.items;
+const PARTNERS = partnersContent.partners.map((p) => ({ ...p, logo: resolveAsset(p.logo) }));
 /* Real certificate logos already in the CMS. Reconfirm certificate validity and logo permissions before launch. */
-const CREDENTIALS = [
-  { code: "CMMI Level 5 DEV", img: `${CMS}20260818_160120_cmmi-5.webp` },
-  { code: "CMMI Level 3 SVC", img: `${CMS}20260818_155721_20260806_172232_cmmi.webp` },
-  { code: "ISO 9001", img: `${CMS}20260818_155901_20260806_172411_iso-9001.webp` },
-  { code: "ISO 20000", img: `${CMS}20260818_160446_20001.webp` },
-  { code: "ISO 27001", img: `${CMS}20260818_160427_27001.webp` },
-  { code: "ISO 14001", img: `${CMS}20260818_160724_ISO_14001.webp` },
-  { code: "NASSCOM", img: `${CMS}20260818_155927_20260807_103328_nasscom.webp` },
-];
-
-const FAQS = [
-  { title: "What IoT solutions does Oasys provide?", body: "Oasys provides equipment monitoring, pump automation, smart lighting, RFID-based workflows, connected surveillance, dashboards, alerts and IoT system integration." },
-  { title: "Can existing equipment be connected to an IoT platform?", body: "In many cases, yes. We first assess the equipment, control panels, data availability, operating environment and connectivity before recommending a suitable integration approach." },
-  { title: "Which IoT communication technologies do you support?", body: "Depending on the project, Oasys can work with GSM/GPRS, MQTT, LoRaWAN, local networking and cloud-connected architectures. The final selection depends on coverage, data volume and field conditions." },
-  { title: "Can the system support multiple locations?", body: "Yes. IoT platforms can provide role-based access, location-wise dashboards, device status, alerts and reports for assets distributed across multiple sites." },
-  { title: "Does Oasys provide support after implementation?", body: "Yes. Support can include device monitoring, issue tracking, field coordination, application assistance and maintenance based on the agreed project scope." },
-];
+const CREDENTIALS = partnersContent.credentials.map((c) => ({ ...c, img: c.image }));
+const FAQS = faqContent.items;
 
 /* ───────────────────────────── MOTION HELPERS ───────────────────────────── */
 
@@ -294,8 +190,8 @@ function Hero() {
   return (
     <section ref={ref} aria-labelledby="iot-hero-heading" className="relative flex min-h-[100svh] w-full items-center overflow-hidden bg-[#030812] pb-16 pt-32 text-white lg:pt-36">
       <motion.img
-        src={iotHeroImg}
-        alt="Industrial IoT edge gateways beside a control room overlooking solar arrays and water infrastructure"
+        src={resolveAsset(heroContent.image)}
+        alt={heroContent.imageAlt}
         className="absolute inset-0 h-[114%] w-full object-cover object-center will-change-transform"
         style={reduce ? undefined : { y: imgY }}
         initial={reduce ? false : { scale: 1.07 }}
@@ -320,24 +216,24 @@ function Hero() {
             className="m-0 font-bold text-white"
             style={{ ...HEADING, fontSize: "clamp(2.25rem, 3.6vw, 3rem)", lineHeight: 1.12, textWrap: "balance" }}
           >
-            IoT Solutions for Government and Enterprise
+            {heroContent.headingLine}
             <span className="mt-2 block text-[#38bdf8]">
-              Connect Field Operations with Real-Time Intelligence
+              {heroContent.headingAccent}
             </span>
           </motion.h1>
           <motion.p {...rise(1)} className="mb-0 mt-5 w-full max-w-4xl text-center text-[18px] font-normal leading-relaxed text-white/90">
-            Monitor equipment, control distributed assets and respond faster with integrated IoT solutions from Oasys.
+            {heroContent.description}
           </motion.p>
           <motion.p {...rise(2)} className="mb-0 mt-4 w-full max-w-4xl text-center text-[16px] font-normal leading-relaxed text-slate-300">
-            We design and implement connected infrastructure for government departments, utilities, public institutions and enterprises across Odisha and India. From sensors and field devices to dashboards, alerts and support, Oasys brings every layer together.
+            {heroContent.supportingText}
           </motion.p>
           <motion.div {...rise(3)} className="mt-9 flex flex-wrap items-center justify-center gap-4">
-            <a href="#contact" className="oasys-cta oasys-cta--primary">
-              <span>Discuss Your IoT Requirement</span>
+            <a href={heroContent.ctas[0].href} className="oasys-cta oasys-cta--primary">
+              <span>{heroContent.ctas[0].label}</span>
               <ArrowRight className="h-4 w-4" />
             </a>
-            <a href="#projects" className="oasys-cta oasys-cta--secondary-inverse">
-              <span>Explore Our IoT Projects</span>
+            <a href={heroContent.ctas[1].href} className="oasys-cta oasys-cta--secondary-inverse">
+              <span>{heroContent.ctas[1].label}</span>
             </a>
           </motion.div>
         </div>
@@ -353,7 +249,7 @@ function Experience() {
     <section className="relative overflow-hidden bg-white py-16 lg:py-20">
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
         <ScrollReveal>
-          <p className="m-0 text-xs font-semibold uppercase tracking-[0.3em] text-[#0085B5]" style={{ marginBottom: 36 }}>Our IoT Experience</p>
+          <p className="m-0 text-xs font-semibold uppercase tracking-[0.3em] text-[#0085B5]" style={{ marginBottom: 36 }}>{experienceContent.eyebrow}</p>
         </ScrollReveal>
         <div className="grid grid-cols-1 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {EXPERIENCE.map((e, i) => (
@@ -378,7 +274,7 @@ function About() {
         <div className="lg:col-span-7">
           <ScrollReveal>
             <h2 className="m-0 text-[28px] font-bold text-[#0F2A45] sm:text-[36px] lg:leading-[1.15]" style={HEADING}>
-              About Our <span className="text-[#0085B5]">IoT Solutions</span>
+              {`${aboutContent.headingLine} `}<span className="text-[#0085B5]">{aboutContent.headingAccent}</span>
             </h2>
           </ScrollReveal>
           <div className="mt-8 flex flex-col gap-6 lg:gap-8">
@@ -390,7 +286,7 @@ function About() {
           </div>
         </div>
         <div className="lg:col-span-5">
-          <ParallaxPhoto src={iotEdgeImg} alt="Weatherproof field gateway connecting equipment to a central platform" className="aspect-[4/5] w-full shadow-[0_32px_70px_-30px_rgba(15,42,69,0.4)]" />
+          <ParallaxPhoto src={resolveAsset(aboutContent.image)} alt={aboutContent.imageAlt} className="aspect-[4/5] w-full shadow-[0_32px_70px_-30px_rgba(15,42,69,0.4)]" />
         </div>
       </div>
     </section>
@@ -402,7 +298,7 @@ function Services() {
     <section id="services" className="relative overflow-x-clip py-20 lg:py-24" style={{ background: "linear-gradient(180deg,#ffffff 0%,#F5F8FC 140px,#F5F8FC 100%)" }}>
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <SectionTitle mb={48}>
-          Our <span className="text-[#0085B5]">IoT Services</span>
+          {`${servicesContent.headingLine} `}<span className="text-[#0085B5]">{servicesContent.headingAccent}</span>
         </SectionTitle>
         <div className="grid auto-rows-[minmax(340px,auto)] grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12">
           {SERVICES.map((s, idx) => {
@@ -441,7 +337,6 @@ function Services() {
 }
 
 /* Morphing chevron → image + text rollout card (moved from Leadership page) */
-const WHY_IMG = [iotEdgeImg, smartGovImg, dashImg, infraNocImg];
 const WHY_TONES = [
   ["#F4A95C", "#E8832A", "#B95F18"],
   ["#5BB6E0", "#2F86B3", "#1E5F85"],
@@ -506,7 +401,7 @@ function Why() {
     >
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
         <SectionTitle center mb={40}>
-          Why Organizations <span className="text-[#0085B5]">Choose Oasys</span>
+          {`${whyContent.headingLine} `}<span className="text-[#0085B5]">{whyContent.headingAccent}</span>
         </SectionTitle>
         <div className={`iot-tk-row ${active >= 0 ? "has-on" : ""}`}>
           {WHY.map((w, i) => {
@@ -529,7 +424,7 @@ function Why() {
                 </span>
                 <span className="iot-tk-open">
                   <span className="iot-tk-media">
-                    <img src={WHY_IMG[i]} alt={w.title} loading="lazy" />
+                    <img src={w.image} alt={w.title} loading="lazy" />
                   </span>
                   <span className="iot-tk-body">
                     <span className="iot-tk-num">{num}</span>
@@ -553,7 +448,7 @@ function Projects() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(50% 40% at 85% 0%, rgba(0,133,181,0.28), transparent 70%), radial-gradient(40% 30% at 0% 100%, rgba(245,130,32,0.12), transparent 70%)" }} />
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
         <SectionTitle light center mb={56}>
-          Selected <span className="text-[#38bdf8]">IoT Projects</span>
+          {`${projectsContent.headingLine} `}<span className="text-[#38bdf8]">{projectsContent.headingAccent}</span>
         </SectionTitle>
         <div className="flex flex-col gap-10 lg:gap-14">
           {PROJECTS.map((p, i) => (
@@ -571,7 +466,7 @@ function Projects() {
                   </div>
                 </div>
                 <div className="flex flex-col justify-center p-8 sm:p-12 lg:col-span-7">
-                  <div className="text-xs font-semibold uppercase tracking-[0.28em] text-[#38bdf8]">Project {String(i + 1).padStart(2, "0")}</div>
+                  <div className="text-xs font-semibold uppercase tracking-[0.28em] text-[#38bdf8]">{`${projectsContent.projectLabel} `}{String(i + 1).padStart(2, "0")}</div>
                   <div role="heading" aria-level={3} className="mt-3 font-bold tracking-tight text-white" style={{ ...HEADING, fontSize: "clamp(1.5rem, 2.5vw, 2.2rem)", lineHeight: 1.14 }}>
                     {p.title}
                   </div>
@@ -585,11 +480,11 @@ function Projects() {
         </div>
         <div className="mt-12 flex justify-center">
           <a
-            href="#contact"
+            href={projectsContent.cta.href}
             className="group inline-flex items-center gap-2 border-b border-white/40 pb-1 text-[15px] font-semibold transition-colors hover:border-[#F58220] hover:text-[#F58220]"
             style={{ color: "#ffffff" }}
           >
-            <span>Discuss a Similar Project</span>
+            <span>{projectsContent.cta.label}</span>
             <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         </div>
@@ -603,7 +498,7 @@ function Industries() {
     <section className="relative overflow-x-clip pb-20 pt-24 lg:pb-24 lg:pt-28" style={{ background: "linear-gradient(180deg,#071324 0%,#F5F8FC 160px,#F5F8FC 100%)" }}>
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <SectionTitle center mb={48}>
-          Industries <span className="text-[#0085B5]">We Serve</span>
+          {`${industriesContent.headingLine} `}<span className="text-[#0085B5]">{industriesContent.headingAccent}</span>
         </SectionTitle>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12">
           {INDUSTRIES.map((ind, i) => (
@@ -636,10 +531,10 @@ function Process() {
     <section id="process" className="relative overflow-x-clip bg-[#070e18] py-20 text-white lg:py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <SectionTitle light center mb={48}>
-          How We Deliver <span className="text-[#38bdf8]">IoT Projects</span>
+          {`${processContent.headingLine} `}<span className="text-[#38bdf8]">{processContent.headingAccent}</span>
         </SectionTitle>
         <div className="relative">
-          <div role="tablist" aria-label="IoT delivery steps" className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-6">
+          <div role="tablist" aria-label={processContent.tabListLabel} className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-6">
             {PROCESS.map((w, i) => {
               const on = i === active;
               return (
@@ -713,7 +608,7 @@ function Process() {
                 className="absolute bottom-6 left-8 z-10 inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#070e18]/72 px-4 py-2 text-[14px] font-bold tracking-[0.06em] text-[#F58220] backdrop-blur-md"
                 style={{ transform: "skewX(5deg)" }}
               >
-                <span>Step {String(active + 1).padStart(2, "0")} of {String(PROCESS.length).padStart(2, "0")}</span>
+                <span>{`${processContent.stepLabel} `}{String(active + 1).padStart(2, "0")}{` ${processContent.ofLabel} `}{String(PROCESS.length).padStart(2, "0")}</span>
                 <span className="text-white/40">·</span>
                 <span className="text-white">{cur.title}</span>
               </div>
@@ -769,7 +664,7 @@ function Clients() {
     >
       <div className="relative mx-auto max-w-6xl px-6 lg:px-8">
         <SectionTitle center mb={36}>
-          Organizations <span className="text-[#0085B5]">Served by Oasys</span>
+          {`${clientsContent.headingLine} `}<span className="text-[#0085B5]">{clientsContent.headingAccent}</span>
         </SectionTitle>
         <ScrollReveal>
           <div
@@ -814,9 +709,9 @@ function Credentials() {
         <SectionTitle
           center
           mb={44}
-          sub="Our IoT solutions are supported by experience across infrastructure, cloud platforms, networking, databases, applications and cybersecurity."
+          sub={partnersContent.description}
         >
-          Technology Partners <span className="text-[#0085B5]">and Certifications</span>
+          {`${partnersContent.headingLine} `}<span className="text-[#0085B5]">{partnersContent.headingAccent}</span>
         </SectionTitle>
       </div>
       <div className="relative flex flex-col gap-10">
@@ -849,11 +744,11 @@ function Contact() {
     <OasysConsultationSection
       id="contact"
       theme="dark"
-      title="Let’s Connect Your Operations"
-      description="Let’s Talk to an Expert"
-      services={["Smart City IoT", "Industrial SCADA", "Smart Irrigation", "Edge Gateways & Telemetry", "Fleet & Asset Tracking"]}
-      submitLabel="Talk to Our IoT Team"
-      subjectPrefix="IoT enquiry"
+      title={contactContent.title}
+      description={contactContent.description}
+      services={contactContent.services}
+      submitLabel={contactContent.submitLabel}
+      subjectPrefix={contactContent.subjectPrefix}
     />
   );
 }
@@ -926,7 +821,7 @@ export function IotPage() {
       <Credentials />
       <div className="relative">
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-10 h-28" style={{ background: "linear-gradient(180deg,#F4F9FE 0%,rgba(244,249,254,0) 100%)" }} />
-        <OasysFaqSection faqs={FAQS} subtitle="Clear answers on connecting existing equipment, communication options, multi-location support and what happens after go-live." />
+        <OasysFaqSection faqs={FAQS} subtitle={faqContent.subtitle} />
       </div>
       <Contact />
     </div>

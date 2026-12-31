@@ -1,3 +1,5 @@
+import { getSection } from "@/services/content/pageContent";
+import page_services from "@/content/pages/services/index.json";
 export const images = {
   office: "https://images.unsplash.com/photo-1531973576160-7125cd663d86?auto=format&fit=crop&w=2200&q=88",
   meeting: "https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1800&q=86",
@@ -16,15 +18,8 @@ export const images = {
   warehouse: "https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=2000&q=88",
   operations: "https://images.unsplash.com/photo-1664382953403-fc1ac77073a0?auto=format&fit=crop&w=2000&q=88"
 };
-export const services = [
-  { name: "SAP Solutions", path: "/services/sap-solutions", key: "factory" },
-  { name: "ERP Solutions", path: "/services/erp-solutions", key: "office" },
-  { name: "E-Governance", path: "/e-governance", key: "egov" },
-  {
-    name: "Artificial Intelligence",
-    path: "/services/artificial-intelligence",
-    key: "ai"
-  },
-  { name: "IoT Solutions", path: "/services/iot-solutions", key: "iot" },
-  { name: "IT Infrastructure", path: "/services/it-infrastructure", key: "infra" }
-];
+// Services list now lives in content/pages/services/index.json (services-practices); kept as an adapter for legacy importers.
+export const services = getSection(page_services, "services-practices").items.map((item) => ({
+  name: item.name,
+  path: item.href
+}));

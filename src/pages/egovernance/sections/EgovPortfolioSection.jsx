@@ -1,5 +1,9 @@
 import { portfolioProjects } from "../egovData";
 import { AnimatedTestimonials } from "@/components/ui/animated-testimonials";
+import { getSection } from "@/services/content/pageContent";
+import page_e_governance from "@/content/pages/services/e-governance.json";
+
+const portfolio = getSection(page_e_governance, "e-governance-portfolio");
 
 export default function EgovPortfolioSection() {
   return (
@@ -24,10 +28,10 @@ export default function EgovPortfolioSection() {
         {/* ─── Header: Crisp Modern Typography with Generous Spacing ─── */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
           <h2 className="egov-portfolio-heading" id="egov-portfolio-heading">
-            Project <span>portfolio</span>
+            {portfolio.headingLine}<span>{portfolio.headingAccent}</span>
           </h2>
           <p className="egov-portfolio-intro mx-auto mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-            A selection of government programme concepts and platforms shaped around real service needs.
+            {portfolio.description}
           </p>
         </div>
 

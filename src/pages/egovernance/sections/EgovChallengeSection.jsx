@@ -1,154 +1,27 @@
 import React, { useState, useRef } from "react";
 import { motion, AnimatePresence, useInView, useReducedMotion } from "motion/react";
 import { useNavigate } from "react-router-dom";
+import { getSection } from "@/services/content/pageContent";
+import page_e_governance from "@/content/pages/services/e-governance.json";
 
 /* ── 8 Art-Directed Enterprise Domains (Symmetric 45° Sectors, Clockwise from Top 12:00) ── */
-const SECTORS = [
-  {
-    id: "command",
-    title: "Government Command",
-    subTitle: ["Unified state operations", "& decision support"],
-    headline: "Statewide Command & Control Operations",
-    description:
-      "Unified crisis management, multi-departmental dispatch, and integrated situational awareness telemetry powering public administration across 45M+ citizens.",
-    kpis: [
-      { value: "4.2m", label: "Incident Response SLA" },
-      { value: "99.98%", label: "Mission Uptime" },
-      { value: "30+", label: "Civic Agencies Linked" },
-    ],
-    color: "#2563EB",        // Royal Blue
-    colorLight: "#93C5FD",
-    colorGlow: "rgba(37, 99, 235, 0.65)",
-    image: "/assets/images/enterprise/government-command-india.webp",
-    imgBounds: { x: 145, y: -45, width: 640, height: 360 },
-  },
-  {
-    id: "education",
-    title: "Education",
-    subTitle: ["Digital learning &", "academic management"],
-    headline: "Digital Classroom & University Technology Ecosystem",
-    description:
-      "Next-generation smart classrooms, campus-wide IoT connectivity, digital credential verification, scholarship disbursement, and AI-enabled learning across 12,000+ institutions.",
-    kpis: [
-      { value: "12,000+", label: "Connected Institutions" },
-      { value: "4.8M", label: "Verified Student Profiles" },
-      { value: "Instant", label: "Credential Verification" },
-    ],
-    color: "#10B981",        // Emerald Green
-    colorLight: "#6EE7B7",
-    colorGlow: "rgba(16, 185, 129, 0.65)",
-    image: "/assets/images/enterprise/digital-education-classroom.jpg",
-    imgBounds: { x: 420, y: 15, width: 680, height: 383 },
-  },
-  {
-    id: "healthcare",
-    title: "Healthcare",
-    subTitle: ["Smart hospital &", "patient services"],
-    headline: "Modern Smart Hospital Command Center & Clinical Telemetry",
-    description:
-      "State-of-the-art hospital command operations linking 420+ facilities, electronic health records, real-time bed & ICU telemetry, ambulance GPS dispatch, and digital clinical registries.",
-    kpis: [
-      { value: "420+", label: "Connected District Hospitals" },
-      { value: "1.8s", label: "Registry Lookup SLA" },
-      { value: "99.9%", label: "Clinical Data Integrity" },
-    ],
-    color: "#E11D48",        // Radiant Crimson
-    colorLight: "#FDA4AF",
-    colorGlow: "rgba(225, 29, 72, 0.65)",
-    image: "/assets/images/enterprise/hospital-healthcare-command-center.webp",
-    imgBounds: { x: 480, y: 265, width: 710, height: 400 },
-  },
-  {
-    id: "urban",
-    title: "Urban Services",
-    subTitle: ["Smart cities, municipal", "& public services"],
-    headline: "Integrated Smart Cities & Municipal Governance",
-    description:
-      "Unified municipal operations command, intelligent traffic management, smart utilities monitoring, and automated property registration across metropolitan zones.",
-    kpis: [
-      { value: "3.2M+", label: "Smart Meters Connected" },
-      { value: "65%", label: "Traffic Congestion SLA" },
-      { value: "100%", label: "Digital Civic Services" },
-    ],
-    color: "#D97706",        // Amber Gold
-    colorLight: "#FDE68A",
-    colorGlow: "rgba(217, 119, 6, 0.65)",
-    image: "/assets/images/enterprise/urban-services-smart-city.webp",
-    imgBounds: { x: 355, y: 504, width: 684, height: 385 },
-  },
-  {
-    id: "cloud",
-    title: "Cloud Infrastructure",
-    subTitle: ["Secure, scalable", "and resilient cloud"],
-    headline: "Sovereign Enterprise Hybrid Cloud Architecture",
-    description:
-      "Mission-critical multi-region hybrid compute, automated zero-trust partitioning, and tier-IV compliant government cloud infrastructure with zero egress latency.",
-    kpis: [
-      { value: "0ms", label: "Cross-Border Egress" },
-      { value: "Tier IV", label: "Compliance Benchmark" },
-      { value: "3.2x", label: "Workload Density Gain" },
-    ],
-    color: "#0284C7",        // Deep Sky Blue
-    colorLight: "#7DD3FC",
-    colorGlow: "rgba(2, 132, 199, 0.65)",
-    image: "/assets/images/enterprise/cloud-datacenter-racks.webp",
-    imgBounds: { x: 200, y: 635, width: 530, height: 298 },
-  },
-  {
-    id: "cyber",
-    title: "Cybersecurity",
-    subTitle: ["Threat detection &", "secure governance"],
-    headline: "24/7 Security Operations & Autonomous Threat Defense",
-    description:
-      "AI-driven SOC telemetry monitoring state digital infrastructure against advanced persistent threats with micro-segmented perimeter containment.",
-    kpis: [
-      { value: "12ms", label: "Anomaly Detection" },
-      { value: "100%", label: "Zero-Trust Verified" },
-      { value: "450M+", label: "Daily Filtered Incursions" },
-    ],
-    color: "#06B6D4",        // Electric Cyan
-    colorLight: "#67E8F9",
-    colorGlow: "rgba(6, 182, 212, 0.65)",
-    image: "/assets/images/enterprise/cybersecurity-soc-center.webp",
-    imgBounds: { x: -97, y: 517, width: 660, height: 371 },
-  },
-  {
-    id: "manufacturing",
-    title: "Manufacturing",
-    subTitle: ["Industry 4.0 &", "smart factory solutions"],
-    headline: "Industry 4.0 Smart Factory & Advanced Industrial Robotics",
-    description:
-      "Autonomous robotic assembly lines, high-frequency SCADA telemetry, edge AI predictive maintenance, and real-time OEE analytics transforming state manufacturing corridors.",
-    kpis: [
-      { value: "42%", label: "Downtime Reduction" },
-      { value: "1.4M", label: "Telemetry Events/Sec" },
-      { value: "99.95%", label: "Industrial Bus Reliability" },
-    ],
-    color: "#EA580C",        // Industrial Orange
-    colorLight: "#FDBA74",
-    colorGlow: "rgba(234, 88, 12, 0.65)",
-    image: "/assets/images/enterprise/manufacturing-smart-factory.webp",
-    imgBounds: { x: -30, y: 265, width: 710, height: 400 },
-  },
-  {
-    id: "citizen",
-    title: "Citizen Services",
-    subTitle: ["Seamless, inclusive &", "accessible services"],
-    headline: "Single-Window Public Delivery & Self-Service Kiosks",
-    description:
-      "Unified entitlement infrastructure delivering 240+ verified public services with sub-second biometric lookup, digital fee payments, and transparent SMS tracking.",
-    kpis: [
-      { value: "18M+", label: "Transactions Processed" },
-      { value: "88%", label: "Wait-Time Reduction" },
-      { value: "240+", label: "Services Digitized" },
-    ],
-    color: "#7C3AED",        // Royal Violet
-    colorLight: "#C4B5FD",
-    colorGlow: "rgba(124, 58, 237, 0.65)",
-    image: "/assets/images/enterprise/india-command-control-center.webp",
-    imgBounds: { x: -80, y: 55, width: 620, height: 348 },
-  },
-];
+const domainsContent = getSection(page_e_governance, "e-governance-domains");
+
+// Sector copy, images and theme tokens live in content/pages/services/e-governance.json.
+const SECTORS = domainsContent.items.map((item) => ({
+  id: item.id,
+  title: item.title,
+  subTitle: item.subTitle,
+  headline: item.headline,
+  description: item.description,
+  kpis: item.kpis,
+  color: item.style.color,
+  colorLight: item.style.colorLight,
+  colorGlow: item.style.colorGlow,
+  image: item.image,
+  imgBounds: item.style.imageBounds,
+}));
+
 
 /* ── Precise Symmetrical Geometry (ViewBox 930x930) ── */
 const CX      = 465;
@@ -611,7 +484,7 @@ export default function EgovChallengeSection() {
                   {/* Lady Justice Centerpiece with Blurry Bluish Background */}
                   <g clipPath="url(#clip-lady-justice)">
                     <image
-                      href="/egov/images/lady-justice-blue-blur.webp"
+                      href={domainsContent.centerImage}
                       x={CX - LADY_R}
                       y={CY - LADY_R}
                       width={LADY_R * 2}

@@ -15,39 +15,19 @@ import OasysBrandFadeCard from "../../../components/common/OasysBrandFadeCard";
 import ProductWorkflowFlow from "../../../components/products/ProductWorkflowFlow";
 import GisOrbitalHero from "../components/GisDotGlobeHero";
 import { Reveal, SectionHeading } from "../components/ui";
-import { images } from "../data/site";
-import gisImg from "../../../assets/images/customer-success/gis-intelligence.webp";
-import smartGovImg from "../../../assets/images/customer-success/smart-government.webp";
-import mfgImg from "../../../assets/images/customer-success/manufacturing.webp";
-import cityImg from "../../../assets/images/journey/journey-city.jpg";
-import dashImg from "../../../assets/images/journey/journey-dashboard.jpg";
-import govImg from "../../../assets/images/journey/journey-government.jpg";
-import cloudImg from "../../../assets/images/journey/journey-cloud.jpg";
-import officeImg from "../../../assets/images/journey/journey-office.jpg";
-import gisBento01 from "../../../assets/images/gis-bento/gis-01.webp";
-import gisBento02 from "../../../assets/images/gis-bento/gis-02.webp";
-import gisBento03 from "../../../assets/images/gis-bento/gis-03.webp";
-import gisBento04 from "../../../assets/images/gis-bento/gis-04.webp";
-import gisBento05 from "../../../assets/images/gis-bento/gis-05.webp";
-import gisBento06 from "../../../assets/images/gis-bento/gis-06.webp";
-import gisBento07 from "../../../assets/images/gis-bento/gis-07.webp";
-import gisBento08 from "../../../assets/images/gis-bento/gis-08.webp";
-import gisBento09 from "../../../assets/images/gis-bento/gis-09.webp";
-import gisBento10 from "../../../assets/images/gis-bento/gis-10.webp";
+import { resolveAsset } from "@/assets/assetRegistry";
+import { getSection } from "@/services/content/pageContent";
+import page_gis from "@/content/pages/services/gis.json";
 import "../enterprise.css";
 
-const GIS_BENTO_IMAGES = [
-  gisBento01,
-  gisBento02,
-  gisBento03,
-  gisBento04,
-  gisBento05,
-  gisBento06,
-  gisBento07,
-  gisBento08,
-  gisBento09,
-  gisBento10,
-];
+const page = page_gis;
+const servicesContent = getSection(page, "gis-services");
+const processContent = getSection(page, "gis-process");
+const sectorsContent = getSection(page, "gis-sectors");
+const formatsContent = getSection(page, "gis-formats");
+const faqContent = getSection(page, "gis-faq");
+const contactContent = getSection(page, "gis-contact");
+
 
 const GIS_BENTO_SPANS = [
   "md:col-span-2 lg:col-span-7 lg:row-span-2", // 01 BIG
@@ -78,15 +58,6 @@ const C = {
   greenDeep: "#0d2416",
   lime: "#d8db4c",
 };
-const U = (id, w = 1400) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=85`;
-const PH = {
-  drone: U("1473968512647-3e447244af8f"),
-  droneSky: U("1524143986875-3b098d78b363"),
-  aerial: U("1473773508845-188df298d2d1"),
-  map: U("1569336415962-a4bd9f69cd83"),
-  lake: U("1473448912268-2022ce9509d8"),
-};
-
 function ParallaxFrame({ children, distance = 24, className = "" }) {
   const ref = useRef(null);
   const reduceMotion = useReducedMotion();
@@ -144,8 +115,6 @@ function PhotoWindow({ items, active, height = 420 }) {
   );
 }
 
-const serviceImages = [PH.map, gisImg, PH.drone, dashImg, cloudImg, govImg, cityImg, mfgImg, PH.aerial, PH.lake];
-const sectorImages = [cityImg, PH.lake, PH.aerial, mfgImg, PH.drone, PH.droneSky, images.logistics, gisImg, cloudImg, smartGovImg, PH.map, images.port];
 export function NumberedRows({ items, light = false }) {
   return <div className={`border-t ${light ? "border-white/20" : "border-black/15"}`}>
       {items.map((item, index) => <Reveal
@@ -167,60 +136,7 @@ export function NumberedRows({ items, light = false }) {
         </Reveal>)}
     </div>;
 }
-const gisServices = [
-  { title: "GIS Mapping & Field Surveying", body: "High-accuracy DGPS, RTK, and total station field surveys to map property boundaries, asset locations, and ground coordinates down to the centimeter.", meta: "Deliverables: Cadastral Surveys \xB7 Topographic Base Maps \xB7 Ground Control Points (GCPs) \xB7 Spatial Ground Truth" },
-  { title: "Remote Sensing & Satellite Imagery", body: "Collect and align satellite images to map land use, spot changes over time, and track vegetation or heat across large areas.", meta: "Coverage: LULC Classification \xB7 Temporal Change Detection \xB7 NDVI Vegetation Index \xB7 Thermal Mapping" },
-  { title: "LiDAR & Drone Data Processing", body: "Turn 3D LiDAR scans and drone photos into accurate elevation maps (DEM/DSM), contour lines, and 3D terrain models.", meta: "Outputs: 3D Point Clouds \xB7 DEM/DSM/DTM \xB7 Contour Mapping \xB7 Volumetric Stockpile Analysis" },
-  { title: "Web GIS Portals & Custom Maps", body: "Interactive web map portals built with React, Leaflet, MapLibre, and OpenLayers so teams and citizens can search locations and view layered map data.", meta: "Technologies: Leaflet \xB7 Mapbox GL \xB7 OpenLayers \xB7 Geoserver \xB7 Vector Tiles \xB7 OGC Standards" },
-  { title: "Spatial Database Design & PostGIS", body: "Fast, reliable map databases built on PostgreSQL/PostGIS and Oracle Spatial to handle thousands of simultaneous map lookups.", meta: "Stack: PostgreSQL / PostGIS \xB7 Oracle Spatial \xB7 GeoPackage \xB7 Spatial Indexing (GiST/SP-GiST)" },
-  { title: "Land Information & Cadastral Mapping", body: "Digitize paper revenue maps, land records, and plot boundaries for transparent land governance and faster updates.", meta: "Applications: Revenue Land Records \xB7 Parcel Boundary Cadastre \xB7 RoR Geo-tagging \xB7 Encroachment Tracking" },
-  { title: "Urban & Regional Master Planning", body: "Map city growth, zoning rules, and utility corridors to help urban planners design smarter infrastructure.", meta: "Focus: Smart City GIS \xB7 Master Plan Zoning \xB7 Infrastructure Corridors \xB7 3D City Models" },
-  { title: "Utility & Network Infrastructure Mapping", body: "Map water pipes, power grids, fiber cables, and gas lines so crews can trace faults and leaks quickly.", meta: "Capabilities: Pipe Trace Analytics \xB7 Outage Pinpointing \xB7 Fiber Cable Routes \xB7 Leakage Detection" },
-  { title: "Disaster Management & Hazard Modeling", body: "Map flood zones, cyclone paths, fire risks, and evacuation routes to help emergency teams respond faster.", meta: "Capabilities: Flood Inundation Modeling \xB7 Cyclone Path Tracking \xB7 Evacuation Routing \xB7 Risk Zonation" },
-  { title: "Environmental & Natural Resource Modeling", body: "Map watersheds, monitor forest cover and coastal zones, and estimate crop yields from satellite and field data.", meta: "Focus: Watershed Delineation \xB7 Forest Canopy Cover \xB7 Catchment Area Runoff \xB7 Mineral Resource Mapping" }
-];
-const gisWorkflows = [
-  { title: "1. Collect Map & Field Data", body: "Gather satellite imagery, aerial LiDAR, drone flights, and RTK ground survey coordinates." },
-  { title: "2. Clean & Align Imagery", body: "Fix lens distortion, balance colors, stitch tiles together, and align everything to exact map coordinates." },
-  { title: "3. Build the Map Database", body: "Organize map layers, check boundary rules, and load everything into PostGIS." },
-  { title: "4. Analyze & Classify Data", body: "Run proximity checks, terrain calculations, and AI-assisted land classification." },
-  { title: "5. Build Web GIS Dashboards", body: "Launch fast map tile servers, custom search tools, and easy-to-use map dashboards." },
-  { title: "6. Launch, Train & Update", body: "Roll out the system, train your staff, and keep map datasets up to date." }
-];
-const sectors = [
-  "Urban Development",
-  "Water Resources & Irrigation",
-  "Forestry & Environment",
-  "Power & Electrical Utilities",
-  "Agriculture & Crop Science",
-  "Disaster Management",
-  "Transportation & Highways",
-  "Mining & Geology",
-  "Telecommunications",
-  "Municipal Corporations",
-  "Cadastral Land Records",
-  "Ports & Logistics"
-];
-const dataTypes = [
-  "Shapefiles (.shp)",
-  "GeoJSON",
-  "KML / KMZ",
-  "GeoTIFF",
-  "LAS / LAZ LiDAR Point Clouds",
-  "PostgreSQL / PostGIS",
-  "GeoServer",
-  "ArcGIS Enterprise Server",
-  "OGC WMS / WFS / WCS",
-  "Mapbox Vector Tiles (MVT)",
-  "Spatial Indexing (GiST)",
-  "Digital Elevation Models (DEM)"
-];
-const gisFaqs = [
-  { title: "What GIS software platforms and open-source stacks does Oasys work with?", body: "We engineer solutions across both leading commercial platforms (Esri ArcGIS Enterprise, ArcGIS Pro) and powerful open-source stacks (PostgreSQL/PostGIS, GeoServer, QGIS, MapServer, MapLibre GL, and OpenLayers), giving clients complete freedom from vendor lock-in." },
-  { title: "How accurate are Oasys's drone and LiDAR surveying services?", body: "With RTK/PPK-enabled UAV surveys paired with calibrated Ground Control Points (GCPs), we achieve horizontal and vertical accuracies within 2 to 5 centimeters, suitable for engineering design and cadastral boundaries." },
-  { title: "Can GIS maps be integrated with our ERP or CRM platforms?", body: "Yes. We build bi-directional APIs connecting spatial records in PostGIS/ArcGIS with enterprise systems such as SAP, Oracle, and custom e-Governance portals, linking physical assets directly to financial and operational records." },
-  { title: "Does Oasys handle state-wide or multi-district GIS deployments?", body: "Yes. Our team has executed state-wide GIS implementations across Odisha including watershed mapping, urban boundary mapping, and public asset geo-tagging across 30 districts." }
-];
+const gisFaqs = faqContent.items;
 
 export function GisPage() {
   const reduceMotion = useReducedMotion();
@@ -267,13 +183,14 @@ ${form.get("requirements")}`
     window.location.href = `mailto:info@oasystspl.com?subject=${subject}&body=${body}`;
   };
 
-  const serviceItems = gisServices.map((s, i) => ({ ...s, image: GIS_BENTO_IMAGES[i] }));
-  const stepItems = gisWorkflows.map((w, i) => ({
+  const serviceItems = servicesContent.items.map((s) => ({ ...s, image: resolveAsset(s.image) }));
+  const stepItems = processContent.steps.map((w) => ({
     ...w,
+    body: w.description,
     title: w.title.replace(/^\d+\.\s*/, ""),
-    image: [PH.map, PH.drone, cloudImg, dashImg, officeImg, govImg][i],
+    image: resolveAsset(w.image),
   }));
-  const sectorItems = sectors.map((s, i) => ({ title: s, image: sectorImages[i] }));
+  const sectorItems = sectorsContent.items.map((s) => ({ title: s.title, image: resolveAsset(s.image) }));
 
   return (
     <div
@@ -295,14 +212,14 @@ ${form.get("requirements")}`
                 className="m-0 text-3xl font-bold tracking-tight text-[#0B2039] sm:text-4xl lg:text-[42px]"
                 style={{ fontFamily: "var(--font-heading)" }}
               >
-                10 <span className="text-[#0085B5]">GIS &amp; Mapping</span> Services
+                {`${servicesContent.headingPrefix} `}<span className="text-[#0085B5]">{servicesContent.headingAccent}</span>{` ${servicesContent.headingSuffix}`}
               </h2>
               <p className="m-0 mt-3 text-base sm:text-lg leading-relaxed text-[#475569]">
-                From ground-level boundary surveys to satellite land analysis, we handle every step of GIS mapping and web portal setup.
+                {servicesContent.description}
               </p>
             </div>
-            <a href="#contact" className="oasys-cta oasys-cta--primary shrink-0 self-start lg:self-auto">
-              <span>Talk to a GIS Specialist</span>
+            <a href={servicesContent.cta.href} className="oasys-cta oasys-cta--primary shrink-0 self-start lg:self-auto">
+              <span>{servicesContent.cta.label}</span>
               <ArrowRight className="h-4 w-4" />
             </a>
           </ScrollReveal>
@@ -416,10 +333,10 @@ ${form.get("requirements")}`
               className="m-0 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[42px]"
               style={{ fontFamily: "var(--font-heading)" }}
             >
-              Our 6-Step <span className="text-[#38bdf8]">GIS Process</span>
+              {`${processContent.headingLine} `}<span className="text-[#38bdf8]">{processContent.headingAccent}</span>
             </h2>
             <p className="m-0 mt-3 text-base sm:text-lg leading-relaxed text-slate-300">
-              A structured delivery path from the first field reading to a live map portal your team keeps up to date.
+              {processContent.description}
             </p>
           </ScrollReveal>
 
@@ -446,10 +363,10 @@ ${form.get("requirements")}`
               className="m-0 text-3xl font-bold tracking-tight text-[#0B2039] sm:text-4xl lg:text-[42px]"
               style={{ fontFamily: "var(--font-heading)" }}
             >
-              12 Sectors Using <span className="text-[#0085B5]">Oasys GIS</span>
+              {`${sectorsContent.headingLine} `}<span className="text-[#0085B5]">{sectorsContent.headingAccent}</span>
             </h2>
             <p className="m-0 mt-3 text-base sm:text-lg leading-relaxed text-[#475569]">
-              Departments and industries that rely on accurate, current maps to plan, build and respond.
+              {sectorsContent.description}
             </p>
           </ScrollReveal>
 
@@ -476,14 +393,14 @@ ${form.get("requirements")}`
               className="m-0 text-3xl font-bold tracking-tight text-[#0B2039] sm:text-4xl lg:text-[42px]"
               style={{ fontFamily: "var(--font-heading)" }}
             >
-              Supported Geospatial <span className="text-[#0085B5]">Formats &amp; Standards</span>
+              {`${formatsContent.headingLine} `}<span className="text-[#0085B5]">{formatsContent.headingAccent}</span>
             </h2>
             <p className="m-0 mt-3 text-base sm:text-lg leading-relaxed text-[#475569]">
-              Works with the spatial databases, imagery formats, servers, and open OGC standards your teams already use.
+              {formatsContent.description}
             </p>
           </ScrollReveal>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-            {dataTypes.map((dt, i) => (
+            {formatsContent.items.map(({ label: dt }, i) => (
               <ScrollReveal key={dt} delay={(i % 4) * 0.04} y={14}>
                 <div
                   className="h-full flex items-center gap-3 rounded-xl border border-[#DCE3EB] bg-white px-4 py-3.5 text-sm font-semibold text-[#0B2039] shadow-sm transition-all duration-200 hover:border-[#0085B5]/60 hover:shadow-md"
@@ -505,7 +422,7 @@ ${form.get("requirements")}`
       {/* ── 06 FAQ ── */}
       <OasysFaqSection
         faqs={gisFaqs}
-        subtitle="Clear answers regarding our drone surveying capabilities, spatial database integrations, and satellite imagery processing."
+        subtitle={faqContent.subtitle}
       />
 
       {
@@ -514,11 +431,11 @@ ${form.get("requirements")}`
       <OasysConsultationSection
         id="contact"
         theme="dark"
-        title="Discuss Your Geospatial Project"
-        description="Let’s Talk to an Expert"
-        services={["Drone Surveying & LiDAR Mapping", "Satellite Remote Sensing & LULC", "Web GIS Portal & Dashboard Engineering", "Cadastral Land Records & Boundary Survey", "Utility Network Corridor Mapping", "Hazard & Flood Simulation Modeling"]}
-        submitLabel="Submit GIS Consultation Request"
-        subjectPrefix="GIS enquiry"
+        title={contactContent.title}
+        description={contactContent.description}
+        services={contactContent.services}
+        submitLabel={contactContent.submitLabel}
+        subjectPrefix={contactContent.subjectPrefix}
       />
     </div>
   );

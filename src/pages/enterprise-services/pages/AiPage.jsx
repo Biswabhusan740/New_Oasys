@@ -41,24 +41,10 @@ import {
 } from "lucide-react";
 import LiquidGlassHero from "../../../components/enterprise-ai/LiquidGlassHero";
 import OasysFaqSection from "../../../components/common/OasysFaqSection";
-import aiDeliveryImg from "../../../assets/images/ai-delivery-lifecycle.webp";
+import { getSection } from "@/services/content/pageContent";
+import page_artificial_intelligence from "@/content/pages/services/artificial-intelligence.json";
+import { resolveAsset } from "@/assets/assetRegistry";
 import aiTopologyImg from "../../../assets/images/ai-architecture-topology.webp";
-import aiGovernanceImg from "../../../assets/images/ai-governance-audit.webp";
-import caseStudyHeroImg from "../../../assets/images/ai-case-studies-preview.webp";
-import commandCenterImg from "../../../assets/images/contact/office-command-center.jpg";
-import smartGovImg from "../../../assets/images/customer-success/smart-government.webp";
-import mfgImg from "../../../assets/images/customer-success/manufacturing.webp";
-import eduImg from "../../../assets/images/cybersecurity/industries/industry-education.webp";
-import officeHqImg from "../../../assets/images/contact/office-glass-hq.jpg";
-import gisImg from "../../../assets/images/customer-success/gis-intelligence.webp";
-import socImg from "../../../assets/images/cybersecurity/security-operations-center.jpg";
-import defenseImg from "../../../assets/images/cybersecurity/ai-threat-defense.jpg";
-import cityImg from "../../../assets/images/journey/journey-city.jpg";
-import dashImg from "../../../assets/images/journey/journey-dashboard.jpg";
-import govImg from "../../../assets/images/journey/journey-government.jpg";
-import aiImg from "../../../assets/images/journey/journey-ai.jpg";
-import cloudImg from "../../../assets/images/journey/journey-cloud.jpg";
-import whyChooseAiBg from "../../../assets/images/why-choose-oasys-ai-bg.webp";
 const C = {
   bgWhite: "#ffffff",
   bgIvory: "#fbf9f5",
@@ -91,269 +77,6 @@ const C = {
   // refined hairline separator
   ruleSubtle: "#ede8df"
 };
-const OUTCOMES_DATA = [
-  {
-    num: "01",
-    image: govImg,
-    title: "Faster access to policies, documents, and team knowledge",
-    summary: "Find approved circulars, procurement rules, and guidelines in seconds with clear source links.",
-    scenario: "Departmental Document Search",
-    metric: "88% Less Search Time",
-    sourceTag: "3,420+ Circulars \u2022 Role-Based Access",
-    badge: "Source-Verified Answers",
-    visualType: "doc-search",
-    prompt: "Summarize financial delegation limits under Rule 14-B for FY 2026-27.",
-    response: "Notification 14-B/2026 authorizes HoDs up to \u20B950 Lakhs for digital infra procurement with State IT Dept concurrence."
-  },
-  {
-    num: "02",
-    image: aiImg,
-    title: "Accessible citizen and stakeholder services through chat and voice",
-    summary: "Real-time query resolution in 11+ Indian languages across web, WhatsApp and IVR.",
-    scenario: "Multilingual Citizen Helpdesk",
-    metric: "11+ Languages Supported",
-    sourceTag: "Bidirectional Odia/Hindi/English STT-TTS",
-    badge: "Citizen Service Portal",
-    visualType: "chat-voice",
-    prompt: "Voice Query (Odia): How to track KALIA scheme disbursement?",
-    response: "Disbursement batch #412 processed. Beneficiary status confirmed via Direct Benefit Transfer gateway."
-  },
-  {
-    num: "03",
-    image: cityImg,
-    title: "Real-time visibility across cameras, facilities and distributed ops",
-    summary: "Edge computer vision across 140+ RTSP camera streams for perimeter and crowd control.",
-    scenario: "Urban Infrastructure VMS",
-    metric: "<350ms Fast Detection",
-    sourceTag: "RTSP Stream 30fps \u2022 Local Edge Processing",
-    badge: "Live Video Intelligence",
-    visualType: "vision",
-    prompt: "Perimeter Sector 4-B: High-density pedestrian aggregation detected.",
-    response: "Automated alert dispatched to central control room. Density 4.2 persons/sq.m. Flow normal."
-  },
-  {
-    num: "04",
-    image: socImg,
-    title: "Improved identity verification, attendance and controlled access",
-    summary: "High-throughput contactless facial verification with 3D liveness detection.",
-    scenario: "Smart Campus & Office Attendance",
-    metric: "99.8% Verification Accuracy",
-    sourceTag: "Anti-Spoof Liveness Engine \u2022 Encrypted Biometrics",
-    badge: "Zero Card/Fingerprint Contact",
-    visualType: "identity",
-    prompt: "Shift A Check-in: 850 personnel processed at Terminal Gate 01.",
-    response: "Average verification duration: 180ms per individual. Zero false acceptance recorded."
-  },
-  {
-    num: "05",
-    image: defenseImg,
-    title: "Earlier detection of defined safety, security and compliance events",
-    summary: "Instant alerts for missing PPE hardhats, restricted area incursions, and smoke.",
-    scenario: "Industrial EHS Workplace Safety",
-    metric: "18ms Event Response",
-    sourceTag: "YOLOv11 Edge Inference \u2022 Zero-Latency Alerting",
-    badge: "Automated Safety Protocol",
-    visualType: "vision",
-    prompt: "Turbine Bay 3: Worker detected without high-visibility vest.",
-    response: "Haptic beacon & supervisor alert triggered at 11:42:08. Hazard clearance verified in 45s."
-  },
-  {
-    num: "06",
-    image: dashImg,
-    title: "Better administrative decision-making via operational insights",
-    summary: "Natural-language executive copilot querying SAP HANA, ERP, and treasury databases.",
-    scenario: "Executive Decision Copilot",
-    metric: "3.8x Accelerated Approvals",
-    sourceTag: "Read-Only SAP HANA RFC Connector",
-    badge: "Private Treasury Analytics",
-    visualType: "dashboard",
-    prompt: "Compare district public works spending against Q3 capital allocation.",
-    response: "Capital expenditure: 74.2% utilized. District Sundargarh leads at 88.5%; Mayurbhanj requires allocation rebalance."
-  },
-  {
-    num: "07",
-    image: cloudImg,
-    title: "Less manual work with connected workflows",
-    summary: "Automatic ticket sorting, citizen grievance routing, and faster handoffs between departments.",
-    scenario: "Automated Workflow Routing",
-    metric: "62% Lower Backlog",
-    sourceTag: "State Secretariat Workflow Engine",
-    badge: "Automated SLA Escalation",
-    visualType: "workflow",
-    prompt: "Grievance #8942-D received from citizen portal.",
-    response: "Classified: Municipal Water Supply. Escalated to Executive Engineer, Ward 12 with 48h SLA timer."
-  }
-];
-const SERVICES = [
-  {
-    num: "01",
-    title: "Generative AI & RAG Solutions",
-    desc: "Turn organizational knowledge into reliable, context-aware assistance. We develop retrieval-augmented generation systems that connect large language models with approved documents, policies, portals, enterprise databases and other knowledge sources.",
-    cta: "Explore Generative AI & RAG Solutions",
-    icon: Database,
-    image: aiImg,
-    tag: "KNOWLEDGE & REASONING",
-    stat: "100%",
-    statLabel: "Document Grounding"
-  },
-  {
-    num: "02",
-    title: "Conversational AI & Chatbots",
-    desc: "Provide instant support across public portals, websites, and internal apps. Oasys builds AI assistants that answer common questions, guide users step by step, and hand off to human agents when needed.",
-    cta: "Explore Conversational AI & AI Chatbots",
-    icon: MessageSquare,
-    image: dashImg,
-    tag: "CITIZEN & USER EXPERIENCE",
-    stat: "450k+",
-    statLabel: "Conversations Handled"
-  },
-  {
-    num: "03",
-    title: "Voice AI Solutions",
-    desc: "Make digital services easier to access through natural voice interaction. Our voice AI solutions combine speech recognition, 11+ Indian language understanding and speech generation to support real-time, voice-enabled information experiences.",
-    cta: "Explore Voice AI Solutions",
-    icon: Mic,
-    image: caseStudyHeroImg,
-    tag: "VERNACULAR SPEECH",
-    stat: "11+ Lang",
-    statLabel: "Acoustic Models"
-  },
-  {
-    num: "04",
-    title: "Computer Vision & Video Analytics",
-    desc: "Convert camera streams, recorded footage and images into actionable operational intelligence. Oasys develops computer vision solutions for detection, tracking, counting, recognition and event analysis across public and enterprise environments.",
-    cta: "Explore Computer Vision & Video Analytics",
-    icon: Video,
-    image: cityImg,
-    tag: "LIVE VIDEO MONITORING",
-    stat: "18ms",
-    statLabel: "Edge Inference"
-  },
-  {
-    num: "05",
-    title: "AI-Powered Surveillance & Video Management Systems",
-    desc: "Strengthen monitoring across facilities, transport environments and distributed camera networks. We combine video management systems with AI analytics, alerts and dashboards to help authorized teams identify defined events and respond with better context.",
-    cta: "Explore AI-Powered Surveillance & VMS",
-    icon: ShieldCheck,
-    image: socImg,
-    tag: "COMMAND & VMS",
-    stat: "24/7",
-    statLabel: "Automated Vigilance"
-  },
-  {
-    num: "06",
-    title: "Face Recognition & Identity Verification Solutions",
-    desc: "Support attendance, identity verification and controlled-access scenarios with carefully governed facial-recognition capabilities. Oasys delivers camera-based systems and APIs designed around the specific operating environment and authorized use case.",
-    cta: "Explore Face Recognition & Identity Verification",
-    icon: ScanFace,
-    image: defenseImg,
-    tag: "BIOMETRIC IDENTITY",
-    stat: "99.4%",
-    statLabel: "Verification Precision"
-  }
-];
-const INDUSTRIES = [
-  {
-    name: "Government & Public Administration",
-    summary: "Citizen support, document search, grievance routing, and automated reporting for public departments.",
-    image: smartGovImg,
-    tag: "Public Sector AI"
-  },
-  {
-    name: "PSUs & Public Infrastructure",
-    summary: "Knowledge access, surveillance, identity, compliance monitoring and distributed operational visibility.",
-    image: cloudImg,
-    tag: "Public Infrastructure"
-  },
-  {
-    name: "Transport & Mobility",
-    summary: "Passenger-information assistance, crowd analytics, vehicle monitoring and camera-enabled operations.",
-    image: cityImg,
-    tag: "Transit Intelligence"
-  },
-  {
-    name: "Education & Campuses",
-    summary: "Student AI helpdesks, smart attendance, access checks, campus monitoring, and academic information portals.",
-    image: eduImg,
-    tag: "Academic Portals"
-  },
-  {
-    name: "Manufacturing & Industrial Operations",
-    summary: "PPE monitoring, workforce identity, safety events, object detections & movement tracking, knowledge assistance and process visibility.",
-    image: mfgImg,
-    tag: "Smart Factory"
-  },
-  {
-    name: "Corporate Enterprises",
-    summary: "Enterprise search, database assistants, multilingual support, attendance and intelligent workflow integration.",
-    image: officeHqImg,
-    tag: "Enterprise ERP"
-  },
-  {
-    name: "Retail & Public Spaces",
-    summary: "Footfall, crowd density, visitor analytics, video intelligence and information assistance.",
-    image: gisImg,
-    tag: "Spatial Analytics"
-  }
-];
-const DELIVERY_PHASES = [
-  {
-    step: "01",
-    phase: "PHASE 01",
-    title: "Discovery & Data Readiness Audit",
-    timeframe: "WEEKS 1 \u2013 2",
-    summary: "Air-gap feasibility, data corpus cataloging, access governance and quantitative ROI benchmark definition.",
-    deliverables: [
-      "Departmental data readiness & access permission audit",
-      "Air-gap infrastructure & sovereignty requirement mapping",
-      "Baseline accuracy, latency & operational SLA targets",
-      "Risk assessment & human-in-the-loop escalation criteria"
-    ],
-    metric: "Zero Data Leakage Guarantee"
-  },
-  {
-    step: "02",
-    phase: "PHASE 02",
-    title: "Architecture & Secure Enclave Setup",
-    timeframe: "WEEKS 3 \u2013 5",
-    summary: "Hardware provisioning, vector index pipeline construction, and isolated VPC/State Data Center environment hardening.",
-    deliverables: [
-      "Dedicated compute provisioning (NVIDIA TensorRT / On-Prem)",
-      "Hybrid vector store embedding pipeline (Milvus / pgvector)",
-      "RTSP camera network topology & bandwidth validation",
-      "Role-Based Access Control (RBAC) & OAuth/LDAP integration"
-    ],
-    metric: "Air-Gapped SDC Compliance"
-  },
-  {
-    step: "03",
-    phase: "PHASE 03",
-    title: "Multi-Modal Fine-Tuning & Integration",
-    timeframe: "WEEKS 6 \u2013 8",
-    summary: "Domain-specific model alignment on state/enterprise corpora, SAP/CCTV connectors, and stress testing.",
-    deliverables: [
-      "Retrieval-augmented prompt grounding with strict citation",
-      "11+ Regional acoustic speech models (Odia/Hindi/English)",
-      "YOLOv11 custom computer vision edge weight calibration",
-      "End-to-end integration with SAP HANA, portals and databases"
-    ],
-    metric: "<350ms Inference Latency"
-  },
-  {
-    step: "04",
-    phase: "PHASE 04",
-    title: "Production Deployment & Governance",
-    timeframe: "CONTINUOUS",
-    summary: "Zero-trust deployment, continuous drift monitoring, automated audit logging, and proactive operational support.",
-    deliverables: [
-      "Full production rollout across departments and facilities",
-      "Real-time SLA, uptime & confidence score dashboards",
-      "Cryptographically sealed audit trails for regulatory compliance",
-      "Quarterly model retraining & data pipeline maintenance"
-    ],
-    metric: "99.9% Production Availability"
-  }
-];
 const ARCHITECTURE_TIERS_CONSOLE = [
   {
     tierId: "tier-1",
@@ -401,205 +124,31 @@ const ARCHITECTURE_TIERS_CONSOLE = [
     ]
   }
 ];
-const GOVERNANCE_ITEMS = [
-  {
-    num: "01",
-    title: "Source-Verified Answers (No Guessing)",
-    badge: "100% SOURCE CITATION",
-    desc: "Every AI answer is tied strictly to approved circulars, policies, or verified enterprise records. If the answer is not in your data, the assistant says so clearly."
-  },
-  {
-    num: "02",
-    title: "Role-Based Access & Private Data Boundaries",
-    badge: "PRIVATE SDC READY",
-    desc: "Strict access permissions ensure staff and citizens only view data allowed for their role, running inside your own data center with full privacy."
-  },
-  {
-    num: "03",
-    title: "Human-in-the-Loop Safeguards",
-    badge: "OPERATIONAL ESCALATION",
-    desc: "Critical decisions\u2014such as statutory circular interpretations, disciplinary biometric records, or emergency hazard dispatches\u2014mandate human review before automated execution."
-  },
-  {
-    num: "04",
-    title: "Rigorous Multi-Modal Stress Testing",
-    badge: "CERT-IN ALIGNED",
-    desc: "Evaluated across adverse real-world conditions: ambient street noise for voice recognition, severe lighting shifts for CCTV streams, and dialect nuances across rural administrative districts."
-  },
-  {
-    num: "05",
-    title: "Complete Activity & Audit Logs",
-    badge: "FULL AUDIT TRAIL",
-    desc: "All queries, sources used, and model outputs are logged with timestamps so teams can verify compliance at any time."
-  },
-  {
-    num: "06",
-    title: "Flexible Private & On-Premise Hosting",
-    badge: "ZERO EXTERNAL DATA LEAK",
-    desc: "Built to run inside on-premises servers, State Data Centers (SDC), edge devices, or private clouds with no reliance on external public AI APIs."
-  }
-];
-const WHY_OASYS = [
-  {
-    icon: ShieldCheck,
-    badgeBg: "bg-emerald-500/25 border-emerald-400/40 text-emerald-400",
-    hexAccent: true,
-    stat: "14+",
-    label: "Years Public Experience",
-    title: "Government & PSU Proven Track Record",
-    context: "Trusted by State Secretariat, OSRTC & Prison Dept.",
-    desc: "Deep experience meeting security standards, regulations, and real-world public deployment needs."
-  },
-  {
-    icon: Globe,
-    badgeBg: "bg-blue-500/25 border-blue-400/40 text-blue-400",
-    hexAccent: false,
-    stat: "10M+",
-    label: "Citizens Impacted",
-    title: "Statewide Public-Sector Reach",
-    context: "Active across Odisha & Bihar digital portals",
-    desc: "Deployed multilingual AI platforms handling citizen queries, public welfare schemes, and municipal information round-the-clock."
-  },
-  {
-    icon: Lock,
-    badgeBg: "bg-indigo-500/25 border-indigo-400/40 text-indigo-400",
-    hexAccent: false,
-    stat: "100%",
-    label: "Private Hosting",
-    title: "Zero External Data Leak",
-    context: "Tier-3 Bhubaneswar State Data Center",
-    desc: "Local AI hosting ensures sensitive organizational records never leave your approved network."
-  },
-  {
-    icon: Database,
-    badgeBg: "bg-amber-500/25 border-amber-400/40 text-amber-400",
-    hexAccent: false,
-    stat: "SAP",
-    label: "Gold Ecosystem Partner",
-    title: "Deep Enterprise Integration",
-    context: "Seamless S/4HANA & ERP Connectivity",
-    desc: "Certified integration capabilities connecting conversational AI with core enterprise ERP, relational databases, and legacy workflows."
-  },
-  {
-    icon: Eye,
-    badgeBg: "bg-cyan-500/25 border-cyan-400/40 text-cyan-400",
-    hexAccent: false,
-    stat: "<350ms",
-    label: "Edge Vision Latency",
-    title: "Sub-Second Spatial Intelligence",
-    context: "140+ CCTV Video Streams Active",
-    desc: "High-throughput computer vision models optimized for real-time video analytics, crowd counting, and automated safety enforcement."
-  },
-  {
-    icon: Sparkles,
-    badgeBg: "bg-fuchsia-500/25 border-fuchsia-400/40 text-fuchsia-400",
-    hexAccent: false,
-    stat: "3 Wks",
-    label: "Proof of Value Horizon",
-    title: "Structured Pilot to Production",
-    context: "Controlled Validation & Clear ROI",
-    desc: "Rapid prototyping methodologies that validate technical feasibility, data readiness, and organizational value before enterprise scale."
-  }
-];
-const CASE_STUDIES = [
-  {
-    id: "bihar",
-    client: "Bihar Foundation",
-    title: "Voice-Enabled AI Assistant for Bihar Foundation",
-    image: caseStudyHeroImg,
-    need: "Provide an accessible information interface through both text and voice for citizens across rural and urban districts.",
-    solution: "A production AI assistant combining retrieval-augmented generation, speech-to-text, text interaction and text-to-speech responses.",
-    value: "Expanded access to information through a real-time text-and-voice experience in regional dialects.",
-    metric: "11+ Languages",
-    metricLabel: "Bilingual Text & Speech"
-  },
-  {
-    id: "odisha-prison",
-    client: "Odisha Prison Department",
-    title: "Secure Knowledge Assistant for the Odisha Prison Department",
-    image: govImg,
-    need: "Improve access to approved departmental circulars and manuals while reducing manual query bottlenecks in an air-gapped environment.",
-    solution: "A document-based RAG assistant with public and administrative access components and controlled document indexing.",
-    value: "Faster, more consistent access to indexed regulations for authorized judicial and departmental staff.",
-    metric: "100% Private",
-    metricLabel: "Air-Gapped Local Data"
-  },
-  {
-    id: "osrtc",
-    client: "OSRTC (Odisha State Road Transport)",
-    title: "AI Information Assistant for OSRTC",
-    image: cityImg,
-    need: "Make bus routes, fares, and schedules easy to search through chat.",
-    solution: "An AI assistant powered by verified transport schedules and smart search.",
-    value: "Handles hundreds of thousands of commuter questions every month.",
-    metric: "450k+",
-    metricLabel: "Commuter Queries Handled"
-  },
-  {
-    id: "polytechnic",
-    client: "Government Polytechnic Institutions",
-    title: "CCTV-Based Facial Recognition for Campus Attendance",
-    image: socImg,
-    need: "Automate identity-based attendance and controlled access within distributed campus environments.",
-    solution: "A computer vision system integrating high-throughput CCTV feeds with facial recognition and anti-spoof liveness checks.",
-    value: "Eliminated manual paperwork and enabled transparent, tamper-proof attendance analytics.",
-    metric: "99.4%",
-    metricLabel: "Verification Precision"
-  },
-  {
-    id: "ledgerlens",
-    client: "LedgerLens (Rupa & Company, Eveready)",
-    title: "Multilingual Enterprise Data Assistance with LedgerLens",
-    image: dashImg,
-    need: "Enable business leadership and warehouse managers to query complex SAP inventory and financial databases in natural language.",
-    solution: "A multilingual AI assistant integrating enterprise database connectivity with language and generative AI capabilities.",
-    value: "Dramatically shortened report extraction cycles from hours to seconds for prominent industrial enterprises.",
-    metric: "420ms",
-    metricLabel: "Mean Query Resolution"
-  }
-];
-const FAQS = [
-  {
-    q: "What types of AI solutions does Oasys provide?",
-    a: "Oasys provides generative AI and RAG systems, conversational chatbots, voice AI, computer vision and video analytics, AI-powered surveillance and video management, and facial-recognition and identity-verification solutions."
-  },
-  {
-    q: "Can Oasys build AI solutions for government departments and PSUs?",
-    a: "Yes. Oasys works extensively with government and public-sector teams, designing AI tools around your data, citizen portals, existing software, and security rules."
-  },
-  {
-    q: "Can an AI assistant use our private documents and databases?",
-    a: "Yes, subject to access and architecture requirements. RAG systems can retrieve from approved documents, databases and enterprise knowledge sources while applying role-based access and source controls."
-  },
-  {
-    q: "Can Oasys integrate AI with SAP or an existing enterprise application?",
-    a: "Oasys can assess integration with SAP HANA, enterprise databases, portals, APIs and line-of-business applications. The final design depends on the available interfaces, data permissions and deployment environment."
-  },
-  {
-    q: "Does Oasys support multilingual and voice-based AI?",
-    a: "Yes. Solutions combine multilingual text interaction, speech-to-text and text-to-speech capabilities for citizen, employee and stakeholder experiences across 11+ Indian languages."
-  },
-  {
-    q: "Can existing CCTV cameras be used for computer vision?",
-    a: "Often, yes. Oasys first assesses camera placement, resolution, lighting, frame rate, network conditions, RTSP availability and the intended analytics before confirming suitability."
-  },
-  {
-    q: "Can AI surveillance work across multiple locations?",
-    a: "The architecture can support centralized or distributed monitoring, subject to camera volume, connectivity, retention, compute, latency and security requirements."
-  },
-  {
-    q: "How does Oasys evaluate AI accuracy?",
-    a: "Evaluation criteria are defined for the use case and tested with representative data and operating conditions. For consequential scenarios, confidence thresholds, exception handling and human review are strictly enforced."
-  },
-  {
-    q: "Can the solution be deployed on-premises or in a State Data Center?",
-    a: "Yes. Oasys specializes in air-gapped, on-premises, and State Data Center (SDC) deployments ensuring zero data egress to external public clouds."
-  },
-  {
-    q: "Can we begin with a proof of concept?",
-    a: "Yes. A focused proof of concept (typically 2-3 weeks) validates data readiness, model performance, integration feasibility and user value before a broader rollout."
-  }
-];
+const aiPage = page_artificial_intelligence;
+const sec = (id) => getSection(aiPage, "artificial-intelligence-" + id);
+const withImage = (items) => items.map((item) => ({ ...item, image: resolveAsset(item.image) }));
+const heroContent = sec("hero");
+const impact = sec("impact");
+const outcomes = sec("outcomes");
+const servicesContent = sec("services");
+const governmentContent = sec("government");
+const enterpriseContent = sec("enterprise");
+const industriesContent = sec("industries");
+const deliveryContent = sec("delivery");
+const governanceContent = sec("governance");
+const whyContent = sec("why-oasys");
+const caseStudiesContent = sec("case-studies");
+const faqContent = sec("faq");
+const ctaContent = sec("cta");
+const consultationForm = sec("consultation-form");
+const OUTCOMES_DATA = withImage(outcomes.items);
+const SERVICES = withImage(servicesContent.items);
+const INDUSTRIES = withImage(industriesContent.items);
+const DELIVERY_PHASES = deliveryContent.items;
+const GOVERNANCE_ITEMS = governanceContent.items;
+const WHY_OASYS = whyContent.items;
+const CASE_STUDIES = withImage(caseStudiesContent.items);
+const FAQS = faqContent.items.map((f) => ({ q: f.question, a: f.answer }));
 function PreviewCanvas({ item, accent }) {
   const isBlue = accent === "blue";
   const accentColor = isBlue ? "#1657ff" : "#0284c7";
@@ -862,14 +411,14 @@ export default function AiPage() {
     <LiquidGlassHero
       title={
         <>
-          <span style={{ display: "block" }}>Operational Artificial Intelligence Systems</span>
+          <span style={{ display: "block" }}>{heroContent.headingLine}</span>
           <span style={{ display: "block", color: "#ffffff", marginTop: "0.2rem" }}>
-            Engineered for Public &amp; Enterprise Institutions
+            {heroContent.headingAccent}
           </span>
         </>
       }
-      subtitle="Oasys builds practical, governed AI solutions that connect with your existing documents, databases, CCTV networks, and core systems to drive measurable operational outcomes."
-      cta={[{ label: "Book an AI Consultation", href: "#contact", primary: true }]}
+      subtitle={heroContent.description}
+      cta={heroContent.cta}
     />
 
     {
@@ -893,13 +442,13 @@ export default function AiPage() {
             className="lg:col-span-7"
           >
             <h2 className="text-3xl font-bold tracking-tight text-[#111420] sm:text-5xl lg:leading-[1.12]">
-              From AI Possibilities to Operational Impact
+              {impact.heading}
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-[#475569]">
-              AI delivers real value when it moves beyond experimentation and becomes part of everyday operations. From helping teams find information faster to monitoring critical infrastructure, supporting better decisions and improving service delivery, the right AI solution makes organisations more responsive, efficient and future-ready.
+              {impact.paragraphs[0]}
             </p>
             <p className="mt-4 text-base leading-relaxed text-[#475569]">
-              We combine AI engineering, application development, data integration, CCTV and video analytics, enterprise platforms and workflow automation to build solutions around real operational needs. Our approach connects AI models with the systems your organisation already relies on—including documents, databases, cameras, portals and core business applications.
+              {impact.paragraphs[1]}
             </p>
           </motion.div>
 
@@ -907,8 +456,8 @@ export default function AiPage() {
           <div className="relative lg:col-span-5">
             <div className="overflow-hidden rounded-2xl bg-slate-900 shadow-lg border border-slate-200/70">
               <motion.img
-                src={commandCenterImg}
-                alt="AI Command Center Operations"
+                src={resolveAsset(impact.image.src)}
+                alt={impact.image.alt}
                 style={{ y: reduceMotion ? 0 : impactImageY }}
                 className="h-[360px] w-full object-cover scale-105"
               />
@@ -922,7 +471,7 @@ export default function AiPage() {
             className="text-2xl sm:text-3xl font-bold text-[#0b1324] mb-8"
             style={{ fontFamily: "var(--font-heading)" }}
           >
-            Business outcomes we help enable
+            {outcomes.heading}
           </h3>
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -983,10 +532,10 @@ export default function AiPage() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <ScrollReveal className="max-w-3xl">
           <h2 className="text-3xl font-bold tracking-tight text-[#111420] sm:text-5xl">
-            Our AI Services
+            {servicesContent.heading}
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-[#475569]">
-            Choose a focused service or engage Oasys for a connected AI program spanning knowledge, conversation, multi-lingual voice, vision, video and identity. Each solution is designed around the operational environment, data sources, users and governance requirements of the organization.
+            {servicesContent.description}
           </p>
         </ScrollReveal>
 
@@ -1057,17 +606,17 @@ export default function AiPage() {
         <div className="mt-20 flex flex-col items-start justify-between gap-6 border-t border-[#e2dcce] pt-12 sm:flex-row sm:items-center">
           <div>
             <h3 className="text-2xl font-bold text-[#111420]">
-              Have a defined requirement or an early-stage AI idea?
+              {servicesContent.consultation.heading}
             </h3>
             <p className="mt-1 text-base text-[#475569]">
-              Book an AI Consultation to assess feasibility, data readiness, integration needs and the path to production.
+              {servicesContent.consultation.description}
             </p>
           </div>
           <button
             onClick={() => setIsConsultationOpen(true)}
             className="oasys-cta oasys-cta--primary shrink-0"
           >
-            <span>Book Free AI Consultation</span>
+            <span>{servicesContent.consultation.buttonLabel}</span>
             <ArrowRight className="h-4 w-4" />
           </button>
         </div>
@@ -1083,32 +632,14 @@ export default function AiPage() {
               className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-[#0b1324]"
               style={{ fontFamily: "var(--font-heading)" }}
             >
-              AI for Government &amp; Public Services
+              {governmentContent.heading}
             </h2>
             <p className="mt-4 text-base sm:text-lg leading-relaxed text-slate-600 max-w-2xl">
-              Purpose-built AI assistants, multilingual voice portals, and visual monitoring
-              running safely inside state data centers.
+              {governmentContent.description}
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {[
-                {
-                  title: "Multilingual Voice & Chat (Odia, Hindi, English)",
-                  body: "Accessible citizen helpdesks for welfare schemes, transit info, and hospital OPD queries."
-                },
-                {
-                  title: "Policy & Circular Search",
-                  body: "Instant answers from verified government circulars and rules with source references."
-                },
-                {
-                  title: "Urban & Facility Monitoring",
-                  body: "Real-time video analytics across transit hubs, campuses, and public infrastructure."
-                },
-                {
-                  title: "Contactless Identity & Access",
-                  body: "Fast, accurate attendance and gate verification with built-in liveness checks."
-                }
-              ].map((item, idx) => (
+              {governmentContent.items.map((item, idx) => (
                 <ScrollReveal key={item.title} delay={idx * 0.06} y={18}>
                   <div
                     className="h-full rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs"
@@ -1131,8 +662,8 @@ export default function AiPage() {
           <div className="lg:col-span-5">
             <ParallaxFrame distance={26} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg">
               <img
-                src={smartGovImg}
-                alt="AI systems for public governance and citizen services"
+                src={resolveAsset(governmentContent.image.src)}
+                alt={governmentContent.image.alt}
                 className="h-[440px] w-full scale-[1.08] object-cover block"
                 loading="lazy"
               />
@@ -1149,8 +680,8 @@ export default function AiPage() {
           <div className="lg:col-span-5 order-2 lg:order-1">
             <ParallaxFrame distance={26} className="overflow-hidden rounded-2xl border border-white/10 shadow-xl">
               <img
-                src={mfgImg}
-                alt="AI for enterprise ERP and industrial operations"
+                src={resolveAsset(enterpriseContent.image.src)}
+                alt={enterpriseContent.image.alt}
                 className="h-[440px] w-full scale-[1.08] object-cover block"
                 loading="lazy"
               />
@@ -1162,32 +693,14 @@ export default function AiPage() {
               className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white"
               style={{ fontFamily: "var(--font-heading)" }}
             >
-              AI for Enterprise Operations
+              {enterpriseContent.heading}
             </h2>
             <p className="mt-4 text-base sm:text-lg leading-relaxed text-slate-300 max-w-2xl">
-              Practical AI connected directly to your ERP, plants, and business workflows
-              without exposing sensitive company data.
+              {enterpriseContent.description}
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {[
-                {
-                  title: "ERP & SAP Assistants",
-                  body: "Query live inventory, purchase orders, and financial reports using plain language."
-                },
-                {
-                  title: "Predictive Maintenance",
-                  body: "Detect equipment anomalies early across plants and utilities before downtime occurs."
-                },
-                {
-                  title: "Automated Quality & Safety Checks",
-                  body: "Spot production defects and workplace PPE compliance issues in real time."
-                },
-                {
-                  title: "Executive Operations Insights",
-                  body: "Turn multi-site operational data into clear daily summaries and alerts."
-                }
-              ].map((item, idx) => (
+              {enterpriseContent.items.map((item, idx) => (
                 <ScrollReveal key={item.title} delay={idx * 0.06} y={18}>
                   <div
                     className="h-full rounded-2xl border border-white/10 bg-white/[0.04] p-6"
@@ -1220,10 +733,10 @@ export default function AiPage() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="max-w-3xl">
           <h2 className="text-3xl font-bold tracking-tight text-[#111420] sm:text-4xl">
-            Industries We Serve
+            {industriesContent.heading}
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-[#475569]">
-            Our solutions are deployed across sectors with distinct operational, security and compliance requirements.
+            {industriesContent.description}
           </p>
         </div>
 
@@ -1302,10 +815,10 @@ export default function AiPage() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <ScrollReveal className="max-w-3xl">
           <h2 className="text-3xl font-bold tracking-tight text-[#111420] sm:text-4xl">
-            Our AI Delivery Process: From Pilot to Production
+            {deliveryContent.heading}
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-[#475569]">
-            Every engagement begins with the operational requirement—not an off-the-shelf model. We evaluate data readiness, governance boundaries, integration interfaces and quantifiable SLAs across 4 rigorous delivery phases.
+            {deliveryContent.description}
           </p>
         </ScrollReveal>
 
@@ -1313,8 +826,8 @@ export default function AiPage() {
           <div className="lg:col-span-5 lg:sticky lg:top-28">
             <ParallaxFrame distance={26} className="relative overflow-hidden rounded-2xl bg-slate-900 shadow-xl border border-slate-200">
               <img
-                src={aiDeliveryImg}
-                alt="AI Engineering and Deployment Studio"
+                src={resolveAsset(deliveryContent.image.src)}
+                alt={deliveryContent.image.alt}
                 className="h-[440px] w-full scale-[1.08] object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#111420]/90 via-[#111420]/30 to-transparent" />
@@ -1375,10 +888,10 @@ export default function AiPage() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="max-w-3xl">
           <h2 className="text-3xl font-bold tracking-tight text-[#111420] sm:text-4xl">
-            Responsible, Secure and Governed AI
+            {governanceContent.heading}
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-[#475569]">
-            AI used in government, identity and monitoring environments requires more than statistical accuracy. It mandates clear authorization, defined accountability and architectural controls appropriate to the sensitivity and operational risk of the use case.
+            {governanceContent.description}
           </p>
         </div>
 
@@ -1392,21 +905,18 @@ export default function AiPage() {
           <div className="lg:col-span-5 lg:sticky lg:top-28">
             <ParallaxFrame distance={26} className="relative overflow-hidden rounded-2xl bg-slate-900 shadow-xl border border-slate-200">
               <img
-                src={aiGovernanceImg}
-                alt="AI Model Governance & Compliance Audit"
+                src={resolveAsset(governanceContent.image.src)}
+                alt={governanceContent.image.alt}
                 className="h-[440px] w-full scale-[1.08] object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#111420]/90 via-[#111420]/30 to-transparent" />
 
               <div className="absolute bottom-6 left-6 right-6 text-white">
                 <h4 className="text-xl font-bold text-white">
-                  State &amp; Enterprise Compliance
+                  {governanceContent.imageTitle}
                 </h4>
                 <div className="mt-3 grid grid-cols-2 gap-2 border-t border-white/20 pt-3 text-xs text-slate-200">
-                  <div>&bull; ISO/IEC 27001 Certified</div>
-                  <div>&bull; CERT-In Audited</div>
-                  <div>&bull; DPDP Act 2023 Compliant</div>
-                  <div>&bull; 0ms Cloud Egress</div>
+                  {governanceContent.imagePoints.map((point) => <div key={point}>{point}</div>)}
                 </div>
               </div>
             </ParallaxFrame>
@@ -1440,8 +950,8 @@ export default function AiPage() {
       }
       < ParallaxFrame distance={40} className="absolute inset-0 z-0 pointer-events-none" >
         <img
-          src={whyChooseAiBg}
-          alt="Enterprise AI Decision Intelligence and Spatial Compute"
+          src={resolveAsset(whyContent.backgroundImage.src)}
+          alt={whyContent.backgroundImage.alt}
           className="h-full w-full scale-[1.1] object-cover object-right sm:object-[75%_center] opacity-80 lg:opacity-90"
         />
         {
@@ -1456,13 +966,13 @@ export default function AiPage() {
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
         <ScrollReveal className="max-w-3xl">
           <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.1]">
-            Why Organizations <br className="hidden sm:inline" />
+            {whyContent.headingLine + " "}<br className="hidden sm:inline" />
             <span className="bg-gradient-to-r from-white via-purple-100 to-purple-400 bg-clip-text text-transparent">
-              Choose Oasys
+              {whyContent.headingAccent}
             </span>
           </h2>
           <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-300 max-w-2xl font-normal">
-            Over 14 years supporting digital transformations across state secretariats, public-sector undertakings, and leading industrial enterprises.
+            {whyContent.description}
           </p>
         </ScrollReveal>
 
@@ -1493,10 +1003,10 @@ export default function AiPage() {
         <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-2xl border border-white/10 bg-[#0a0f1d]/85 p-8 backdrop-blur-xl sm:flex-row sm:items-center shadow-xl">
           <div>
             <h3 className="text-xl font-bold text-white">
-              Explore the complete Oasys AI capability portfolio.
+              {whyContent.brochure.heading}
             </h3>
             <p className="mt-1 text-sm text-slate-300">
-              Download the AI Solutions Brochure for an overview of services, architectures, and engagement options.
+              {whyContent.brochure.description}
             </p>
           </div>
           <button
@@ -1504,7 +1014,7 @@ export default function AiPage() {
             className="oasys-cta oasys-cta--primary shrink-0"
           >
             <Download className="h-4 w-4" />
-            <span>Download AI Solutions Brochure</span>
+            <span>{whyContent.brochure.buttonLabel}</span>
           </button>
         </div>
       </div>
@@ -1519,14 +1029,14 @@ export default function AiPage() {
         <ScrollReveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <h2 className="text-3xl font-bold tracking-tight text-[#111420] sm:text-5xl">
-              Deployed AI Case Studies
+              {caseStudiesContent.heading}
             </h2>
           </div>
           <button
             onClick={() => setIsConsultationOpen(true)}
             className="oasys-cta oasys-cta--secondary"
           >
-            <span>Explore all client dispatches</span>
+            <span>{caseStudiesContent.allButtonLabel}</span>
             <ArrowRight className="h-4 w-4" />
           </button>
         </ScrollReveal>
@@ -1577,7 +1087,7 @@ export default function AiPage() {
               <div className="mt-6 space-y-4">
                 <div>
                   <h4 className="text-sm font-semibold text-[#111420]">
-                    Operational Need
+                    {caseStudiesContent.labels.need}
                   </h4>
                   <p className="mt-1 text-sm text-[#475569]">
                     {CASE_STUDIES[activeCaseStudy].need}
@@ -1585,7 +1095,7 @@ export default function AiPage() {
                 </div>
                 <div>
                   <h4 className="text-sm font-semibold text-[#111420]">
-                    Oasys Engineering Solution
+                    {caseStudiesContent.labels.solution}
                   </h4>
                   <p className="mt-1 text-sm text-[#475569]">
                     {CASE_STUDIES[activeCaseStudy].solution}
@@ -1593,7 +1103,7 @@ export default function AiPage() {
                 </div>
                 <div>
                   <h4 className="text-sm font-semibold text-[#111420]">
-                    Demonstrated Value
+                    {caseStudiesContent.labels.value}
                   </h4>
                   <p className="mt-1 text-sm text-[#475569]">
                     {CASE_STUDIES[activeCaseStudy].value}
@@ -1606,7 +1116,7 @@ export default function AiPage() {
                   onClick={() => setIsConsultationOpen(true)}
                   className="oasys-cta oasys-cta--secondary"
                 >
-                  <span>Read Full Implementation Brief</span>
+                  <span>{caseStudiesContent.briefButtonLabel}</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </button>
               </div>
@@ -1639,7 +1149,7 @@ export default function AiPage() {
     <OasysFaqSection
       faqs={FAQS}
       background={C.bgIvory}
-      searchPlaceholder="Search AI solutions, deployment, security, or Indian languages..."
+      searchPlaceholder={faqContent.searchPlaceholder}
     />
 
     {
@@ -1653,10 +1163,10 @@ export default function AiPage() {
     >
       <ScrollReveal className="mx-auto max-w-5xl px-6 text-center lg:px-8">
         <h2 className="text-3xl font-bold tracking-tight text-[#111420] sm:text-5xl">
-          Ready to Build Operational AI for Your Organization?
+          {ctaContent.heading}
         </h2>
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-[#475569]">
-          Whether you need a focused departmental assistant, computer vision for security and attendance, or a connected enterprise AI roadmap, Oasys can help assess feasibility, architecture, and deployment paths.
+          {ctaContent.description}
         </p>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
@@ -1664,7 +1174,7 @@ export default function AiPage() {
             onClick={() => setIsConsultationOpen(true)}
             className="oasys-cta oasys-cta--primary"
           >
-            <span>Book Free AI Consultation</span>
+            <span>{ctaContent.primaryLabel}</span>
             <ArrowRight className="h-5 w-5" />
           </button>
           <button
@@ -1672,23 +1182,15 @@ export default function AiPage() {
             className="oasys-cta oasys-cta--secondary"
           >
             <Download className="h-4 w-4" />
-            <span>Download Solutions Brochure</span>
+            <span>{ctaContent.secondaryLabel}</span>
           </button>
         </div>
 
         <div className="mt-16 flex flex-wrap items-center justify-center gap-8 border-t border-[#e2dcce] pt-8 text-xs font-mono text-[#7c8497]">
-          <div className="flex items-center gap-2">
+          {ctaContent.badges.map((badge) => <div key={badge} className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 text-[#059669]" />
-            <span>PRIVATE DATA CENTER READY</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-[#059669]" />
-            <span>11+ INDIAN LANGUAGES SUPPORTED</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-[#059669]" />
-            <span>SAP HANA &amp; VMS INTEGRATED</span>
-          </div>
+            <span>{badge}</span>
+          </div>)}
         </div>
       </ScrollReveal>
     </section >
@@ -1713,7 +1215,7 @@ export default function AiPage() {
         >
           <div className="pointer-events-none absolute inset-0 z-0">
             <img
-              src={officeHqImg}
+              src={resolveAsset(consultationForm.backgroundImage)}
               alt=""
               aria-hidden="true"
               style={{
@@ -1727,7 +1229,7 @@ export default function AiPage() {
 
           <button
             onClick={() => setIsConsultationOpen(false)}
-            aria-label="Close modal"
+            aria-label={consultationForm.closeLabel}
             className="absolute right-5 top-5 z-20 rounded-full p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
           >
             <X className="h-5 w-5" />
@@ -1739,7 +1241,7 @@ export default function AiPage() {
                 className="text-2xl font-bold text-[#0b1324]"
                 style={{ fontFamily: "var(--font-heading)" }}
               >
-                We will be happy to get connected with you
+                {consultationForm.title}
               </h3>
             </div>
 
@@ -1747,21 +1249,21 @@ export default function AiPage() {
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label className="block text-sm font-semibold text-[#0b1324]">
-                    Full Name *
+                    {consultationForm.fields[0].label}
                   </label>
                   <input
-                    type="text"
-                    placeholder="e.g. Dr. A. K. Patnaik"
+                    type={consultationForm.fields[0].type}
+                    placeholder={consultationForm.fields[0].placeholder}
                     className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white/90 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0085B8] focus:outline-none"
                   />
                 </div>
                 <div>
                   <label className="block text-sm font-semibold text-[#0b1324]">
-                    Work Email *
+                    {consultationForm.fields[1].label}
                   </label>
                   <input
-                    type="email"
-                    placeholder="name@gov.in or corporate email"
+                    type={consultationForm.fields[1].type}
+                    placeholder={consultationForm.fields[1].placeholder}
                     className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white/90 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0085B8] focus:outline-none"
                   />
                 </div>
@@ -1769,11 +1271,11 @@ export default function AiPage() {
 
               <div>
                 <label className="block text-sm font-semibold text-[#0b1324]">
-                  Organization / Department *
+                  {consultationForm.fields[2].label}
                 </label>
                 <input
-                  type="text"
-                  placeholder="e.g. State Secretariat / Enterprise Division"
+                  type={consultationForm.fields[2].type}
+                  placeholder={consultationForm.fields[2].placeholder}
                   className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white/90 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0085B8] focus:outline-none"
                 />
               </div>
@@ -1781,12 +1283,12 @@ export default function AiPage() {
               <div className="pt-2">
                 <button
                   onClick={() => {
-                    alert("Thank you. An Oasys AI Architecture Lead will reach out within 24 business hours.");
+                    alert(consultationForm.successMessage);
                     setIsConsultationOpen(false);
                   }}
                   className="oasys-cta oasys-cta--primary w-full"
                 >
-                  <span>Confirm Consultation Request</span>
+                  <span>{consultationForm.submitLabel}</span>
                   <Send className="h-4 w-4" />
                 </button>
               </div>

@@ -120,7 +120,7 @@
       "dynamic": false,
       "contentFile": "pages/services/e-governance.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "cybersecurity",
@@ -218,7 +218,7 @@
       "dynamic": false,
       "contentFile": "pages/services/index.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "erp",
@@ -386,7 +386,7 @@
       "dynamic": false,
       "contentFile": "pages/services/artificial-intelligence.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "iot",
@@ -401,7 +401,7 @@
       "dynamic": false,
       "contentFile": "pages/services/iot.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "it-infrastructure",
@@ -415,7 +415,7 @@
       "dynamic": false,
       "contentFile": "pages/services/it-infrastructure.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "gis",
@@ -429,7 +429,7 @@
       "dynamic": false,
       "contentFile": "pages/services/gis.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "products",

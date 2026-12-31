@@ -2,15 +2,13 @@ import { useEffect, useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import EARTH from "../../../assets/images/gis/earth-dots.json";
+import { getSection } from "@/services/content/pageContent";
+import page_gis from "@/content/pages/services/gis.json";
 
 const EASE = [0.22, 1, 0.36, 1];
 
-const METRICS = [
-  ["12,000+", "Sq Km Mapped"],
-  ["30 Districts", "State-Wide Coverage"],
-  ["Sub-5cm", "RTK / Drone Accuracy"],
-  ["100% OGC", "Open Standards Compliant"],
-];
+const heroContent = getSection(page_gis, "gis-hero");
+const METRICS = heroContent.metrics.map((m) => [m.value, m.label]);
 
 function sprite(size, stops) {
   const c = document.createElement("canvas");
@@ -206,15 +204,15 @@ export default function GisDotGlobeHero() {
         <div className="max-w-2xl">
           <motion.h1 {...rise(0)} id="gis-hero-heading" className="m-0 font-bold text-white"
             style={{ fontFamily: "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)", fontSize: "clamp(2rem, 3.6vw, 3.3rem)", lineHeight: 1.06, letterSpacing: "-0.03em", textWrap: "balance" }}>
-            GIS Mapping &amp; Location Intelligence
-            <span className="mt-2 block text-[#38bdf8]">Drone Surveys, Satellite Data &amp; Web Maps</span>
+            {heroContent.headingLine}
+            <span className="mt-2 block text-[#38bdf8]">{heroContent.headingAccent}</span>
           </motion.h1>
           <motion.p {...rise(1)} className="mb-0 mt-6 max-w-md text-base font-normal leading-relaxed text-slate-300 sm:text-lg">
-            Turn maps, drone surveys, and satellite images into clear answers. Oasys delivers field GIS mapping, 3D LiDAR processing, and interactive web map portals.
+            {heroContent.description}
           </motion.p>
           <motion.div {...rise(2)} className="mt-8 flex flex-wrap items-center gap-4">
-            <a href="#contact" className="oasys-cta oasys-cta--primary"><span>Talk to a GIS Specialist</span><ArrowRight className="h-4 w-4" /></a>
-            <a href="#services" className="oasys-cta oasys-cta--secondary !border-white/30 !bg-white/5 !text-white hover:!bg-white/15">Explore 10 GIS Services</a>
+            <a href={heroContent.ctas[0].href} className="oasys-cta oasys-cta--primary"><span>{heroContent.ctas[0].label}</span><ArrowRight className="h-4 w-4" /></a>
+            <a href={heroContent.ctas[1].href} className="oasys-cta oasys-cta--secondary !border-white/30 !bg-white/5 !text-white hover:!bg-white/15">{heroContent.ctas[1].label}</a>
           </motion.div>
         </div>
       </motion.div>

@@ -21,256 +21,56 @@ import "swiper/css/autoplay";
 import OasysFaqSection from "../../../components/common/OasysFaqSection";
 import OasysConsultationSection from "../../../components/common/OasysConsultationSection";
 import OasysBrandFadeCard from "../../../components/common/OasysBrandFadeCard";
-import infraHeroImg from "../../../assets/images/infra/infra-hero.jpg";
-import infraCloudImg from "../../../assets/images/infra/infra-cloud.jpg";
-import infraDatacenterImg from "../../../assets/images/infra/infra-datacenter.jpg";
-import infraNetworkImg from "../../../assets/images/infra/infra-network.jpg";
-import infraNocImg from "../../../assets/images/infra/infra-noc.jpg";
-import infraSecurityImg from "../../../assets/images/infra/infra-security.jpg";
-import iotSmartCityImg from "../../../assets/images/iot/iot-smart-city.jpg";
-import iotIrrigationImg from "../../../assets/images/iot/iot-irrigation.jpg";
-import govImg from "../../../assets/images/customer-success/smart-government.webp";
-import healthImg from "../../../assets/images/customer-success/healthcare-ai.webp";
-import mfgImg from "../../../assets/images/customer-success/manufacturing.webp";
-import logoDell from "../../../assets/images/infra/logos/dell.svg";
-import logoHp from "../../../assets/images/infra/logos/hp.svg";
-import logoCisco from "../../../assets/images/infra/logos/cisco.svg";
-import logoMicrosoft from "../../../assets/images/infra/logos/microsoft.svg";
-import logoOracle from "../../../assets/images/infra/logos/oracle.svg";
-import logoSap from "../../../assets/images/infra/logos/sap.svg";
-import logoSalesforce from "../../../assets/images/infra/logos/salesforce.svg";
-import logoOdoo from "../../../assets/images/infra/logos/odoo.svg";
-import logoAws from "../../../assets/images/infra/logos/aws.svg";
-import logoZoho from "../../../assets/images/infra/logos/zoho.svg";
+import { resolveAsset } from "@/assets/assetRegistry";
+import { getSection } from "@/services/content/pageContent";
+import page_it_infrastructure from "@/content/pages/services/it-infrastructure.json";
 import "../enterprise.css";
 
 /* Same design language as the GIS / IoT pages (cinematic hero, parallax photography, navy + soft-blue sections,
    underline form), told as a story: problem -> one answer -> services -> journey -> proof -> contact. */
 const EASE = [0.22, 1, 0.36, 1];
 const HEADING = { fontFamily: "var(--font-heading)" };
-const CMS = "/api/v1/storage/assets/cms/";
 
-/* ───────────────────────────── CONTENT (from the approved copy) ───────────────────────────── */
+/* ───────────────────────────── CONTENT (content/pages/services/it-infrastructure.json) ───────────────────────────── */
 
-const EXPERIENCE = [
-  { to: 14, suffix: "+", unit: "Years", label: "Technology and project delivery experience" },
-  { to: 400, suffix: "+", unit: "Projects", label: "Completed across business and government environments" },
-  { to: 200, suffix: "+", unit: "Clients", label: "Across government, PSU, institutional and enterprise sectors" },
-  { text: "Level 5", unit: "CMMI DEV", label: "Process maturity for structured technology delivery" },
-];
+const page = page_it_infrastructure;
+const heroContent = getSection(page, "infra-hero");
+const experienceContent = getSection(page, "infra-experience");
+const aboutContent = getSection(page, "infra-about");
+const servicesContent = getSection(page, "infra-services");
+const journeyContent = getSection(page, "infra-journey");
+const whyContent = getSection(page, "infra-why");
+const projectsContent = getSection(page, "infra-projects");
+const industriesContent = getSection(page, "infra-industries");
+const clientsContent = getSection(page, "infra-clients");
+const partnersContent = getSection(page, "infra-partners");
+const faqContent = getSection(page, "infra-faq");
+const contactContent = getSection(page, "infra-contact");
 
-const ABOUT = [
-  "Disconnected networks, isolated cloud environments, and unlinked surveillance systems drain resources, delay maintenance, and create blind spots across multi-location operations.",
-  "Oasys eliminates tech fragmentation by bringing your entire IT ecosystem under one coordinated management umbrella. Whether you are running government departments, smart campuses, urban infrastructure, or enterprise hubs, our integrated infrastructure keeps your operations seamless and secure.",
-  "Rooted in Bhubaneswar, we uniquely combine heavy IT infrastructure engineering with deep enterprise software and e-governance expertise to build truly future-ready foundations.",
-];
+const EXPERIENCE = experienceContent.items;
+const ABOUT = aboutContent.paragraphs;
 
 /* Pages that do not exist yet point to the contact form; swap `href` once the service pages are live. */
-const SERVICES = [
-  {
-    title: "Network and Infrastructure",
-    body: "Network infrastructure services for government offices, campuses, public facilities and enterprises, covering connectivity, Wi-Fi, and integrated network environments.",
-    cta: "Network Infrastructure Services",
-    href: "#contact",
-    image: infraNetworkImg,
-    alt: "Engineer inspecting an enterprise core switching cabinet",
-  },
-  {
-    title: "Cloud and Virtual Services",
-    body: "Cloud infrastructure services that help organizations host, migrate, and manage applications while connecting cloud environments with existing systems.",
-    cta: "Cloud and Virtual Services",
-    href: "/cloud-computing",
-    image: infraCloudImg,
-    alt: "Architects planning a cloud environment",
-  },
-  {
-    title: "Security and Data Protection",
-    body: "Infrastructure security, backup and data protection solutions planned around organizational systems, users and operational requirements.",
-    cta: "Cybersecurity and Data Protection",
-    href: "/cybersecurity",
-    image: infraSecurityImg,
-    alt: "Access-controlled corridor beside a secure server room",
-  },
-  {
-    title: "Surveillance and Command Centres",
-    body: "CCTV surveillance solutions combining IP cameras, video management, remote monitoring and command-centre integration.",
-    cta: "CCTV and Command Centre Solutions",
-    href: "#contact",
-    image: infraNocImg,
-    alt: "Operators in a calm command centre",
-  },
-  {
-    title: "IoT and Connected Infrastructure",
-    body: "IoT infrastructure solutions that connect pumps, lights, sensors and field equipment with dashboards, alerts and remote controls.",
-    cta: "IoT and Remote Monitoring",
-    href: "/iot-solutions",
-    image: iotSmartCityImg,
-    alt: "Connected city lighting and sensors at dusk",
-  },
-  {
-    title: "Support and Maintenance",
-    body: "Managed IT services for infrastructure monitoring, system administration, technical maintenance and multi-location support.",
-    cta: "Managed Infrastructure Support",
-    href: "#contact",
-    image: infraDatacenterImg,
-    alt: "Neatly cabled server racks maintained by a support team",
-  },
-];
+const SERVICES = servicesContent.items.map((s) => ({ ...s, alt: s.imageAlt, image: resolveAsset(s.image) }));
 
 /* The brief gives the journey's title and span only; the six stages follow the scope named in the FAQ
    (assessment, design, implementation, integration, commissioning, maintenance). Please review the wording. */
-const JOURNEY = [
-  {
-    title: "Requirement Assessment",
-    tag: "Know your sites before choosing anything",
-    desc: "We start with your locations, existing systems and operational needs, before anything is specified.",
-    outcome: "A clear picture of locations, systems and needs",
-    img: infraNetworkImg,
-  },
-  {
-    title: "Solution Design",
-    tag: "One coordinated plan across every layer",
-    desc: "Network, cloud, security, surveillance and IoT are planned together as one coordinated environment.",
-    outcome: "A design that covers every layer of the environment",
-    img: infraCloudImg,
-  },
-  {
-    title: "Implementation",
-    tag: "Deployed location by location",
-    desc: "Hardware, connectivity and platforms are deployed location by location, with technical assistance on site.",
-    outcome: "Infrastructure installed with local technical support",
-    img: infraDatacenterImg,
-  },
-  {
-    title: "Integration",
-    tag: "Connected to the systems you already run",
-    desc: "Infrastructure is connected with your enterprise applications, databases, monitoring platforms and workflows.",
-    outcome: "Infrastructure linked to your applications and monitoring",
-    img: infraSecurityImg,
-  },
-  {
-    title: "Commissioning",
-    tag: "Live, tested and handed over",
-    desc: "Systems go live, are checked working together and are handed over to the people who will run them.",
-    outcome: "Systems running and owned by your team",
-    img: infraNocImg,
-  },
-  {
-    title: "Continuing Support",
-    tag: "Looked after long after go-live",
-    desc: "Maintenance, administration and issue resolution carry on after implementation.",
-    outcome: "Support that continues beyond implementation",
-    img: infraHeroImg,
-  },
-];
+const JOURNEY = journeyContent.steps.map((s) => ({ ...s, desc: s.description, img: resolveAsset(s.image) }));
 
-const WHY = [
-  { image: govImg, title: "Government Project Experience", desc: "Experience working with Government of Odisha departments, PSUs, institutions and urban authorities." },
-  { image: infraCloudImg, title: "Infrastructure and Application Expertise", desc: "Infrastructure can be integrated with enterprise applications, databases, monitoring platforms and operational workflows." },
-  { image: iotSmartCityImg, title: "Multi-Location Delivery", desc: "Project experience across campuses, districts, public institutions, parks and urban locations." },
-  { image: infraNocImg, title: "Continuing Technical Support", desc: "Support covering maintenance, administration, issue resolution and coordination after implementation." },
-];
-
-const PROJECTS = [
-  {
-    metric: "4",
-    metricLabel: "campuses connected",
-    title: "Connecting Four OUAT Campuses Through Integrated Wi-Fi Infrastructure",
-    body: "Odisha University of Agriculture and Technology required campus connectivity across four geographically separated academic locations. Oasys implemented campus Wi-Fi infrastructure in Bhubaneswar, Chiplima, Bhawanipatna and Rangeilunda, supported by network deployment and location-level technical assistance. The core infrastructure is live across all four campuses, providing a connected foundation for academic and administrative operations.",
-    image: infraNetworkImg,
-    alt: "Campus network infrastructure",
-  },
-  {
-    metric: "155",
-    metricLabel: "cameras across four parks",
-    title: "Building Connected Urban Infrastructure for Cuttack Development Authority",
-    body: "Cuttack Development Authority required stronger monitoring and connected infrastructure across public parks and city locations. Oasys implemented cloud-based CCTV with 155 cameras across four parks, IoT-based lighting, traffic-signal infrastructure and digital billboard systems. Multiple systems are now live, supporting centralized visibility and more coordinated management of urban infrastructure.",
-    image: iotSmartCityImg,
-    alt: "Connected urban infrastructure at dusk",
-  },
-  {
-    metric: "33",
-    metricLabel: "pilot sites monitored in real time",
-    title: "Enabling Real-Time Pump Monitoring for Odisha Lift Irrigation Corporation",
-    body: "Odisha Lift Irrigation Corporation required better visibility into pump activity, power consumption and equipment health across remote Community Lift Irrigation Projects. Oasys deployed GSM-connected IoT devices with three-phase monitoring, remote controls, automated alerts and centralized web and mobile access. The documented pilot covered 33 sites and enabled real-time monitoring, equipment alerts and geo-tagged installation records.",
-    image: iotIrrigationImg,
-    alt: "Remote irrigation pump station with monitoring equipment",
-  },
-];
-
-const INDUSTRIES = [
-  { name: "Government and Public Sector", desc: "Infrastructure for departments, public services and administrative operations.", image: govImg },
-  { name: "Education", desc: "Campus connectivity, ICT infrastructure, computing systems and surveillance.", image: infraNetworkImg },
-  { name: "Healthcare and Social Services", desc: "Centralized monitoring and infrastructure for distributed institutions.", image: healthImg },
-  { name: "Power, Energy and Irrigation", desc: "IoT monitoring, connected equipment and enterprise infrastructure.", image: iotIrrigationImg },
-  { name: "Ports and Transportation", desc: "Operational systems, surveillance, access control and traffic infrastructure.", image: infraNocImg },
-  { name: "Urban Development", desc: "CCTV, IoT lighting, command centres and connected public infrastructure.", image: iotSmartCityImg },
-  { name: "Manufacturing and Industrial", desc: "Networks, servers, storage, surveillance and application infrastructure.", image: mfgImg },
-];
-
-const CLIENTS = [
-  { name: "Cuttack Development Authority", mark: "CDA" },
-  { name: "Odisha University of Agriculture and Technology", mark: "OUAT" },
-  { name: "Odisha Lift Irrigation Corporation", mark: "OLIC" },
-  { name: "Paradip Port Authority", mark: "PPA" },
-  { name: "GRIDCO Limited", mark: "GR" },
-  { name: "OPTCL", mark: "OP" },
-  { name: "NALCO", mark: "NA" },
-  { name: "State Election Commission, Odisha", mark: "SEC" },
-  { name: "SSEPD Department", mark: "SS" },
-  { name: "Biju Patnaik University of Technology", mark: "BPUT" },
-  { name: "OMFED", mark: "OM" },
-  { name: "Tata Sponge Iron Limited", mark: "TSIL" },
-];
+const WHY = whyContent.items.map((w) => ({ ...w, desc: w.description, image: resolveAsset(w.image) }));
+const PROJECTS = projectsContent.items.map((p) => ({ ...p, alt: p.imageAlt, image: resolveAsset(p.image) }));
+const INDUSTRIES = industriesContent.items.map((i) => ({ ...i, desc: i.description, image: resolveAsset(i.image) }));
+const CLIENTS = clientsContent.items;
 
 /* Partner marks: the brands' own logo artwork (Microsoft and AWS are simple drawn versions). Swap for approved partner-kit files when available. */
-const PARTNERS = [
-  { name: "Dell", logo: logoDell, label: "Dell" },
-  { name: "HP", logo: logoHp },
-  { name: "Cisco", logo: logoCisco, label: "Cisco" },
-  { name: "Microsoft", logo: logoMicrosoft, label: "Microsoft" },
-  { name: "Amazon Web Services", logo: logoAws },
-  { name: "Oracle", logo: logoOracle, label: "Oracle" },
-  { name: "SAP", logo: logoSap },
-  { name: "Salesforce", logo: logoSalesforce, label: "Salesforce" },
-  { name: "Odoo", logo: logoOdoo },
-  { name: "Zoho", logo: logoZoho },
-];
+const PARTNERS = partnersContent.partners.map((p) => ({ ...p, logo: resolveAsset(p.logo) }));
 
 /* Real certificate logos already in the CMS */
-const CREDENTIALS = [
-  { code: "CMMI Level 5 DEV", img: `${CMS}20260818_160120_cmmi-5.webp` },
-  { code: "CMMI Level 3 SVC", img: `${CMS}20260818_155721_20260806_172232_cmmi.webp` },
-  { code: "ISO 9001", img: `${CMS}20260818_155901_20260806_172411_iso-9001.webp` },
-  { code: "ISO 20000", img: `${CMS}20260818_160446_20001.webp` },
-  { code: "ISO 27001", img: `${CMS}20260818_160427_27001.webp` },
-  { code: "ISO 14001", img: `${CMS}20260818_160724_ISO_14001.webp` },
-  { code: "NASSCOM", img: `${CMS}20260818_155927_20260807_103328_nasscom.webp` },
-];
+const CREDENTIALS = partnersContent.credentials.map((c) => ({ ...c, img: c.image }));
 
-const FAQS = [
-  {
-    title: "What services are included in IT infrastructure management?",
-    body: "IT infrastructure management can cover networks, cloud platforms, servers, storage, cybersecurity, surveillance, IoT systems, hardware deployment and continuing technical support.",
-  },
-  {
-    title: "Does Oasys undertake end-to-end IT infrastructure projects?",
-    body: "Yes. Depending on the project scope, Oasys can support requirement assessment, solution design, implementation, integration, commissioning and maintenance.",
-  },
-  {
-    title: "Can Oasys implement infrastructure across multiple locations?",
-    body: "Yes. Oasys has experience delivering infrastructure across campuses, districts, institutions, parks and city locations.",
-  },
-  {
-    title: "Does Oasys provide CCTV, IoT and command-centre integration?",
-    body: "Yes. Oasys can connect CCTV systems, IoT devices and field infrastructure with centralized dashboards, video management platforms and command centres.",
-  },
-  {
-    title: "Does Oasys provide support after implementation?",
-    body: "Yes. Support can include infrastructure monitoring, maintenance, system administration, issue resolution and multi-location technical assistance based on the agreed service scope.",
-  },
-];
+const FAQS = faqContent.items;
 
+/* Service names for the (currently unrendered) ServiceDropdown below; the rendered form takes its list from the page JSON. */
 const FORM_SERVICES = [
   "Network and Infrastructure",
   "Cloud and Virtual Services",
@@ -395,8 +195,8 @@ function Hero() {
       className="relative flex min-h-[100svh] w-full items-center overflow-hidden bg-[#030812] pb-16 pt-32 text-white lg:pt-36"
     >
       <motion.img
-        src={infraHeroImg}
-        alt="Tier-III enterprise datacenter corridor"
+        src={resolveAsset(heroContent.image)}
+        alt={heroContent.imageAlt}
         className="absolute inset-0 h-[114%] w-full object-cover object-center will-change-transform"
         style={reduce ? undefined : { y: imgY }}
         initial={reduce ? false : { scale: 1.07 }}
@@ -425,26 +225,24 @@ function Hero() {
             className="m-0 font-bold text-white"
             style={{ ...HEADING, fontSize: "clamp(2.25rem, 3.6vw, 3rem)", lineHeight: 1.12, textWrap: "balance" }}
           >
-            IT Infrastructure Management Services
-            <span className="mt-2 block text-[#38bdf8]">for Public Sector and Enterprise</span>
+            {heroContent.headingLine}
+            <span className="mt-2 block text-[#38bdf8]">{heroContent.headingAccent}</span>
           </motion.h1>
           <motion.p
             {...rise(1)}
             className="mb-0 mt-5 w-full max-w-4xl text-center text-[18px] font-normal leading-relaxed text-white/90"
           >
-            Infrastructure planning, implementation and support for connected public and enterprise operations.
+            {heroContent.description}
           </motion.p>
           <motion.p
             {...rise(2)}
             className="mb-0 mt-4 w-full max-w-4xl text-center text-[16px] font-normal leading-relaxed text-slate-300"
           >
-            Compliance pressures, data vulnerabilities, and aging hardware expose critical public sector and enterprise projects to
-            downtime and security threats. Oasys Tech Solutions delivers hardened, secure-by-design networks, surveillance, and cloud
-            environments that guarantee uninterrupted operations.
+            {heroContent.supportingText}
           </motion.p>
           <motion.div {...rise(3)} className="mt-9 flex justify-center">
-            <a href="#contact" className="oasys-cta oasys-cta--primary">
-              <span>Discuss Your Requirement</span>
+            <a href={heroContent.ctas[0].href} className="oasys-cta oasys-cta--primary">
+              <span>{heroContent.ctas[0].label}</span>
               <ArrowRight className="h-4 w-4" />
             </a>
           </motion.div>
@@ -456,7 +254,7 @@ function Hero() {
         {...rise(5)}
         className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-white/55 md:flex"
       >
-        Scroll
+        {heroContent.scrollLabel}
         <span className="relative block h-9 w-px overflow-hidden bg-white/20">
           <span className="infra-scrollcue absolute inset-x-0 top-0 h-3 bg-white/80" />
         </span>
@@ -471,7 +269,7 @@ function Experience() {
     <section className="relative bg-[#030812] pb-20 pt-6 text-white lg:pb-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <ScrollReveal>
-          <p className="m-0 text-xs font-semibold uppercase tracking-[0.3em] text-[#38bdf8]" style={{ marginBottom: 40 }}>Our Experience</p>
+          <p className="m-0 text-xs font-semibold uppercase tracking-[0.3em] text-[#38bdf8]" style={{ marginBottom: 40 }}>{experienceContent.eyebrow}</p>
         </ScrollReveal>
         <div className="grid grid-cols-1 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {EXPERIENCE.map((e, i) => (
@@ -500,12 +298,12 @@ function About() {
           <div className="lg:sticky lg:top-28">
             <ScrollReveal>
               <h2 className="m-0 text-3xl font-bold tracking-tight text-[#0B2039] sm:text-4xl lg:text-[44px] lg:leading-[1.08]" style={HEADING}>
-                About Our IT Infrastructure Services
+                {aboutContent.heading}
               </h2>
             </ScrollReveal>
             <ParallaxPhoto
-              src={infraCloudImg}
-              alt="Engineers coordinating one connected infrastructure environment"
+              src={resolveAsset(aboutContent.image)}
+              alt={aboutContent.imageAlt}
               className="mt-10 aspect-[4/5] w-full shadow-[0_40px_80px_-40px_rgba(11,32,57,0.55)]"
             />
           </div>
@@ -568,7 +366,7 @@ function Services() {
   return (
     <section id="services" className="relative overflow-x-clip bg-[#F5F8FC] py-20 lg:py-28">
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-        <SectionTitle>Our Core Services</SectionTitle>
+        <SectionTitle>{servicesContent.heading}</SectionTitle>
         <div className="relative mt-6 lg:mt-10">
           {SERVICES.map((s, i) => (
             <ServiceChapter key={s.title} s={s} i={i} />
@@ -589,11 +387,11 @@ function Journey() {
   return (
     <section id="journey" className="relative overflow-x-clip bg-[#070e18] py-20 text-white lg:py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <SectionTitle light center sub="From Requirement Assessment to Continuing Support" mb={48}>
-          Infrastructure <span className="text-[#38bdf8]">Implementation Journey</span>
+        <SectionTitle light center sub={journeyContent.subtitle} mb={48}>
+          {`${journeyContent.headingLine} `}<span className="text-[#38bdf8]">{journeyContent.headingAccent}</span>
         </SectionTitle>
         <div className="relative">
-          <div role="tablist" aria-label="Implementation journey steps" className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
+          <div role="tablist" aria-label={journeyContent.tabListLabel} className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
             {JOURNEY.map((w, i) => {
               const on = i === active;
               return (
@@ -622,13 +420,13 @@ function Journey() {
 
         <div className="mt-12 grid items-center gap-8 lg:mt-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
           <div key={active} className="iot-step-in flex flex-col items-start gap-4">
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#F58220]">Step {String(active + 1).padStart(2, "0")} of {String(JOURNEY.length).padStart(2, "0")}</span>
+            <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#F58220]">{`${journeyContent.stepLabel} `}{String(active + 1).padStart(2, "0")}{` ${journeyContent.ofLabel} `}{String(JOURNEY.length).padStart(2, "0")}</span>
             <div role="heading" aria-level={3} className="m-0 font-bold leading-tight tracking-tight text-white" style={{ ...HEADING, fontSize: "clamp(28px,3.4vw,42px)" }}>{cur.title}</div>
             <p className="m-0 font-medium leading-snug text-[#7dd3fc]" style={{ fontSize: "clamp(17px,1.5vw,21px)" }}>{cur.tag}</p>
             <p className="m-0 max-w-lg leading-relaxed text-slate-300" style={{ fontSize: 16 }}>{cur.desc}</p>
             <span className="mt-2 inline-flex items-center gap-2.5 rounded-full bg-white/[0.06] py-2 pl-3 pr-4 text-sm font-semibold text-[#7dd3fc] ring-1 ring-white/10">
               <span className="h-2 w-2 rounded-full bg-[#38bdf8]" />
-              Outcome: {cur.outcome}
+              {`${journeyContent.outcomeLabel} `}{cur.outcome}
             </span>
           </div>
           <div className="relative mx-auto w-full max-w-[640px] lg:max-w-none">
@@ -699,7 +497,7 @@ function Why() {
   return (
     <section
       className="wc relative overflow-hidden"
-      aria-label="Why organizations choose Oasys"
+      aria-label={whyContent.ariaLabel}
       style={{ background: "#F3F6F9", paddingTop: "clamp(3rem, 5vw, 3.5rem)", paddingBottom: "clamp(3rem, 5vw, 3.5rem)" }}
     >
       <style>{WHY_CSS}</style>
@@ -717,15 +515,15 @@ function Why() {
             className="m-0 max-w-[54rem]"
             style={{ ...HEADING, fontSize: "clamp(2.1rem, 4.2vw, 3.5rem)", fontWeight: 800, lineHeight: 1.15, letterSpacing: "-0.035em", color: "#10243A" }}
           >
-            Why Organizations <span style={{ color: "#0085B5" }}>Choose Oasys</span>
+            {`${whyContent.headingLine} `}<span style={{ color: "#0085B5" }}>{whyContent.headingAccent}</span>
           </h2>
         </div></ScrollReveal>
 
         <div className="wc-wrap">
-          <button type="button" className="wc-nav wc-prev why-prev-btn" aria-label="Previous reason">
+          <button type="button" className="wc-nav wc-prev why-prev-btn" aria-label={whyContent.prevLabel}>
             <ChevronLeft size={22} strokeWidth={2.2} />
           </button>
-          <button type="button" className="wc-nav wc-next why-next-btn" aria-label="Next reason">
+          <button type="button" className="wc-nav wc-next why-next-btn" aria-label={whyContent.nextLabel}>
             <ChevronRight size={22} strokeWidth={2.2} />
           </button>
           <Swiper
@@ -754,7 +552,7 @@ function Why() {
                   <div className="wc-content">
                     <div role="heading" aria-level={3} className="wc-title">{w.title}</div>
                     <p className="wc-desc" style={{ marginBottom: 0 }}>{w.desc}</p>
-                    <div className="wc-track" role="progressbar" aria-valuemin={1} aria-valuemax={WHY.length} aria-valuenow={i + 1} aria-label={`Reason ${i + 1} of ${WHY.length}`}>
+                    <div className="wc-track" role="progressbar" aria-valuemin={1} aria-valuemax={WHY.length} aria-valuenow={i + 1} aria-label={`${whyContent.progressLabel} ${i + 1} ${whyContent.ofLabel} ${WHY.length}`}>
                       <div className="wc-fill" style={{ width: `${((i + 1) / WHY.length) * 100}%` }} />
                     </div>
                   </div>
@@ -803,16 +601,16 @@ function ProjectChapter({ p, i }) {
           </div>
         </motion.div>
         <ScrollReveal className="lg:col-span-8">
-          <div className="text-xs font-semibold uppercase tracking-[0.28em] text-[#38bdf8]">Project {String(i + 1).padStart(2, "0")}</div>
+          <div className="text-xs font-semibold uppercase tracking-[0.28em] text-[#38bdf8]">{`${projectsContent.projectLabel} `}{String(i + 1).padStart(2, "0")}</div>
           <div role="heading" aria-level={3} className="mt-3 max-w-3xl font-bold tracking-tight text-white" style={{ ...HEADING, fontSize: "clamp(1.6rem, 2.8vw, 2.6rem)", lineHeight: 1.12 }}>
             {p.title}
           </div>
           <p className="mb-0 mt-5 max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">{p.body}</p>
           <Link
-            to="/case-studies"
+            to={projectsContent.caseStudyCta.href}
             className="group mt-7 inline-flex items-center gap-2 border-b border-white/40 pb-1 text-[15px] font-semibold text-white transition-colors hover:border-[#F58220] hover:text-[#F58220]"
           >
-            <span>View Case Study</span>
+            <span>{projectsContent.caseStudyCta.label}</span>
             <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </Link>
         </ScrollReveal>
@@ -825,7 +623,7 @@ function Projects() {
   return (
     <section id="projects" className="bg-white">
       <div className="mx-auto max-w-7xl px-6 pb-14 pt-24 lg:px-8 lg:pb-16 lg:pt-32">
-        <SectionTitle>Selected IT Infrastructure Projects</SectionTitle>
+        <SectionTitle>{projectsContent.heading}</SectionTitle>
       </div>
       <div className="flex flex-col">
         {PROJECTS.map((p, i) => (
@@ -833,8 +631,8 @@ function Projects() {
         ))}
       </div>
       <div className="mx-auto max-w-7xl px-6 py-14 lg:px-8">
-        <Link to="/case-studies" className="oasys-cta oasys-cta--primary">
-          <span>View All Infrastructure Projects</span>
+        <Link to={projectsContent.allProjectsCta.href} className="oasys-cta oasys-cta--primary">
+          <span>{projectsContent.allProjectsCta.label}</span>
           <ArrowRight className="h-4 w-4" />
         </Link>
       </div>
@@ -848,7 +646,7 @@ function Industries() {
     <section className="relative overflow-x-clip pb-20 pt-24 lg:pb-24 lg:pt-28" style={{ background: "linear-gradient(180deg,#ffffff 0%,#F5F8FC 150px,#F5F8FC 100%)" }}>
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <SectionTitle center mb={48}>
-          Industries <span className="text-[#0085B5]">We Serve</span>
+          {`${industriesContent.headingLine} `}<span className="text-[#0085B5]">{industriesContent.headingAccent}</span>
         </SectionTitle>
         <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-12">
           {INDUSTRIES.map((ind, i) => (
@@ -901,7 +699,7 @@ function Clients() {
       <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 h-48 w-[72%] -translate-x-1/2" style={{ background: "radial-gradient(closest-side at 50% 50%, rgba(0,133,181,0.1), rgba(0,133,181,0) 100%)" }} />
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
         <SectionTitle center mb={32}>
-          Organizations <span className="text-[#0085B5]">We Have Worked With</span>
+          {`${clientsContent.headingLine} `}<span className="text-[#0085B5]">{clientsContent.headingAccent}</span>
         </SectionTitle>
       </div>
       <div className="relative flex flex-col gap-4" aria-label={CLIENTS.map((c) => c.name).join(", ")}>
@@ -938,7 +736,7 @@ function Credentials() {
       <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-6 h-60 w-[60%] -translate-x-1/2" style={{ background: "radial-gradient(closest-side at 50% 50%, rgba(245,130,32,0.08), rgba(245,130,32,0) 100%)" }} />
       <div className="relative mx-auto max-w-7xl px-6 pt-14 lg:px-8">
         <SectionTitle center mb={48}>
-          Technology Partners <span className="text-[#0085B5]">and Certifications</span>
+          {`${partnersContent.headingLine} `}<span className="text-[#0085B5]">{partnersContent.headingAccent}</span>
         </SectionTitle>
       </div>
       <div className="relative flex flex-col gap-10">
@@ -1018,11 +816,11 @@ function Contact() {
     <OasysConsultationSection
       id="contact"
       theme="dark"
-      title="Planning an IT Infrastructure Project?"
-      description="Let’s Talk to an Expert"
-      services={["Data Center & Cloud", "Enterprise Networking", "Surveillance & CCTV", "Zero-Trust Security", "NOC & Managed Support"]}
-      submitLabel="Discuss Your Requirement"
-      subjectPrefix="IT Infrastructure enquiry"
+      title={contactContent.title}
+      description={contactContent.description}
+      services={contactContent.services}
+      submitLabel={contactContent.submitLabel}
+      subjectPrefix={contactContent.subjectPrefix}
     />
   );
 }
@@ -1084,7 +882,7 @@ export function ItInfraPage() {
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-10 h-28" style={{ background: "linear-gradient(180deg,#F4F9FE 0%,rgba(244,249,254,0) 100%)" }} />
         <OasysFaqSection
           faqs={FAQS}
-          subtitle="Clear answers on scope, multi-location delivery, CCTV and IoT integration, and support after implementation."
+          subtitle={faqContent.subtitle}
         />
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24" style={{ background: "linear-gradient(0deg,#F5F8FC 0%,rgba(245,248,252,0) 100%)" }} />
       </div>

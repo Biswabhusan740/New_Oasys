@@ -12,76 +12,23 @@ import {
   Truck,
   Users
 } from "lucide-react";
+import { getSection } from "@/services/content/pageContent";
+import page_e_governance from "@/content/pages/services/e-governance.json";
 
 const NAVY = "#0b1324";
 const BLUE = "#0085B8";
 const MIST = "#f4f7fc";
 
-const egovSolutions = [
-  {
-    icon: Globe2,
-    title: "Citizen Service Portals",
-    body: "Unified single-window portals for certificates, licenses, grievances, and multilingual public services."
-  },
-  {
-    icon: FileCheck2,
-    title: "Direct Benefit Transfer (DBT)",
-    body: "Transparent beneficiary verification, automated approvals, and real-time fund disbursement tracking."
-  },
-  {
-    icon: MapPin,
-    title: "Geospatial & Land Governance",
-    body: "GIS mapping, satellite & drone monitoring, and cadastral workflows for urban and revenue departments."
-  },
-  {
-    icon: Cpu,
-    title: "AI & Document Automation",
-    body: "Automated file routing, OCR digitization, and smart triage to cut manual processing delays."
-  },
-  {
-    icon: ShieldCheck,
-    title: "Sovereign Cloud & Cyber Defense",
-    body: "24/7 SOC monitoring, CERT-In & DPDP compliance, and secure India-hosted state data centers."
-  },
-  {
-    icon: Users,
-    title: "Departmental ERP & HRMS",
-    body: "Integrated finance, procurement, payroll, and asset workflows built for public-sector accountability."
-  }
-];
+const solutionsContent = getSection(page_e_governance, "e-governance-solutions");
+const industriesContent = getSection(page_e_governance, "e-governance-industries");
+const ctaContent = getSection(page_e_governance, "e-governance-cta");
 
-const egovIndustries = [
-  {
-    icon: Landmark,
-    title: "State Secretariats & Ministries",
-    body: "End-to-end digital governance, file lifecycle management, and inter-departmental coordination."
-  },
-  {
-    icon: Building2,
-    title: "Municipalities & Smart Cities",
-    body: "Property tax, building approvals, grievance redressal, and live urban command dashboards."
-  },
-  {
-    icon: HeartPulse,
-    title: "Public Health & Medical Councils",
-    body: "Hospital workflow automation, practitioner registries, and statewide clinical data systems."
-  },
-  {
-    icon: GraduationCap,
-    title: "Universities & Education Boards",
-    body: "Student lifecycle portals, examination systems, affiliation management, and scholarship disbursement."
-  },
-  {
-    icon: Truck,
-    title: "Civil Supplies & Agriculture",
-    body: "Procurement tracking, warehouse IoT monitoring, and transparent PDS supply chain operations."
-  },
-  {
-    icon: MapPin,
-    title: "Urban Development Authorities",
-    body: "Land allotment, real estate registries, CAD/GIS boundary checks, and citizen service portals."
-  }
-];
+// Icon ids used by the JSON records map to the lucide components below.
+const ICONS = { Globe2, FileCheck2, MapPin, Cpu, ShieldCheck, Users, Landmark, Building2, HeartPulse, GraduationCap, Truck };
+
+const egovSolutions = solutionsContent.items.map((item) => ({ icon: ICONS[item.icon], title: item.title, body: item.description }));
+
+const egovIndustries = industriesContent.items.map((item) => ({ icon: ICONS[item.icon], title: item.title, body: item.description }));
 
 export default function EgovSolutionsAndIndustriesSection() {
   return (
@@ -94,13 +41,13 @@ export default function EgovSolutionsAndIndustriesSection() {
               className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-[#0b1324]"
               style={{ fontFamily: "var(--font-heading)" }}
             >
-              Our E-Governance Solutions
+              {solutionsContent.heading}
             </h2>
             <p
               className="mt-4 text-base sm:text-lg leading-relaxed text-slate-600"
               style={{ fontFamily: "var(--font-body)" }}
             >
-              Modular, secure digital platforms built to simplify public administration and improve citizen trust.
+              {solutionsContent.description}
             </p>
           </div>
 
@@ -145,13 +92,13 @@ export default function EgovSolutionsAndIndustriesSection() {
               className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-[#0b1324]"
               style={{ fontFamily: "var(--font-heading)" }}
             >
-              Industries &amp; Public Bodies We Serve
+              {industriesContent.heading}
             </h2>
             <p
               className="mt-4 text-base sm:text-lg leading-relaxed text-slate-600"
               style={{ fontFamily: "var(--font-body)" }}
             >
-              Trusted across state departments, municipal bodies, universities, and public-sector undertakings.
+              {industriesContent.description}
             </p>
           </div>
 
@@ -208,19 +155,18 @@ export default function EgovSolutionsAndIndustriesSection() {
               className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white"
               style={{ fontFamily: "var(--font-heading)" }}
             >
-              Ready to Modernize Public Service Delivery?
+              {ctaContent.heading}
             </h2>
             <p
               className="mt-4 text-base sm:text-lg leading-relaxed text-slate-300"
               style={{ fontFamily: "var(--font-body)" }}
             >
-              Speak with our e-governance architects to plan secure citizen portals,
-              workflow automation, or sovereign cloud migrations.
+              {ctaContent.description}
             </p>
           </div>
 
-          <a href="#contact" className="oasys-cta oasys-cta--primary shrink-0">
-            <span>Schedule a Consultation</span>
+          <a href={ctaContent.cta.href} className="oasys-cta oasys-cta--primary shrink-0">
+            <span>{ctaContent.cta.label}</span>
             <ArrowRight className="h-4 w-4" />
           </a>
         </div>

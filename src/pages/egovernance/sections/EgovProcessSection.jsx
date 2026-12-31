@@ -2,6 +2,10 @@ import { useRef, useState, useEffect, useCallback } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import EgovIcon from "../EgovIcon";
 import { processSteps } from "../egovData";
+import { getSection } from "@/services/content/pageContent";
+import page_e_governance from "@/content/pages/services/e-governance.json";
+
+const processContent = getSection(page_e_governance, "e-governance-process");
 
 /* ═══════════════════════════════════════════════════════════════════
    DOLLY ENGINE — React Bits Pro Spec (Pure 3D Perspective, Zero Boxes)
@@ -764,7 +768,7 @@ export default function EgovProcessSection() {
               e.currentTarget.style.background = "rgba(255,255,255,0.04)";
               e.currentTarget.style.boxShadow = "none";
             }}
-            title="Right 42px: Click here to skip past section"
+            title={processContent.skipTitle}
           >
             <span
               style={{
@@ -776,7 +780,7 @@ export default function EgovProcessSection() {
                 textTransform: "uppercase",
               }}
             >
-              Skip
+              {processContent.skipLabel}
             </span>
             <svg width="9" height="9" viewBox="0 0 24 24" fill="none">
               <path

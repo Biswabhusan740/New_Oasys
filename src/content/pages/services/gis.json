@@ -1,0 +1,379 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "gis",
+  "slug": "geospatial-solutions",
+  "route": "/services/geospatial-solutions",
+  "category": "services",
+  "metadata": {
+    "title": "GIS & Geospatial Solutions"
+  },
+  "sections": [
+    {
+      "id": "gis-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "headingLine": "GIS Mapping & Location Intelligence",
+        "headingAccent": "Drone Surveys, Satellite Data & Web Maps",
+        "description": "Turn maps, drone surveys, and satellite images into clear answers. Oasys delivers field GIS mapping, 3D LiDAR processing, and interactive web map portals.",
+        "ctas": [
+          {
+            "id": "primary",
+            "label": "Talk to a GIS Specialist",
+            "href": "#contact"
+          },
+          {
+            "id": "secondary",
+            "label": "Explore 10 GIS Services",
+            "href": "#services"
+          }
+        ],
+        "metrics": [
+          {
+            "id": "area-mapped",
+            "value": "12,000+",
+            "label": "Sq Km Mapped"
+          },
+          {
+            "id": "districts",
+            "value": "30 Districts",
+            "label": "State-Wide Coverage"
+          },
+          {
+            "id": "accuracy",
+            "value": "Sub-5cm",
+            "label": "RTK / Drone Accuracy"
+          },
+          {
+            "id": "standards",
+            "value": "100% OGC",
+            "label": "Open Standards Compliant"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gis-services",
+      "type": "cards",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "headingPrefix": "10",
+        "headingAccent": "GIS & Mapping",
+        "headingSuffix": "Services",
+        "description": "From ground-level boundary surveys to satellite land analysis, we handle every step of GIS mapping and web portal setup.",
+        "cta": {
+          "label": "Talk to a GIS Specialist",
+          "href": "#contact"
+        },
+        "items": [
+          {
+            "id": "gis-mapping-field-surveying",
+            "title": "GIS Mapping & Field Surveying",
+            "body": "High-accuracy DGPS, RTK, and total station field surveys to map property boundaries, asset locations, and ground coordinates down to the centimeter.",
+            "meta": "Deliverables: Cadastral Surveys · Topographic Base Maps · Ground Control Points (GCPs) · Spatial Ground Truth",
+            "image": "assets/images/gis-bento/gis-01.webp"
+          },
+          {
+            "id": "remote-sensing-satellite-imagery",
+            "title": "Remote Sensing & Satellite Imagery",
+            "body": "Collect and align satellite images to map land use, spot changes over time, and track vegetation or heat across large areas.",
+            "meta": "Coverage: LULC Classification · Temporal Change Detection · NDVI Vegetation Index · Thermal Mapping",
+            "image": "assets/images/gis-bento/gis-02.webp"
+          },
+          {
+            "id": "lidar-drone-data-processing",
+            "title": "LiDAR & Drone Data Processing",
+            "body": "Turn 3D LiDAR scans and drone photos into accurate elevation maps (DEM/DSM), contour lines, and 3D terrain models.",
+            "meta": "Outputs: 3D Point Clouds · DEM/DSM/DTM · Contour Mapping · Volumetric Stockpile Analysis",
+            "image": "assets/images/gis-bento/gis-03.webp"
+          },
+          {
+            "id": "web-gis-portals-custom-maps",
+            "title": "Web GIS Portals & Custom Maps",
+            "body": "Interactive web map portals built with React, Leaflet, MapLibre, and OpenLayers so teams and citizens can search locations and view layered map data.",
+            "meta": "Technologies: Leaflet · Mapbox GL · OpenLayers · Geoserver · Vector Tiles · OGC Standards",
+            "image": "assets/images/gis-bento/gis-04.webp"
+          },
+          {
+            "id": "spatial-database-postgis",
+            "title": "Spatial Database Design & PostGIS",
+            "body": "Fast, reliable map databases built on PostgreSQL/PostGIS and Oracle Spatial to handle thousands of simultaneous map lookups.",
+            "meta": "Stack: PostgreSQL / PostGIS · Oracle Spatial · GeoPackage · Spatial Indexing (GiST/SP-GiST)",
+            "image": "assets/images/gis-bento/gis-05.webp"
+          },
+          {
+            "id": "land-information-cadastral-mapping",
+            "title": "Land Information & Cadastral Mapping",
+            "body": "Digitize paper revenue maps, land records, and plot boundaries for transparent land governance and faster updates.",
+            "meta": "Applications: Revenue Land Records · Parcel Boundary Cadastre · RoR Geo-tagging · Encroachment Tracking",
+            "image": "assets/images/gis-bento/gis-06.webp"
+          },
+          {
+            "id": "urban-regional-master-planning",
+            "title": "Urban & Regional Master Planning",
+            "body": "Map city growth, zoning rules, and utility corridors to help urban planners design smarter infrastructure.",
+            "meta": "Focus: Smart City GIS · Master Plan Zoning · Infrastructure Corridors · 3D City Models",
+            "image": "assets/images/gis-bento/gis-07.webp"
+          },
+          {
+            "id": "utility-network-infrastructure-mapping",
+            "title": "Utility & Network Infrastructure Mapping",
+            "body": "Map water pipes, power grids, fiber cables, and gas lines so crews can trace faults and leaks quickly.",
+            "meta": "Capabilities: Pipe Trace Analytics · Outage Pinpointing · Fiber Cable Routes · Leakage Detection",
+            "image": "assets/images/gis-bento/gis-08.webp"
+          },
+          {
+            "id": "disaster-management-hazard-modeling",
+            "title": "Disaster Management & Hazard Modeling",
+            "body": "Map flood zones, cyclone paths, fire risks, and evacuation routes to help emergency teams respond faster.",
+            "meta": "Capabilities: Flood Inundation Modeling · Cyclone Path Tracking · Evacuation Routing · Risk Zonation",
+            "image": "assets/images/gis-bento/gis-09.webp"
+          },
+          {
+            "id": "environmental-natural-resource-modeling",
+            "title": "Environmental & Natural Resource Modeling",
+            "body": "Map watersheds, monitor forest cover and coastal zones, and estimate crop yields from satellite and field data.",
+            "meta": "Focus: Watershed Delineation · Forest Canopy Cover · Catchment Area Runoff · Mineral Resource Mapping",
+            "image": "assets/images/gis-bento/gis-10.webp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gis-process",
+      "type": "process",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "headingLine": "Our 6-Step",
+        "headingAccent": "GIS Process",
+        "description": "A structured delivery path from the first field reading to a live map portal your team keeps up to date.",
+        "steps": [
+          {
+            "id": "collect-map-field-data",
+            "title": "1. Collect Map & Field Data",
+            "description": "Gather satellite imagery, aerial LiDAR, drone flights, and RTK ground survey coordinates.",
+            "image": "https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?auto=format&fit=crop&w=1400&q=85"
+          },
+          {
+            "id": "clean-align-imagery",
+            "title": "2. Clean & Align Imagery",
+            "description": "Fix lens distortion, balance colors, stitch tiles together, and align everything to exact map coordinates.",
+            "image": "https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=1400&q=85"
+          },
+          {
+            "id": "build-map-database",
+            "title": "3. Build the Map Database",
+            "description": "Organize map layers, check boundary rules, and load everything into PostGIS.",
+            "image": "assets/images/journey/journey-cloud.jpg"
+          },
+          {
+            "id": "analyze-classify-data",
+            "title": "4. Analyze & Classify Data",
+            "description": "Run proximity checks, terrain calculations, and AI-assisted land classification.",
+            "image": "assets/images/journey/journey-dashboard.jpg"
+          },
+          {
+            "id": "build-web-gis-dashboards",
+            "title": "5. Build Web GIS Dashboards",
+            "description": "Launch fast map tile servers, custom search tools, and easy-to-use map dashboards.",
+            "image": "assets/images/journey/journey-office.jpg"
+          },
+          {
+            "id": "launch-train-update",
+            "title": "6. Launch, Train & Update",
+            "description": "Roll out the system, train your staff, and keep map datasets up to date.",
+            "image": "assets/images/journey/journey-government.jpg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gis-sectors",
+      "type": "cards",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "headingLine": "12 Sectors Using",
+        "headingAccent": "Oasys GIS",
+        "description": "Departments and industries that rely on accurate, current maps to plan, build and respond.",
+        "items": [
+          {
+            "id": "urban-development",
+            "title": "Urban Development",
+            "image": "assets/images/journey/journey-city.jpg"
+          },
+          {
+            "id": "water-resources-irrigation",
+            "title": "Water Resources & Irrigation",
+            "image": "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1400&q=85"
+          },
+          {
+            "id": "forestry-environment",
+            "title": "Forestry & Environment",
+            "image": "https://images.unsplash.com/photo-1473773508845-188df298d2d1?auto=format&fit=crop&w=1400&q=85"
+          },
+          {
+            "id": "power-electrical-utilities",
+            "title": "Power & Electrical Utilities",
+            "image": "assets/images/customer-success/manufacturing.webp"
+          },
+          {
+            "id": "agriculture-crop-science",
+            "title": "Agriculture & Crop Science",
+            "image": "https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=1400&q=85"
+          },
+          {
+            "id": "disaster-management",
+            "title": "Disaster Management",
+            "image": "https://images.unsplash.com/photo-1524143986875-3b098d78b363?auto=format&fit=crop&w=1400&q=85"
+          },
+          {
+            "id": "transportation-highways",
+            "title": "Transportation & Highways",
+            "image": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1800&q=86"
+          },
+          {
+            "id": "mining-geology",
+            "title": "Mining & Geology",
+            "image": "assets/images/customer-success/gis-intelligence.webp"
+          },
+          {
+            "id": "telecommunications",
+            "title": "Telecommunications",
+            "image": "assets/images/journey/journey-cloud.jpg"
+          },
+          {
+            "id": "municipal-corporations",
+            "title": "Municipal Corporations",
+            "image": "assets/images/customer-success/smart-government.webp"
+          },
+          {
+            "id": "cadastral-land-records",
+            "title": "Cadastral Land Records",
+            "image": "https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?auto=format&fit=crop&w=1400&q=85"
+          },
+          {
+            "id": "ports-logistics",
+            "title": "Ports & Logistics",
+            "image": "https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1800&q=86"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gis-formats",
+      "type": "features",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "headingLine": "Supported Geospatial",
+        "headingAccent": "Formats & Standards",
+        "description": "Works with the spatial databases, imagery formats, servers, and open OGC standards your teams already use.",
+        "items": [
+          {
+            "id": "shapefiles",
+            "label": "Shapefiles (.shp)"
+          },
+          {
+            "id": "geojson",
+            "label": "GeoJSON"
+          },
+          {
+            "id": "kml-kmz",
+            "label": "KML / KMZ"
+          },
+          {
+            "id": "geotiff",
+            "label": "GeoTIFF"
+          },
+          {
+            "id": "las-laz-lidar",
+            "label": "LAS / LAZ LiDAR Point Clouds"
+          },
+          {
+            "id": "postgresql-postgis",
+            "label": "PostgreSQL / PostGIS"
+          },
+          {
+            "id": "geoserver",
+            "label": "GeoServer"
+          },
+          {
+            "id": "arcgis-enterprise-server",
+            "label": "ArcGIS Enterprise Server"
+          },
+          {
+            "id": "ogc-wms-wfs-wcs",
+            "label": "OGC WMS / WFS / WCS"
+          },
+          {
+            "id": "mapbox-vector-tiles",
+            "label": "Mapbox Vector Tiles (MVT)"
+          },
+          {
+            "id": "spatial-indexing-gist",
+            "label": "Spatial Indexing (GiST)"
+          },
+          {
+            "id": "digital-elevation-models",
+            "label": "Digital Elevation Models (DEM)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gis-faq",
+      "type": "faq",
+      "order": 6,
+      "enabled": true,
+      "content": {
+        "subtitle": "Clear answers regarding our drone surveying capabilities, spatial database integrations, and satellite imagery processing.",
+        "items": [
+          {
+            "id": "software-platforms",
+            "title": "What GIS software platforms and open-source stacks does Oasys work with?",
+            "body": "We engineer solutions across both leading commercial platforms (Esri ArcGIS Enterprise, ArcGIS Pro) and powerful open-source stacks (PostgreSQL/PostGIS, GeoServer, QGIS, MapServer, MapLibre GL, and OpenLayers), giving clients complete freedom from vendor lock-in."
+          },
+          {
+            "id": "drone-lidar-accuracy",
+            "title": "How accurate are Oasys's drone and LiDAR surveying services?",
+            "body": "With RTK/PPK-enabled UAV surveys paired with calibrated Ground Control Points (GCPs), we achieve horizontal and vertical accuracies within 2 to 5 centimeters, suitable for engineering design and cadastral boundaries."
+          },
+          {
+            "id": "erp-crm-integration",
+            "title": "Can GIS maps be integrated with our ERP or CRM platforms?",
+            "body": "Yes. We build bi-directional APIs connecting spatial records in PostGIS/ArcGIS with enterprise systems such as SAP, Oracle, and custom e-Governance portals, linking physical assets directly to financial and operational records."
+          },
+          {
+            "id": "state-wide-deployments",
+            "title": "Does Oasys handle state-wide or multi-district GIS deployments?",
+            "body": "Yes. Our team has executed state-wide GIS implementations across Odisha including watershed mapping, urban boundary mapping, and public asset geo-tagging across 30 districts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gis-contact",
+      "type": "form",
+      "order": 7,
+      "enabled": true,
+      "content": {
+        "title": "Discuss Your Geospatial Project",
+        "description": "Let’s Talk to an Expert",
+        "services": [
+          "Drone Surveying & LiDAR Mapping",
+          "Satellite Remote Sensing & LULC",
+          "Web GIS Portal & Dashboard Engineering",
+          "Cadastral Land Records & Boundary Survey",
+          "Utility Network Corridor Mapping",
+          "Hazard & Flood Simulation Modeling"
+        ],
+        "submitLabel": "Submit GIS Consultation Request",
+        "subjectPrefix": "GIS enquiry"
+      }
+    }
+  ]
+}

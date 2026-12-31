@@ -1,4 +1,8 @@
 import { motion } from "motion/react";
+import { getSection } from "@/services/content/pageContent";
+import page_e_governance from "@/content/pages/services/e-governance.json";
+
+const centerpiece = getSection(page_e_governance, "e-governance-interaction").centerpiece;
 
 /**
  * Lion Component
@@ -26,9 +30,9 @@ export default function Lion({ activeIndex, mouseX, mouseY, reduceMotion }) {
           className="w-[220px] sm:w-[250px] lg:w-[270px] xl:w-[290px] h-auto flex items-center justify-center"
         >
           <img
-            alt="OASYS CORE Digital Governance Platform Monument"
+            alt={centerpiece.alt}
             className="w-full h-auto object-contain filter drop-shadow(0 20px 32px rgba(0,0,0,0.18))"
-            src="/egov/images/oasys-core-centerpiece.webp"
+            src={centerpiece.src}
           />
         </motion.div>
       </motion.div>

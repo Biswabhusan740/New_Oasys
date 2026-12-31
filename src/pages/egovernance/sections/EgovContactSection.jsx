@@ -1,6 +1,12 @@
 import { useState } from "react";
 import EgovIcon from "../EgovIcon";
 import "../egov.css";
+import { getSection } from "@/services/content/pageContent";
+import page_e_governance from "@/content/pages/services/e-governance.json";
+
+const form = getSection(page_e_governance, "e-governance-brochure-form");
+const nameField = form.fields.find((f) => f.id === "name");
+const emailField = form.fields.find((f) => f.id === "email");
 
 /* ─── Ambient Falling Comets & Asterisk Stars Background ─────────── */
 function CometBackground() {
@@ -141,12 +147,12 @@ function CometBackground() {
 }
 
 export default function EgovContactSection({
-  title = "Discover what better public services can look like.",
-  description = "Enter your details to access the Oasys E-Governance brochure and explore our approach, capabilities and delivery model.",
-  brochureUrl = "/Oasys-E-Governance-Brochure.pdf",
-  brochureName = "Oasys-E-Governance-Brochure.pdf",
-  emailPlaceholder = "name@department.gov.in",
-  buttonText = "Download brochure",
+  title = form.heading,
+  description = form.description,
+  brochureUrl = form.brochureUrl,
+  brochureName = form.brochureName,
+  emailPlaceholder = emailField.placeholder,
+  buttonText = form.submitLabel,
 } = {}) {
   const [downloaded, setDownloaded] = useState(false);
 
@@ -191,18 +197,18 @@ export default function EgovContactSection({
 
           <form className="egov-contact-form" onSubmit={handleSubmit}>
             <div className="egov-field">
-              <label htmlFor="egov-name">Your name</label>
+              <label htmlFor="egov-name">{nameField.label}</label>
               <input
                 autoComplete="name"
                 id="egov-name"
                 name="name"
-                placeholder="Enter your full name"
+                placeholder={nameField.placeholder}
                 required
                 type="text"
               />
             </div>
             <div className="egov-field">
-              <label htmlFor="egov-email">Work email</label>
+              <label htmlFor="egov-email">{emailField.label}</label>
               <input
                 autoComplete="email"
                 id="egov-email"
@@ -220,10 +226,10 @@ export default function EgovContactSection({
               className={`egov-form-status ${downloaded ? "is-visible" : ""}`}
             >
               <EgovIcon name="check" size={16} />
-              Your brochure download has started.
+              {form.successMessage}
             </p>
             <p className="egov-form-note">
-              Your details are not submitted or stored externally.
+              {form.note}
             </p>
           </form>
         </div>
