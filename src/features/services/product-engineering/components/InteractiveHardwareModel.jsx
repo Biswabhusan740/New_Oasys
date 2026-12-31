@@ -1,139 +1,16 @@
-import { useRef, useMemo, useState, useEffect, Suspense } from "react";
-import { useFrame, useThree } from "@react-three/fiber";
-import { OrbitControls, Html, Environment, ContactShadows } from "@react-three/drei";
+import { useRef, useMemo, useState, Suspense } from "react";
+import { useFrame } from "@react-three/fiber";
+import { OrbitControls, Environment, ContactShadows } from "@react-three/drei";
 import { useSpring, animated } from "@react-spring/three";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import * as THREE from "three";
 import { getSection } from "@/services/content/pageContent";
 import page_product_engineering from "@/content/pages/services/product-engineering.json";
+import { LocalStudioEnvironment } from "./LocalStudioEnvironment";
+import { HeatsinkFins } from "./HeatsinkFins";
+import { HotspotLabel } from "./HotspotLabel";
 
 const { hotspots } = getSection(page_product_engineering, "product-engineering-concept-to-production");
 
-/* ── 1. Offline Local Studio Environment Map (Zero-latency specular reflections) ── */
-function LocalStudioEnvironment() {
-  const { gl, scene } = useThree();
-
-  useEffect(() => {
-    const pmrem = new THREE.PMREMGenerator(gl);
-    pmrem.compileEquirectangularShader();
-    const room = new RoomEnvironment();
-    const renderTarget = pmrem.fromScene(room, 0.04);
-    scene.environment = renderTarget.texture;
-
-    return () => {
-      renderTarget.dispose();
-      pmrem.dispose();
-      room.dispose();
-    };
-  }, [gl, scene]);
-
-  return null;
-}
-
-/* ── 2. 14 Extruded Cooling Fins for Heatsink Lid ── */
-function HeatsinkFins({ mat }) {
-  return (
-    <>
-      {Array.from({ length: 14 }).map((_, i) => (
-        <mesh
-          key={i}
-          position={[-1.95 + i * 0.3, 0.22, 0]}
-          material={mat}
-          castShadow
-        >
-          <boxGeometry args={[0.055, 0.42, 2.6]} />
-        </mesh>
-      ))}
-    </>
-  );
-}
-
-/* ── 3. Interactive 3D Hotspot Label ── */
-function HotspotLabel({ position, label, specs, active, onClick }) {
-  return (
-    <group position={position}>
-      {/* Outer Pulse Ring */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[0.09, 0.14, 32]} />
-        <meshBasicMaterial
-          color={active ? "#38bdf8" : "#ffffff"}
-          transparent
-          opacity={active ? 1.0 : 0.6}
-          side={THREE.DoubleSide}
-        />
-      </mesh>
-      {/* Click Sphere */}
-      <mesh
-        onClick={(e) => {
-          e.stopPropagation();
-          onClick();
-        }}
-      >
-        <sphereGeometry args={[0.06, 16, 16]} />
-        <meshStandardMaterial
-          color={active ? "#38bdf8" : "#cbd5e1"}
-          emissive={active ? "#0284c7" : "#64748b"}
-          emissiveIntensity={active ? 3.0 : 1.0}
-        />
-      </mesh>
-      {/* Tooltip Popover */}
-      {active && (
-        <Html
-          distanceFactor={6}
-          position={[0.15, 0.4, 0]}
-          style={{ pointerEvents: "none" }}
-        >
-          <div
-            style={{
-              background: "rgba(4, 10, 28, 0.95)",
-              backdropFilter: "none",
-              border: "1px solid rgba(56, 189, 248, 0.5)",
-              borderRadius: "0.8rem",
-              padding: "0.8rem 1.1rem",
-              minWidth: 170,
-              maxWidth: 220,
-              boxShadow:
-                "0 12px 40px rgba(0,0,0,0.6), 0 0 24px rgba(56,189,248,0.15)",
-              fontFamily: "'Space Grotesk', sans-serif",
-              pointerEvents: "none",
-            }}
-          >
-            <div
-              style={{
-                fontSize: "0.8rem",
-                fontWeight: 700,
-                color: "#38bdf8",
-                marginBottom: "0.5rem",
-                letterSpacing: "0.02em",
-              }}
-            >
-              {label}
-            </div>
-            {specs.map((s, i) => (
-              <div
-                key={i}
-                style={{
-                  fontSize: "0.7rem",
-                  color: "rgba(186,214,255,0.85)",
-                  lineHeight: 1.6,
-                  display: "flex",
-                  gap: "0.4rem",
-                }}
-              >
-                <span style={{ color: "#38bdf8", flexShrink: 0 }}>·</span> {s}
-              </div>
-            ))}
-          </div>
-        </Html>
-      )}
-    </group>
-  );
-}
-
-/* ══════════════════════════════════════════════════════════════════
-   MASTER REALISTIC HARDWARE COMPONENT
-   Precision Keynote Industrial Hardware Model — 100% Independent
-   ══════════════════════════════════════════════════════════════════ */
 export default function InteractiveHardwareModel({
   explodeProgress = 0,
   activeStageIdx = 1,

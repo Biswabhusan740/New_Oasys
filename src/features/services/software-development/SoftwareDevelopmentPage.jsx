@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { motion, useInView, useReducedMotion, AnimatePresence, useScroll, useTransform, useSpring } from "motion/react";
 import { useNavigate } from "react-router-dom";
 import SoftwareDevelopmentHero from "./sections/SoftwareDevelopmentHero";
@@ -8,22 +8,19 @@ import SoftwareIndustriesSection from "./sections/SoftwareIndustriesSection";
 import OasysFaqSection from "@/components/common/OasysFaqSection";
 import { getSection } from "@/services/content/pageContent";
 import page_software_development from "@/content/pages/services/software-development.json";
+import { BLUE, CYAN } from "./sw.data";
+import { Shell } from "./components/SoftwareShell";
 
 const page = page_software_development;
 const faq = getSection(page, "software-development-faq");
 const cta = getSection(page, "software-development-cta");
 
-/* ── Design tokens ─────────────────────────────────────────── */
-const BLUE = "#1657ff";
-const CYAN = "#4fd1ff";
 const VIOLET = "#7c3aed";
 const GREEN = "#22c55e";
-const INK = "#0b1220";
-const SOFT = "#5b6472";
-const MIST = "#f4f7fc";
-const LINE = "#dce3ee";
-const DARK = "#060c1e";
 
+const MIST = "#f4f7fc";
+
+const DARK = "#060c1e";
 /* ── Data ─────────────────────────────────────────────────── */
 const challenges = [
   {
@@ -57,7 +54,6 @@ const challenges = [
     color: CYAN,
   },
 ];
-
 const services = [
   {
     title: "Web Application Development",
@@ -134,7 +130,6 @@ const services = [
     ),
   },
 ];
-
 const whyUs = [
   "Experienced software developers and engineers",
   "Support from initial planning to launch and beyond",
@@ -143,7 +138,6 @@ const whyUs = [
   "Ongoing updates, system upgrades, and technical support",
   "Practical software built around your real business goals",
 ];
-
 const industries = [
   "Technology & Software",
   "Government & Public Sector",
@@ -154,7 +148,6 @@ const industries = [
   "Manufacturing",
   "Professional Services",
 ];
-
 const faqs = [
   {
     q: "What are software development services?",
@@ -190,295 +183,6 @@ const faqs = [
   },
 ];
 
-/* ── Shared components ─────────────────────────────────────── */
-function Shell({ children, style = {} }) {
-  return (
-    <div style={{ width: "min(100% - 2rem, 1240px)", marginInline: "auto", ...style }}>
-      {children}
-    </div>
-  );
-}
-
-function FaqItem({ item }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <article style={{ borderBottom: `1px solid ${LINE}` }}>
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        style={{
-          display: "flex",
-          width: "100%",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "1.5rem",
-          padding: "1.5rem 0",
-          textAlign: "left",
-          cursor: "pointer",
-          background: "none",
-          border: "none",
-        }}
-      >
-        <span style={{ fontSize: "1rem", fontWeight: 700, color: INK, lineHeight: 1.35 }}>
-          {item.q}
-        </span>
-        <motion.span
-          animate={{ rotate: open ? 45 : 0 }}
-          transition={{ duration: 0.25 }}
-          style={{
-            width: "1.75rem",
-            height: "1.75rem",
-            borderRadius: "50%",
-            border: `1.5px solid ${open ? BLUE : LINE}`,
-            background: open ? BLUE : "white",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            flexShrink: 0,
-            color: open ? "white" : SOFT,
-            fontSize: "1.1rem",
-            fontWeight: 300,
-            lineHeight: 1,
-          }}
-        >
-          +
-        </motion.span>
-      </button>
-      <div
-        style={{
-          display: "grid",
-          gridTemplateRows: open ? "1fr" : "0fr",
-          transition: "grid-template-rows 0.3s ease",
-        }}
-      >
-        <p
-          style={{
-            overflow: "hidden",
-            fontSize: "0.92rem",
-            lineHeight: 1.75,
-            color: SOFT,
-            margin: "0 0 1.5rem 0",
-          }}
-        >
-          {item.a}
-        </p>
-      </div>
-    </article>
-  );
-}
-
-/* ── Animated code rain effect ─────────────────────────────── */
-function CodeRain({ reduceMotion }) {
-  if (reduceMotion) return null;
-  const lines = [
-    "const solution = await oasys.build();",
-    "if (quality === 'premium') ship();",
-    "export default BetterSoftware;",
-    "npm run deploy --env=production",
-    "git commit -m 'feat: delivered'",
-    "const scale = Infinity;",
-    "return { success: true };",
-  ];
-  return (
-    <div
-      style={{
-        position: "absolute",
-        right: "5%",
-        top: "10%",
-        bottom: "10%",
-        width: "35%",
-        overflow: "hidden",
-        pointerEvents: "none",
-        opacity: 0.07,
-      }}
-    >
-      {lines.map((line, i) => (
-        <motion.div
-          key={i}
-          style={{
-            fontFamily: "monospace",
-            fontSize: "0.72rem",
-            color: CYAN,
-            whiteSpace: "nowrap",
-            marginBottom: "1.2rem",
-            letterSpacing: "0.04em",
-          }}
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: [0, 0.8, 0], x: [20, 0, -10] }}
-          transition={{ duration: 4, delay: i * 0.6, repeat: Infinity, ease: "easeInOut" }}
-        >
-          {line}
-        </motion.div>
-      ))}
-    </div>
-  );
-}
-
-/* ── Floating tech badge ───────────────────────────────────── */
-function TechBadge({ label, x, y, delay, color, reduceMotion }) {
-  return (
-    <motion.div
-      style={{
-        position: "absolute",
-        left: x,
-        top: y,
-        padding: "0.3rem 0.75rem",
-        borderRadius: 999,
-        background: "rgba(255,255,255,0.05)",
-        border: `1px solid ${color}44`,
-        color,
-        fontSize: "0.62rem",
-        fontWeight: 700,
-        letterSpacing: "0.1em",
-        fontFamily: "monospace",
-        backdropFilter: "blur(10px)",
-        pointerEvents: "none",
-        zIndex: 2,
-      }}
-      initial={{ opacity: 0, y: 10 }}
-      animate={
-        reduceMotion
-          ? { opacity: 0.6 }
-          : { opacity: [0.4, 0.8, 0.4], y: [0, -6, 0] }
-      }
-      transition={{ duration: 3.5, delay, repeat: Infinity, ease: "easeInOut" }}
-    >
-      {label}
-    </motion.div>
-  );
-}
-
-/* ── Service card (bento style) ────────────────────────────── */
-function ServiceCard({ item, index, inView, reduceMotion, featured = false }) {
-  const [hovered, setHovered] = useState(false);
-  return (
-    <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y: 32, scale: 0.96 }}
-      animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
-      transition={{ duration: 0.6, delay: 0.1 + index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      onHoverStart={() => setHovered(true)}
-      onHoverEnd={() => setHovered(false)}
-      whileHover={reduceMotion ? {} : { y: -8, transition: { duration: 0.25 } }}
-      style={{
-        position: "relative",
-        padding: featured ? "2.5rem" : "2rem",
-        borderRadius: "1.5rem",
-        border: `1.5px solid ${hovered ? item.color + "55" : "rgba(255,255,255,0.08)"}`,
-        background: hovered
-          ? `linear-gradient(135deg, ${item.color}12, rgba(255,255,255,0.03))`
-          : "rgba(255,255,255,0.04)",
-        backdropFilter: "blur(16px)",
-        boxShadow: hovered
-          ? `0 24px 60px rgba(0,0,0,0.4), 0 0 0 1px ${item.color}22`
-          : "0 8px 32px rgba(0,0,0,0.2)",
-        display: "flex",
-        flexDirection: "column",
-        gap: "1.1rem",
-        overflow: "hidden",
-        transition:
-          "border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease",
-        cursor: "default",
-        gridColumn: featured ? "span 2" : "span 1",
-      }}
-      className={featured ? "sd-service-featured" : ""}
-    >
-      {/* Top glow on hover */}
-      <div
-        style={{
-          position: "absolute",
-          top: 0,
-          left: "10%",
-          right: "10%",
-          height: 1,
-          background: `linear-gradient(90deg, transparent, ${item.color}${hovered ? "aa" : "33"}, transparent)`,
-          transition: "all 0.3s ease",
-          pointerEvents: "none",
-        }}
-      />
-      <div
-        style={{
-          display: "flex",
-          alignItems: "flex-start",
-          justifyContent: "space-between",
-          gap: "1rem",
-        }}
-      >
-        <div
-          style={{
-            width: "3.25rem",
-            height: "3.25rem",
-            borderRadius: "1rem",
-            background: `${item.color}18`,
-            border: `1.5px solid ${item.color}44`,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            color: item.color,
-            flexShrink: 0,
-            boxShadow: hovered ? `0 0 20px ${item.color}30` : "none",
-            transition: "box-shadow 0.3s ease",
-          }}
-        >
-          {item.icon}
-        </div>
-        <motion.div
-          animate={hovered && !reduceMotion ? { x: 4 } : { x: 0 }}
-          transition={{ duration: 0.2 }}
-          style={{ color: `${item.color}66`, marginTop: "0.25rem" }}
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <path
-              d="M5 12h14M13 6l6 6-6 6"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </motion.div>
-      </div>
-      <h3
-        style={{
-          fontSize: featured ? "1.35rem" : "1.05rem",
-          fontWeight: 700,
-          color: "white",
-          letterSpacing: "-0.03em",
-          lineHeight: 1.25,
-          fontFamily: "'Space Grotesk', sans-serif",
-          margin: 0,
-        }}
-      >
-        {item.title}
-      </h3>
-      <p
-        style={{
-          fontSize: "0.94rem",
-          lineHeight: 1.65,
-          color: "rgba(255,255,255,0.68)",
-          margin: 0,
-        }}
-      >
-        {item.description}
-      </p>
-      {/* Bottom accent */}
-      <div
-        style={{
-          position: "absolute",
-          bottom: 0,
-          left: 0,
-          right: 0,
-          height: 2,
-          background: `linear-gradient(90deg, transparent, ${item.color}${hovered ? "88" : "33"}, transparent)`,
-          transition: "all 0.3s ease",
-        }}
-      />
-    </motion.div>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   MAIN PAGE
-   ═══════════════════════════════════════════════════════════════ */
 export default function SoftwareDevelopmentPage() {
   const navigate = useNavigate();
   const reduceMotion = useReducedMotion();
@@ -688,4 +392,3 @@ export default function SoftwareDevelopmentPage() {
     </div>
   );
 }
-
