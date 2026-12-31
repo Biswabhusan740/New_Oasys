@@ -1,0 +1,825 @@
+{
+  "schemaVersion": "1.0.0",
+  "description": "Route-to-content map. Executable routes live in src/routes/Router.jsx; this file maps each registered page component to its content file. contentStatus 'pending' means the JSON file has not been extracted yet.",
+  "pages": [
+    {
+      "id": "home",
+      "component": "LandingPage",
+      "category": "company",
+      "route": "/",
+      "aliases": [],
+      "dynamic": false,
+      "contentFile": "pages/company/home.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "about",
+      "component": "Overview",
+      "category": "company",
+      "route": "/about",
+      "aliases": [],
+      "dynamic": false,
+      "contentFile": "pages/company/about.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "csr",
+      "component": "CsrPage",
+      "category": "company",
+      "route": "/csr",
+      "aliases": [
+        "/corporate-social-responsibility"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/company/csr.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "contact",
+      "component": "ContactPage",
+      "category": "company",
+      "route": "/contact",
+      "aliases": [],
+      "dynamic": false,
+      "contentFile": "pages/company/contact.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "careers",
+      "component": "CareersPage",
+      "category": "careers",
+      "route": "/contact/careers",
+      "aliases": [],
+      "dynamic": true,
+      "contentFile": "pages/careers/careers.json",
+      "status": "active",
+      "contentStatus": "pending",
+      "detailRoutes": [
+        "/contact/careers/:slug"
+      ]
+    },
+    {
+      "id": "jobs",
+      "component": "CareersJobsPage",
+      "category": "careers",
+      "route": "/contact/careers/jobs",
+      "aliases": [
+        "/contact/careers/portal"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/careers/jobs.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "candidate-auth",
+      "component": "CandidateAuth",
+      "category": "careers",
+      "route": "/contact/careers/auth",
+      "aliases": [],
+      "dynamic": false,
+      "contentFile": "pages/careers/candidate-auth.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "candidate-profile",
+      "component": "CandidateProfileWizard",
+      "category": "careers",
+      "route": "/contact/careers/onboarding",
+      "aliases": [],
+      "dynamic": false,
+      "contentFile": "pages/careers/candidate-profile.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "leadership-management",
+      "component": "LeaderShipManagement",
+      "category": "company",
+      "route": "/leadership-management",
+      "aliases": [],
+      "dynamic": false,
+      "contentFile": "pages/company/leadership-management.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "e-governance",
+      "component": "EGovernancePage",
+      "category": "services",
+      "route": "/e-governance",
+      "aliases": [
+        "/services/e-governance",
+        "/egovernance"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/services/e-governance.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "cybersecurity",
+      "component": "CyberSecurityPage",
+      "category": "services",
+      "route": "/cyber-security",
+      "aliases": [
+        "/cybersecurity"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/services/cybersecurity.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "digital-transformation",
+      "component": "DigitalTransformationPage",
+      "category": "services",
+      "route": "/digital-transformation",
+      "aliases": [],
+      "dynamic": false,
+      "contentFile": "pages/services/digital-transformation.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "cloud-computing",
+      "component": "CloudPage",
+      "category": "services",
+      "route": "/cloud-computing",
+      "aliases": [],
+      "dynamic": false,
+      "contentFile": "pages/services/cloud-computing.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "product-engineering",
+      "component": "ProductEngineeringPage",
+      "category": "services",
+      "route": "/product-engineering",
+      "aliases": [
+        "/industries"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/services/product-engineering.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "software-development",
+      "component": "SoftwareDevelopmentPage",
+      "category": "services",
+      "route": "/software-development",
+      "aliases": [
+        "/services/software-development"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/services/software-development.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "technology",
+      "component": "TechnologyPage",
+      "category": "company",
+      "route": "/technology",
+      "aliases": [
+        "/capabilities"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/company/technology.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "awards",
+      "component": "AwardsPage",
+      "category": "company",
+      "route": "/awards-recognition",
+      "aliases": [
+        "/awards"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/company/awards.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "services",
+      "component": "ServicesIndex",
+      "category": "services",
+      "route": "/services",
+      "aliases": [],
+      "dynamic": false,
+      "contentFile": "pages/services/index.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "erp",
+      "component": "ErpPage",
+      "category": "services",
+      "route": "/services/erp-solutions",
+      "aliases": [
+        "/erp-solutions",
+        "/erp",
+        "/services/erp"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/services/erp.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "erp-hub",
+      "component": "ErpHubPage",
+      "category": "services",
+      "route": "/services/erp-hub",
+      "aliases": [
+        "/erp-hub"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/services/erp-hub.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "oracle-erp",
+      "component": "OracleErpPage",
+      "category": "services",
+      "route": "/services/erp-solutions/oracle-erp",
+      "aliases": [
+        "/services/oracle-erp",
+        "/oracle-erp"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/services/oracle-erp.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "microsoft-dynamics",
+      "component": "MicrosoftDynamicsPage",
+      "category": "services",
+      "route": "/services/erp-solutions/microsoft-dynamics",
+      "aliases": [
+        "/services/microsoft-dynamics",
+        "/microsoft-dynamics"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/services/microsoft-dynamics.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "odoo-erp",
+      "component": "OdooErpPage",
+      "category": "services",
+      "route": "/services/erp-solutions/odoo-erp",
+      "aliases": [
+        "/services/odoo-erp",
+        "/odoo-erp"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/services/odoo-erp.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "zoho-erp",
+      "component": "ZohoErpPage",
+      "category": "services",
+      "route": "/services/erp-solutions/zoho-erp",
+      "aliases": [
+        "/services/zoho-erp",
+        "/zoho-erp"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/services/zoho-erp.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "source-pending",
+      "component": "SourcePendingPage",
+      "category": "system",
+      "route": "/services/erp-solutions/salesforce",
+      "aliases": [
+        "/services/salesforce",
+        "/salesforce",
+        "/services/crm-solutions",
+        "/crm-solutions"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/system/source-pending.json",
+      "status": "placeholder",
+      "contentStatus": "pending",
+      "routeProps": {
+        "/services/erp-solutions/salesforce": {
+          "title": "Salesforce & CRM Integration",
+          "imageKey": "office"
+        },
+        "/services/salesforce": {
+          "title": "Salesforce & CRM Integration",
+          "imageKey": "office"
+        },
+        "/salesforce": {
+          "title": "Salesforce & CRM Integration",
+          "imageKey": "office"
+        },
+        "/services/crm-solutions": {
+          "title": "CRM Solutions",
+          "imageKey": "office"
+        },
+        "/crm-solutions": {
+          "title": "CRM Solutions",
+          "imageKey": "office"
+        }
+      }
+    },
+    {
+      "id": "sap",
+      "component": "SapPage",
+      "category": "services",
+      "route": "/services/sap-solutions",
+      "aliases": [
+        "/sap-solutions",
+        "/sap",
+        "/services/sap"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/services/sap.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "sap-s4hana",
+      "component": "SapS4HanaPage",
+      "category": "services",
+      "route": "/services/sap-solutions/s4hana",
+      "aliases": [
+        "/services/s4hana",
+        "/s4hana"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/services/sap-s4hana.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "artificial-intelligence",
+      "component": "AiPage",
+      "category": "services",
+      "route": "/services/artificial-intelligence",
+      "aliases": [
+        "/artificial-intelligence",
+        "/enterprise-ai",
+        "/ai-solutions",
+        "/ai",
+        "/services/ai"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/services/artificial-intelligence.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "iot",
+      "component": "IotPage",
+      "category": "services",
+      "route": "/services/iot-solutions",
+      "aliases": [
+        "/iot-solutions",
+        "/iot",
+        "/services/iot"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/services/iot.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "it-infrastructure",
+      "component": "ItInfraPage",
+      "category": "services",
+      "route": "/services/it-infrastructure",
+      "aliases": [
+        "/it-infrastructure",
+        "/infrastructure"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/services/it-infrastructure.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "gis",
+      "component": "GisPage",
+      "category": "services",
+      "route": "/services/geospatial-solutions",
+      "aliases": [
+        "/geospatial-solutions",
+        "/gis"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/services/gis.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "products",
+      "component": "ProductsLandingPage",
+      "category": "products",
+      "route": "/products",
+      "aliases": [
+        "/platforms",
+        "/all-products"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/products/index.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "people-o",
+      "component": "PeopleOPage",
+      "category": "products",
+      "route": "/products/people-o",
+      "aliases": [
+        "/people-o",
+        "/products/hrms-people-o",
+        "/hrms-people-o"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/products/people-o.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "dravya-o",
+      "component": "DravyaOPage",
+      "category": "products",
+      "route": "/products/dravya-o",
+      "aliases": [
+        "/dravya-o",
+        "/dravya"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/products/dravya-o.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "sales-o",
+      "component": "SalesOPage",
+      "category": "products",
+      "route": "/products/sales-o",
+      "aliases": [
+        "/sales-o",
+        "/sales"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/products/sales-o.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "ino-o",
+      "component": "InoOPage",
+      "category": "products",
+      "route": "/products/ino-o",
+      "aliases": [
+        "/ino-o",
+        "/ino"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/products/ino-o.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "task-o",
+      "component": "TaskOPage",
+      "category": "products",
+      "route": "/products/task-o",
+      "aliases": [
+        "/task-o"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/products/task-o.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "meetatime",
+      "component": "MeetaTimePage",
+      "category": "products",
+      "route": "/products/meetatime",
+      "aliases": [
+        "/meetatime"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/products/meetatime.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "vims-o",
+      "component": "VimsOPage",
+      "category": "products",
+      "route": "/products/vims-o",
+      "aliases": [
+        "/vims-o",
+        "/vims"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/products/vims-o.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "resources",
+      "component": "ResourcesPage",
+      "category": "resources",
+      "route": "/resources",
+      "aliases": [],
+      "dynamic": false,
+      "contentFile": "pages/resources/index.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "blog",
+      "component": "BlogPage",
+      "category": "resources",
+      "route": "/blog",
+      "aliases": [],
+      "dynamic": false,
+      "contentFile": "pages/resources/blog.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "blog-detail",
+      "component": "ResourceDetailPage",
+      "category": "resources",
+      "route": "/blog/:slug",
+      "aliases": [],
+      "dynamic": true,
+      "contentFile": "pages/resources/blog-detail.json",
+      "status": "active",
+      "contentStatus": "pending",
+      "routeProps": {
+        "/blog/:slug": {
+          "kind": "blog"
+        }
+      },
+      "template": true
+    },
+    {
+      "id": "webinars",
+      "component": "WebinarPage",
+      "category": "resources",
+      "route": "/webinar",
+      "aliases": [],
+      "dynamic": false,
+      "contentFile": "pages/resources/webinars.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "webinar-detail",
+      "component": "ResourceDetailPage",
+      "category": "resources",
+      "route": "/webinar/:slug",
+      "aliases": [
+        "/webinars/:slug"
+      ],
+      "dynamic": true,
+      "contentFile": "pages/resources/webinar-detail.json",
+      "status": "active",
+      "contentStatus": "pending",
+      "routeProps": {
+        "/webinar/:slug": {
+          "kind": "webinar"
+        },
+        "/webinars/:slug": {
+          "kind": "webinar"
+        }
+      },
+      "template": true
+    },
+    {
+      "id": "case-studies",
+      "component": "CaseStudiesPage",
+      "category": "resources",
+      "route": "/case-studies",
+      "aliases": [],
+      "dynamic": false,
+      "contentFile": "pages/resources/case-studies.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "case-study-detail",
+      "component": "ResourceDetailPage",
+      "category": "resources",
+      "route": "/case-studies/:slug",
+      "aliases": [],
+      "dynamic": true,
+      "contentFile": "pages/resources/case-study-detail.json",
+      "status": "active",
+      "contentStatus": "pending",
+      "routeProps": {
+        "/case-studies/:slug": {
+          "kind": "case-study"
+        }
+      },
+      "template": true
+    },
+    {
+      "id": "press-releases",
+      "component": "PressPage",
+      "category": "resources",
+      "route": "/press",
+      "aliases": [],
+      "dynamic": false,
+      "contentFile": "pages/resources/press-releases.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "white-papers",
+      "component": "WhitePapersPage",
+      "category": "resources",
+      "route": "/white-papers",
+      "aliases": [],
+      "dynamic": false,
+      "contentFile": "pages/resources/white-papers.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "white-paper-detail",
+      "component": "WhitePaperDetailPage",
+      "category": "resources",
+      "route": "/white-papers/:slug",
+      "aliases": [
+        "/whitepapers/:slug"
+      ],
+      "dynamic": true,
+      "contentFile": "pages/resources/white-paper-detail.json",
+      "status": "active",
+      "contentStatus": "pending",
+      "template": true
+    },
+    {
+      "id": "press-detail",
+      "component": "ResourceDetailPage",
+      "category": "resources",
+      "route": "/press/:slug",
+      "aliases": [
+        "/press-releases/:slug"
+      ],
+      "dynamic": true,
+      "contentFile": "pages/resources/press-detail.json",
+      "status": "active",
+      "contentStatus": "pending",
+      "routeProps": {
+        "/press/:slug": {
+          "kind": "press"
+        },
+        "/press-releases/:slug": {
+          "kind": "press"
+        }
+      },
+      "template": true
+    },
+    {
+      "id": "privacy-policy",
+      "component": "PrivacyPolicyPage",
+      "category": "legal",
+      "route": "/privacy-policy",
+      "aliases": [],
+      "dynamic": false,
+      "contentFile": "pages/legal/privacy-policy.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "terms-of-service",
+      "component": "TermsPage",
+      "category": "legal",
+      "route": "/terms-of-service",
+      "aliases": [
+        "/terms-and-conditions"
+      ],
+      "dynamic": false,
+      "contentFile": "pages/legal/terms-of-service.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "404",
+      "component": "NotFoundPage",
+      "category": "system",
+      "route": "*",
+      "aliases": [],
+      "dynamic": false,
+      "contentFile": "pages/system/404.json",
+      "status": "active",
+      "contentStatus": "pending"
+    },
+    {
+      "id": "candidate-portal",
+      "component": "CandidatePortal",
+      "category": "careers",
+      "route": null,
+      "aliases": [],
+      "dynamic": false,
+      "contentFile": "pages/careers/candidate-portal.json",
+      "status": "unrouted",
+      "contentStatus": "pending",
+      "note": "Imported in Router.jsx but no route renders it; /contact/careers/portal renders CareersJobsPage. Cleanup candidate."
+    }
+  ],
+  "redirects": [
+    {
+      "from": "/pms-task-o",
+      "to": "/products/task-o"
+    },
+    {
+      "from": "/meet-o",
+      "to": "/products/meetatime"
+    },
+    {
+      "from": "/meet-o-board-management-system",
+      "to": "/products/meetatime"
+    },
+    {
+      "from": "/vehicle-tracking-system",
+      "to": "/products/vims-o"
+    },
+    {
+      "from": "/attendance-tracking-system",
+      "to": "/products/people-o"
+    },
+    {
+      "from": "/data",
+      "to": "/resources"
+    },
+    {
+      "from": "/blogs",
+      "to": "/blog"
+    },
+    {
+      "from": "/webinars",
+      "to": "/webinar"
+    },
+    {
+      "from": "/careers",
+      "to": "/contact/careers"
+    },
+    {
+      "from": "/careers/jobs",
+      "to": "/contact/careers/jobs"
+    },
+    {
+      "from": "/careers/portal",
+      "to": "/contact/careers/portal"
+    },
+    {
+      "from": "/careers/auth",
+      "to": "/contact/careers/auth"
+    },
+    {
+      "from": "/careers/onboarding",
+      "to": "/contact/careers/onboarding"
+    },
+    {
+      "from": "/careers/:slug",
+      "to": "/contact/careers/:slug"
+    },
+    {
+      "from": "/case-study",
+      "to": "/case-studies"
+    },
+    {
+      "from": "/whitepapers",
+      "to": "/white-papers"
+    },
+    {
+      "from": "/press-release",
+      "to": "/press"
+    },
+    {
+      "from": "/press-releases",
+      "to": "/press"
+    }
+  ]
+}

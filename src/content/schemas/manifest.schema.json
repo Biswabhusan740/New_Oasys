@@ -1,0 +1,122 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Content manifest",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "pages",
+    "redirects"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "component",
+          "category",
+          "route",
+          "aliases",
+          "contentFile",
+          "status",
+          "contentStatus"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "component": {
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "company",
+              "products",
+              "services",
+              "resources",
+              "careers",
+              "legal",
+              "system"
+            ]
+          },
+          "route": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "detailRoutes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dynamic": {
+            "type": "boolean"
+          },
+          "template": {
+            "type": "boolean"
+          },
+          "contentFile": {
+            "type": "string",
+            "pattern": "^pages/[a-z]+/[a-z0-9-]+\\.json$"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "placeholder",
+              "unrouted"
+            ]
+          },
+          "contentStatus": {
+            "enum": [
+              "pending",
+              "ready"
+            ]
+          },
+          "routeProps": {
+            "type": "object"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "redirects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to"
+        ],
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

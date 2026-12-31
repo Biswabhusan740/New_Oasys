@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Page content",
+  "description": "One file per registered page (src/content/pages/<category>/<name>.json). pageId must match the id in manifest.json.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "pageId",
+    "category",
+    "metadata",
+    "sections"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "pageId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "route": {
+      "type": "string",
+      "description": "Primary route or route pattern. Informational: routing is owned by Router.jsx + manifest.json."
+    },
+    "category": {
+      "enum": [
+        "company",
+        "products",
+        "services",
+        "resources",
+        "careers",
+        "legal",
+        "system"
+      ]
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "title"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "seo": {
+      "$ref": "seo.schema.json"
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "$ref": "section.schema.json"
+      }
+    },
+    "references": {
+      "type": "object",
+      "description": "Explicit links to shared content: { collections: ['blogs'], global: ['common-faqs'] }.",
+      "properties": {
+        "collections": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "global": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

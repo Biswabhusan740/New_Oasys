@@ -1,0 +1,23 @@
+{
+  "description": "Registry of allowed section 'type' values. Add a type here (with a description) when a page extraction needs one; validate-content.js rejects unregistered types.",
+  "types": {
+    "hero": "Top-of-page banner: heading, description, media, actions",
+    "intro": "Short overview / lead paragraph block",
+    "rich-text": "Long-form text (legal pages, articles)",
+    "cards": "Grid or carousel of titled items",
+    "features": "Feature / capability list",
+    "stats": "Numeric metrics with units",
+    "timeline": "Ordered milestones",
+    "process": "Step-by-step flow",
+    "gallery": "Media collection",
+    "logos": "Partner / certification / client logos",
+    "people": "Leadership / team profiles",
+    "testimonials": "Quotes with attribution",
+    "faq": "Frequently asked questions",
+    "cta": "Call-to-action band",
+    "form": "Form labels, options, validation messages",
+    "contact-details": "Addresses, phones, emails, offices",
+    "collection-list": "Listing driven by a collection (blogs, jobs, ...)",
+    "empty-state": "Empty / error / not-found messaging"
+  }
+}

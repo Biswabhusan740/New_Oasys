@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Action (CTA / link)",
+  "type": "object",
+  "required": [
+    "id",
+    "label",
+    "href"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "href": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Internal route ('/about'), external URL, mailto: or tel:."
+    },
+    "target": {
+      "enum": [
+        "_self",
+        "_blank"
+      ]
+    },
+    "variant": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

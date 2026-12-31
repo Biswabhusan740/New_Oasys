@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Rich text segments",
+  "description": "Serializable representation of styled text. Mirrors the existing CMS 'titleSegments' contract so styled fragments (accent colours, emphasis, line breaks) keep their exact rendering.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "text"
+    ],
+    "properties": {
+      "text": {
+        "type": "string"
+      },
+      "color": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "bold": {
+        "type": "boolean"
+      },
+      "italic": {
+        "type": "boolean"
+      },
+      "lineBreakAfter": {
+        "type": "boolean"
+      },
+      "href": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  }
+}

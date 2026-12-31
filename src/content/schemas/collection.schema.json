@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Collection",
+  "description": "Reusable records (blogs, case studies, press releases, webinars, white papers, jobs). Items need a stable id and slug; item bodies are collection specific.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "collection",
+    "items"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "collection": {
+      "enum": [
+        "blogs",
+        "case-studies",
+        "press-releases",
+        "webinars",
+        "white-papers",
+        "jobs"
+      ]
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "slug",
+          "title"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "slug": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9]+([-_.][A-Za-z0-9]+)*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "media": {
+            "$ref": "media.schema.json"
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}
