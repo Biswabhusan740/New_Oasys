@@ -1,27 +1,27 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "motion/react";
-import BookStrategyCall from "../../form/BookStrategyCall";
-import { MeetaTimeCockpit } from "../../components/products/ProductCockpits";
-import ProductHero from "../../components/products/ProductHero";
-import ProductWorkflowFlow from "../../components/products/ProductWorkflowFlow";
-import AccordionGallery from "../../components/AccordionGallery";
-import OasysFaqSection from "../../components/common/OasysFaqSection";
-import OasysBrandFadeCard from "../../components/common/OasysBrandFadeCard";
+import BookStrategyCall from "@/form/BookStrategyCall";
+import { VimsOCockpit } from "../components/ProductCockpits";
+import ProductHero from "../components/ProductHero";
+import ProductWorkflowFlow from "@/components/products/ProductWorkflowFlow";
+import AccordionGallery from "@/components/AccordionGallery";
+import OasysFaqSection from "@/components/common/OasysFaqSection";
+import OasysBrandFadeCard from "@/components/common/OasysBrandFadeCard";
 import { getSection } from "@/services/content/pageContent";
-import page_meetatime from "@/content/pages/products/meetatime.json";
+import page_vims_o from "@/content/pages/products/vims-o.json";
 import { resolveAsset } from "@/assets/assetRegistry";
 
-const page = page_meetatime;
-const hero = getSection(page, "meetatime-hero");
-const intro = getSection(page, "meetatime-intro");
-const features = getSection(page, "meetatime-features");
-const workflow = getSection(page, "meetatime-workflow");
-const industriesSec = getSection(page, "meetatime-industries");
-const modules = getSection(page, "meetatime-modules");
-const faq = getSection(page, "meetatime-faq");
-const cta = getSection(page, "meetatime-cta");
+const page = page_vims_o;
+const hero = getSection(page, "vims-o-hero");
+const intro = getSection(page, "vims-o-intro");
+const features = getSection(page, "vims-o-features");
+const workflow = getSection(page, "vims-o-workflow");
+const industriesSec = getSection(page, "vims-o-industries");
+const modules = getSection(page, "vims-o-modules");
+const faq = getSection(page, "vims-o-faq");
+const cta = getSection(page, "vims-o-cta");
 
-const MEETATIME_MODULE_IMAGES = modules.images;
+const VIMS_MODULE_IMAGES = modules.images;
 function SectionReveal({
   children,
   className = "",
@@ -40,14 +40,14 @@ function SectionReveal({
 function Eyebrow() {
   return null;
 }
-export default function MeetaTimePage() {
+export default function VimsOPage() {
   const [openDemoModal, setOpenDemoModal] = useState(false);
   const [activeFeatureTab, setActiveFeatureTab] = useState(0);
   const [activeWorkflowStep, setActiveWorkflowStep] = useState(0);
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
   const keyFeatures = features.items;
   const workflowSteps = workflow.steps;
-  const industries = industriesSec.items;
+  const teams = industriesSec.items;
   const allModules = modules.items;
   const faqs = faq.items;
   return <div className="relative w-full bg-white text-[#070c18] overflow-x-hidden">
@@ -65,10 +65,10 @@ export default function MeetaTimePage() {
       capabilities={hero.capabilities}
       image={resolveAsset(hero.image)}
       imageAlt={hero.imageAlt}
-      imageWidth={911}
-      imageHeight={588}
+      imageWidth={953}
+      imageHeight={612}
     >
-      <MeetaTimeCockpit />
+      <VimsOCockpit />
     </ProductHero>
 
     {
@@ -109,7 +109,7 @@ export default function MeetaTimePage() {
                   whileTap={{ scale: 0.95 }}
                   type="button"
                   onClick={() => setOpenDemoModal(true)}
-                  className="w-20 h-20 rounded-full bg-[#4f46e5] text-white flex items-center justify-center shadow-2xl cursor-pointer mb-4 ring-8 ring-indigo-500/25"
+                  className="w-20 h-20 rounded-full bg-[#e11d48] text-white flex items-center justify-center shadow-2xl cursor-pointer mb-4 ring-8 ring-rose-500/25"
                   aria-label={intro.playAriaLabel}
                 >
                   <svg className="w-8 h-8 ml-1 fill-current" viewBox="0 0 24 24">
@@ -141,7 +141,7 @@ export default function MeetaTimePage() {
                   <span>{intro.highlights[0]}</span>
                 </div>
                 <div className="flex items-center gap-3 text-sm text-slate-200">
-                  <span className="w-2.5 h-2.5 rounded-full bg-indigo-400 flex-shrink-0" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-rose-400 flex-shrink-0" />
                   <span>{intro.highlights[1]}</span>
                 </div>
                 <div className="flex items-center gap-3 text-sm text-slate-200">
@@ -160,7 +160,7 @@ export default function MeetaTimePage() {
          3. KEY FEATURES / VALUE PROPOSITION (3D INTERACTIVE CARD STACKING)
          ══════════════════════════════════════════════════════════════════════ */
     }
-    <section className="py-24 bg-[#eef2ff]/30 border-b border-slate-200">
+    <section className="py-24 bg-[#fff1f2]/30 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <SectionReveal className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#070c18] tracking-tight mb-4">
@@ -179,7 +179,7 @@ export default function MeetaTimePage() {
             key={feat.id}
             type="button"
             onClick={() => setActiveFeatureTab(idx)}
-            className={`px-5 py-3 rounded-full text-sm font-semibold transition-all cursor-pointer ${activeFeatureTab === idx ? "bg-[#4f46e5] text-white shadow-lg shadow-indigo-600/25 ring-2 ring-indigo-400" : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"}`}
+            className={`px-5 py-3 rounded-full text-sm font-semibold transition-all cursor-pointer ${activeFeatureTab === idx ? "bg-[#e11d48] text-white shadow-lg shadow-rose-600/25 ring-2 ring-rose-400" : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"}`}
           >
             {feat.title}
           </button>)}
@@ -222,7 +222,7 @@ export default function MeetaTimePage() {
                   <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-[#070c18]">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
                     <span className="text-slate-500 font-medium">{features.metricLabelPrefix}</span>
-                    <span className="text-[#4f46e5]">{feat.metricNumber} {feat.metricLabel}</span>
+                    <span className="text-[#e11d48]">{feat.metricNumber} {feat.metricLabel}</span>
                   </div>
                 </div>
 
@@ -249,7 +249,7 @@ export default function MeetaTimePage() {
 
     {
       /* ══════════════════════════════════════════════════════════════════════
-         4. HOW IT WORKS / WORKFLOW (4-STAGE PIPELINE)
+         4. HOW IT WORKS / WORKFLOW (5-STAGE CONNECTED PIPELINE)
          ══════════════════════════════════════════════════════════════════════ */
     }
     <section className="py-24 bg-[#070c18] text-white border-b border-slate-800 relative">
@@ -267,14 +267,14 @@ export default function MeetaTimePage() {
           steps={workflowSteps}
           activeStep={activeWorkflowStep}
           onSelectStep={setActiveWorkflowStep}
-          accentColor="#4f46e5"
+          accentColor="#e11d48"
         />
       </div>
     </section>
 
     {
       /* ══════════════════════════════════════════════════════════════════════
-         5. INDUSTRIES (BOARDS AND COMMITTEES THAT MEET REGULARLY)
+         5. TEAMS AND USE CASES
          ══════════════════════════════════════════════════════════════════════ */
     }
     <section className="py-24 bg-white border-b border-slate-200">
@@ -289,10 +289,10 @@ export default function MeetaTimePage() {
         </SectionReveal>
 
         <AccordionGallery
-          items={industries.map((ind) => ({
-            image: ind.img,
-            label: ind.title,
-            description: ind.desc,
+          items={teams.map((team) => ({
+            image: team.img,
+            label: team.title,
+            description: team.desc,
             link: industriesSec.linkHref,
           }))}
           defaultIndex={0}
@@ -312,7 +312,7 @@ export default function MeetaTimePage() {
 
     {
       /* ══════════════════════════════════════════════════════════════════════
-         6. ALL MODULES (EXPLORE MEETATIME MODULES)
+         6. ALL MODULES (EXPLORE VIMS-O MODULES)
          ══════════════════════════════════════════════════════════════════════ */
     }
     <section id="modules" className="py-20 lg:py-24 bg-[#F5F8FC] border-b border-[#DCE3EB]">
@@ -341,23 +341,7 @@ export default function MeetaTimePage() {
                   title={mod.title}
                   description={mod.desc}
                   imageHeight="h-44 sm:h-48"
-                >
-                  <ul className="mt-auto space-y-2 pt-4 border-t border-[#E1E8EF] list-none p-0 m-0">
-                    {mod.details.map((d, dIdx) => (
-                      <li
-                        key={dIdx}
-                        className="flex items-start gap-2.5 text-[13px] text-[#334155] leading-snug"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="mt-[6px] h-1.5 w-1.5 rounded-full shrink-0"
-                          style={{ backgroundColor: accent }}
-                        />
-                        <span>{d}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </OasysBrandFadeCard>
+                />
               </SectionReveal>
             );
           })}
@@ -378,14 +362,14 @@ export default function MeetaTimePage() {
 
     {
       /* ══════════════════════════════════════════════════════════════════════
-         8. FINAL CTA (PLAN YOUR NEXT BOARD MEETING WITH MEETATIME)
+         8. FINAL CTA (WALK THROUGH YOUR INVOICE APPROVAL PROCESS)
          ══════════════════════════════════════════════════════════════════════ */
     }
     <section className="py-24 sm:py-32 bg-[#070c18] text-white relative overflow-hidden text-center">
       {
-        /* Ambient Radial Indigo Glow */
+        /* Ambient Radial Rose Glow */
       }
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-indigo-600/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-rose-600/15 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-4xl mx-auto px-6 lg:px-8 relative z-10">
         <SectionReveal>

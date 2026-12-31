@@ -1,32 +1,25 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "motion/react";
-import BookStrategyCall from "../../form/BookStrategyCall";
-import { PeopleOCockpit } from "../../components/products/ProductCockpits";
-import PeopleOHero from "../../components/products/PeopleOHero";
-import ProductWorkflowFlow from "../../components/products/ProductWorkflowFlow";
-import AccordionGallery from "../../components/AccordionGallery";
-import OasysFaqSection from "../../components/common/OasysFaqSection";
-import OasysBrandFadeCard from "../../components/common/OasysBrandFadeCard";
+import BookStrategyCall from "@/form/BookStrategyCall";
+import { DravyaOCockpit } from "../components/ProductCockpits";
+import ProductHero from "../components/ProductHero";
+import { resolveAsset } from "@/assets/assetRegistry";
 import { getSection } from "@/services/content/pageContent";
-import page_people_o from "@/content/pages/products/people-o.json";
+import page_dravya_o from "@/content/pages/products/dravya-o.json";
+import ProductWorkflowFlow from "@/components/products/ProductWorkflowFlow";
+import AccordionGallery from "@/components/AccordionGallery";
+import OasysFaqSection from "@/components/common/OasysFaqSection";
 
-const page = page_people_o;
-const intro = getSection(page, "people-o-intro");
-const features = getSection(page, "people-o-features");
-const workflow = getSection(page, "people-o-workflow");
-const industries = getSection(page, "people-o-industries");
-const modules = getSection(page, "people-o-modules");
-const brochure = getSection(page, "people-o-brochure");
-const faq = getSection(page, "people-o-faq");
-const cta = getSection(page, "people-o-cta");
-
-const PEOPLE_MODULE_IMAGES = modules.images;
-const INK_DARK = "#070c18";
-const INK_CARD = "#0d1527";
-const BRAND_BLUE = "#0085B8";
-const BRAND_BLUE_HOVER = "#006890";
-const TEXT_MUTED = "#64748b";
-const BORDER_LIGHT = "#e2e8f0";
+const page = page_dravya_o;
+const hero = getSection(page, "dravya-o-hero");
+const intro = getSection(page, "dravya-o-intro");
+const features = getSection(page, "dravya-o-features");
+const workflow = getSection(page, "dravya-o-workflow");
+const industriesSec = getSection(page, "dravya-o-industries");
+const whyUse = getSection(page, "dravya-o-why-use");
+const brochure = getSection(page, "dravya-o-brochure");
+const faq = getSection(page, "dravya-o-faq");
+const cta = getSection(page, "dravya-o-cta");
 function SectionReveal({
   children,
   className = "",
@@ -45,24 +38,16 @@ function SectionReveal({
 function Eyebrow() {
   return null;
 }
-export default function PeopleOPage() {
+export default function DravyaOPage() {
   const [openDemoModal, setOpenDemoModal] = useState(false);
-  const [activeFeatureTab, setActiveFeatureTab] = useState(0);
   const [activeWorkflowStep, setActiveWorkflowStep] = useState(0);
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
+  const [brochureName, setBrochureName] = useState("");
   const [brochureEmail, setBrochureEmail] = useState("");
   const [brochureSuccess, setBrochureSuccess] = useState(false);
-  const [isPlayingDemo, setIsPlayingDemo] = useState(false);
-  const heroRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"]
-  });
-  const heroY = useTransform(scrollYProgress, [0, 1], [0, 80]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.2]);
   const handleBrochureDownload = (e) => {
     e.preventDefault();
-    if (brochureEmail.trim()) {
+    if (brochureEmail.trim() && brochureName.trim()) {
       setBrochureSuccess(true);
       const link = document.createElement("a");
       link.href = brochure.file.href;
@@ -72,23 +57,40 @@ export default function PeopleOPage() {
       document.body.removeChild(link);
     }
   };
-  const coreFeatures = features.items;
   const workflowSteps = workflow.steps;
-  const industryItems = industries.items;
-  const additionalModules = modules.items;
+  const industries = industriesSec.items;
+  const whyUsePoints = whyUse.items;
   const faqs = faq.items;
   return <div className="relative w-full bg-white text-[#070c18] overflow-x-hidden">
-    <PeopleOHero onBookDemo={() => setOpenDemoModal(true)} />
+    {
+      /* ══════════════════════════════════════════════════════════════════════
+         1. HERO SECTION (WITH 3D PARALLAX & MOTION GRAPHICS)
+         ══════════════════════════════════════════════════════════════════════ */
+    }
+    <ProductHero
+      headline={hero.headline}
+      name={hero.name}
+      description={hero.description}
+      primaryCta={{ label: hero.primaryCta.label, onClick: () => setOpenDemoModal(true) }}
+      secondaryCta={{ label: hero.secondaryCta.label, href: hero.secondaryCta.href }}
+      capabilities={hero.capabilities}
+      image={resolveAsset(hero.image)}
+      imageAlt={hero.imageAlt}
+      imageWidth={956}
+      imageHeight={682}
+    >
+      <DravyaOCockpit />
+    </ProductHero>
 
     {
       /* ══════════════════════════════════════════════════════════════════════
-         2. INTRODUCTION / DEMO VIDEO SECTION
+         2. PRODUCT INTRODUCTION / VIDEO
          ══════════════════════════════════════════════════════════════════════ */
     }
     <section className="pt-8 sm:pt-10 lg:pt-12 pb-20 bg-white border-b border-slate-200 relative">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <SectionReveal className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#070c18] tracking-tight mb-4">
+        <SectionReveal className="text-center max-w-3xl mx-auto mb-10">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#070c18] tracking-tight mb-4 leading-tight">
             {intro.heading}
           </h2>
           <p className="text-lg text-slate-600 leading-relaxed font-normal">
@@ -100,35 +102,28 @@ export default function PeopleOPage() {
           /* Interactive Cinema Frame for Demo */
         }
         <SectionReveal className="relative rounded-3xl overflow-hidden border border-slate-300 shadow-2xl bg-[#070c18] text-white">
-          <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[480px]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 lg:h-[400px]">
             {
-              /* Media Player Showcase */
+              /* Media Preview Showcase */
             }
-            <div className="lg:col-span-8 relative min-h-[340px] group">
+            <div className="lg:col-span-8 relative aspect-video lg:aspect-auto min-h-[240px] group overflow-hidden">
               <img
                 src={intro.demoImage}
                 alt={intro.demoImageAlt}
-                className="w-full h-full object-cover opacity-85 group-hover:scale-102 transition-transform duration-700"
+                className="absolute inset-0 w-full h-full object-cover opacity-85 group-hover:scale-102 transition-transform duration-700"
               />
-
-              {
-                /* Dark Vignette Overlay */
-              }
               <div className="absolute inset-0 bg-gradient-to-t from-[#070c18] via-black/40 to-transparent" />
 
-              {
-                /* Simulated Play Trigger */
-              }
               <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
                 <motion.button
                   whileHover={{ scale: 1.08 }}
                   whileTap={{ scale: 0.95 }}
                   type="button"
                   onClick={() => setOpenDemoModal(true)}
-                  className="w-22 h-22 rounded-full bg-[#0085B8] text-white flex items-center justify-center shadow-2xl cursor-pointer mb-4 ring-8 ring-blue-500/25"
+                  className="w-20 h-20 rounded-full bg-[#059669] text-white flex items-center justify-center shadow-2xl cursor-pointer mb-4 ring-8 ring-emerald-500/25"
                   aria-label={intro.playAriaLabel}
                 >
-                  <svg className="w-9 h-9 ml-1 fill-current" viewBox="0 0 24 24">
+                  <svg className="w-8 h-8 ml-1 fill-current" viewBox="0 0 24 24">
                     <polygon points="5 3 19 12 5 21 5 3" />
                   </svg>
                 </motion.button>
@@ -153,7 +148,7 @@ export default function PeopleOPage() {
 
               <div className="space-y-4 pt-6 border-t border-slate-800">
                 <div className="flex items-center gap-3 text-sm text-slate-200">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#F16a22] flex-shrink-0" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 flex-shrink-0" />
                   <span>{intro.highlights[0]}</span>
                 </div>
                 <div className="flex items-center gap-3 text-sm text-slate-200">
@@ -161,7 +156,7 @@ export default function PeopleOPage() {
                   <span>{intro.highlights[1]}</span>
                 </div>
                 <div className="flex items-center gap-3 text-sm text-slate-200">
-                  <span className="w-2.5 h-2.5 rounded-full bg-blue-500 flex-shrink-0" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-teal-400 flex-shrink-0" />
                   <span>{intro.highlights[2]}</span>
                 </div>
               </div>
@@ -173,10 +168,10 @@ export default function PeopleOPage() {
 
     {
       /* ══════════════════════════════════════════════════════════════════════
-         3. KEY FEATURES / VALUE PROPOSITION (WITH 3D CARD STACKING)
+         3. KEY FEATURES (MAJOR & SMALL CARDS)
          ══════════════════════════════════════════════════════════════════════ */
     }
-    <section id="modules" className="py-24 bg-[#f8fafd] border-b border-slate-200">
+    <section id="features" className="py-24 bg-[#f8fafd] border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <SectionReveal className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#070c18] tracking-tight mb-4">
@@ -188,92 +183,118 @@ export default function PeopleOPage() {
         </SectionReveal>
 
         {
-          /* Interactive Feature Switcher Tabs */
+          /* Major Cards (2 Big Cards) */
         }
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
-          {coreFeatures.map((feat, idx) => <button
-            key={feat.id}
-            type="button"
-            onClick={() => setActiveFeatureTab(idx)}
-            className={`px-5 py-3 rounded-full text-sm font-semibold transition-all cursor-pointer ${activeFeatureTab === idx ? "bg-[#0085B8] text-white shadow-lg shadow-[#0085B8]/25 ring-2 ring-[#00bbde]" : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"}`}
-          >
-            {feat.title}
-          </button>)}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+          {
+            /* Major Card 1 */
+          }
+          <SectionReveal className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-xl flex flex-col justify-between">
+            <div>
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#070c18] mb-4">
+                {features.majorCards[0].title}
+              </h3>
+              <p className="text-base text-slate-600 leading-relaxed mb-6 font-normal">
+                {features.majorCards[0].description}
+              </p>
+
+              <div className="space-y-3 mb-6">
+                <div className="flex items-start gap-3 text-sm text-slate-700">
+                  <span className="oasys-bullet mt-0.5" aria-hidden="true" />
+                  <span>{features.majorCards[0].points[0]}</span>
+                </div>
+                <div className="flex items-start gap-3 text-sm text-slate-700">
+                  <span className="oasys-bullet mt-0.5" aria-hidden="true" />
+                  <span>{features.majorCards[0].points[1]}</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-md">
+              <img
+                src={features.majorCards[0].image}
+                alt={features.majorCards[0].imageAlt}
+                className="w-full h-[220px] object-cover"
+              />
+            </div>
+          </SectionReveal>
+
+          {
+            /* Major Card 2 */
+          }
+          <SectionReveal className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-xl flex flex-col justify-between">
+            <div>
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#070c18] mb-4">
+                {features.majorCards[1].title}
+              </h3>
+              <p className="text-base text-slate-600 leading-relaxed mb-6 font-normal">
+                {features.majorCards[1].description}
+              </p>
+
+              <div className="space-y-3 mb-6">
+                <div className="flex items-start gap-3 text-sm text-slate-700">
+                  <span className="oasys-bullet mt-0.5" aria-hidden="true" />
+                  <span>{features.majorCards[1].points[0]}</span>
+                </div>
+                <div className="flex items-start gap-3 text-sm text-slate-700">
+                  <span className="oasys-bullet mt-0.5" aria-hidden="true" />
+                  <span>{features.majorCards[1].points[1]}</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-md">
+              <img
+                src={features.majorCards[1].image}
+                alt={features.majorCards[1].imageAlt}
+                className="w-full h-[220px] object-cover"
+              />
+            </div>
+          </SectionReveal>
         </div>
 
         {
-          /* Active 3D Feature Card Stage */
+          /* Small Cards (3 Focused Cards) */
         }
-        <div className="p-8 sm:p-12 rounded-3xl bg-white border border-slate-200 shadow-xl transition-all">
-          <AnimatePresence mode="wait">
-            {(() => {
-              const feat = coreFeatures[activeFeatureTab];
-              return <motion.div
-                key={feat.id}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.4 }}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
-              >
-                {
-                  /* Left Column: Narrative Details */
-                }
-                <div className="lg:col-span-6">
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-[#070c18] mb-4">
-                    {feat.title}
-                  </h3>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <SectionReveal delay={0.05} className="p-8 rounded-3xl bg-white border border-slate-200 shadow-md hover:border-[#059669] transition-all">
+            <h4 className="text-xl font-bold text-[#070c18] mb-3">
+              {features.smallCards[0].title}
+            </h4>
+            <p className="text-sm text-slate-600 leading-relaxed font-normal">
+              {features.smallCards[0].description}
+            </p>
+          </SectionReveal>
 
-                  <p className="text-base text-slate-600 leading-relaxed mb-6 font-normal">
-                    {feat.tagline}
-                  </p>
+          <SectionReveal delay={0.1} className="p-8 rounded-3xl bg-white border border-slate-200 shadow-md hover:border-[#059669] transition-all">
+            <h4 className="text-xl font-bold text-[#070c18] mb-3">
+              {features.smallCards[1].title}
+            </h4>
+            <p className="text-sm text-slate-600 leading-relaxed font-normal">
+              {features.smallCards[1].description}
+            </p>
+          </SectionReveal>
 
-                  <ul className="space-y-3.5 mb-8">
-                    {feat.points.map((pt, i) => <li key={i} className="flex items-start gap-3 text-sm text-slate-700">
-                      <span className="oasys-bullet mt-0.5" aria-hidden="true" />
-                      <span>{pt}</span>
-                    </li>)}
-                  </ul>
-
-                  <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-[#070c18]">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#F16a22] animate-pulse" />
-                    <span className="text-slate-500 font-medium">{features.keyResultLabel}</span>
-                    <span className="text-[#0085B8]">{feat.metricNumber} {feat.metricLabel}</span>
-                  </div>
-                </div>
-
-                {
-                  /* Right Column: 4K High-Res Visual */
-                }
-                <div className="lg:col-span-6">
-                  <div className="relative rounded-2xl overflow-hidden border border-slate-200 shadow-xl group">
-                    <img
-                      src={feat.image}
-                      alt={feat.title}
-                      className="w-full h-[360px] sm:h-[420px] object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#070c18]/70 via-transparent to-transparent flex items-end p-6">
-                    </div>
-                  </div>
-                </div>
-              </motion.div>;
-            })()}
-          </AnimatePresence>
+          <SectionReveal delay={0.15} className="p-8 rounded-3xl bg-white border border-slate-200 shadow-md hover:border-[#059669] transition-all">
+            <h4 className="text-xl font-bold text-[#070c18] mb-3">
+              {features.smallCards[2].title}
+            </h4>
+            <p className="text-sm text-slate-600 leading-relaxed font-normal">
+              {features.smallCards[2].description}
+            </p>
+          </SectionReveal>
         </div>
       </div>
     </section>
 
     {
       /* ══════════════════════════════════════════════════════════════════════
-         4. HOW IT WORKS / WORKFLOW (5-STAGE INTERACTIVE PROGRESSION)
+         4. HOW DRAVYA-O WORKS (7-STAGE CONNECTED WORKFLOW)
          ══════════════════════════════════════════════════════════════════════ */
     }
-    <section
-      className="py-16 lg:py-20 text-white relative overflow-hidden"
-      style={{ background: "linear-gradient(180deg, #081A2E 0%, #050F1D 100%)" }}
-    >
+    <section className="py-24 bg-[#070c18] text-white border-b border-slate-800 relative">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <SectionReveal className="text-center max-w-3xl mx-auto mb-10">
+        <SectionReveal className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">
             {workflow.heading}
           </h2>
@@ -286,33 +307,33 @@ export default function PeopleOPage() {
           steps={workflowSteps}
           activeStep={activeWorkflowStep}
           onSelectStep={setActiveWorkflowStep}
-          accentColor="#0085B8"
+          accentColor="#059669"
         />
       </div>
     </section>
 
     {
       /* ══════════════════════════════════════════════════════════════════════
-         5. INDUSTRIES ("WHY USE PEOPLE-O HRMS?")
+         5. INDUSTRY USE CASES
          ══════════════════════════════════════════════════════════════════════ */
     }
     <section className="py-24 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <SectionReveal className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#070c18] tracking-tight mb-4">
-            {industries.heading}
+            {industriesSec.heading}
           </h2>
           <p className="text-lg text-slate-600 leading-relaxed font-normal">
-            {industries.description}
+            {industriesSec.description}
           </p>
         </SectionReveal>
 
         <AccordionGallery
-          items={industryItems.map((ind) => ({
+          items={industries.map((ind) => ({
             image: ind.img,
             label: ind.title,
             description: ind.desc,
-            link: industries.linkHref,
+            link: industriesSec.linkHref,
           }))}
           defaultIndex={0}
           expandRatio={0.5}
@@ -331,67 +352,54 @@ export default function PeopleOPage() {
 
     {
       /* ══════════════════════════════════════════════════════════════════════
-         6. ADDITIONAL MODULES
+         6. WHY USE DRAVYA-O? (4 CORE CAPABILITIES)
          ══════════════════════════════════════════════════════════════════════ */
     }
-    <section className="py-20 lg:py-24 bg-[#F5F8FC] border-b border-[#DCE3EB]">
+    <section className="py-24 bg-[#f8fafd] border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <SectionReveal className="text-center max-w-2xl mx-auto mb-14">
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#0B2039] tracking-tight mb-4">
-            {modules.headingPrefix}<span className="text-[#0085B5]">{modules.headingAccent}</span>{modules.headingSuffix}
+        <SectionReveal className="text-center max-w-3xl mx-auto mb-16">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#070c18] tracking-tight mb-4">
+            {whyUse.heading}
           </h2>
-          <p className="text-base sm:text-lg text-[#475569] leading-relaxed font-normal m-0">
-            {modules.description}
+          <p className="text-lg text-slate-600 leading-relaxed font-normal">
+            {whyUse.description}
           </p>
         </SectionReveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-          {additionalModules.map((mod, i) => {
-            const accent = i === 1 ? "#F58220" : "#0085B5";
-            return (
-              <SectionReveal
-                key={mod.title}
-                delay={i * 0.06}
-                className="h-full"
-              >
-                <OasysBrandFadeCard
-                  image={modules.images[i % modules.images.length]}
-                  alt={mod.title}
-                  title={mod.title}
-                  description={mod.desc}
-                  imageHeight="h-40 sm:h-44"
-                >
-                  <ul className="mt-auto space-y-2 pt-4 border-t border-[#E1E8EF] list-none p-0 m-0">
-                    {mod.details.map((d, dIdx) => (
-                      <li
-                        key={dIdx}
-                        className="flex items-start gap-2.5 text-[13.5px] text-[#334155] leading-snug"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="mt-[6px] h-1.5 w-1.5 rounded-full shrink-0"
-                          style={{ backgroundColor: accent }}
-                        />
-                        <span>{d}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </OasysBrandFadeCard>
-              </SectionReveal>
-            );
-          })}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {whyUsePoints.map((item, i) => <SectionReveal
+            key={item.title}
+            delay={i * 0.08}
+            className="p-8 rounded-3xl bg-white border border-slate-200 shadow-md hover:border-[#059669] hover:shadow-xl transition-all flex flex-col justify-between"
+          >
+            <div>
+              <h3 className="text-xl font-bold text-[#070c18] mb-3">
+                {item.title}
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed mb-6 font-normal">
+                {item.desc}
+              </p>
+            </div>
+
+            <div className="space-y-2 pt-4 border-t border-slate-100">
+              {item.details.map((d, dIdx) => <div key={dIdx} className="flex items-center gap-2 text-xs text-slate-700">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" />
+                <span>{d}</span>
+              </div>)}
+            </div>
+          </SectionReveal>)}
         </div>
       </div>
     </section>
 
     {
       /* ══════════════════════════════════════════════════════════════════════
-         7. BROCHURE DOWNLOAD (TANGIBLE 3D PREVIEW & ONE ACTION)
+         7. BROCHURE DOWNLOAD (NAME & EMAIL FORM)
          ══════════════════════════════════════════════════════════════════════ */
     }
     <section className="py-24 bg-white border-b border-slate-200 relative">
       <div className="max-w-5xl mx-auto px-6 lg:px-8">
-        <SectionReveal className="p-8 sm:p-14 rounded-3xl bg-gradient-to-br from-[#f8fafd] via-white to-blue-50/40 border border-slate-200 shadow-xl text-center relative overflow-hidden">
+        <SectionReveal className="p-8 sm:p-14 rounded-3xl bg-gradient-to-br from-[#f8fafd] via-white to-emerald-50/40 border border-slate-200 shadow-xl text-center relative overflow-hidden">
 
           <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#070c18] mb-4">
             {brochure.heading}
@@ -409,19 +417,27 @@ export default function PeopleOPage() {
             </p>
           </div> : <form
             onSubmit={handleBrochureDownload}
-            className="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto mb-6"
+            className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full max-w-4xl mx-auto mb-6"
           >
+            <input
+              type="text"
+              required
+              placeholder={brochure.namePlaceholder}
+              value={brochureName}
+              onChange={(e) => setBrochureName(e.target.value)}
+              className="w-full sm:flex-1 min-w-[200px] px-5 py-3.5 rounded-full border border-slate-300 focus:outline-none focus:border-[#059669] text-sm text-[#070c18] bg-white shadow-inner"
+            />
             <input
               type="email"
               required
               placeholder={brochure.emailPlaceholder}
               value={brochureEmail}
               onChange={(e) => setBrochureEmail(e.target.value)}
-              className="w-full px-5 py-3.5 rounded-full border border-slate-300 focus:outline-none focus:border-[#0085B8] text-sm text-[#070c18] bg-white shadow-inner"
+              className="w-full sm:flex-1 min-w-[220px] px-5 py-3.5 rounded-full border border-slate-300 focus:outline-none focus:border-[#059669] text-sm text-[#070c18] bg-white shadow-inner"
             />
             <button
               type="submit"
-              className="oasys-cta oasys-cta--primary w-full sm:w-auto whitespace-nowrap"
+              className="oasys-cta oasys-cta--primary w-full sm:w-auto shrink-0 whitespace-nowrap"
             >
               {brochure.submitLabel}
             </button>
@@ -438,25 +454,25 @@ export default function PeopleOPage() {
 
     {
       /* ══════════════════════════════════════════════════════════════════════
-         9. FREQUENTLY ASKED QUESTIONS (FAQS)
+         8. FREQUENTLY ASKED QUESTIONS (FAQS)
          ══════════════════════════════════════════════════════════════════════ */
     }
     <OasysFaqSection
       faqs={faqs}
-      background="#ffffff"
+      background="#f4f7fc"
       subtitle={faq.subtitle}
     />
 
     {
       /* ══════════════════════════════════════════════════════════════════════
-         10. FINAL CTA (HIGH-IMPACT ENTERPRISE CONVERSION)
+         9. FINAL CTA (MAKE YOUR NEXT STOCK DECISION WITH CONFIDENCE)
          ══════════════════════════════════════════════════════════════════════ */
     }
     <section className="py-24 sm:py-32 bg-[#070c18] text-white relative overflow-hidden text-center">
       {
-        /* Ambient Radial Blue Glow */
+        /* Ambient Radial Emerald Glow */
       }
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-blue-600/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-emerald-600/15 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-4xl mx-auto px-6 lg:px-8 relative z-10">
         <SectionReveal>

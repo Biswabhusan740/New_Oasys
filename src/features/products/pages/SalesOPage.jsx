@@ -1,26 +1,27 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "motion/react";
-import BookStrategyCall from "../../form/BookStrategyCall";
-import { InoOCockpit } from "../../components/products/ProductCockpits";
-import ProductHero from "../../components/products/ProductHero";
-import ProductWorkflowFlow from "../../components/products/ProductWorkflowFlow";
-import AccordionGallery from "../../components/AccordionGallery";
-import OasysFaqSection from "../../components/common/OasysFaqSection";
-import OasysBrandFadeCard from "../../components/common/OasysBrandFadeCard";
+import BookStrategyCall from "@/form/BookStrategyCall";
+import { SalesOCockpit } from "../components/ProductCockpits";
+import ProductHero from "../components/ProductHero";
+import { resolveAsset } from "@/assets/assetRegistry";
 import { getSection } from "@/services/content/pageContent";
-import page_ino_o from "@/content/pages/products/ino-o.json";
+import page_sales_o from "@/content/pages/products/sales-o.json";
+import ProductWorkflowFlow from "@/components/products/ProductWorkflowFlow";
+import AccordionGallery from "@/components/AccordionGallery";
+import OasysFaqSection from "@/components/common/OasysFaqSection";
+import OasysBrandFadeCard from "@/components/common/OasysBrandFadeCard";
 
-const page = page_ino_o;
-const hero = getSection(page, "ino-o-hero");
-const intro = getSection(page, "ino-o-intro");
-const features = getSection(page, "ino-o-features");
-const workflow = getSection(page, "ino-o-workflow");
-const industriesSec = getSection(page, "ino-o-industries");
-const modules = getSection(page, "ino-o-modules");
-const faq = getSection(page, "ino-o-faq");
-const cta = getSection(page, "ino-o-cta");
+const page = page_sales_o;
+const hero = getSection(page, "sales-o-hero");
+const intro = getSection(page, "sales-o-intro");
+const features = getSection(page, "sales-o-features");
+const workflow = getSection(page, "sales-o-workflow");
+const industriesSec = getSection(page, "sales-o-industries");
+const modules = getSection(page, "sales-o-modules");
+const faq = getSection(page, "sales-o-faq");
+const cta = getSection(page, "sales-o-cta");
 
-const INO_MODULE_IMAGES = modules.images;
+const SALES_MODULE_IMAGES = modules.images;
 function SectionReveal({
   children,
   className = "",
@@ -39,11 +40,11 @@ function SectionReveal({
 function Eyebrow() {
   return null;
 }
-export default function InoOPage() {
+export default function SalesOPage() {
   const [openDemoModal, setOpenDemoModal] = useState(false);
   const [activeFeatureTab, setActiveFeatureTab] = useState(0);
-  const [expandedModules, setExpandedModules] = useState({});
   const [activeWorkflowStep, setActiveWorkflowStep] = useState(0);
+  const [activeModuleTab, setActiveModuleTab] = useState(0);
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
   const keyFeatures = features.items;
   const workflowSteps = workflow.steps;
@@ -63,13 +64,17 @@ export default function InoOPage() {
       primaryCta={{ label: hero.primaryCta.label, onClick: () => setOpenDemoModal(true) }}
       secondaryCta={{ label: hero.secondaryCta.label, href: hero.secondaryCta.href }}
       capabilities={hero.capabilities}
+      image={resolveAsset(hero.image)}
+      imageAlt={hero.imageAlt}
+      imageWidth={1023}
+      imageHeight={639}
     >
-      <InoOCockpit />
+      <SalesOCockpit />
     </ProductHero>
 
     {
       /* ══════════════════════════════════════════════════════════════════════
-         2. INTRODUCTION / DEMO VIDEO
+         2. INTRODUCTION / DEMO VIDEO + WHY CHOOSE OASYS
          ══════════════════════════════════════════════════════════════════════ */
     }
     <section className="pt-8 sm:pt-10 lg:pt-12 pb-20 bg-white border-b border-slate-200 relative">
@@ -84,12 +89,12 @@ export default function InoOPage() {
         </SectionReveal>
 
         {
-          /* Interactive Cinema Frame for Demo */
+          /* Interactive Cinema Frame */
         }
-        <SectionReveal className="relative rounded-3xl overflow-hidden border border-slate-300 shadow-2xl bg-[#070c18] text-white">
+        <SectionReveal className="relative rounded-3xl overflow-hidden border border-slate-300 shadow-2xl bg-[#070c18] text-white mb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[460px]">
             {
-              /* Media Preview Showcase */
+              /* Media Player Showcase */
             }
             <div className="lg:col-span-8 relative min-h-[320px] group">
               <img
@@ -105,7 +110,7 @@ export default function InoOPage() {
                   whileTap={{ scale: 0.95 }}
                   type="button"
                   onClick={() => setOpenDemoModal(true)}
-                  className="w-20 h-20 rounded-full bg-[#7c3aed] text-white flex items-center justify-center shadow-2xl cursor-pointer mb-4 ring-8 ring-purple-500/25"
+                  className="w-20 h-20 rounded-full bg-[#d97706] text-white flex items-center justify-center shadow-2xl cursor-pointer mb-4 ring-8 ring-amber-500/25"
                   aria-label={intro.playAriaLabel}
                 >
                   <svg className="w-8 h-8 ml-1 fill-current" viewBox="0 0 24 24">
@@ -119,7 +124,7 @@ export default function InoOPage() {
             </div>
 
             {
-              /* Sidebar Capabilities */
+              /* Sidebar Highlights */
             }
             <div className="lg:col-span-4 p-8 sm:p-10 flex flex-col justify-between bg-[#0d1527] border-t lg:border-t-0 lg:border-l border-slate-800">
               <div>
@@ -137,12 +142,51 @@ export default function InoOPage() {
                   <span>{intro.highlights[0]}</span>
                 </div>
                 <div className="flex items-center gap-3 text-sm text-slate-200">
-                  <span className="w-2.5 h-2.5 rounded-full bg-purple-400 flex-shrink-0" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-amber-400 flex-shrink-0" />
                   <span>{intro.highlights[1]}</span>
                 </div>
                 <div className="flex items-center gap-3 text-sm text-slate-200">
-                  <span className="w-2.5 h-2.5 rounded-full bg-sky-400 flex-shrink-0" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-blue-400 flex-shrink-0" />
                   <span>{intro.highlights[2]}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </SectionReveal>
+
+        {
+          /* Why Choose Oasys Institutional Credibility Box */
+        }
+        <SectionReveal className="p-8 sm:p-12 rounded-3xl bg-[#f8fafd] border border-slate-200 shadow-md">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-6">
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#070c18] mb-3">
+                {intro.credibility.heading}
+              </h3>
+              <p className="text-base text-slate-600 leading-relaxed font-normal">
+                {intro.credibility.description}
+              </p>
+            </div>
+
+            <div className="lg:col-span-6 grid grid-cols-3 gap-4 text-center">
+              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
+                <div className="text-3xl sm:text-4xl font-extrabold text-[#d97706]">{intro.credibility.stats[0].value}</div>
+                <div className="text-xs font-semibold text-slate-600 mt-2 uppercase tracking-wide">
+                  {intro.credibility.stats[0].label}
+                </div>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
+                <div className="text-3xl sm:text-4xl font-extrabold text-[#070c18]">{intro.credibility.stats[1].value}</div>
+                <div className="text-xs font-semibold text-slate-600 mt-2 uppercase tracking-wide">
+                  {intro.credibility.stats[1].label}
+                </div>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
+                <div className="text-3xl sm:text-4xl font-extrabold text-[#d97706]">{intro.credibility.stats[2].value}</div>
+                <div className="text-xs font-semibold text-slate-600 mt-2 uppercase tracking-wide">
+                  {intro.credibility.stats[2].label}
                 </div>
               </div>
             </div>
@@ -156,7 +200,7 @@ export default function InoOPage() {
          3. KEY FEATURES / VALUE PROPOSITION (3D INTERACTIVE CARD STACKING)
          ══════════════════════════════════════════════════════════════════════ */
     }
-    <section className="py-24 bg-[#faf5ff]/40 border-b border-slate-200">
+    <section className="py-24 bg-[#fffdfa] border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <SectionReveal className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#070c18] tracking-tight mb-4">
@@ -175,7 +219,7 @@ export default function InoOPage() {
             key={feat.id}
             type="button"
             onClick={() => setActiveFeatureTab(idx)}
-            className={`px-5 py-3 rounded-full text-sm font-semibold transition-all cursor-pointer ${activeFeatureTab === idx ? "bg-[#7c3aed] text-white shadow-lg shadow-purple-600/25 ring-2 ring-purple-400" : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"}`}
+            className={`px-5 py-3 rounded-full text-sm font-semibold transition-all cursor-pointer ${activeFeatureTab === idx ? "bg-[#d97706] text-white shadow-lg shadow-amber-600/25 ring-2 ring-amber-400" : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"}`}
           >
             {feat.title}
           </button>)}
@@ -217,8 +261,8 @@ export default function InoOPage() {
 
                   <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-[#070c18]">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-slate-500 font-medium">{features.metricLabelPrefix}</span>
-                    <span className="text-[#7c3aed]">{feat.metricNumber} {feat.metricLabel}</span>
+                    <span className="text-slate-500 font-medium">{features.guaranteeLabel}</span>
+                    <span className="text-[#d97706]">{feat.metricNumber} {feat.metricLabel}</span>
                   </div>
                 </div>
 
@@ -245,7 +289,7 @@ export default function InoOPage() {
 
     {
       /* ══════════════════════════════════════════════════════════════════════
-         4. HOW IT WORKS / WORKFLOW (4-STAGE PIPELINE)
+         4. HOW IT WORKS / WORKFLOW (5-STEP NARRATIVE JOURNEY)
          ══════════════════════════════════════════════════════════════════════ */
     }
     <section className="py-24 bg-[#070c18] text-white border-b border-slate-800 relative">
@@ -263,14 +307,14 @@ export default function InoOPage() {
           steps={workflowSteps}
           activeStep={activeWorkflowStep}
           onSelectStep={setActiveWorkflowStep}
-          accentColor="#7c3aed"
+          accentColor="#d97706"
         />
       </div>
     </section>
 
     {
       /* ══════════════════════════════════════════════════════════════════════
-         5. INDUSTRIES (WORKPLACES AND CAMPUSES)
+         5. INDUSTRIES (BUILT FOR TEAMS THAT SELL IN THE FIELD)
          ══════════════════════════════════════════════════════════════════════ */
     }
     <section className="py-24 bg-white border-b border-slate-200">
@@ -308,7 +352,7 @@ export default function InoOPage() {
 
     {
       /* ══════════════════════════════════════════════════════════════════════
-         6. ALL MODULES (EXPLORE INO-O MODULES)
+         6. ALL MODULES (EXPLORE SALES-O MODULES)
          ══════════════════════════════════════════════════════════════════════ */
     }
     <section id="modules" className="py-20 lg:py-24 bg-[#F5F8FC] border-b border-[#DCE3EB]">
@@ -324,59 +368,21 @@ export default function InoOPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
           {allModules.map((mod, i) => {
-            const accent = i === 2 ? "#F58220" : "#0085B5";
-            const isLong = mod.desc && mod.desc.length > 135;
-            const isExpanded = !!expandedModules[mod.title];
+            const isFeaturedLast = i === allModules.length - 1;
+            const accent = i % 3 === 1 ? "#F58220" : "#0085B5";
             return (
               <SectionReveal
                 key={mod.title}
                 delay={i * 0.05}
-                className="h-full"
+                className={isFeaturedLast ? "md:col-span-2 h-full" : "h-full"}
               >
                 <OasysBrandFadeCard
                   image={modules.images[i % modules.images.length]}
                   alt={mod.title}
                   title={mod.title}
+                  description={mod.desc}
                   imageHeight="h-44 sm:h-48"
-                >
-                  <p
-                    className={`m-0 text-sm sm:text-[15px] leading-relaxed text-[#475569] ${
-                      isLong && !isExpanded ? "line-clamp-2" : ""
-                    }`}
-                  >
-                    {mod.desc}
-                  </p>
-                  {isLong && (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setExpandedModules((prev) => ({
-                          ...prev,
-                          [mod.title]: !prev[mod.title],
-                        }))
-                      }
-                      className="mt-2 self-start text-xs font-semibold cursor-pointer bg-transparent border-0 p-0 hover:underline"
-                      style={{ color: accent }}
-                    >
-                      {isExpanded ? modules.showLessLabel : modules.readMoreLabel}
-                    </button>
-                  )}
-                  <ul className="mt-auto space-y-2 pt-5 border-t border-[#E1E8EF] list-none p-0 m-0">
-                    {mod.details.map((d, dIdx) => (
-                      <li
-                        key={dIdx}
-                        className="flex items-start gap-2.5 text-[13.5px] text-[#334155] leading-snug"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="mt-[6px] h-1.5 w-1.5 rounded-full shrink-0"
-                          style={{ backgroundColor: accent }}
-                        />
-                        <span>{d}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </OasysBrandFadeCard>
+                />
               </SectionReveal>
             );
           })}
@@ -397,14 +403,14 @@ export default function InoOPage() {
 
     {
       /* ══════════════════════════════════════════════════════════════════════
-         8. FINAL CTA
+         8. FINAL CTA (LET'S BRING IN ACTION)
          ══════════════════════════════════════════════════════════════════════ */
     }
     <section className="py-24 sm:py-32 bg-[#070c18] text-white relative overflow-hidden text-center">
       {
-        /* Ambient Radial Violet Glow */
+        /* Ambient Radial Amber Glow */
       }
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-purple-600/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-amber-600/15 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-4xl mx-auto px-6 lg:px-8 relative z-10">
         <SectionReveal>

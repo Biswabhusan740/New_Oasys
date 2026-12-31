@@ -1,12 +1,12 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "motion/react";
-import BookStrategyCall from "../../form/BookStrategyCall";
-import { TaskOCockpit } from "../../components/products/ProductCockpits";
-import ProductHero from "../../components/products/ProductHero";
-import ProductWorkflowFlow from "../../components/products/ProductWorkflowFlow";
-import AccordionGallery from "../../components/AccordionGallery";
-import OasysFaqSection from "../../components/common/OasysFaqSection";
-import OasysBrandFadeCard from "../../components/common/OasysBrandFadeCard";
+import BookStrategyCall from "@/form/BookStrategyCall";
+import { TaskOCockpit } from "../components/ProductCockpits";
+import ProductHero from "../components/ProductHero";
+import ProductWorkflowFlow from "@/components/products/ProductWorkflowFlow";
+import AccordionGallery from "@/components/AccordionGallery";
+import OasysFaqSection from "@/components/common/OasysFaqSection";
+import OasysBrandFadeCard from "@/components/common/OasysBrandFadeCard";
 import { getSection } from "@/services/content/pageContent";
 import page_task_o from "@/content/pages/products/task-o.json";
 

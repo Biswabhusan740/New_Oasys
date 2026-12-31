@@ -1,27 +1,27 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "motion/react";
-import BookStrategyCall from "../../form/BookStrategyCall";
-import { SalesOCockpit } from "../../components/products/ProductCockpits";
-import ProductHero from "../../components/products/ProductHero";
-import { resolveAsset } from "@/assets/assetRegistry";
+import BookStrategyCall from "@/form/BookStrategyCall";
+import { MeetaTimeCockpit } from "../components/ProductCockpits";
+import ProductHero from "../components/ProductHero";
+import ProductWorkflowFlow from "@/components/products/ProductWorkflowFlow";
+import AccordionGallery from "@/components/AccordionGallery";
+import OasysFaqSection from "@/components/common/OasysFaqSection";
+import OasysBrandFadeCard from "@/components/common/OasysBrandFadeCard";
 import { getSection } from "@/services/content/pageContent";
-import page_sales_o from "@/content/pages/products/sales-o.json";
-import ProductWorkflowFlow from "../../components/products/ProductWorkflowFlow";
-import AccordionGallery from "../../components/AccordionGallery";
-import OasysFaqSection from "../../components/common/OasysFaqSection";
-import OasysBrandFadeCard from "../../components/common/OasysBrandFadeCard";
+import page_meetatime from "@/content/pages/products/meetatime.json";
+import { resolveAsset } from "@/assets/assetRegistry";
 
-const page = page_sales_o;
-const hero = getSection(page, "sales-o-hero");
-const intro = getSection(page, "sales-o-intro");
-const features = getSection(page, "sales-o-features");
-const workflow = getSection(page, "sales-o-workflow");
-const industriesSec = getSection(page, "sales-o-industries");
-const modules = getSection(page, "sales-o-modules");
-const faq = getSection(page, "sales-o-faq");
-const cta = getSection(page, "sales-o-cta");
+const page = page_meetatime;
+const hero = getSection(page, "meetatime-hero");
+const intro = getSection(page, "meetatime-intro");
+const features = getSection(page, "meetatime-features");
+const workflow = getSection(page, "meetatime-workflow");
+const industriesSec = getSection(page, "meetatime-industries");
+const modules = getSection(page, "meetatime-modules");
+const faq = getSection(page, "meetatime-faq");
+const cta = getSection(page, "meetatime-cta");
 
-const SALES_MODULE_IMAGES = modules.images;
+const MEETATIME_MODULE_IMAGES = modules.images;
 function SectionReveal({
   children,
   className = "",
@@ -40,11 +40,10 @@ function SectionReveal({
 function Eyebrow() {
   return null;
 }
-export default function SalesOPage() {
+export default function MeetaTimePage() {
   const [openDemoModal, setOpenDemoModal] = useState(false);
   const [activeFeatureTab, setActiveFeatureTab] = useState(0);
   const [activeWorkflowStep, setActiveWorkflowStep] = useState(0);
-  const [activeModuleTab, setActiveModuleTab] = useState(0);
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
   const keyFeatures = features.items;
   const workflowSteps = workflow.steps;
@@ -66,15 +65,15 @@ export default function SalesOPage() {
       capabilities={hero.capabilities}
       image={resolveAsset(hero.image)}
       imageAlt={hero.imageAlt}
-      imageWidth={1023}
-      imageHeight={639}
+      imageWidth={911}
+      imageHeight={588}
     >
-      <SalesOCockpit />
+      <MeetaTimeCockpit />
     </ProductHero>
 
     {
       /* ══════════════════════════════════════════════════════════════════════
-         2. INTRODUCTION / DEMO VIDEO + WHY CHOOSE OASYS
+         2. INTRODUCTION / DEMO VIDEO
          ══════════════════════════════════════════════════════════════════════ */
     }
     <section className="pt-8 sm:pt-10 lg:pt-12 pb-20 bg-white border-b border-slate-200 relative">
@@ -89,12 +88,12 @@ export default function SalesOPage() {
         </SectionReveal>
 
         {
-          /* Interactive Cinema Frame */
+          /* Interactive Cinema Frame for Demo */
         }
-        <SectionReveal className="relative rounded-3xl overflow-hidden border border-slate-300 shadow-2xl bg-[#070c18] text-white mb-20">
+        <SectionReveal className="relative rounded-3xl overflow-hidden border border-slate-300 shadow-2xl bg-[#070c18] text-white">
           <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[460px]">
             {
-              /* Media Player Showcase */
+              /* Media Preview Showcase */
             }
             <div className="lg:col-span-8 relative min-h-[320px] group">
               <img
@@ -110,7 +109,7 @@ export default function SalesOPage() {
                   whileTap={{ scale: 0.95 }}
                   type="button"
                   onClick={() => setOpenDemoModal(true)}
-                  className="w-20 h-20 rounded-full bg-[#d97706] text-white flex items-center justify-center shadow-2xl cursor-pointer mb-4 ring-8 ring-amber-500/25"
+                  className="w-20 h-20 rounded-full bg-[#4f46e5] text-white flex items-center justify-center shadow-2xl cursor-pointer mb-4 ring-8 ring-indigo-500/25"
                   aria-label={intro.playAriaLabel}
                 >
                   <svg className="w-8 h-8 ml-1 fill-current" viewBox="0 0 24 24">
@@ -124,7 +123,7 @@ export default function SalesOPage() {
             </div>
 
             {
-              /* Sidebar Highlights */
+              /* Sidebar Capabilities */
             }
             <div className="lg:col-span-4 p-8 sm:p-10 flex flex-col justify-between bg-[#0d1527] border-t lg:border-t-0 lg:border-l border-slate-800">
               <div>
@@ -142,51 +141,12 @@ export default function SalesOPage() {
                   <span>{intro.highlights[0]}</span>
                 </div>
                 <div className="flex items-center gap-3 text-sm text-slate-200">
-                  <span className="w-2.5 h-2.5 rounded-full bg-amber-400 flex-shrink-0" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-indigo-400 flex-shrink-0" />
                   <span>{intro.highlights[1]}</span>
                 </div>
                 <div className="flex items-center gap-3 text-sm text-slate-200">
-                  <span className="w-2.5 h-2.5 rounded-full bg-blue-400 flex-shrink-0" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-sky-400 flex-shrink-0" />
                   <span>{intro.highlights[2]}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </SectionReveal>
-
-        {
-          /* Why Choose Oasys Institutional Credibility Box */
-        }
-        <SectionReveal className="p-8 sm:p-12 rounded-3xl bg-[#f8fafd] border border-slate-200 shadow-md">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-6">
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#070c18] mb-3">
-                {intro.credibility.heading}
-              </h3>
-              <p className="text-base text-slate-600 leading-relaxed font-normal">
-                {intro.credibility.description}
-              </p>
-            </div>
-
-            <div className="lg:col-span-6 grid grid-cols-3 gap-4 text-center">
-              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
-                <div className="text-3xl sm:text-4xl font-extrabold text-[#d97706]">{intro.credibility.stats[0].value}</div>
-                <div className="text-xs font-semibold text-slate-600 mt-2 uppercase tracking-wide">
-                  {intro.credibility.stats[0].label}
-                </div>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
-                <div className="text-3xl sm:text-4xl font-extrabold text-[#070c18]">{intro.credibility.stats[1].value}</div>
-                <div className="text-xs font-semibold text-slate-600 mt-2 uppercase tracking-wide">
-                  {intro.credibility.stats[1].label}
-                </div>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
-                <div className="text-3xl sm:text-4xl font-extrabold text-[#d97706]">{intro.credibility.stats[2].value}</div>
-                <div className="text-xs font-semibold text-slate-600 mt-2 uppercase tracking-wide">
-                  {intro.credibility.stats[2].label}
                 </div>
               </div>
             </div>
@@ -200,7 +160,7 @@ export default function SalesOPage() {
          3. KEY FEATURES / VALUE PROPOSITION (3D INTERACTIVE CARD STACKING)
          ══════════════════════════════════════════════════════════════════════ */
     }
-    <section className="py-24 bg-[#fffdfa] border-b border-slate-200">
+    <section className="py-24 bg-[#eef2ff]/30 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <SectionReveal className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#070c18] tracking-tight mb-4">
@@ -219,7 +179,7 @@ export default function SalesOPage() {
             key={feat.id}
             type="button"
             onClick={() => setActiveFeatureTab(idx)}
-            className={`px-5 py-3 rounded-full text-sm font-semibold transition-all cursor-pointer ${activeFeatureTab === idx ? "bg-[#d97706] text-white shadow-lg shadow-amber-600/25 ring-2 ring-amber-400" : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"}`}
+            className={`px-5 py-3 rounded-full text-sm font-semibold transition-all cursor-pointer ${activeFeatureTab === idx ? "bg-[#4f46e5] text-white shadow-lg shadow-indigo-600/25 ring-2 ring-indigo-400" : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"}`}
           >
             {feat.title}
           </button>)}
@@ -261,8 +221,8 @@ export default function SalesOPage() {
 
                   <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-[#070c18]">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-slate-500 font-medium">{features.guaranteeLabel}</span>
-                    <span className="text-[#d97706]">{feat.metricNumber} {feat.metricLabel}</span>
+                    <span className="text-slate-500 font-medium">{features.metricLabelPrefix}</span>
+                    <span className="text-[#4f46e5]">{feat.metricNumber} {feat.metricLabel}</span>
                   </div>
                 </div>
 
@@ -289,7 +249,7 @@ export default function SalesOPage() {
 
     {
       /* ══════════════════════════════════════════════════════════════════════
-         4. HOW IT WORKS / WORKFLOW (5-STEP NARRATIVE JOURNEY)
+         4. HOW IT WORKS / WORKFLOW (4-STAGE PIPELINE)
          ══════════════════════════════════════════════════════════════════════ */
     }
     <section className="py-24 bg-[#070c18] text-white border-b border-slate-800 relative">
@@ -307,14 +267,14 @@ export default function SalesOPage() {
           steps={workflowSteps}
           activeStep={activeWorkflowStep}
           onSelectStep={setActiveWorkflowStep}
-          accentColor="#d97706"
+          accentColor="#4f46e5"
         />
       </div>
     </section>
 
     {
       /* ══════════════════════════════════════════════════════════════════════
-         5. INDUSTRIES (BUILT FOR TEAMS THAT SELL IN THE FIELD)
+         5. INDUSTRIES (BOARDS AND COMMITTEES THAT MEET REGULARLY)
          ══════════════════════════════════════════════════════════════════════ */
     }
     <section className="py-24 bg-white border-b border-slate-200">
@@ -352,7 +312,7 @@ export default function SalesOPage() {
 
     {
       /* ══════════════════════════════════════════════════════════════════════
-         6. ALL MODULES (EXPLORE SALES-O MODULES)
+         6. ALL MODULES (EXPLORE MEETATIME MODULES)
          ══════════════════════════════════════════════════════════════════════ */
     }
     <section id="modules" className="py-20 lg:py-24 bg-[#F5F8FC] border-b border-[#DCE3EB]">
@@ -368,13 +328,12 @@ export default function SalesOPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
           {allModules.map((mod, i) => {
-            const isFeaturedLast = i === allModules.length - 1;
-            const accent = i % 3 === 1 ? "#F58220" : "#0085B5";
+            const accent = i === 1 || i === 4 ? "#F58220" : "#0085B5";
             return (
               <SectionReveal
                 key={mod.title}
                 delay={i * 0.05}
-                className={isFeaturedLast ? "md:col-span-2 h-full" : "h-full"}
+                className={i === allModules.length - 1 ? "md:col-span-2 h-full" : "h-full"}
               >
                 <OasysBrandFadeCard
                   image={modules.images[i % modules.images.length]}
@@ -382,7 +341,23 @@ export default function SalesOPage() {
                   title={mod.title}
                   description={mod.desc}
                   imageHeight="h-44 sm:h-48"
-                />
+                >
+                  <ul className="mt-auto space-y-2 pt-4 border-t border-[#E1E8EF] list-none p-0 m-0">
+                    {mod.details.map((d, dIdx) => (
+                      <li
+                        key={dIdx}
+                        className="flex items-start gap-2.5 text-[13px] text-[#334155] leading-snug"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-[6px] h-1.5 w-1.5 rounded-full shrink-0"
+                          style={{ backgroundColor: accent }}
+                        />
+                        <span>{d}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </OasysBrandFadeCard>
               </SectionReveal>
             );
           })}
@@ -403,14 +378,14 @@ export default function SalesOPage() {
 
     {
       /* ══════════════════════════════════════════════════════════════════════
-         8. FINAL CTA (LET'S BRING IN ACTION)
+         8. FINAL CTA (PLAN YOUR NEXT BOARD MEETING WITH MEETATIME)
          ══════════════════════════════════════════════════════════════════════ */
     }
     <section className="py-24 sm:py-32 bg-[#070c18] text-white relative overflow-hidden text-center">
       {
-        /* Ambient Radial Amber Glow */
+        /* Ambient Radial Indigo Glow */
       }
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-amber-600/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-indigo-600/15 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-4xl mx-auto px-6 lg:px-8 relative z-10">
         <SectionReveal>

@@ -1,27 +1,26 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "motion/react";
-import BookStrategyCall from "../../form/BookStrategyCall";
-import { VimsOCockpit } from "../../components/products/ProductCockpits";
-import ProductHero from "../../components/products/ProductHero";
-import ProductWorkflowFlow from "../../components/products/ProductWorkflowFlow";
-import AccordionGallery from "../../components/AccordionGallery";
-import OasysFaqSection from "../../components/common/OasysFaqSection";
-import OasysBrandFadeCard from "../../components/common/OasysBrandFadeCard";
+import BookStrategyCall from "@/form/BookStrategyCall";
+import { InoOCockpit } from "../components/ProductCockpits";
+import ProductHero from "../components/ProductHero";
+import ProductWorkflowFlow from "@/components/products/ProductWorkflowFlow";
+import AccordionGallery from "@/components/AccordionGallery";
+import OasysFaqSection from "@/components/common/OasysFaqSection";
+import OasysBrandFadeCard from "@/components/common/OasysBrandFadeCard";
 import { getSection } from "@/services/content/pageContent";
-import page_vims_o from "@/content/pages/products/vims-o.json";
-import { resolveAsset } from "@/assets/assetRegistry";
+import page_ino_o from "@/content/pages/products/ino-o.json";
 
-const page = page_vims_o;
-const hero = getSection(page, "vims-o-hero");
-const intro = getSection(page, "vims-o-intro");
-const features = getSection(page, "vims-o-features");
-const workflow = getSection(page, "vims-o-workflow");
-const industriesSec = getSection(page, "vims-o-industries");
-const modules = getSection(page, "vims-o-modules");
-const faq = getSection(page, "vims-o-faq");
-const cta = getSection(page, "vims-o-cta");
+const page = page_ino_o;
+const hero = getSection(page, "ino-o-hero");
+const intro = getSection(page, "ino-o-intro");
+const features = getSection(page, "ino-o-features");
+const workflow = getSection(page, "ino-o-workflow");
+const industriesSec = getSection(page, "ino-o-industries");
+const modules = getSection(page, "ino-o-modules");
+const faq = getSection(page, "ino-o-faq");
+const cta = getSection(page, "ino-o-cta");
 
-const VIMS_MODULE_IMAGES = modules.images;
+const INO_MODULE_IMAGES = modules.images;
 function SectionReveal({
   children,
   className = "",
@@ -40,14 +39,15 @@ function SectionReveal({
 function Eyebrow() {
   return null;
 }
-export default function VimsOPage() {
+export default function InoOPage() {
   const [openDemoModal, setOpenDemoModal] = useState(false);
   const [activeFeatureTab, setActiveFeatureTab] = useState(0);
+  const [expandedModules, setExpandedModules] = useState({});
   const [activeWorkflowStep, setActiveWorkflowStep] = useState(0);
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
   const keyFeatures = features.items;
   const workflowSteps = workflow.steps;
-  const teams = industriesSec.items;
+  const industries = industriesSec.items;
   const allModules = modules.items;
   const faqs = faq.items;
   return <div className="relative w-full bg-white text-[#070c18] overflow-x-hidden">
@@ -63,12 +63,8 @@ export default function VimsOPage() {
       primaryCta={{ label: hero.primaryCta.label, onClick: () => setOpenDemoModal(true) }}
       secondaryCta={{ label: hero.secondaryCta.label, href: hero.secondaryCta.href }}
       capabilities={hero.capabilities}
-      image={resolveAsset(hero.image)}
-      imageAlt={hero.imageAlt}
-      imageWidth={953}
-      imageHeight={612}
     >
-      <VimsOCockpit />
+      <InoOCockpit />
     </ProductHero>
 
     {
@@ -109,7 +105,7 @@ export default function VimsOPage() {
                   whileTap={{ scale: 0.95 }}
                   type="button"
                   onClick={() => setOpenDemoModal(true)}
-                  className="w-20 h-20 rounded-full bg-[#e11d48] text-white flex items-center justify-center shadow-2xl cursor-pointer mb-4 ring-8 ring-rose-500/25"
+                  className="w-20 h-20 rounded-full bg-[#7c3aed] text-white flex items-center justify-center shadow-2xl cursor-pointer mb-4 ring-8 ring-purple-500/25"
                   aria-label={intro.playAriaLabel}
                 >
                   <svg className="w-8 h-8 ml-1 fill-current" viewBox="0 0 24 24">
@@ -141,7 +137,7 @@ export default function VimsOPage() {
                   <span>{intro.highlights[0]}</span>
                 </div>
                 <div className="flex items-center gap-3 text-sm text-slate-200">
-                  <span className="w-2.5 h-2.5 rounded-full bg-rose-400 flex-shrink-0" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-purple-400 flex-shrink-0" />
                   <span>{intro.highlights[1]}</span>
                 </div>
                 <div className="flex items-center gap-3 text-sm text-slate-200">
@@ -160,7 +156,7 @@ export default function VimsOPage() {
          3. KEY FEATURES / VALUE PROPOSITION (3D INTERACTIVE CARD STACKING)
          ══════════════════════════════════════════════════════════════════════ */
     }
-    <section className="py-24 bg-[#fff1f2]/30 border-b border-slate-200">
+    <section className="py-24 bg-[#faf5ff]/40 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <SectionReveal className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#070c18] tracking-tight mb-4">
@@ -179,7 +175,7 @@ export default function VimsOPage() {
             key={feat.id}
             type="button"
             onClick={() => setActiveFeatureTab(idx)}
-            className={`px-5 py-3 rounded-full text-sm font-semibold transition-all cursor-pointer ${activeFeatureTab === idx ? "bg-[#e11d48] text-white shadow-lg shadow-rose-600/25 ring-2 ring-rose-400" : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"}`}
+            className={`px-5 py-3 rounded-full text-sm font-semibold transition-all cursor-pointer ${activeFeatureTab === idx ? "bg-[#7c3aed] text-white shadow-lg shadow-purple-600/25 ring-2 ring-purple-400" : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"}`}
           >
             {feat.title}
           </button>)}
@@ -222,7 +218,7 @@ export default function VimsOPage() {
                   <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-[#070c18]">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
                     <span className="text-slate-500 font-medium">{features.metricLabelPrefix}</span>
-                    <span className="text-[#e11d48]">{feat.metricNumber} {feat.metricLabel}</span>
+                    <span className="text-[#7c3aed]">{feat.metricNumber} {feat.metricLabel}</span>
                   </div>
                 </div>
 
@@ -249,7 +245,7 @@ export default function VimsOPage() {
 
     {
       /* ══════════════════════════════════════════════════════════════════════
-         4. HOW IT WORKS / WORKFLOW (5-STAGE CONNECTED PIPELINE)
+         4. HOW IT WORKS / WORKFLOW (4-STAGE PIPELINE)
          ══════════════════════════════════════════════════════════════════════ */
     }
     <section className="py-24 bg-[#070c18] text-white border-b border-slate-800 relative">
@@ -267,14 +263,14 @@ export default function VimsOPage() {
           steps={workflowSteps}
           activeStep={activeWorkflowStep}
           onSelectStep={setActiveWorkflowStep}
-          accentColor="#e11d48"
+          accentColor="#7c3aed"
         />
       </div>
     </section>
 
     {
       /* ══════════════════════════════════════════════════════════════════════
-         5. TEAMS AND USE CASES
+         5. INDUSTRIES (WORKPLACES AND CAMPUSES)
          ══════════════════════════════════════════════════════════════════════ */
     }
     <section className="py-24 bg-white border-b border-slate-200">
@@ -289,10 +285,10 @@ export default function VimsOPage() {
         </SectionReveal>
 
         <AccordionGallery
-          items={teams.map((team) => ({
-            image: team.img,
-            label: team.title,
-            description: team.desc,
+          items={industries.map((ind) => ({
+            image: ind.img,
+            label: ind.title,
+            description: ind.desc,
             link: industriesSec.linkHref,
           }))}
           defaultIndex={0}
@@ -312,7 +308,7 @@ export default function VimsOPage() {
 
     {
       /* ══════════════════════════════════════════════════════════════════════
-         6. ALL MODULES (EXPLORE VIMS-O MODULES)
+         6. ALL MODULES (EXPLORE INO-O MODULES)
          ══════════════════════════════════════════════════════════════════════ */
     }
     <section id="modules" className="py-20 lg:py-24 bg-[#F5F8FC] border-b border-[#DCE3EB]">
@@ -328,20 +324,59 @@ export default function VimsOPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
           {allModules.map((mod, i) => {
-            const accent = i === 1 || i === 4 ? "#F58220" : "#0085B5";
+            const accent = i === 2 ? "#F58220" : "#0085B5";
+            const isLong = mod.desc && mod.desc.length > 135;
+            const isExpanded = !!expandedModules[mod.title];
             return (
               <SectionReveal
                 key={mod.title}
                 delay={i * 0.05}
-                className={i === allModules.length - 1 ? "md:col-span-2 h-full" : "h-full"}
+                className="h-full"
               >
                 <OasysBrandFadeCard
                   image={modules.images[i % modules.images.length]}
                   alt={mod.title}
                   title={mod.title}
-                  description={mod.desc}
                   imageHeight="h-44 sm:h-48"
-                />
+                >
+                  <p
+                    className={`m-0 text-sm sm:text-[15px] leading-relaxed text-[#475569] ${
+                      isLong && !isExpanded ? "line-clamp-2" : ""
+                    }`}
+                  >
+                    {mod.desc}
+                  </p>
+                  {isLong && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpandedModules((prev) => ({
+                          ...prev,
+                          [mod.title]: !prev[mod.title],
+                        }))
+                      }
+                      className="mt-2 self-start text-xs font-semibold cursor-pointer bg-transparent border-0 p-0 hover:underline"
+                      style={{ color: accent }}
+                    >
+                      {isExpanded ? modules.showLessLabel : modules.readMoreLabel}
+                    </button>
+                  )}
+                  <ul className="mt-auto space-y-2 pt-5 border-t border-[#E1E8EF] list-none p-0 m-0">
+                    {mod.details.map((d, dIdx) => (
+                      <li
+                        key={dIdx}
+                        className="flex items-start gap-2.5 text-[13.5px] text-[#334155] leading-snug"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-[6px] h-1.5 w-1.5 rounded-full shrink-0"
+                          style={{ backgroundColor: accent }}
+                        />
+                        <span>{d}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </OasysBrandFadeCard>
               </SectionReveal>
             );
           })}
@@ -362,14 +397,14 @@ export default function VimsOPage() {
 
     {
       /* ══════════════════════════════════════════════════════════════════════
-         8. FINAL CTA (WALK THROUGH YOUR INVOICE APPROVAL PROCESS)
+         8. FINAL CTA
          ══════════════════════════════════════════════════════════════════════ */
     }
     <section className="py-24 sm:py-32 bg-[#070c18] text-white relative overflow-hidden text-center">
       {
-        /* Ambient Radial Rose Glow */
+        /* Ambient Radial Violet Glow */
       }
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-rose-600/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-purple-600/15 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-4xl mx-auto px-6 lg:px-8 relative z-10">
         <SectionReveal>

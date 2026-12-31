@@ -77,34 +77,34 @@
   },
   {
     "name": "b5-products",
-    "file": "src/pages/products/ProductsLandingPage.jsx"
+    "file": "src/features/products/pages/ProductsLandingPage.jsx"
   },
   {
     "name": "b5-people-o",
-    "file": "src/pages/products/PeopleOPage.jsx"
+    "file": "src/features/products/pages/PeopleOPage.jsx"
   },
   {
     "name": "b5-dravya-o",
-    "file": "src/pages/products/DravyaOPage.jsx"
+    "file": "src/features/products/pages/DravyaOPage.jsx"
   },
   {
     "name": "b5-sales-o",
-    "file": "src/pages/products/SalesOPage.jsx"
+    "file": "src/features/products/pages/SalesOPage.jsx"
   },
   {
     "name": "b5-ino-o",
-    "file": "src/pages/products/InoOPage.jsx"
+    "file": "src/features/products/pages/InoOPage.jsx"
   },
   {
     "name": "b5-task-o",
-    "file": "src/pages/products/TaskOPage.jsx"
+    "file": "src/features/products/pages/TaskOPage.jsx"
   },
   {
     "name": "b5-meetatime",
-    "file": "src/pages/products/MeetaTimePage.jsx"
+    "file": "src/features/products/pages/MeetaTimePage.jsx"
   },
   {
     "name": "b5-vims-o",
-    "file": "src/pages/products/VimsOPage.jsx"
+    "file": "src/features/products/pages/VimsOPage.jsx"
   }
 ]

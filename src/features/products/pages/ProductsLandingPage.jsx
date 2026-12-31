@@ -2,8 +2,8 @@ import { useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
-import { SmoothScrollProductHero } from "@/components/products/SmoothScrollProductHero";
-import InteractiveSlatProductHero from "@/components/products/InteractiveSlatProductHero";
+import { SmoothScrollProductHero } from "@/features/products/components/SmoothScrollProductHero";
+import InteractiveSlatProductHero from "@/features/products/components/InteractiveSlatProductHero";
 import { getSection } from "@/services/content/pageContent";
 import page_products from "@/content/pages/products/index.json";
 
