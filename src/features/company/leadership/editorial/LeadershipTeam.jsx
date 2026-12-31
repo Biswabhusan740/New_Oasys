@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Search } from "lucide-react";
 
 /** Seniority from the designation text — lower = more senior. Used only to order people; the CMS order breaks ties. */
 const rankOf = (designation = "") => {

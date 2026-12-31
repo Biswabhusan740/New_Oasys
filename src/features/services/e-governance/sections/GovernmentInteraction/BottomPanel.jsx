@@ -1,5 +1,4 @@
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowRight } from "lucide-react";
 
 /**
  * BottomPanel Component

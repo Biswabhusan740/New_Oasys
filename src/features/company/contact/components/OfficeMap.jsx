@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";

@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence, useInView, useReducedMotion } from "motion/react";
+import { useInView, useReducedMotion } from "motion/react";
 import Lenis from "lenis";
 import { getSection } from "@/services/content/pageContent";
 import page_cybersecurity from "@/content/pages/services/cybersecurity.json";

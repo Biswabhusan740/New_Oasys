@@ -1,20 +1,7 @@
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "motion/react";
-import {
-  Award,
-  Trophy,
-  Medal,
-  ShieldCheck,
-  CheckCircle2,
-  Star,
-  Sparkles,
-  ArrowUpRight,
-  Crown,
-  Layers,
-  Building2,
-  FileText,
-} from "lucide-react";
+import { motion, AnimatePresence, useScroll, useSpring } from "motion/react";
+import { CheckCircle2, ArrowUpRight } from "lucide-react";
 import { hero, credentialsSection, journeySection, citationsSection, notice, cta, CREDENTIALS, SUCCESS_JOURNEY, CITATIONS } from "./awards.constants";
 import { SvgBackdrop } from "./components/SvgBackdrop";
 import { ParallaxCard } from "./components/ParallaxCard";

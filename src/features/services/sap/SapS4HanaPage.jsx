@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { Accordion, ArrowLink, ImagePanel, Reveal, SectionHeading } from "../components/ui";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ImagePanel, Reveal, SectionHeading } from "../components/ui";
 import { getSection } from "@/services/content/pageContent";
 import page_sap_s4hana from "@/content/pages/services/sap-s4hana.json";
 import { resolveAsset } from "@/assets/assetRegistry";

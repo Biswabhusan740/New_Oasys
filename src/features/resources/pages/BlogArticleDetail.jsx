@@ -1,16 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  ArrowLeft,
-  Calendar,
-  Check,
-  ChevronDown,
-  Clock,
-  Copy,
-  Linkedin,
-  Share2,
-  Twitter,
-} from "lucide-react";
+import { ArrowLeft, Calendar, Check, Clock, Copy, Linkedin, Share2, Twitter } from "lucide-react";
 import { motion, useScroll } from "motion/react";
 import ResourceLayout from "../components/ResourceChrome";
 import PostFaq from "../components/PostFaq";

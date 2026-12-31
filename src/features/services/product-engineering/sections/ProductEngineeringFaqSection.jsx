@@ -1,6 +1,3 @@
-import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 const NAVY = "#0b1324";
 const ACCENT_BLUE = "#1657ff";

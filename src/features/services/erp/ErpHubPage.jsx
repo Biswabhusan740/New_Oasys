@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
-import { Accordion, ArrowLink, Reveal, SectionHeading } from "../components/ui";
+import { Reveal, SectionHeading } from "../components/ui";
 import { getSection } from "@/services/content/pageContent";
 import page_erp_hub from "@/content/pages/services/erp-hub.json";
 import { resolveAsset } from "@/assets/assetRegistry";

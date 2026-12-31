@@ -1,16 +1,5 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate, Link, useSearchParams } from "react-router-dom";
-import {
-  ChevronDown,
-  UserPen,
-  FileUp,
-  Briefcase,
-  XCircle,
-  LogOut,
-  Copy,
-  Check,
-  Camera,
-} from "lucide-react";
 import { CandidateService } from "@/services/candidateService";
 import CandidateAuth from "./CandidateAuth";
 import CandidateProfileWizard from "./CandidateProfileWizard";

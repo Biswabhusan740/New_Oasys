@@ -5,35 +5,7 @@ import { CandidateService } from "@/services/candidateService";
 import {
   JOB_OPENINGS
 } from "@/shared/data/careersData";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Search,
-  MapPin,
-  Clock,
-  X,
-  Upload,
-  Check,
-  Code2,
-  Briefcase,
-  Sparkles,
-  Minus,
-  Plus,
-  RotateCcw,
-  GraduationCap,
-  Users,
-  BookOpen,
-  Compass,
-  Play,
-  ChevronLeft,
-  ChevronRight,
-  Linkedin,
-  Instagram,
-  Award,
-  Bookmark,
-  Star
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Search, MapPin, Clock, X, Upload, Check, Code2, Briefcase, Bookmark, Star } from "lucide-react";
 import { getSection } from "@/services/content/pageContent";
 import page_careers from "@/content/pages/careers/careers.json";
 import { resolveAsset } from "@/assets/assetRegistry";

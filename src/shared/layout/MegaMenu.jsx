@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import MegaMenuCard from "./MegaMenuCard.jsx";
 import { getGlobalSync } from "../../services/content/contentService";
 import BookStrategyCall from "../components/BookStrategyCall.jsx";

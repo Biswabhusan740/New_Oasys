@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { Play, User, Code2 } from "lucide-react";
+import { User } from "lucide-react";
 import whoWeAreBg from "@/assets/images/WhoWeAre.png";
 
 const COLORS = {

@@ -1,7 +1,7 @@
 // src/components/products/SmoothScrollProductHero.jsx
 // Smooth scroll parallax reveal showcasing Oasys Sovereign Products
 
-import React, { useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   motion,

@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import Hero from "../components/Hero";
 import WhoWeAreSection from "./components/Ourstory";
 import MissionVision from "./components/MissionVision";

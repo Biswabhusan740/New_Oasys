@@ -1,5 +1,4 @@
-import { useState, useRef } from "react";
-import { motion, AnimatePresence, useInView, useReducedMotion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 
 import OasysFaqSection from "@/shared/components/OasysFaqSection";
 import { getSection } from "@/services/content/pageContent";

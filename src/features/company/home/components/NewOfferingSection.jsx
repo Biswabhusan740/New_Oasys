@@ -14,16 +14,11 @@ import {
   useState,
 } from "react";
 
-import { ArrowRight, Cpu, Layers } from "lucide-react";
 import { TechLogo } from "../../technology/TechLogos";
 import { GlassSphere } from "./offering/GlassSphere";
 import { DetailCard } from "./offering/DetailCard";
 
-import {
-  INNER_TECHS,
-  OUTER_TECHS,
-//   type EcosystemTechnology,
-} from "../data/offerings.data";
+import "../data/offerings.data";
 
 /* =========================================================
    POSITION HELPER

@@ -1,16 +1,6 @@
 import { useState, useRef } from "react";
 import { motion, useInView } from "motion/react";
-import {
-  Edit3,
-  Cpu,
-  Layers,
-  Factory,
-  RotateCw,
-  ArrowRight,
-  ArrowLeft,
-  ChevronRight,
-  CheckCircle2,
-} from "lucide-react";
+import { Edit3, Cpu, Layers, Factory, RotateCw, ArrowRight } from "lucide-react";
 import { getSection } from "@/services/content/pageContent";
 import page_product_engineering from "@/content/pages/services/product-engineering.json";
 import { resolveAsset } from "@/assets/assetRegistry";

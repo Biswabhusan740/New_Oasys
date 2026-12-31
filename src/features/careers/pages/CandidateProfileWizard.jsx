@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { useNavigate, useSearchParams, Link } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import { CandidateService } from "@/services/candidateService";
 import { JOB_OPENINGS } from "@/shared/data/careersData";

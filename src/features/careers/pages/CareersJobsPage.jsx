@@ -1,27 +1,7 @@
-import React, { useState, useMemo, useEffect, useRef } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
-import {
-  Search,
-  Minus,
-  Plus,
-  RotateCcw,
-  ArrowRight,
-  ArrowUpRight,
-  Briefcase,
-  User,
-  CheckCircle2,
-  Clock,
-  ChevronDown,
-  X,
-  LogOut,
-  ExternalLink,
-  FileText,
-  Shield,
-  MapPin,
-  Calendar,
-  AlertCircle
-} from "lucide-react";
+import { Search, Minus, Plus, RotateCcw, ArrowRight, ArrowUpRight, Briefcase, CheckCircle2, X, ExternalLink } from "lucide-react";
 import { JOB_OPENINGS } from "@/shared/data/careersData";
 import { CandidateService } from "@/services/candidateService";
 import "./careers.css";

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring, useTransform } from "motion/react";
 import { Link } from "react-router-dom";
 import { useDispatch } from "react-redux";
@@ -7,7 +7,7 @@ import RichText from "../../components/RichText";
 import { contactPage } from "@/store/website/websiteThunk";
 import { getEmail } from "@/services/content/contactDetails";
 import contactConsultImg from "@/assets/images/contact/contact-hero-4k.jpg";
-import { EASE, COPY, INTERESTS, inputCls } from "./enquiryForm.constants";
+import { EASE, COPY, inputCls } from "./enquiryForm.constants";
 import { InterestsDropdown } from "./InterestsDropdown";
 
 const HEADING_FONT = { fontFamily: "Helvetica, Arial, sans-serif" };

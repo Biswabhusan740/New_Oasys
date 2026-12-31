@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { motion, useScroll, useTransform, useMotionValue, animate, AnimatePresence } from "motion/react";
-import { Tech3DCardVisual, Independent3DLogo } from "./TechLogos";
+import { motion, useScroll, useTransform, AnimatePresence } from "motion/react";
+import { Independent3DLogo } from "./TechLogos";
 import { BackgroundGradientAnimation } from "./components/background-gradient-animation";
 import { TechnologyDetailModal } from "./components/TechnologyDetailModal";
 import { SpatialScatterCanvas } from "./components/SpatialScatterCanvas";

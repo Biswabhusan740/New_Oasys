@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { CandidateService } from "@/services/candidateService";
 import { JOB_OPENINGS } from "@/shared/data/careersData";
-import { ArrowLeft, Briefcase, CheckCircle2 } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import loginBgImg from "@/assets/images/careers/oasys-career-login-bg.jpg";
 import "./candidateAuth.css";
 import page from "@/content/pages/careers/candidate-auth.json";

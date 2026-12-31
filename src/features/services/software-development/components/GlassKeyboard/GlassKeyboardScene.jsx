@@ -1,4 +1,4 @@
-import { Suspense, useRef, useMemo, useEffect } from "react";
+import { Suspense, useRef, useEffect } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { KEYBOARD_LAYOUT, KEY_DEPTH } from "./keyboardLayout";

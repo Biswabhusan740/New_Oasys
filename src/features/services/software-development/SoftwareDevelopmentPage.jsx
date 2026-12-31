@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { motion, useInView, useReducedMotion, AnimatePresence, useScroll, useTransform, useSpring } from "motion/react";
+import { motion, useInView, useReducedMotion, useScroll, useTransform, useSpring } from "motion/react";
 import { useNavigate } from "react-router-dom";
 import SoftwareDevelopmentHero from "./sections/SoftwareDevelopmentHero";
 import SoftwareChallengesSection from "./sections/SoftwareChallengesSection";

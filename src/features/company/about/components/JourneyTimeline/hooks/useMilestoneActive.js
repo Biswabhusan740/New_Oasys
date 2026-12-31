@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useMotionValueEvent, MotionValue } from "motion/react";
+import { useMotionValueEvent } from "motion/react";
 
 /** Latches true once scroll progress passes the milestone's point on the path. */
 export function useMilestoneActive(progress, at) {

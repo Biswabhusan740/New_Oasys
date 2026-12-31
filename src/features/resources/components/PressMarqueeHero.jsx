@@ -17,12 +17,12 @@ import cs08 from "@/assets/images/case-studies/cs-08.webp";
 import cs09 from "@/assets/images/case-studies/cs-09.webp";
 import cs10 from "@/assets/images/case-studies/cs-10.webp";
 import cs11 from "@/assets/images/case-studies/cs-11.webp";
-import cs12 from "@/assets/images/case-studies/cs-12.webp";
+import "@/assets/images/case-studies/cs-12.webp";
 
 import gis01 from "@/assets/images/gis-bento/gis-01.webp";
 import gis02 from "@/assets/images/gis-bento/gis-02.webp";
 import gis03 from "@/assets/images/gis-bento/gis-03.webp";
-import gis04 from "@/assets/images/gis-bento/gis-04.webp";
+import "@/assets/images/gis-bento/gis-04.webp";
 import gis05 from "@/assets/images/gis-bento/gis-05.webp";
 import gis06 from "@/assets/images/gis-bento/gis-06.webp";
 

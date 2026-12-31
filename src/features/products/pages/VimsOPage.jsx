@@ -1,5 +1,5 @@
-import { useState, useRef } from "react";
-import { motion, AnimatePresence, useScroll, useTransform } from "motion/react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import BookStrategyCall from "@/shared/components/BookStrategyCall";
 import { VimsOCockpit } from "../components/ProductCockpits";
 import ProductHero from "../components/ProductHero";
@@ -10,7 +10,7 @@ import OasysBrandFadeCard from "@/shared/components/OasysBrandFadeCard";
 import { getSection } from "@/services/content/pageContent";
 import page_vims_o from "@/content/pages/products/vims-o.json";
 import { resolveAsset } from "@/assets/assetRegistry";
-import { SectionReveal, Eyebrow } from "../components/pageHelpers";
+import { SectionReveal } from "../components/pageHelpers";
 
 const page = page_vims_o;
 const hero = getSection(page, "vims-o-hero");

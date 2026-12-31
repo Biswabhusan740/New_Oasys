@@ -1,9 +1,4 @@
-import {
-  motion,
-  useMotionValueEvent,
-  useTransform,
-  MotionValue,
-} from "motion/react";
+import { motion, useMotionValueEvent, useTransform } from "motion/react";
 import { useMemo, useState } from "react";
 import { buildPath, nodeProgress, nodeX, pointAt, SVG_H, yAt } from "./pathGeometry";
 import { OrbStage } from "./OrbStage";

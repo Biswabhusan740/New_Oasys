@@ -4,8 +4,8 @@ import ProductLifecycleServicesSection from "./sections/ProductLifecycleServices
 import ProductDevelopmentJourneySection from "./sections/ProductDevelopmentJourneySection";
 import IndustriesWeServeSection from "./sections/IndustriesWeServeSection";
 import ProductEngineeringFaqSection from "./sections/ProductEngineeringFaqSection";
-import EnterpriseBackground from "./components/EnterpriseBackground";
-import { useEffect, useRef, useState } from "react";
+import "./components/EnterpriseBackground";
+import { useEffect, useRef } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { useNavigate } from "react-router-dom";
 import { getSection } from "@/services/content/pageContent";

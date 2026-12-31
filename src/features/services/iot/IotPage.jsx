@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
-import { AnimatePresence, useReducedMotion } from "motion/react";
-import { Activity, Cpu, Droplets, Factory, LayoutDashboard, Landmark, Layers, LifeBuoy, Lightbulb, Radio, Workflow } from "lucide-react";
+import { useReducedMotion } from "motion/react";
+import { Droplets, Factory, Lightbulb } from "lucide-react";
 import OasysFaqSection from "@/shared/components/OasysFaqSection";
 import "../components/OasysConsultationSection";
 import { getSection } from "@/services/content/pageContent";

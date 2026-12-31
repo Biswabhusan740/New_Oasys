@@ -1,5 +1,5 @@
-import { useState, useRef } from "react";
-import { motion, AnimatePresence, useScroll, useTransform } from "motion/react";
+import { useState } from "react";
+import { motion } from "motion/react";
 import BookStrategyCall from "@/shared/components/BookStrategyCall";
 import { DravyaOCockpit } from "../components/ProductCockpits";
 import ProductHero from "../components/ProductHero";
@@ -9,7 +9,7 @@ import page_dravya_o from "@/content/pages/products/dravya-o.json";
 import ProductWorkflowFlow from "@/shared/components/ProductWorkflowFlow";
 import AccordionGallery from "@/shared/components/AccordionGallery";
 import OasysFaqSection from "@/shared/components/OasysFaqSection";
-import { SectionReveal, Eyebrow } from "../components/pageHelpers";
+import { SectionReveal } from "../components/pageHelpers";
 
 const page = page_dravya_o;
 const hero = getSection(page, "dravya-o-hero");

@@ -1,5 +1,4 @@
 import { motion } from "motion/react";
-import { Landmark } from "lucide-react";
 import { getSection } from "@/services/content/pageContent";
 import page_e_governance from "@/content/pages/services/e-governance.json";
 

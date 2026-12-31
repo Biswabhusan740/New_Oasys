@@ -9,7 +9,7 @@
  * - High-contrast editorial typography and action CTAs
  */
 
-import React, { useRef, useMemo, useEffect, useCallback } from "react";
+import { useRef, useMemo, useEffect, useCallback } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { motion, useMotionValue, useSpring } from "motion/react";

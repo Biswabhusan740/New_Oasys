@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import { FONT_STACK, PREMIUM_EASE, clamp } from "./journey.constants";
+import { FONT_STACK, PREMIUM_EASE } from "./journey.constants";
 
 /* =========================================================
    STORY CARD

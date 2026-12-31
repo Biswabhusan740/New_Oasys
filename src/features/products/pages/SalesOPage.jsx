@@ -1,5 +1,5 @@
-import { useState, useRef } from "react";
-import { motion, AnimatePresence, useScroll, useTransform } from "motion/react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import BookStrategyCall from "@/shared/components/BookStrategyCall";
 import { SalesOCockpit } from "../components/ProductCockpits";
 import ProductHero from "../components/ProductHero";
@@ -10,7 +10,7 @@ import ProductWorkflowFlow from "@/shared/components/ProductWorkflowFlow";
 import AccordionGallery from "@/shared/components/AccordionGallery";
 import OasysFaqSection from "@/shared/components/OasysFaqSection";
 import OasysBrandFadeCard from "@/shared/components/OasysBrandFadeCard";
-import { SectionReveal, Eyebrow } from "../components/pageHelpers";
+import { SectionReveal } from "../components/pageHelpers";
 
 const page = page_sales_o;
 const hero = getSection(page, "sales-o-hero");
