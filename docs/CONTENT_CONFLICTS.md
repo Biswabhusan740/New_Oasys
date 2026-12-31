@@ -20,3 +20,10 @@ Rule applied: where two sources disagree, the value **rendered on `main` today**
 | C14 | `page-contact.json` snapshot never rendered | see audit §5 | Not migrated | Reconcile in B4 |
 | C15 | Mission/Vision copy is unapproved draft | `MissionVision.jsx` DEFAULT | Unchanged | B4 |
 | C16 | All 10 offices list the HQ phone and general email | `OfficeMap.jsx` | Kept via `officeContactDefaults` | Confirm per-office contacts exist |
+| C17 | Press contact differs from company contact | `MEDIA_CONTACT` (press page): `press@oasystspl.com`, `+91 (0674) 230-0199`, address "Oasys Towers, Infocity Avenue, Chandaka Industrial Estate"; Contact page: `media@oasystspl.com`, `+91 674 230 0178`, HQ "Fortune Tower, Near XIMB" | Both kept as rendered (press contact stays with the press page content) | **Open**: confirm the press office contact |
+| C18 | Webinar recordings use placeholder videos | `webinars.json` `videoUrl` = Big Buck Bunny / Elephants Dream sample videos | Kept | **Open**: replace with real recordings |
+| C19 | White-paper "Download" produces a `.txt` summary generated in the browser; `format: "PDF"`, `pages`, `fileSize` describe a PDF that does not exist | `WhitePaperDetailPage.jsx` | Kept | **Open**: confirm whether real PDFs will be supplied |
+| C20 | Webinars have no slug; `/webinar/:slug` is a 1-based index into recorded sessions only; `/webinar/4` to `/webinar/6` render nothing | `ResourceDetailPage.jsx` | Kept | Documented (would need a content decision before adding slugs) |
+| C21 | People data duplicated | Alok Mishra, Priyanka Sen etc. appear in blog authors, webinar speakers and the unused `SPEAKERS` list with different `role` strings | Kept as three separate copies | Candidate for a shared `people` collection (not created: no consumer unifies them) |
+| C22 | Listing-page copy (titles, intros, filter labels, `MEDIA_CONTACT`, `SPEAKERS`, career domains/stats) still lives in `src/data/*.js` and `resourceCenter.js` | Page-level content | Kept in code | Moves to page JSON in B7 (see REFACTOR_PROGRESS) |
+

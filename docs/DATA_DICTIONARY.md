@@ -80,3 +80,46 @@ Copy only. Validation rules, the honeypot behaviour and the submission payload (
 ## common-faqs.json: not created
 
 No FAQ question text is shared between pages (105 FAQ questions checked, none duplicated), so no shared FAQ file exists. FAQs belong to their page files.
+
+
+# Collections (B3)
+
+All files: `{ "schemaVersion": "1.0.0", "collection": "<name>", "items": [ ... ] }`, validated by `<name>.schema.json` (which extends `collection.schema.json`). Record order is display order and is preserved. Image fields hold asset keys or URLs (docs/ASSET_MAPPING.md). Listing-page headings, intros and filter lists are **not** in these files (page-level, pending B7). Counts: blogs 14, case-studies 12, press-releases 6, webinars 6, white-papers 6, jobs 12.
+
+## blogs.json (route /blog/:slug)
+
+| Field | Type | Req | Description |
+|---|---|---|---|
+| id | string | yes | `001`..`014`, stable |
+| slug | string | yes | URL slug, unique |
+| title, excerpt | string | yes | Card and article text |
+| category | string | yes | One of the blog filter categories (filter list is page-level) |
+| tag | string | no | Badge, e.g. `FIELD REPORT`; code falls back to `UPDATE` |
+| author | {name, role, avatar} | yes | Avatar is an external URL |
+| date / dateShort / readTime | string | yes | Display strings (`November 18, 2026`, `NOV 18`, `8 min read`) |
+| image | asset key | yes | Card/hero image |
+| featured | boolean | yes | Exactly one record is the featured article (the app fails at load if none) |
+| issue | string | no | `ISSUE 001` |
+| faqs | [{question, answer}] | no | Article FAQ |
+
+## case-studies.json (route /case-studies/:slug)
+
+id (`cs001`..), slug, num, category (a "sector" filter value), sector, client, title, heroStat + heroStatLabel, image, techStack[], summary, outcomeDetail, challenge, approach, results[]. The first record is the featured study; the listing derives "next project" from order.
+
+## press-releases.json (route /press/:slug)
+
+id (`pr001`..), slug, title, category, date, dateShort, dateSort (`YYYY-MM`, used for sorting), year, readTime, lede, fullContent, image, featured.
+
+## webinars.json (route /webinar/:slug, positional, see C20)
+
+id (`w001`..), num, title, date (`DEC 12`), year, time, duration, status (`upcoming` | `recorded`), topic, category, speaker {name, role, avatar}, thumbnail, hasVideo, videoUrl (string | null), registrationHref, description, takeaways[]. The start timestamp and the "audience/topic" chips are derived in code from these fields (`resourceCenter.js`).
+
+## white-papers.json (route /white-papers/:slug)
+
+id (= slug; added so every collection has a stable id), slug, title, topic, summary, deck, format, pages, fileSize, publishedAt (`YYYY-MM-DD`), coverImage, coverTint (hex), leadParagraphs[], sections[] {heading, paragraphs[]}.
+
+## jobs.json (public listing content only)
+
+id (kebab, stable, used in `/contact/careers/:slug`), domainId (references the career domains, page-level, pending B7), jobCode, title, department, location, workModel, experience, employmentType, image, featured, summary, responsibilities[], requirements[], skills[]. No candidate, application or credential data is, or may be, stored here. Candidate sessions, profiles and applications remain in `candidateService.js` (browser storage; no backend exists in this repo).
+
+Backend note: `id` and `slug` are the identity fields; fields such as `dateShort`, `num`, `issue` and `dateSort` are presentation helpers that a CMS can derive from a real date. They are kept verbatim so rendering is unchanged.

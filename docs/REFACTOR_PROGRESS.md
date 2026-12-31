@@ -9,13 +9,26 @@ Status values: Pending, In progress, Completed, Blocked, Verification required. 
 | B0 | Branch, audit, baseline, validation scripts | Completed |
 | B1 | Content skeleton, manifest, schemas, content service | Completed |
 | B2 | Global content (navigation, mega menu, mobile nav, footer, company info, contact details, enquiry form) | Completed (browser verification pending) |
-| B3 | Collections | Pending |
+| B3 | Collections (blogs, case studies, press, webinars, white papers, jobs) + asset registry | Completed (browser verification pending) |
 | B4 | Company pages | Pending |
 | B5 | Products | Pending |
 | B6 | Services | Pending |
 | B7 | Resources, Careers, Legal, System | Pending |
 | B8 | Feature modularization | Pending |
 | B9 | Cleanup, docs, regression report | Pending |
+
+## Collections (B3)
+
+| Collection | Records | Consumers (via `src/data/*` adapters, reading `services/content/collectionContent`) | Extraction | Verification |
+|---|---|---|---|---|
+| blogs.json | 14 | BlogPage, ResourceDetailPage, BlogArticleDetail, ResourcesPage, BlogSec (home) | Completed | Data deep-equal; 66 SSR pages identical |
+| case-studies.json | 12 | CaseStudiesPage, CaseStudiesMotion, CaseStudyHero, ResourceDetailPage, ResourcesPage | Completed | same |
+| press-releases.json | 6 | PressPage, PressReleaseDetail, ResourceDetailPage, ResourcesPage | Completed | same |
+| webinars.json | 6 | WebinarsPage, ResourceDetailPage, ResourcesPage | Completed | same |
+| white-papers.json | 6 | WhitePapersPage, WhitePaperDetailPage | Completed | same |
+| jobs.json | 12 | CareersPage, CareersJobsPage, CandidateAuth, CandidateProfileWizard | Completed | same |
+
+**Page-level content still in code (pending B7, not collection data):** blog/case-study/press/webinar listing titles and intros (`resourceCenter.js`), filter lists (`BLOG_CATEGORIES`, `SECTORS`, `WEBINAR_CATEGORIES`, `WHITE_PAPER_TOPICS`), `MEDIA_CONTACT`, `SPEAKERS` (unused), careers culture/domains/stats (`CAREER_DOMAINS`, `CAREER_STATS`, `careersContent`), plus the listing/detail page copy inside the page components. Target files: pages/resources/{index,blog,case-studies,press-releases,webinars,white-papers}.json, the five `*-detail.json` templates, pages/careers/{careers,jobs,candidate-auth,candidate-profile}.json.
 
 ## Global content (B2)
 

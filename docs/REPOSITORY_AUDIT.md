@@ -71,7 +71,7 @@ All counts below were measured from the repository (see `scripts/audit-content.j
 | **B0 (done)** | Branch, audit, baseline, validation scripts |
 | **B1 (done)** | `src/content/` skeleton: manifest (every route mapped), schemas, section-type registry, content service (local/API providers + adapter) |
 | **B2 (done)** | Global content: navigation, mega menu, mobile nav, footer, company info/contact details, enquiry form. Resolves drift items 3, 5, 6 (see §12) |
-| B3 | Collections: blogs, case studies, press, webinars, white papers, jobs |
+| **B3 (done)** | Collections: blogs, case studies, press, webinars, white papers, jobs + asset registry (see §13) |
 | B4 | Company pages (home, about, leadership, contact, CSR, awards, technology); reconcile CMS snapshots |
 | B5 | Products (8 pages) |
 | B6 | Services (about 20 pages, incl. ERP/SAP/AI) |
@@ -312,3 +312,18 @@ All counts below were measured from the repository (see `scripts/audit-content.j
 **Bundle:** main chunk 327.1 kB to 336.7 kB (+9.5 kB raw, +0.5 kB gzip), since global JSON is bundled eagerly (required to render header/footer on the first frame). The 11 CMS snapshots are still bundled for the API adapter.
 
 **Conflicts:** see `docs/CONTENT_CONFLICTS.md` (16 entries, 7 open).
+
+
+## 13. B3 update: collections and asset registry (2026-12-31)
+
+**Migrated:** six collections (14 + 12 + 6 + 6 + 6 + 12 = 56 records) from `blog.js`, `caseStudies.js`, `pressReleases.js`, `webinars.js`, `whitePapers.js` and `careersData.js` into `src/content/collections/`. Each record is deep-equal to the original (ids, slugs, text, order; images become asset keys). `resourceCenter.js` was not edited: it still derives page content from the same exports.
+
+**Data modules retained as thin adapters.** They still hold page-level content (filter lists, listing headings via `resourceCenter.js`, `MEDIA_CONTACT`, career domains/stats), which B7 moves into page JSON. Their record arrays now come from JSON through `services/content/collectionContent.js` and are resolved through the asset registry. Consumers needed no change, so nothing was deleted: the modules are not yet removable.
+
+**Jobs:** there is no backend or live job API in this repository (`candidateService.js` uses browser storage). `jobs.json` is the public listing content only; nothing candidate-related moved.
+
+**Asset registry:** `src/assets/assetRegistry.js` (37 assets, explicit imports, one entry each). JSON stores `assets/...` keys. Details: docs/ASSET_MAPPING.md.
+
+**Verification:** `npm run validate` (per-collection schemas, unique ids/slugs, featured blog, detail-template pages in manifest), `check:assets` (registry integrity), 9 unit tests, production build (main chunk +1.4 kB; collection JSON lives in route chunks: blogs 9 kB, jobs 17 kB, white-papers 13 kB), and a byte-level SSR comparison of **66 pages**: listing pages (resources, blog, case studies, press, webinars, white papers, home blog section, careers, jobs, candidate auth/wizard) and detail pages for every record (14 blogs, 12 case studies, 6 press, 6 webinars by position, 6 white papers, 3 career slugs, one unknown slug): **66 of 66 identical**.
+
+**Not verified (no browser available):** filter/search/pagination clicks, sorting after interaction, animations, responsive layout, console errors, real downloads. The filters and sort code were not modified and consume identical data.
