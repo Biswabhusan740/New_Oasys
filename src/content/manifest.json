@@ -318,7 +318,7 @@
       "dynamic": false,
       "contentFile": "pages/system/source-pending.json",
       "status": "placeholder",
-      "contentStatus": "pending",
+      "contentStatus": "ready",
       "routeProps": {
         "/services/erp-solutions/salesforce": {
           "title": "Salesforce & CRM Integration",
@@ -733,7 +733,7 @@
       "dynamic": false,
       "contentFile": "pages/system/404.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "candidate-portal",

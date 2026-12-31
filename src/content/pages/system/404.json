@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "404",
+  "slug": "404",
+  "route": "*",
+  "category": "system",
+  "metadata": {
+    "title": "Page not found | OASYS Tech Solutions"
+  },
+  "sections": [
+    {
+      "id": "404-not-found",
+      "type": "empty-state",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "code": "404",
+        "codeAriaLabel": "Error 404",
+        "headlinePrefix": "A little lost, but never",
+        "headlineAccent": "alone.",
+        "description": "The page you’re looking for may have moved, but we’re here to help you find your way back.",
+        "cta": {
+          "label": "Back to Homepage",
+          "href": "/"
+        }
+      }
+    }
+  ]
+}

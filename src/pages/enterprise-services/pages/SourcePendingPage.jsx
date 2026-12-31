@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
 import { images } from "../data/site";
+import { getSection } from "@/services/content/pageContent";
+import page from "@/content/pages/system/source-pending.json";
+const content = getSection(page, "source-pending-placeholder");
 export function SourcePendingPage({
   title,
   imageKey
@@ -11,19 +14,18 @@ export function SourcePendingPage({
             {title}
           </h1>
           <p className="mt-8 max-w-xl text-lg leading-8 text-white/65">
-            The supplied documents do not include source copy for this service page. Its route and
-            visual direction are ready without introducing unapproved content.
+            {content.description}
           </p>
         </div>
-        <Link className="arrow-link text-white" to="/">
-          Return to all services <span>←</span>
+        <Link className="arrow-link text-white" to={content.backLink.href}>
+          {`${content.backLink.label} `}<span>{content.backLink.arrow}</span>
         </Link>
       </div>
       <div className="min-h-[460px] overflow-hidden">
         <img
     className="h-full w-full object-cover"
     src={images[imageKey]}
-    alt={`${title} enterprise environment`}
+    alt={`${title}${content.imageAltSuffix}`}
   />
       </div>
     </section>;

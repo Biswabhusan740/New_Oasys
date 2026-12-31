@@ -2,7 +2,11 @@ import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ArrowLeft } from "lucide-react";
+import { getSection } from "@/services/content/pageContent";
+import page from "@/content/pages/system/404.json";
 import "./not-found/notfound.css";
+
+const content = getSection(page, "404-not-found");
 
 export default function NotFoundPage() {
   const rootRef = useRef(null);
@@ -14,7 +18,7 @@ export default function NotFoundPage() {
 
   useEffect(() => {
     const prevTitle = document.title;
-    document.title = "Page not found | OASYS Tech Solutions";
+    document.title = page.metadata.title;
     const meta = document.createElement("meta");
     meta.name = "robots";
     meta.content = "noindex";
@@ -52,15 +56,15 @@ export default function NotFoundPage() {
       <div className="nf-bg" aria-hidden="true" />
 
       <main className="nf-stage">
-        <div className="nf-neu-text" aria-label="Error 404">
-          404
+        <div className="nf-neu-text" aria-label={content.codeAriaLabel}>
+          {content.code}
         </div>
 
         <div className="nf-copy">
           <h1 className="nf-title">
-            A little lost, but never{" "}
+            {content.headlinePrefix}{" "}
             <span className="nf-alone">
-              alone.
+              {content.headlineAccent}
               <svg
                 aria-hidden="true"
                 className="nf-underline"
@@ -79,15 +83,15 @@ export default function NotFoundPage() {
             </span>
           </h1>
           <p className="nf-sub">
-            The page you&rsquo;re looking for may have moved, but we&rsquo;re here to help you find your way back.
+            {content.description}
           </p>
 
           <div className="nf-cta-wrap">
-            <Link to="/" className="oasys-cta oasys-cta--primary nf-cta">
+            <Link to={content.cta.href} className="oasys-cta oasys-cta--primary nf-cta">
               <span className="circle" aria-hidden="true">
                 <ArrowLeft size={16} strokeWidth={2.4} />
               </span>
-              <span>Back to Homepage</span>
+              <span>{content.cta.label}</span>
             </Link>
           </div>
         </div>

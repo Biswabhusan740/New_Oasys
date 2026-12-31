@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "source-pending",
+  "slug": "source-pending",
+  "route": "/services/erp-solutions/salesforce",
+  "category": "system",
+  "metadata": {
+    "title": "Source Pending"
+  },
+  "sections": [
+    {
+      "id": "source-pending-placeholder",
+      "type": "empty-state",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "description": "The supplied documents do not include source copy for this service page. Its route and visual direction are ready without introducing unapproved content.",
+        "backLink": {
+          "label": "Return to all services",
+          "arrow": "←",
+          "href": "/"
+        },
+        "imageAltSuffix": " enterprise environment"
+      }
+    }
+  ]
+}
