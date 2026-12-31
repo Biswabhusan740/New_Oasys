@@ -190,3 +190,18 @@ Notes for the backend team:
 - **Archived, not active**: unrendered and unverified fields (statistics, KPIs, badges, deliverables, tags) were removed from the active JSON and archived outside `src/` in `docs/legacy-content/` (see its README). They are historical references and must not be imported or published.
 - **ERP platform pages** `odoo-erp`, `oracle-erp`, `microsoft-dynamics`, `zoho-erp` have one JSON each even though they share templates; the template receives the page JSON as a prop. `services/data/platforms.js` is an empty stub (original content archived in `docs/legacy-content/erp-platforms.json`).
 - **Known renderings preserved as-is**: see the B5 defect register in `docs/CONTENT_CONFLICTS.md`.
+
+## B6: resources, careers, candidate, legal and system pages
+
+All 20 files follow the page schema (`schemaVersion`, `pageId`, `category`, `metadata`, `sections[]`). One file per manifest page; every manifest page is now `ready` (54 of 54).
+
+| Page id | File | Notable content model |
+|---|---|---|
+| resources, blog, case-studies, press-releases, webinars, white-papers | `pages/resources/*.json` | Listing-page copy only: hero, filter/search/pagination labels, empty states, CTAs. Records stay in `collections/*.json` and are read by `collectionContent.js`. `{name}` placeholders in strings are filled by `services/content/textTemplate.js` (`fillText`). |
+| blog-detail, webinar-detail, case-study-detail, press-detail, white-paper-detail | `pages/resources/*-detail.json` | Template-level labels, not-found redirect targets, fixed headings, download/share labels. Individual records are resolved from the collections by slug, so nothing is duplicated. `ResourceDetailPage` serves four of these templates, selected by its `kind` prop. |
+| careers, jobs | `pages/careers/careers.json`, `jobs.json` | Static recruitment copy, filter/sort/modal/form labels and option lists. Job records stay in `collections/jobs.json`; live recruitment calls stay in code. |
+| candidate-auth, candidate-profile, candidate-portal | `pages/careers/candidate-*.json` | Static UI only: headings, field labels, placeholders, step titles, dropdown option labels and user-facing message text. No credentials, tokens, personal data or API endpoints. `candidate-portal` has no `route` because the component is imported by the router but not rendered by any route. `metadata.title` on these three files is an administrative label; the pages do not render it. |
+| privacy-policy, terms-of-service | `pages/legal/*.json` | One header section plus one `rich-text` section per clause. Clause bodies are a serializable node tree: a string, or `{ "tag", "props", "children" }`. Allowed tags: `p ul li h3 a strong br address div table thead tbody tr th td` plus `Link` (react-router link). Allowed attributes: `className href rel target scope to`; URLs must be `http(s):`, `mailto:`, `tel:`, site-relative or `#` anchors. `LegalContent.jsx` throws on anything else, so CMS-managed trees cannot inject scripts, handlers or inline styles. A backend must enforce the same allow-list when it accepts this structure. |
+| 404, source-pending | `pages/system/*.json` | `empty-state` sections. `source-pending` holds the fixed body copy; the five alias titles and image keys stay in `Router.jsx` and the manifest `routeProps`. |
+
+Backend note: whether a field is rendered through the content service or imported directly, the JSON layout is the contract; do not mirror it as a relational schema without reviewing the collection references first.

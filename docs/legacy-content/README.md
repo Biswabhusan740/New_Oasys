@@ -8,3 +8,5 @@ Contents (B5):
 - `artificial-intelligence.json`, `erp-platforms.json`: verbatim source text of arrays/modules whose unrendered fields were removed from the page (AI page arrays; the `platforms.js` module). Source of truth is git commit `c38867b`.
 
 Do not restore any of this into an active page section without content-owner approval.
+
+- `careers.json` (B6): pathway-card `description` and `badge` fields that were never rendered, read from `src/pages/contact/CareersPage.jsx` at commit `6c9349e`.

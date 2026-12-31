@@ -165,3 +165,19 @@ Keys are what the page JSON stores; `resolveAsset(key)` returns the bundled URL.
 No B5 reference is unresolved except these pre-existing ones (all reported as known warnings in `KNOWN_MISSING`, none introduced by B5): About video, Leadership video and height, `partners/kbyai.svg`, and the 5 `concept-to-production/thumb_0N_*.jpg` fallback paths in `product-engineering.json` (`onError` fallback only; the files never existed under `public/`).
 
 Registry concurrency: seven agents edited the registry concurrently; final audit found 0 duplicate keys and matching import/entry counts. Registry edits now use the `@@registry-imports-end` / `@@registry-entries-end` markers.
+
+## B6 additions (9 registered assets, 149 total)
+
+| Registry key | Source file | Consumer |
+|---|---|---|
+| `assets/images/careers/careers-hero-glossy.webp` | `./images/careers/careers-hero-glossy.webp` | careers |
+| `assets/images/careers/hero-gemini-4k.webp` | `./images/careers/hero-gemini-4k.webp` | careers |
+| `assets/images/careers/oasys-team-collaboration.jpg` | `./images/careers/oasys-team-collaboration.jpg` | careers (code: components/about/MissionVision.jsx) |
+| `assets/images/egov/governance-summit-thumb.webp` | `./images/egov/governance-summit-thumb.webp` | press-detail |
+| `assets/images/leaders/leader-1.jpg` | `./images/leaders/leader-1.jpg` | careers |
+| `assets/images/leaders/leader-2.jpg` | `./images/leaders/leader-2.jpg` | careers |
+| `assets/images/leaders/leader-3.jpg` | `./images/leaders/leader-3.jpg` | careers |
+| `assets/images/leaders/leader-4.jpg` | `./images/leaders/leader-4.jpg` | careers |
+| `assets/images/leaders/leader-6.jpg` | `./images/leaders/leader-6.jpg` | careers |
+
+The `.jpg` leader keys are distinct files from the `.webp` leader keys already registered (the careers page used the `.jpg` files). No new missing references: the 9 pre-existing warnings are unchanged.

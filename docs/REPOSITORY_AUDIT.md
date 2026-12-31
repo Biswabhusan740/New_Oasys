@@ -360,3 +360,16 @@ All counts below were measured from the repository (see `scripts/audit-content.j
 5. Unrendered, unverified fields were moved from the active JSON to `docs/legacy-content/`.
 
 **Bundle:** see the B5 completion report.
+
+## 16. B6 update: resources, careers, candidate, legal and system pages (2026-12-31)
+
+**Coverage:** 20 pages migrated in B6.1-B6.6; 54 of 54 manifest pages are now `ready` and each has one canonical JSON file consumed by its component. `candidate-portal` stays unrouted (component only). Salesforce and CRM aliases are unchanged: five URLs, two titles, status `placeholder`.
+
+**Method:** five agents on disjoint files; integration, validation and six sub-batch commits done centrally. Each commit carries its own manifest flips so every commit validates.
+
+**Findings during integration:**
+1. `LegalContent.jsx` allowed any attribute and URL on allow-listed tags. Hardened with an attribute allow-list, string-only values, a target allow-list and a URL-protocol allow-list.
+2. The `route: null` in `candidate-portal.json` failed the schema; the key was removed (unrouted).
+3. Three tests needed updates: asset count 140 to 149 (verified: 140 + 1 press thumbnail + 8 careers keys, no duplicates), and the pending-content assertion for `careers` (no pending pages remain).
+4. The career job-detail branch in `ResourceDetailPage` is unreachable (no route passes `kind="career"`).
+5. SSR cannot cover candidate pages beyond sign-in and wizard step 1; the rest is diff-reviewed only.

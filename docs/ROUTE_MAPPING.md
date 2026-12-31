@@ -1,8 +1,8 @@
 # Route mapping
 
-Generated from `src/content/manifest.json` (updated B5). Router definitions stay in `src/routes/Router.jsx`; `npm run check:routes` verifies the manifest against them. Aliases render the same component, so they resolve to the same canonical content file.
+Generated from `src/content/manifest.json` (updated B6). Router definitions stay in `src/routes/Router.jsx`; `npm run check:routes` verifies the manifest against them. Aliases render the same component, so they resolve to the same canonical content file.
 
-Content status: **ready** = the page JSON exists and is consumed by the page component; **pending** = extracted in a later batch.
+Content status: **ready** = the page JSON exists and is consumed by the page component; **pending** = extracted in a later batch (none remain after B6).
 
 | Page id | Primary route | Aliases | Component | Content file | Content status |
 |---|---|---|---|---|---|
@@ -10,10 +10,10 @@ Content status: **ready** = the page JSON exists and is consumed by the page com
 | about | /about |  | Overview | `pages/company/about.json` | ready |
 | csr | /csr | /corporate-social-responsibility | CsrPage | `pages/company/csr.json` | ready |
 | contact | /contact |  | ContactPage | `pages/company/contact.json` | ready |
-| careers | /contact/careers |  | CareersPage | `pages/careers/careers.json` | pending |
-| jobs | /contact/careers/jobs | /contact/careers/portal | CareersJobsPage | `pages/careers/jobs.json` | pending |
-| candidate-auth | /contact/careers/auth |  | CandidateAuth | `pages/careers/candidate-auth.json` | pending |
-| candidate-profile | /contact/careers/onboarding |  | CandidateProfileWizard | `pages/careers/candidate-profile.json` | pending |
+| careers | /contact/careers |  | CareersPage | `pages/careers/careers.json` | ready |
+| jobs | /contact/careers/jobs | /contact/careers/portal | CareersJobsPage | `pages/careers/jobs.json` | ready |
+| candidate-auth | /contact/careers/auth |  | CandidateAuth | `pages/careers/candidate-auth.json` | ready |
+| candidate-profile | /contact/careers/onboarding |  | CandidateProfileWizard | `pages/careers/candidate-profile.json` | ready |
 | leadership-management | /leadership-management |  | LeaderShipManagement | `pages/company/leadership-management.json` | ready |
 | e-governance | /e-governance | /services/e-governance, /egovernance | EGovernancePage | `pages/services/e-governance.json` | ready |
 | cybersecurity | /cyber-security | /cybersecurity | CyberSecurityPage | `pages/services/cybersecurity.json` | ready |
@@ -30,7 +30,7 @@ Content status: **ready** = the page JSON exists and is consumed by the page com
 | microsoft-dynamics | /services/erp-solutions/microsoft-dynamics | /services/microsoft-dynamics, /microsoft-dynamics | MicrosoftDynamicsPage | `pages/services/microsoft-dynamics.json` | ready |
 | odoo-erp | /services/erp-solutions/odoo-erp | /services/odoo-erp, /odoo-erp | OdooErpPage | `pages/services/odoo-erp.json` | ready |
 | zoho-erp | /services/erp-solutions/zoho-erp | /services/zoho-erp, /zoho-erp | ZohoErpPage | `pages/services/zoho-erp.json` | ready |
-| source-pending | /services/erp-solutions/salesforce | /services/salesforce, /salesforce, /services/crm-solutions, /crm-solutions | SourcePendingPage | `pages/system/source-pending.json` | pending |
+| source-pending | /services/erp-solutions/salesforce | /services/salesforce, /salesforce, /services/crm-solutions, /crm-solutions | SourcePendingPage | `pages/system/source-pending.json` | ready |
 | sap | /services/sap-solutions | /sap-solutions, /sap, /services/sap | SapPage | `pages/services/sap.json` | ready |
 | sap-s4hana | /services/sap-solutions/s4hana | /services/s4hana, /s4hana | SapS4HanaPage | `pages/services/sap-s4hana.json` | ready |
 | artificial-intelligence | /services/artificial-intelligence | /artificial-intelligence, /enterprise-ai, /ai-solutions, /ai, /services/ai | AiPage | `pages/services/artificial-intelligence.json` | ready |
@@ -45,21 +45,21 @@ Content status: **ready** = the page JSON exists and is consumed by the page com
 | task-o | /products/task-o | /task-o | TaskOPage | `pages/products/task-o.json` | ready |
 | meetatime | /products/meetatime | /meetatime | MeetaTimePage | `pages/products/meetatime.json` | ready |
 | vims-o | /products/vims-o | /vims-o, /vims | VimsOPage | `pages/products/vims-o.json` | ready |
-| resources | /resources |  | ResourcesPage | `pages/resources/index.json` | pending |
-| blog | /blog |  | BlogPage | `pages/resources/blog.json` | pending |
-| blog-detail | /blog/:slug |  | ResourceDetailPage | `pages/resources/blog-detail.json` | pending |
-| webinars | /webinar |  | WebinarPage | `pages/resources/webinars.json` | pending |
-| webinar-detail | /webinar/:slug | /webinars/:slug | ResourceDetailPage | `pages/resources/webinar-detail.json` | pending |
-| case-studies | /case-studies |  | CaseStudiesPage | `pages/resources/case-studies.json` | pending |
-| case-study-detail | /case-studies/:slug |  | ResourceDetailPage | `pages/resources/case-study-detail.json` | pending |
-| press-releases | /press |  | PressPage | `pages/resources/press-releases.json` | pending |
-| white-papers | /white-papers |  | WhitePapersPage | `pages/resources/white-papers.json` | pending |
-| white-paper-detail | /white-papers/:slug | /whitepapers/:slug | WhitePaperDetailPage | `pages/resources/white-paper-detail.json` | pending |
-| press-detail | /press/:slug | /press-releases/:slug | ResourceDetailPage | `pages/resources/press-detail.json` | pending |
-| privacy-policy | /privacy-policy |  | PrivacyPolicyPage | `pages/legal/privacy-policy.json` | pending |
-| terms-of-service | /terms-of-service | /terms-and-conditions | TermsPage | `pages/legal/terms-of-service.json` | pending |
-| 404 | * |  | NotFoundPage | `pages/system/404.json` | pending |
-| candidate-portal | (none) |  | CandidatePortal | `pages/careers/candidate-portal.json` | pending |
+| resources | /resources |  | ResourcesPage | `pages/resources/index.json` | ready |
+| blog | /blog |  | BlogPage | `pages/resources/blog.json` | ready |
+| blog-detail | /blog/:slug |  | ResourceDetailPage | `pages/resources/blog-detail.json` | ready |
+| webinars | /webinar |  | WebinarPage | `pages/resources/webinars.json` | ready |
+| webinar-detail | /webinar/:slug | /webinars/:slug | ResourceDetailPage | `pages/resources/webinar-detail.json` | ready |
+| case-studies | /case-studies |  | CaseStudiesPage | `pages/resources/case-studies.json` | ready |
+| case-study-detail | /case-studies/:slug |  | ResourceDetailPage | `pages/resources/case-study-detail.json` | ready |
+| press-releases | /press |  | PressPage | `pages/resources/press-releases.json` | ready |
+| white-papers | /white-papers |  | WhitePapersPage | `pages/resources/white-papers.json` | ready |
+| white-paper-detail | /white-papers/:slug | /whitepapers/:slug | WhitePaperDetailPage | `pages/resources/white-paper-detail.json` | ready |
+| press-detail | /press/:slug | /press-releases/:slug | ResourceDetailPage | `pages/resources/press-detail.json` | ready |
+| privacy-policy | /privacy-policy |  | PrivacyPolicyPage | `pages/legal/privacy-policy.json` | ready |
+| terms-of-service | /terms-of-service | /terms-and-conditions | TermsPage | `pages/legal/terms-of-service.json` | ready |
+| 404 | * |  | NotFoundPage | `pages/system/404.json` | ready |
+| candidate-portal | (none) |  | CandidatePortal | `pages/careers/candidate-portal.json` | ready (unrouted component; no route) |
 
 ## Redirects (not content pages)
 

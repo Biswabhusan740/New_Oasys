@@ -104,3 +104,38 @@ Examples (not exhaustive): "99.99% uptime", "38.4% average savings", "99.999% SL
 ### Future enhancements / cleanup candidates
 
 `egovData.js`, `GovernmentInteraction/data.js` (adapters); empty stub `enterprise-services/data/platforms.js`; unused `governancePillars`/`challenges` exports; dead arrays in `ProductEngineeringPage.jsx`, `SoftwareDevelopmentPage.jsx`, unused `FaqItem`/`CodeRain`/`TechBadge`; unused `PreviewCanvas`, `FIELD_NODES`, `FORM_SERVICES`; dead mailto `submit()` handlers; byte-identical images `journey/journey-dashboard.jpg` and `cybersecurity/threat-dashboard.jpg`; Unsplash-hosted imagery (licence check); some icon-less/unused imports.
+
+## B6 register: resources, careers, candidate, legal and system pages
+
+Nothing below was corrected during B6. Three separate lists.
+
+### Existing defects and content gaps
+
+| Priority | Page | Issue |
+|---|---|---|
+| High | privacy-policy | Section 18 (Grievance Officer) renders the unfilled placeholder `[Insert authorised officer’s full name]`. Needs authorised input before production handover |
+| High | white-paper detail | The "Download white paper" button generates a `.txt` summary in the browser; no PDF exists (also C18) |
+| High | blog-detail | Every article shows the same generic Overview, Architecture and Safeguards body, regardless of the article |
+| Medium | white-paper detail | Share fallback URL uses a `biswa-preview.workers.dev` preview host (only used when `window` is undefined) |
+| Medium | webinars | Back links go to both `/webinar` and `/webinars`; recording links use `/webinars/N` (index, not a slug); two anchors both target `#article` |
+| Medium | press-detail | The decorative vertical word is hard-set to "blog" |
+| Medium | blog | Carousel slides 1 and 2 share one slug; slide dates are hand-written November 2026 values, not taken from the collection. Two curated slide titles are copies of collection titles |
+| Medium | resources | The AI-article filter hides AI posts from the blog preview |
+| Medium | careers/jobs | "12 Open Engineering Roles" is hardcoded; hub cards show hardcoded ratings, durations and "35+ Roles"; search locations (Chennai, Bengaluru, Hyderabad, Delhi NCR) do not match the job collection ("Bhubaneswar HQ"); apply-form experience options differ from filter buckets; the job-detail banner uses one team photo for every job |
+| Medium | candidate-auth | Password minimum is 6 characters on sign-up and 4 on sign-in; the sign-in length error says "Password is required"; typo "Forget Password?"; forgot-password link only calls `alert()`; social buttons only autofill demo data; mock login accepts any email and password |
+| Low | candidate-profile | "Pincode" vs "Postal Pincode"; extra qualification numbering starts at 2 |
+| Low | candidate-portal | Shows "Active Candidate" to everyone. The component is unrouted |
+| Editorial | legal | Phone `+91 674 2300178` (the `0178` variant) and `media@oasystspl.com` are hardcoded inside legal clauses and are part of the open phone-number conflict (C1). Effective 1 September 2026 / Last Updated 30 December 2026 left as is |
+| Editorial | blog-detail | Generic fallback FAQs (`SAMPLE_FAQS`) appear on every article without its own FAQs |
+
+### Reachability
+
+`ResourceDetailPage` has a career job-detail branch (`kind === "career"`). No route in `Router.jsx` passes `kind="career"`, so it is unreachable; it was left in code (back link, "Apply now", three body headings) and is a cleanup candidate. It was not moved into `jobs.json`. Its dead fallthrough strings and `GlobeHero` (case-studies motion file) are also unreachable.
+
+### Unrendered content
+
+Pathway-card `description` and `badge` fields (careers) were never rendered; archived in `docs/legacy-content/careers.json` (8 records, verified against the pre-B6 source). Other unrendered items remain in code as cleanup candidates: `heroSlides` and the Equal Opportunity dialog (never opened) in `CareersPage.jsx`, `PIPELINE_STAGES` in `CareersJobsPage.jsx`, `GlobeHero`, `SHOWCASE_ONLY_SLUGS`.
+
+### Content still outside page JSON (cleanup/B-later candidates)
+
+`MEDIA_CONTACT`, `SECTORS`, `WHITE_PAPER_TOPICS`, blog and press categories and `resourceCenter.js` content in `src/data/*`; text inside `WebinarParticleHero`, `PressMarqueeHero` and `MediaCoverageBanner`; legal layout chrome labels duplicated in both legal JSON files (B8 consolidation candidate).
