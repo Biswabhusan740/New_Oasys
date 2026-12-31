@@ -1,23 +1,18 @@
+import { getPageSync, getSection } from "@/services/content/pageContent";
 import { useRef } from "react";
 import { gsap, maskLines, parallax, useGSAP } from "./leadershipmanagement/editorial/motion";
 import missionImg from "../../assets/images/careers/oasys-team-collaboration.jpg";
 import visionImg from "../../assets/images/careers/hero-sovereign-team-wide.webp";
 import "./missionVision.css";
 
-/* Draft wording — no officially approved statements exist in the project yet. Pending approval. */
-const DEFAULT = {
-  heading: "Mission &",
-  accent: "Vision",
-  mission:
-    "To empower businesses, governments and communities through innovative, reliable and scalable technology solutions that simplify complexity and create meaningful impact.",
-  vision:
-    "To be a trusted global technology partner, shaping a digitally connected, inclusive and sustainable future through innovation and excellence.",
-};
+/* Draft wording, no officially approved statements exist yet: content/pages/company/about.json (section "about-mission-vision", approvalStatus "draft-pending-approval"). */
+const DEFAULT = getSection(getPageSync("about"), "about-mission-vision");
 
-const ROWS = [
-  { key: "mission", title: "Mission", img: missionImg, alt: "OASYS colleagues working together at a shared screen", pos: "72% 40%" },
-  { key: "vision", title: "Vision", img: visionImg, alt: "OASYS professionals collaborating around a glass table", pos: "100% 50%", flip: true },
-];
+const ROW_STYLE = {
+  mission: { img: missionImg, pos: "72% 40%" },
+  vision: { img: visionImg, pos: "100% 50%", flip: true },
+};
+const ROWS = DEFAULT.rows.map((r) => ({ ...r, ...ROW_STYLE[r.key] }));
 
 export default function MissionVision({ overviewData }) {
   const root = useRef(null);

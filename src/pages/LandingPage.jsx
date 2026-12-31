@@ -8,6 +8,9 @@ import { NewOfferingSection } from "../components/NewOfferingSection";
 import { AuroraBackground } from "../ui/aurora-background";
 import { DeploymentJourney } from "../components/DeploymentJourney";
 import { useSelector } from "react-redux";
+import { getPageSync, getSection } from "@/services/content/pageContent";
+
+const heroAction = getSection(getPageSync("home"), "home-hero-actions").actions[0];
 
 const defaultHero = {
   headlineMain: "Institutional Technology Architecture.",
@@ -40,8 +43,8 @@ const LandingPage = () => {
        
       >
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link to="/case-studies" className="oasys-cta oasys-cta--primary">
-            <span>See Our Works</span>
+          <Link to={heroAction.href} className="oasys-cta oasys-cta--primary">
+            <span>{heroAction.label}</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path
                 d="M7 17L17 7M17 7H8M17 7V16"

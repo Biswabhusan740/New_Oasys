@@ -40,6 +40,14 @@ import csrSamplesCyclone3 from "./images/csr/samples/cyclone-3.svg";
 import csrSamplesCyclone4 from "./images/csr/samples/cyclone-4.svg";
 import contactContactHero4k from "./images/contact/contact-hero-4k.jpg";
 import contactOfficeGlassHq from "./images/contact/office-glass-hq.jpg";
+import leadersLeader1 from "./images/leaders/leader-1.webp";
+import leadersLeader2 from "./images/leaders/leader-2.webp";
+import leadersLeader3 from "./images/leaders/leader-3.webp";
+import leadersLeader4 from "./images/leaders/leader-4.webp";
+import leadersLeader5 from "./images/leaders/leader-5.webp";
+import leadersLeader6 from "./images/leaders/leader-6.webp";
+import leadersCoreIntegrity from "./images/leaders/core-integrity.jpg";
+import careersHeroSovereignTeamWide from "./images/careers/hero-sovereign-team-wide.webp";
 import contactOfficeCommandCenter from "./images/contact/office-command-center.jpg";
 import contactOfficeInnovationLab from "./images/contact/office-innovation-lab.jpg";
 import customerSuccessGisIntelligence from "./images/customer-success/gis-intelligence.webp";
@@ -95,6 +103,14 @@ export const ASSETS = {
   "assets/images/csr/samples/cyclone-4.svg": csrSamplesCyclone4,
   "assets/images/contact/contact-hero-4k.jpg": contactContactHero4k,
   "assets/images/contact/office-glass-hq.jpg": contactOfficeGlassHq,
+  "assets/images/leaders/leader-1.webp": leadersLeader1,
+  "assets/images/leaders/leader-2.webp": leadersLeader2,
+  "assets/images/leaders/leader-3.webp": leadersLeader3,
+  "assets/images/leaders/leader-4.webp": leadersLeader4,
+  "assets/images/leaders/leader-5.webp": leadersLeader5,
+  "assets/images/leaders/leader-6.webp": leadersLeader6,
+  "assets/images/leaders/core-integrity.jpg": leadersCoreIntegrity,
+  "assets/images/careers/hero-sovereign-team-wide.webp": careersHeroSovereignTeamWide,
   "assets/images/contact/office-command-center.jpg": contactOfficeCommandCenter,
   "assets/images/contact/office-innovation-lab.jpg": contactOfficeInnovationLab,
   "assets/images/customer-success/gis-intelligence.webp": customerSuccessGisIntelligence,

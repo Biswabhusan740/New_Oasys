@@ -563,6 +563,32 @@
           }
         ]
       }
+    },
+    {
+      "id": "about-mission-vision",
+      "type": "intro",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "approvalStatus": "draft-pending-approval",
+        "note": "Draft wording currently rendered by the Mission & Vision section. No officially approved Mission or Vision statements exist yet; do not treat as published CMS copy. The section prefers a CMS 'missionVision' object when one is supplied.",
+        "heading": "Mission &",
+        "accent": "Vision",
+        "mission": "To empower businesses, governments and communities through innovative, reliable and scalable technology solutions that simplify complexity and create meaningful impact.",
+        "vision": "To be a trusted global technology partner, shaping a digitally connected, inclusive and sustainable future through innovation and excellence.",
+        "rows": [
+          {
+            "key": "mission",
+            "title": "Mission",
+            "alt": "OASYS colleagues working together at a shared screen"
+          },
+          {
+            "key": "vision",
+            "title": "Vision",
+            "alt": "OASYS professionals collaborating around a glass table"
+          }
+        ]
+      }
     }
   ]
 }

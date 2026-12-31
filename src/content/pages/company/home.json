@@ -946,6 +946,21 @@
         "ctaText": "Check our latest roles",
         "image": "/api/v1/storage/assets/cms/20260827_181804_Career.webp"
       }
+    },
+    {
+      "id": "home-hero-actions",
+      "type": "cta",
+      "order": 9,
+      "enabled": true,
+      "content": {
+        "actions": [
+          {
+            "id": "see-our-works",
+            "label": "See Our Works",
+            "href": "/case-studies"
+          }
+        ]
+      }
     }
   ]
 }

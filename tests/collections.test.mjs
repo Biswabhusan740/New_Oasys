@@ -44,6 +44,6 @@ test("asset registry resolves keys and passes public URLs through", async () => 
     assert.equal(resolveAsset("/images/oasys-ai-operations.webp"), "/images/oasys-ai-operations.webp");
     assert.equal(resolveAsset("https://example.com/a.png"), "https://example.com/a.png");
     assert.throws(() => resolveAsset("assets/images/nope.webp"), /Unregistered asset/);
-    assert.equal(Object.keys(ASSETS).length, 53);
+    assert.equal(Object.keys(ASSETS).length, 61);
   } finally { await vite.close(); }
 });

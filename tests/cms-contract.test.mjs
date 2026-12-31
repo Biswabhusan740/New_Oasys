@@ -24,5 +24,5 @@ test("Home/About/Leadership page JSON rebuilds the legacy CMS response shape", (
 test("toCmsContract keeps section content verbatim", () => {
   const page = load("about");
   const out = toCmsContract(page);
-  for (const s of page.sections) assert.strictEqual(out[s.cmsKey], s.content);
+  for (const s of page.sections.filter((x) => x.cmsKey)) assert.strictEqual(out[s.cmsKey], s.content);
 });

@@ -983,6 +983,90 @@
         "displayOrder": 5,
         "components": []
       }
+    },
+    {
+      "id": "leadership-management-fallback",
+      "type": "people",
+      "order": 6,
+      "enabled": true,
+      "content": {
+        "heroHeadlineFallback": "Leadership",
+        "founderPlaceholderBio": "Founder biography will be added here once the approved profile copy is provided.",
+        "placeholderLeaders": [
+          {
+            "n": 1,
+            "name": "Founder Name",
+            "designation": "Founder & Managing Director",
+            "category": "founder",
+            "image": "assets/images/leaders/leader-1.webp"
+          },
+          {
+            "n": 2,
+            "name": "Co-Founder Name",
+            "designation": "Co-Founder & Director",
+            "category": "founder",
+            "image": "assets/images/leaders/leader-2.webp"
+          },
+          {
+            "n": 3,
+            "name": "Executive Name 1",
+            "designation": "Director",
+            "category": "executive",
+            "image": "assets/images/leaders/leader-3.webp"
+          },
+          {
+            "n": 4,
+            "name": "Executive Name 2",
+            "designation": "Head of Operations",
+            "category": "executive",
+            "image": "assets/images/leaders/leader-4.webp"
+          },
+          {
+            "n": 5,
+            "name": "Team Member 1",
+            "designation": "Manager",
+            "category": "management",
+            "image": "assets/images/leaders/leader-5.webp"
+          },
+          {
+            "n": 6,
+            "name": "Team Member 2",
+            "designation": "Manager",
+            "category": "management",
+            "image": "assets/images/leaders/leader-6.webp"
+          }
+        ],
+        "biographies": {
+          "Manmohan Mishra": "Leading enterprise technology strategy, scalable engineering delivery, and modern digital platforms across client engagements.",
+          "Sunyasis Mohanty": "Driving enterprise technology transformation and large-scale SAP/ERP delivery with a focus on operational efficiency and business impact.",
+          "Prabhat Kumar Mohanty": "Guiding enterprise sales strategy, strategic partnerships, and long-term client growth across key markets.",
+          "Bikram Kumar Samal": "Leading business development and enterprise client relationships to expand OASYS technology programs and partnerships.",
+          "Deviprasad Pradhan": "Supporting revenue growth, public-sector outreach, and strategic enterprise opportunities across regional accounts.",
+          "Abhiram Pradhan": "Driving consultative sales, solution alignment, and client acquisition across government and enterprise sectors.",
+          "Sweety Pattnaik": "Shaping people strategy, organizational culture, and talent programs that support high-performing teams at OASYS.",
+          "Prasanna Mohanty": "Overseeing enterprise IT infrastructure, cloud readiness, network resilience, and reliable operations across deployments.",
+          "Avijit Nandi": "Streamlining delivery operations, governance processes, and cross-functional execution for consistent client outcomes.",
+          "Sidharth Sankar Acharya": "Driving operational excellence, resource coordination, and dependable execution across multi-team enterprise programs.",
+          "Bipin Bhiri Ojha": "Managing core IT systems, security standards, and technical enablement supporting internal teams and delivery environments.",
+          "Soubhagaya Kumar Bal": "Leading product engineering roadmaps and end-to-end delivery quality from architecture through production launch.",
+          "Samanta Bhadra Sahu": "Translating business needs into structured functional requirements and clear technical workflows for enterprise solutions.",
+          "Suniti Padhi": "Managing vendor coordination, sourcing workflows, and procurement operations that keep delivery schedules on track.",
+          "Jitesh Jena": "Coordinating project timelines, stakeholder alignment, and smooth enterprise rollouts across client sites.",
+          "Rakesh Kumar Das": "Leading proposal strategy, technical bid documentation, and compliance readiness for strategic tenders and RFPs.",
+          "Subrat Swain": "Shaping brand positioning, digital communications, and marketing initiatives that connect OASYS with enterprise audiences.",
+          "Karan Verma": "Designing resilient, scalable enterprise architectures aligned with client goals, security standards, and performance needs.",
+          "Lopamudra Bharati": "Coordinating bid responses, solution documentation, and cross-team reviews to deliver strong, timely proposals.",
+          "Deepti Dash": "Connecting OASYS with skilled engineering and domain professionals through thoughtful, candidate-focused hiring.",
+          "Jitendra Patro": "Driving end-to-end recruitment, talent pipelines, and hiring operations across technology and delivery teams."
+        },
+        "valueImages": {
+          "Integrity & Trust": "assets/images/leaders/core-integrity.jpg",
+          "Excellence & Innovation": "assets/images/careers/hero-sovereign-team-wide.webp",
+          "Client Focus": "assets/images/whitepapers/wp-hero.webp",
+          "Public Service": "assets/images/csr/csr-blanket-01.webp",
+          "Teamwork & Collaboration": "assets/images/contact/office-innovation-lab.jpg"
+        }
+      }
     }
   ]
 }
