@@ -1,6 +1,6 @@
 # Refactor progress
 
-Status values: Pending, In progress, Completed, Blocked, Verification required. A page is **Completed** only when its page JSON is consumed by the frontend. Updated at the end of B4.
+Status values: Pending, In progress, Completed, Blocked, Verification required. A page is **Completed** only when its page JSON is consumed by the frontend. Updated at the end of B5.
 
 ## Batches
 
@@ -11,9 +11,8 @@ Status values: Pending, In progress, Completed, Blocked, Verification required. 
 | B2 | Global content (navigation, mega menu, mobile nav, footer, company info, contact details, enquiry form) | Completed (browser verification pending) |
 | B3 | Collections (blogs, case studies, press, webinars, white papers, jobs) + asset registry | Completed (browser verification pending) |
 | B4 | Company pages (home, about, leadership, contact, csr, awards, technology) | Completed for extraction and consumption; editorial conflicts open (phone C1, Mission/Vision C15, D1–D15); browser verification pending |
-| B4 | Company pages | Pending |
-| B5 | Products | Pending |
-| B6 | Services | Pending |
+| B5 | Products and services (27 pages: B5.1 products, B5.2 core capabilities, B5.3 enterprise services, B5.4 ERP/SAP, B5.5 reconciliation) | Completed for extraction and consumption; defects and claims logged; browser verification pending |
+| B6 | Original plan: services (done in B5). To be re-scoped: remaining 20 pending pages (resources, careers, legal, system, source-pending) | Pending |
 | B7 | Resources, Careers, Legal, System | Pending |
 | B8 | Feature modularization | Pending |
 | B9 | Cleanup, docs, regression report | Pending |
@@ -58,36 +57,36 @@ Content extraction: Pending unless noted. Asset/build/visual/functional statuses
 | candidate-auth | /contact/careers/auth | CandidateAuth | content/pages/careers/candidate-auth.json | Pending | Pending |  |
 | candidate-profile | /contact/careers/onboarding | CandidateProfileWizard | content/pages/careers/candidate-profile.json | Pending | Pending |  |
 | leadership-management | /leadership-management | LeaderShipManagement | content/pages/company/leadership-management.json | Verification required (editorial conflicts open) | Completed (SSR parity; browser pending) | CMS DTO in leadership-management.json via adapter; bios, placeholders and value images from JSON. Chapter UI strings in editorial components not yet extracted |
-| e-governance | /e-governance | EGovernancePage | content/pages/services/e-governance.json | Pending | Pending |  |
-| cybersecurity | /cyber-security | CyberSecurityPage | content/pages/services/cybersecurity.json | Pending | Pending |  |
-| digital-transformation | /digital-transformation | DigitalTransformationPage | content/pages/services/digital-transformation.json | Pending | Pending |  |
-| cloud-computing | /cloud-computing | CloudPage | content/pages/services/cloud-computing.json | Pending | Pending |  |
-| product-engineering | /product-engineering | ProductEngineeringPage | content/pages/services/product-engineering.json | Pending | Pending |  |
-| software-development | /software-development | SoftwareDevelopmentPage | content/pages/services/software-development.json | Pending | Pending |  |
+| e-governance | /e-governance | EGovernancePage | content/pages/services/e-governance.json | Completed | Completed (SSR parity; browser pending) | Unrendered KPIs/stats archived. CTA #egov-solutions has no target (defect). Adapters egovData.js and GovernmentInteraction/data.js kept (cleanup candidates) |
+| cybersecurity | /cyber-security | CyberSecurityPage | content/pages/services/cybersecurity.json | Completed | Completed (SSR parity; browser pending) | Unrendered capability/strategy fields archived |
+| digital-transformation | /digital-transformation | DigitalTransformationPage | content/pages/services/digital-transformation.json | Completed | Completed (SSR parity; browser pending) | seo.metaTitle from document.title |
+| cloud-computing | /cloud-computing | CloudPage | content/pages/services/cloud-computing.json | Completed | Completed (SSR parity; browser pending) | Hero CTA #architecture-console has no target (defect). Unrendered gallery fields archived |
+| product-engineering | /product-engineering | ProductEngineeringPage | content/pages/services/product-engineering.json | Completed | Completed (SSR parity; browser pending) | Dead arrays in ProductEngineeringPage.jsx not removed (cleanup). Unrendered fields archived. Lifecycle fallback images 404 (defect) |
+| software-development | /software-development | SoftwareDevelopmentPage | content/pages/services/software-development.json | Completed | Completed (SSR parity; browser pending) | Dead arrays in SoftwareDevelopmentPage.jsx not removed (cleanup). #sd-services has no target (defect) |
 | technology | /technology | TechnologyPage | content/pages/company/technology.json | Completed | Completed (SSR parity; browser pending) | Cards, phases, hero, modal labels and CTA from technology.json |
 | awards | /awards-recognition | AwardsPage | content/pages/company/awards.json | Completed | Completed (SSR parity; browser pending) | Credentials, journey, citations, notice, CTA and modal labels from awards.json (claims need approval, D13) |
-| services | /services | ServicesIndex | content/pages/services/index.json | Pending | Pending |  |
-| erp | /services/erp-solutions | ErpPage | content/pages/services/erp.json | Pending | Pending |  |
-| erp-hub | /services/erp-hub | ErpHubPage | content/pages/services/erp-hub.json | Pending | Pending |  |
-| oracle-erp | /services/erp-solutions/oracle-erp | OracleErpPage | content/pages/services/oracle-erp.json | Pending | Pending |  |
-| microsoft-dynamics | /services/erp-solutions/microsoft-dynamics | MicrosoftDynamicsPage | content/pages/services/microsoft-dynamics.json | Pending | Pending |  |
-| odoo-erp | /services/erp-solutions/odoo-erp | OdooErpPage | content/pages/services/odoo-erp.json | Pending | Pending |  |
-| zoho-erp | /services/erp-solutions/zoho-erp | ZohoErpPage | content/pages/services/zoho-erp.json | Pending | Pending |  |
+| services | /services | ServicesIndex | content/pages/services/index.json | Completed | Completed (SSR parity; browser pending) |  |
+| erp | /services/erp-solutions | ErpPage | content/pages/services/erp.json | Completed | Completed (SSR parity; browser pending) |  |
+| erp-hub | /services/erp-hub | ErpHubPage | content/pages/services/erp-hub.json | Completed | Completed (SSR parity; browser pending) | Salesforce card links to SourcePendingPage placeholder |
+| oracle-erp | /services/erp-solutions/oracle-erp | OracleErpPage | content/pages/services/oracle-erp.json | Completed | Completed (SSR parity; browser pending) |  |
+| microsoft-dynamics | /services/erp-solutions/microsoft-dynamics | MicrosoftDynamicsPage | content/pages/services/microsoft-dynamics.json | Completed | Completed (SSR parity; browser pending) |  |
+| odoo-erp | /services/erp-solutions/odoo-erp | OdooErpPage | content/pages/services/odoo-erp.json | Completed | Completed (SSR parity; browser pending) |  |
+| zoho-erp | /services/erp-solutions/zoho-erp | ZohoErpPage | content/pages/services/zoho-erp.json | Completed | Completed (SSR parity; browser pending) |  |
 | source-pending | /services/erp-solutions/salesforce | SourcePendingPage | content/pages/system/source-pending.json | Pending | Pending | One template for 5 URLs |
-| sap | /services/sap-solutions | SapPage | content/pages/services/sap.json | Pending | Pending |  |
-| sap-s4hana | /services/sap-solutions/s4hana | SapS4HanaPage | content/pages/services/sap-s4hana.json | Pending | Pending |  |
-| artificial-intelligence | /services/artificial-intelligence | AiPage | content/pages/services/artificial-intelligence.json | Pending | Pending |  |
-| iot | /services/iot-solutions | IotPage | content/pages/services/iot.json | Pending | Pending |  |
-| it-infrastructure | /services/it-infrastructure | ItInfraPage | content/pages/services/it-infrastructure.json | Pending | Pending |  |
-| gis | /services/geospatial-solutions | GisPage | content/pages/services/gis.json | Pending | Pending |  |
-| products | /products | ProductsLandingPage | content/pages/products/index.json | Pending | Pending |  |
-| people-o | /products/people-o | PeopleOPage | content/pages/products/people-o.json | Pending | Pending |  |
-| dravya-o | /products/dravya-o | DravyaOPage | content/pages/products/dravya-o.json | Pending | Pending |  |
-| sales-o | /products/sales-o | SalesOPage | content/pages/products/sales-o.json | Pending | Pending |  |
-| ino-o | /products/ino-o | InoOPage | content/pages/products/ino-o.json | Pending | Pending |  |
-| task-o | /products/task-o | TaskOPage | content/pages/products/task-o.json | Pending | Pending |  |
-| meetatime | /products/meetatime | MeetaTimePage | content/pages/products/meetatime.json | Pending | Pending |  |
-| vims-o | /products/vims-o | VimsOPage | content/pages/products/vims-o.json | Pending | Pending |  |
+| sap | /services/sap-solutions | SapPage | content/pages/services/sap.json | Completed | Completed (SSR parity; browser pending) |  |
+| sap-s4hana | /services/sap-solutions/s4hana | SapS4HanaPage | content/pages/services/sap-s4hana.json | Completed | Completed (SSR parity; browser pending) |  |
+| artificial-intelligence | /services/artificial-intelligence | AiPage | content/pages/services/artificial-intelligence.json | Completed | Completed (SSR parity; browser pending) | Unrendered fields archived from git; consultation modal is a placeholder alert (defect) |
+| iot | /services/iot-solutions | IotPage | content/pages/services/iot.json | Completed | Completed (SSR parity; browser pending) | Duplicate project/credential copy with IT Infrastructure |
+| it-infrastructure | /services/it-infrastructure | ItInfraPage | content/pages/services/it-infrastructure.json | Completed | Completed (SSR parity; browser pending) | #contact placeholder CTAs (defect); duplicate project/credential copy with IoT |
+| gis | /services/geospatial-solutions | GisPage | content/pages/services/gis.json | Completed | Completed (SSR parity; browser pending) | Hero says Sub-5cm, FAQ says 2 to 5 cm (conflict) |
+| products | /products | ProductsLandingPage | content/pages/products/index.json | Completed | Completed (SSR parity; browser pending) | Landing cards use unrelated stock images (defect) |
+| people-o | /products/people-o | PeopleOPage | content/pages/products/people-o.json | Completed | Completed (SSR parity; browser pending) | Downloads E-Governance brochure (defect) |
+| dravya-o | /products/dravya-o | DravyaOPage | content/pages/products/dravya-o.json | Completed | Completed (SSR parity; browser pending) | Downloads E-Governance brochure (defect) |
+| sales-o | /products/sales-o | SalesOPage | content/pages/products/sales-o.json | Completed | Completed (SSR parity; browser pending) |  |
+| ino-o | /products/ino-o | InoOPage | content/pages/products/ino-o.json | Completed | Completed (SSR parity; browser pending) |  |
+| task-o | /products/task-o | TaskOPage | content/pages/products/task-o.json | Completed | Completed (SSR parity; browser pending) | Hero text shows literal \u2019 (defect, preserved) |
+| meetatime | /products/meetatime | MeetaTimePage | content/pages/products/meetatime.json | Completed | Completed (SSR parity; browser pending) |  |
+| vims-o | /products/vims-o | VimsOPage | content/pages/products/vims-o.json | Completed | Completed (SSR parity; browser pending) | Hero alt and landing metric describe fleet tracking, product is invoice management (conflict) |
 | resources | /resources | ResourcesPage | content/pages/resources/index.json | Pending | Pending |  |
 | blog | /blog | BlogPage | content/pages/resources/blog.json | Pending | Pending |  |
 | blog-detail | /blog/:slug | ResourceDetailPage | content/pages/resources/blog-detail.json | Pending | Pending |  |

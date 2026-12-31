@@ -145,3 +145,48 @@ Notes for the backend team:
 - `dialogSource` (awards) contains an HTML anchor and is rendered with `dangerouslySetInnerHTML`: it is trusted editorial content and must stay trusted if it moves to a CMS.
 - `awards-credentials.items[].badge` and `technology-stack.items[].img` are public/external URLs; `csr` and `contact` images are registry keys (`assets/…`).
 - `page-contact.json` (legacy snapshot, unrendered) remains under `src/data/cms/` as the legacy contract; see `CONTENT_CONFLICTS.md` D1 and C1.
+
+## Product and service page files (`pages/products/*.json`, `pages/services/*.json`) - B5
+
+Same envelope as the company pages (`page.schema.json`; products use `product.schema.json`, services `service.schema.json`). `seo.metaTitle` is present only where the page already set `document.title` (cloud-computing, digital-transformation, product-engineering, software-development); no SEO was invented for the other pages. Section ids are `<pageId>-<name>`. Record arrays are listed as `name[count]`.
+
+| Page file | Route | Sections: record arrays |
+|---|---|---|
+| `services/e-governance.json` | /e-governance | `hero` (paragraphs[3]); `interaction` (items[6]); `portfolio` (items[5]); `domains` (items[8]); `process` (steps[5]); `solutions` (items[6]); `industries` (items[6]); `cta`; `faq` (items[5]); `brochure-form` (fields[2]) |
+| `services/cybersecurity.json` | /cyber-security | `hero`; `strategies` (items[12]); `services` (items[3]); `process` (phases[5]); `why`; `industries` (items[6]); `faq` (items[6]); `cta` |
+| `services/digital-transformation.json` | /digital-transformation | `hero` (actions[1]); `challenges` (items[4]); `pillars` (items[3]); `industries` (items[6]); `faq` (items[5]); `cta` |
+| `services/cloud-computing.json` | /cloud-computing | `hero`; `gallery` (items[6]); `services` (items[6]); `migration` (stages[6]); `security-finops`; `industries` (items[6]); `faq` (items[8]); `cta` |
+| `services/product-engineering.json` | /product-engineering | `hero` (actions[2]); `concept-to-production` (interactionGuide[3], items[4]); `lifecycle` (items[5]); `journey` (items[6]); `industries` (items[8]); `faq` (items[7]); `cta` |
+| `services/software-development.json` | /software-development | `hero` (cyclingWords[5], actions[2]); `services` (items[6]); `delivery-approach` (metrics[3], testChecklist[4], items[5]); `challenges` (items[5]); `faq` (items[8]); `cta` |
+| `services/index.json` | /services | `hero`; `practices` (items[6]) |
+| `services/erp.json` | /services/erp-solutions | `hero`; `stats` (items[4]); `narrative`; `services` (items[7]); `platforms` (items[5]); `modules` (images[8], items[8]); `integration` (items[7]); `process` (items[8]); `industries` (items[5]); `cases` (showcaseLabel[2], items[5]); `reasons` (images[8], items[6]); `data-control` (items[7]); `faq` (items[8]); `contact` |
+| `services/erp-hub.json` | /services/erp-hub | `hero` (ctas[3]); `stats` (items[4]); `platforms` (items[6]); `advantages` (items[4]); `matrix` (items[4]); `faq` (items[3]); `contact` (services[6]) |
+| `services/oracle-erp.json` | /services/erp-solutions/oracle-erp | `hero`; `advantages` (items[5], images[5]); `platforms` (items[4]); `challenges` (items[5]); `services` (items[8], images[8]); `capabilities` (items[4]); `ai` (items[6]); `outcomes` (items[5]); `approach` (items[7], images[7]); `industries` (items[6], images[6]); `reasons` (items[5]); `faq` (items[5]); `contact` (services[5]) |
+| `services/microsoft-dynamics.json` | /services/erp-solutions/microsoft-dynamics | `hero`; `advantages` (items[5]); `platforms` (items[4]); `challenges` (items[5]); `services` (items[8]); `capabilities` (items[8]); `ai` (items[6]); `outcomes` (items[5]); `approach` (items[7]); `industries` (items[6]); `reasons` (items[5]); `faq` (items[5]); `contact` (services[5]) |
+| `services/odoo-erp.json` | /services/erp-solutions/odoo-erp | `hero`; `advantages` (items[5]); `challenges` (items[5]); `services` (items[6]); `capabilities` (items[5]); `outcomes` (items[4]); `approach` (items[5]); `industries` (items[4]); `reasons` (items[3]); `faq` (items[4]); `contact` (services[5]) |
+| `services/zoho-erp.json` | /services/erp-solutions/zoho-erp | `hero`; `advantages` (items[5]); `platforms` (items[4]); `challenges` (items[5]); `services` (items[6]); `capabilities` (items[8]); `ai` (items[3]); `outcomes` (items[3]); `approach` (items[4]); `industries` (items[5]); `reasons` (items[4]); `faq` (items[5]); `contact` (services[6]) |
+| `services/sap.json` | /services/sap-solutions | `hero` (headingLines[2]); `overview`; `services` (items[7]); `stats` (items[4]); `modules` (items[8]); `capabilities` (items[8]); `support` (tags[5]); `industries` (items[6]); `environments`; `faq` (items[10]); `contact` (services[6]) |
+| `services/sap-s4hana.json` | /services/sap-solutions/s4hana | `hero` (breadcrumbs[3]); `subnav` (links[7]); `advantages` (items[5]); `pathways` (items[4]); `challenges` (items[5]); `services` (items[6]); `outcomes` (items[4]); `approach` (items[6]); `faq` (items[4]); `contact` (services[6]) |
+| `services/artificial-intelligence.json` | /services/artificial-intelligence | `hero` (cta[1]); `impact` (paragraphs[2]); `outcomes` (items[7]); `services` (items[6]); `government` (items[4]); `enterprise` (items[4]); `industries` (items[7]); `delivery` (items[4]); `governance` (imagePoints[4], items[6]); `why-oasys` (items[6]); `case-studies` (items[5]); `faq` (items[10]); `cta` (badges[3]); `consultation-form` (fields[3]) |
+| `services/iot.json` | /services/iot-solutions | `hero` (ctas[2]); `experience` (items[4]); `about` (paragraphs[3]); `services` (items[6]); `why` (items[4]); `projects` (items[3]); `industries` (items[7]); `process` (steps[6]); `clients` (items[6]); `partners` (partners[7], credentials[7]); `faq` (items[5]); `contact` (services[5]) |
+| `services/it-infrastructure.json` | /services/it-infrastructure | `` (ctas[1]); `` (items[4]); `` (paragraphs[3]); `` (items[6]); `` (steps[6]); `` (items[4]); `` (items[3]); `` (items[7]); `` (items[12]); `` (partners[10], credentials[7]); `` (items[5]); `` (services[5]) |
+| `services/gis.json` | /services/geospatial-solutions | `hero` (ctas[2], metrics[4]); `services` (items[10]); `process` (steps[6]); `sectors` (items[12]); `formats` (items[12]); `faq` (items[4]); `contact` (services[6]) |
+| `products/index.json` | /products | `hero`; `gallery` (cards[7]); `cta` |
+| `products/people-o.json` | /products/people-o | `hero` (capabilities[4]); `intro` (highlights[3]); `features` (items[5]); `workflow` (steps[5]); `industries` (items[4]); `modules` (images[3], items[3]); `brochure` (perks[3]); `faq` (items[5]); `cta` |
+| `products/dravya-o.json` | /products/dravya-o | `hero` (capabilities[4]); `intro` (highlights[3]); `features` (majorCards[2], smallCards[3]); `workflow` (steps[7]); `industries` (items[4]); `why-use` (items[4]); `brochure` (perks[3]); `faq` (items[5]); `cta` |
+| `products/sales-o.json` | /products/sales-o | `hero` (capabilities[4]); `intro` (highlights[3]); `features` (items[5]); `workflow` (steps[5]); `industries` (items[4]); `modules` (images[7], items[7]); `faq` (items[7]); `cta` |
+| `products/ino-o.json` | /products/ino-o | `hero` (capabilities[4]); `intro` (highlights[3]); `features` (items[4]); `workflow` (steps[4]); `industries` (items[3]); `modules` (images[4], items[4]); `faq` (items[5]); `cta` |
+| `products/task-o.json` | /products/task-o | `hero` (capabilities[4]); `intro` (highlights[3]); `features` (items[4]); `workflow` (steps[4]); `industries` (items[4]); `modules` (images[4], items[4]); `faq` (items[5]); `cta` |
+| `products/meetatime.json` | /products/meetatime | `hero` (capabilities[4]); `intro` (highlights[3]); `features` (items[4]); `workflow` (steps[4]); `industries` (items[3]); `modules` (images[5], items[5]); `faq` (items[5]); `cta` |
+| `products/vims-o.json` | /products/vims-o | `hero` (capabilities[4]); `intro` (highlights[3]); `features` (items[4]); `workflow` (steps[5]); `industries` (items[3]); `modules` (images[5], items[5]); `faq` (items[5]); `cta` |
+
+Notes for the backend team:
+
+- **Presentation tokens**: records may carry `style` objects (Tailwind class tokens, accent colours, image bounds). They keep each card rendering unchanged; a CMS can model them as a theme enum or ignore them.
+- **Headings** that were styled spans are split into `headingLine` / `headingAccent` (and `headingPrefix` / `headingSuffix`); code re-joins them with identical text nodes.
+- **Images**: registry keys (`assets/...`), public paths (`/images/...`, `/egov/...`), external Unsplash URLs, and `/api/v1/storage/assets/cms/...` paths. External and CMS-storage URLs are stored as-is.
+- **Shared content is referenced, not copied**: contact details/enquiry form from `global/`; collections via the collection files. Page-specific FAQs and CTAs stay in the page JSON.
+- **Mock UI**: dashboard text inside the product cockpit illustrations (`src/components/products/ProductCockpits.jsx`) is illustrative mock data and stays in code by decision.
+- **Archived, not active**: unrendered and unverified fields (statistics, KPIs, badges, deliverables, tags) were removed from the active JSON and archived outside `src/` in `docs/legacy-content/` (see its README). They are historical references and must not be imported or published.
+- **ERP platform pages** `odoo-erp`, `oracle-erp`, `microsoft-dynamics`, `zoho-erp` have one JSON each even though they share templates; the template receives the page JSON as a prop. `services/data/platforms.js` is an empty stub (original content archived in `docs/legacy-content/erp-platforms.json`).
+- **Known renderings preserved as-is**: see the B5 defect register in `docs/CONTENT_CONFLICTS.md`.

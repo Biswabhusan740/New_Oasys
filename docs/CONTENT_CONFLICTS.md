@@ -72,3 +72,35 @@ No statement was written, merged or promoted. **Approval required** from the con
 | D13 | Awards figures | n/a | Awards page contains specific claims ("99.8% predictability", "<0.01 / KLOC", "450,000 citizens", "Top 2% Globally", "15+ Public Portals") and two external-looking `oasystspl.com` source links | Migrated verbatim, not verified | Yes: confirm these are approved, auditable claims |
 | D14 | Technology, images | n/a | Card photos are `images.unsplash.com` URLs | Migrated verbatim | Yes: confirm licence or replace |
 | D15 | CSR | n/a | Food and Cyclone stories show sample SVG illustrations until real photographs are dropped into `assets/images/csr/*` folders | Behaviour preserved (folder drop-in still works) | Yes: real photos |
+
+## B5 register: products and services
+
+Nothing below was corrected during B5. Three separate lists.
+
+### Pre-existing defects (behaviour or wording that exists on `main`; need separate approved fixes)
+
+| # | Page | Defect |
+|---|---|---|
+| P1 | people-o, dravya-o | Brochure download links to `/Oasys-E-Governance-Brochure.pdf` under product-specific filenames (wrong brochure) |
+| P2 | vims-o | Hero image alt says fleet/vehicle tracking and the landing card metric says "2,400+ Vehicles"; the product is invoice management |
+| P3 | task-o | Hero description renders the literal text `\u2019` ("what\u2019s due"): escape inside a JSX attribute. JSON keeps it as-is |
+| P4 | e-governance | Hero CTA `#egov-solutions` matches no element (solutions section id is `solutions`) |
+| P5 | cloud-computing | Hero secondary CTA `#architecture-console` matches no element (gallery id is `3d-gallery`) |
+| P6 | software-development | First challenges item links to `#sd-services`, no element has that id |
+| P7 | ai | The "Book", "Download Brochure" and "Explore all client dispatches" buttons open one placeholder modal whose submit shows a hardcoded `alert`; hero CTA `#contact` matches no element |
+| P8 | it-infrastructure | Service CTAs use `#contact` as a placeholder |
+| P9 | product-engineering | Lifecycle `fallbackImage` paths (`/assets/images/concept-to-production/thumb_0N_*.jpg`) do not exist in `public/`, so the `onError` fallback never loads (an agent briefly pointed them at registered images; reverted to keep behaviour) |
+| P10 | products landing | Task-O, VIMS-O cards use cybersecurity stock images; MeetaTime uses an e-governance poster |
+| P11 | erp-hub | Salesforce & CRM card links to `/services/erp-solutions/salesforce`, which is the registered `SourcePendingPage` placeholder (one template for 5 URLs), not a broken route. Placeholder status preserved |
+| P12 | iot, it-infrastructure | Same project stories (OLIC, CDA, OUAT) with different wording, duplicated credential and client lists |
+| P13 | gis | Hero says "Sub-5cm", FAQ says "2 to 5 centimeters" |
+| P14 | all 27 | No page-specific SEO tags except `document.title` on four pages (future enhancement) |
+| P15 | digital-transformation / others | Several links go through the alias `/industries` (alias of `/product-engineering`) |
+
+### Unverified claims (migrated verbatim, need content-owner approval)
+
+Examples (not exhaustive): "99.99% uptime", "38.4% average savings", "99.999% SLA", "MeitY-empaneled", "CMMI DEV/5" (cloud); "SAP Gold Partner", "5x Faster Processing", "70% Smaller Database", "99.8% Inventory Accuracy", "60% Faster Month-End Close", licence savings "up to 70%" (ERP/SAP/Odoo); a third-party Wolters Kluwer 2025 survey quoted in `erp.json`; "14+ Years", "500+/600+" counts repeated in erp, erp-hub, sap; "33 sites, 155 cameras, 400+ projects, 200+ clients" (IoT/IT infra); "12,000+ Sq Km", "100% OGC" (GIS); "45M+ citizens", "12,000+ institutions" (e-governance copy); "ISO/IEC 27001 Certified, CERT-In Audited, DPDP Act 2023 Compliant" overlay (AI). The unrendered statistics are archived, not active (see `docs/legacy-content/`).
+
+### Future enhancements / cleanup candidates
+
+`egovData.js`, `GovernmentInteraction/data.js` (adapters); empty stub `enterprise-services/data/platforms.js`; unused `governancePillars`/`challenges` exports; dead arrays in `ProductEngineeringPage.jsx`, `SoftwareDevelopmentPage.jsx`, unused `FaqItem`/`CodeRain`/`TechBadge`; unused `PreviewCanvas`, `FIELD_NODES`, `FORM_SERVICES`; dead mailto `submit()` handlers; byte-identical images `journey/journey-dashboard.jpg` and `cybersecurity/threat-dashboard.jpg`; Unsplash-hosted imagery (licence check); some icon-less/unused imports.

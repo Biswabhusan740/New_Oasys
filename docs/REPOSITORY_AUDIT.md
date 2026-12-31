@@ -345,3 +345,18 @@ All counts below were measured from the repository (see `scripts/audit-content.j
 **Removed:** `src/data/cms/page-landing.json`, `page-about.json`, `page-leadership-management.json`.
 
 **Verification limits:** SSR before/after comparison covers 73 targets. Browser, animation, responsive and console checks were not possible in this environment.
+
+## 15. B5 update: products and services (2026-12-31)
+
+**Routes:** 8 product pages (landing plus 7 products) and 19 service pages = 27 content pages, 27 JSON files, all consumed (each file has at least one importing component). 54 manifest pages, 34 now ready, 20 pending (resources, careers, legal, system, source-pending). B5.5 re-audit: no further product/service routes exist; Salesforce/CRM URLs resolve to the registered `SourcePendingPage` placeholder (category system), whose placeholder status was preserved and which stays with the pending system pages.
+
+**Method:** seven agents migrated disjoint page groups in parallel; integration, validation and the commits were done centrally in four sub-batch commits (B5.1 products, B5.2 core capabilities, B5.3 enterprise services, B5.4 ERP/SAP) plus an infrastructure commit. Scope check: every modified file was inside the assigned folders, the shared asset registry (140 imports, 140 entries, no duplicates), and three product hero components. The user's own `package-lock.json` change was left uncommitted.
+
+**Regressions found and fixed during integration:**
+1. Aggregating `import.meta.glob` in `pageContent.js` made every route chunk import all 32 page chunks (including GisDotGlobeHero, 259 kB). Replaced with per-page JSON imports; `pageContent.js` chunk is now 158 bytes.
+2. Three product pages (task-o, meetatime, vims-o) had JSON content that the JSX still hardcoded (12-13 strings each). Wired to the JSON.
+3. Four JSON files used `seo.title`, which the SEO schema does not allow; now `seo.metaTitle`.
+4. An agent changed lifecycle fallback image paths (behaviour change); reverted.
+5. Unrendered, unverified fields were moved from the active JSON to `docs/legacy-content/`.
+
+**Bundle:** see the B5 completion report.

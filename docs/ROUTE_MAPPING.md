@@ -1,8 +1,8 @@
 # Route mapping
 
-Generated from `src/content/manifest.json` (B4). Router definitions stay in `src/router/Router.jsx`; `npm run check:routes` verifies the manifest against them.
+Generated from `src/content/manifest.json` (updated B5). Router definitions stay in `src/routes/Router.jsx`; `npm run check:routes` verifies the manifest against them. Aliases render the same component, so they resolve to the same canonical content file.
 
-Content status: **ready** = the page JSON exists and is consumed by the page component; **pending** = still extracted in a later batch.
+Content status: **ready** = the page JSON exists and is consumed by the page component; **pending** = extracted in a later batch.
 
 | Page id | Primary route | Aliases | Component | Content file | Content status |
 |---|---|---|---|---|---|
@@ -15,36 +15,36 @@ Content status: **ready** = the page JSON exists and is consumed by the page com
 | candidate-auth | /contact/careers/auth |  | CandidateAuth | `pages/careers/candidate-auth.json` | pending |
 | candidate-profile | /contact/careers/onboarding |  | CandidateProfileWizard | `pages/careers/candidate-profile.json` | pending |
 | leadership-management | /leadership-management |  | LeaderShipManagement | `pages/company/leadership-management.json` | ready |
-| e-governance | /e-governance | /services/e-governance, /egovernance | EGovernancePage | `pages/services/e-governance.json` | pending |
-| cybersecurity | /cyber-security | /cybersecurity | CyberSecurityPage | `pages/services/cybersecurity.json` | pending |
-| digital-transformation | /digital-transformation |  | DigitalTransformationPage | `pages/services/digital-transformation.json` | pending |
-| cloud-computing | /cloud-computing |  | CloudPage | `pages/services/cloud-computing.json` | pending |
-| product-engineering | /product-engineering | /industries | ProductEngineeringPage | `pages/services/product-engineering.json` | pending |
-| software-development | /software-development | /services/software-development | SoftwareDevelopmentPage | `pages/services/software-development.json` | pending |
+| e-governance | /e-governance | /services/e-governance, /egovernance | EGovernancePage | `pages/services/e-governance.json` | ready |
+| cybersecurity | /cyber-security | /cybersecurity | CyberSecurityPage | `pages/services/cybersecurity.json` | ready |
+| digital-transformation | /digital-transformation |  | DigitalTransformationPage | `pages/services/digital-transformation.json` | ready |
+| cloud-computing | /cloud-computing |  | CloudPage | `pages/services/cloud-computing.json` | ready |
+| product-engineering | /product-engineering | /industries | ProductEngineeringPage | `pages/services/product-engineering.json` | ready |
+| software-development | /software-development | /services/software-development | SoftwareDevelopmentPage | `pages/services/software-development.json` | ready |
 | technology | /technology | /capabilities | TechnologyPage | `pages/company/technology.json` | ready |
 | awards | /awards-recognition | /awards | AwardsPage | `pages/company/awards.json` | ready |
-| services | /services |  | ServicesIndex | `pages/services/index.json` | pending |
-| erp | /services/erp-solutions | /erp-solutions, /erp, /services/erp | ErpPage | `pages/services/erp.json` | pending |
-| erp-hub | /services/erp-hub | /erp-hub | ErpHubPage | `pages/services/erp-hub.json` | pending |
-| oracle-erp | /services/erp-solutions/oracle-erp | /services/oracle-erp, /oracle-erp | OracleErpPage | `pages/services/oracle-erp.json` | pending |
-| microsoft-dynamics | /services/erp-solutions/microsoft-dynamics | /services/microsoft-dynamics, /microsoft-dynamics | MicrosoftDynamicsPage | `pages/services/microsoft-dynamics.json` | pending |
-| odoo-erp | /services/erp-solutions/odoo-erp | /services/odoo-erp, /odoo-erp | OdooErpPage | `pages/services/odoo-erp.json` | pending |
-| zoho-erp | /services/erp-solutions/zoho-erp | /services/zoho-erp, /zoho-erp | ZohoErpPage | `pages/services/zoho-erp.json` | pending |
+| services | /services |  | ServicesIndex | `pages/services/index.json` | ready |
+| erp | /services/erp-solutions | /erp-solutions, /erp, /services/erp | ErpPage | `pages/services/erp.json` | ready |
+| erp-hub | /services/erp-hub | /erp-hub | ErpHubPage | `pages/services/erp-hub.json` | ready |
+| oracle-erp | /services/erp-solutions/oracle-erp | /services/oracle-erp, /oracle-erp | OracleErpPage | `pages/services/oracle-erp.json` | ready |
+| microsoft-dynamics | /services/erp-solutions/microsoft-dynamics | /services/microsoft-dynamics, /microsoft-dynamics | MicrosoftDynamicsPage | `pages/services/microsoft-dynamics.json` | ready |
+| odoo-erp | /services/erp-solutions/odoo-erp | /services/odoo-erp, /odoo-erp | OdooErpPage | `pages/services/odoo-erp.json` | ready |
+| zoho-erp | /services/erp-solutions/zoho-erp | /services/zoho-erp, /zoho-erp | ZohoErpPage | `pages/services/zoho-erp.json` | ready |
 | source-pending | /services/erp-solutions/salesforce | /services/salesforce, /salesforce, /services/crm-solutions, /crm-solutions | SourcePendingPage | `pages/system/source-pending.json` | pending |
-| sap | /services/sap-solutions | /sap-solutions, /sap, /services/sap | SapPage | `pages/services/sap.json` | pending |
-| sap-s4hana | /services/sap-solutions/s4hana | /services/s4hana, /s4hana | SapS4HanaPage | `pages/services/sap-s4hana.json` | pending |
-| artificial-intelligence | /services/artificial-intelligence | /artificial-intelligence, /enterprise-ai, /ai-solutions, /ai, /services/ai | AiPage | `pages/services/artificial-intelligence.json` | pending |
-| iot | /services/iot-solutions | /iot-solutions, /iot, /services/iot | IotPage | `pages/services/iot.json` | pending |
-| it-infrastructure | /services/it-infrastructure | /it-infrastructure, /infrastructure | ItInfraPage | `pages/services/it-infrastructure.json` | pending |
-| gis | /services/geospatial-solutions | /geospatial-solutions, /gis | GisPage | `pages/services/gis.json` | pending |
-| products | /products | /platforms, /all-products | ProductsLandingPage | `pages/products/index.json` | pending |
-| people-o | /products/people-o | /people-o, /products/hrms-people-o, /hrms-people-o | PeopleOPage | `pages/products/people-o.json` | pending |
-| dravya-o | /products/dravya-o | /dravya-o, /dravya | DravyaOPage | `pages/products/dravya-o.json` | pending |
-| sales-o | /products/sales-o | /sales-o, /sales | SalesOPage | `pages/products/sales-o.json` | pending |
-| ino-o | /products/ino-o | /ino-o, /ino | InoOPage | `pages/products/ino-o.json` | pending |
-| task-o | /products/task-o | /task-o | TaskOPage | `pages/products/task-o.json` | pending |
-| meetatime | /products/meetatime | /meetatime | MeetaTimePage | `pages/products/meetatime.json` | pending |
-| vims-o | /products/vims-o | /vims-o, /vims | VimsOPage | `pages/products/vims-o.json` | pending |
+| sap | /services/sap-solutions | /sap-solutions, /sap, /services/sap | SapPage | `pages/services/sap.json` | ready |
+| sap-s4hana | /services/sap-solutions/s4hana | /services/s4hana, /s4hana | SapS4HanaPage | `pages/services/sap-s4hana.json` | ready |
+| artificial-intelligence | /services/artificial-intelligence | /artificial-intelligence, /enterprise-ai, /ai-solutions, /ai, /services/ai | AiPage | `pages/services/artificial-intelligence.json` | ready |
+| iot | /services/iot-solutions | /iot-solutions, /iot, /services/iot | IotPage | `pages/services/iot.json` | ready |
+| it-infrastructure | /services/it-infrastructure | /it-infrastructure, /infrastructure | ItInfraPage | `pages/services/it-infrastructure.json` | ready |
+| gis | /services/geospatial-solutions | /geospatial-solutions, /gis | GisPage | `pages/services/gis.json` | ready |
+| products | /products | /platforms, /all-products | ProductsLandingPage | `pages/products/index.json` | ready |
+| people-o | /products/people-o | /people-o, /products/hrms-people-o, /hrms-people-o | PeopleOPage | `pages/products/people-o.json` | ready |
+| dravya-o | /products/dravya-o | /dravya-o, /dravya | DravyaOPage | `pages/products/dravya-o.json` | ready |
+| sales-o | /products/sales-o | /sales-o, /sales | SalesOPage | `pages/products/sales-o.json` | ready |
+| ino-o | /products/ino-o | /ino-o, /ino | InoOPage | `pages/products/ino-o.json` | ready |
+| task-o | /products/task-o | /task-o | TaskOPage | `pages/products/task-o.json` | ready |
+| meetatime | /products/meetatime | /meetatime | MeetaTimePage | `pages/products/meetatime.json` | ready |
+| vims-o | /products/vims-o | /vims-o, /vims | VimsOPage | `pages/products/vims-o.json` | ready |
 | resources | /resources |  | ResourcesPage | `pages/resources/index.json` | pending |
 | blog | /blog |  | BlogPage | `pages/resources/blog.json` | pending |
 | blog-detail | /blog/:slug |  | ResourceDetailPage | `pages/resources/blog-detail.json` | pending |
