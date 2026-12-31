@@ -8,7 +8,8 @@ import RemoveIcon from "@mui/icons-material/Remove";
 import DirectionsOutlinedIcon from "@mui/icons-material/DirectionsOutlined";
 import OpenInNewOutlinedIcon from "@mui/icons-material/OpenInNewOutlined";
 import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
-import hqCampusImg from "../../assets/images/contact/office-glass-hq.jpg";
+import { resolveAsset } from "../../assets/assetRegistry";
+import { getPageSync, getSection } from "@/services/content/pageContent";
 import OfficeWorldMap from "./OfficeWorldMap";
 import { getContactDetails, getPhone, getEmail } from "../../services/content/contactDetails";
 import "./OfficeMap.css";
@@ -22,12 +23,10 @@ const CONTACT = getContactDetails();
 const OFFICE_PHONE = getPhone(CONTACT.officeContactDefaults.phone).display;
 const OFFICE_EMAIL = getEmail(CONTACT.officeContactDefaults.email).address;
 export const OFFICES = CONTACT.offices.map((o) => ({ ...o, phone: OFFICE_PHONE, email: OFFICE_EMAIL }));
-const COUNTRIES = [
-  { group: "all", label: "Global" },
-  { group: "india", label: "India" },
-  { group: "za", label: "South Africa" },
-  { group: "au", label: "Australia" },
-].map((c) => ({
+const locations = getSection(getPageSync("contact"), "contact-locations");
+const L = locations.labels;
+const hqCampusImg = resolveAsset(locations.headOfficePhoto.src);
+const COUNTRIES = locations.countries.map((c) => ({
   ...c,
   count: c.group === "all" ? OFFICES.length : OFFICES.filter((o) => o.group === c.group).length,
 }));
@@ -115,17 +114,17 @@ export default function OfficeMap({ id = "locations" }) {
             className="m-0 font-bold leading-[1.1] tracking-[-0.02em] text-[#0F2A45]"
             style={{ ...HEADING_FONT, fontSize: "clamp(32px, 3.6vw, 46px)" }}
           >
-            Find Our <span style={{ color: "#0085B5" }}>Locations</span>
+            {locations.headingLine} <span style={{ color: "#0085B5" }}>{locations.headingAccent}</span>
           </motion.h2>
           <p className="m-0 mt-3 text-[16.5px] leading-relaxed text-[#475569] sm:text-[17.5px]">
-            Our presence across India, South Africa and Australia. Pick an office to see it on the map.
+            {locations.description}
           </p>
 
           {/* Country Filter Pills */}
           <div
             className="mt-7 flex flex-nowrap items-center justify-center gap-2.5 sm:gap-3"
             role="group"
-            aria-label="Filter offices by country"
+            aria-label={locations.countryFilterAriaLabel}
           >
             {COUNTRIES.map((c) => {
               const active = countryGroup === c.group;
@@ -180,7 +179,7 @@ export default function OfficeMap({ id = "locations" }) {
           >
             <div className="pb-3.5 pl-1">
               <div className="text-[18px] font-bold leading-snug text-[#0F2A45]">
-                {countryGroup === "all" ? "All Our Offices" : `Our Offices in ${activeCountry.label}`}
+                {countryGroup === "all" ? L.allOffices : `${L.officesInPrefix} ${activeCountry.label}`}
               </div>
               <div className="mt-0.5 text-[13px] font-normal text-[#64748B]">
                 {countryOffices.length}{" "}
@@ -224,7 +223,7 @@ export default function OfficeMap({ id = "locations" }) {
                         </div>
                         <div className="mt-0.5 whitespace-nowrap text-[12px] font-normal leading-tight text-[#64748B]">
                           {office.hq
-                            ? `${office.stateRegion} (Head Office)`
+                            ? `${office.stateRegion} (${L.headOffice})`
                             : office.stateRegion}
                         </div>
                       </div>
@@ -308,7 +307,7 @@ export default function OfficeMap({ id = "locations" }) {
               >
                 <img
                   src={hqCampusImg}
-                  alt="OASYS Corporate Office"
+                  alt={locations.headOfficePhoto.alt}
                   className="h-full w-full object-cover"
                   style={{
                     objectPosition: "50% 45%",
@@ -334,7 +333,7 @@ export default function OfficeMap({ id = "locations" }) {
                     <>
                       {" "}
                       <span className="text-[#F58220]">•</span>{" "}
-                      <span className="font-bold text-[#0085B5]">Head Office</span>
+                      <span className="font-bold text-[#0085B5]">{L.headOffice}</span>
                     </>
                   )}
                 </p>
@@ -351,7 +350,7 @@ export default function OfficeMap({ id = "locations" }) {
                   </span>
                   <div className="min-w-0">
                     <div className="text-[11px] font-bold uppercase tracking-[0.04em] leading-none text-[#64748B]">
-                      Address
+                      {L.address}
                     </div>
                     <div className="mt-1 text-[14px] leading-[1.5] text-[#0F2A45]">
                       {activeOffice.address
@@ -370,7 +369,7 @@ export default function OfficeMap({ id = "locations" }) {
                   </span>
                   <div className="min-w-0">
                     <div className="text-[11px] font-bold uppercase tracking-[0.04em] leading-none text-[#64748B]">
-                      Phone
+                      {L.phone}
                     </div>
                     <a
                       href={`tel:${activeOffice.phone.replace(/\s+/g, "")}`}
@@ -391,7 +390,7 @@ export default function OfficeMap({ id = "locations" }) {
                   </span>
                   <div className="min-w-0">
                     <div className="text-[11px] font-bold uppercase tracking-[0.04em] leading-none text-[#64748B]">
-                      Email
+                      {L.email}
                     </div>
                     <a
                       href={`mailto:${activeOffice.email}`}
@@ -427,7 +426,7 @@ export default function OfficeMap({ id = "locations" }) {
                   }}
                 >
                   <OpenInNewOutlinedIcon sx={{ fontSize: 16 }} />
-                  <span>Open in Google Maps</span>
+                  <span>{L.openInMaps}</span>
                 </a>
 
                 <a
@@ -448,7 +447,7 @@ export default function OfficeMap({ id = "locations" }) {
                   }}
                 >
                   <DirectionsOutlinedIcon sx={{ fontSize: 17, color: "#0085B5" }} />
-                  <span>Get Directions</span>
+                  <span>{L.getDirections}</span>
                 </a>
               </div>
             </div>

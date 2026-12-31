@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "contact",
+  "slug": "contact",
+  "route": "/contact",
+  "category": "company",
+  "metadata": {
+    "title": "Contact Us"
+  },
+  "references": {
+    "global": [
+      "contact-details",
+      "enquiry-form"
+    ]
+  },
+  "sections": [
+    {
+      "id": "contact-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "headingLine": "Contact",
+        "headingAccent": "Us",
+        "media": {
+          "type": "image",
+          "src": "assets/images/contact/contact-hero-4k.jpg",
+          "alt": "OASYS specialists collaborating with a client in a sunlit meeting room"
+        }
+      }
+    },
+    {
+      "id": "contact-details",
+      "type": "contact-details",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "intro": "Connect with our experts to discuss your technology requirements, business challenges and partnership opportunities.",
+        "source": "global/contact-details.json"
+      }
+    },
+    {
+      "id": "contact-enquiry",
+      "type": "form",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "source": "global/enquiry-form.json",
+        "anchorId": "contact-form"
+      }
+    },
+    {
+      "id": "contact-locations",
+      "type": "contact-details",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "anchorId": "locations",
+        "headingLine": "Find Our",
+        "headingAccent": "Locations",
+        "description": "Our presence across India, South Africa and Australia. Pick an office to see it on the map.",
+        "countryFilterAriaLabel": "Filter offices by country",
+        "countries": [
+          {
+            "group": "all",
+            "label": "Global"
+          },
+          {
+            "group": "india",
+            "label": "India"
+          },
+          {
+            "group": "za",
+            "label": "South Africa"
+          },
+          {
+            "group": "au",
+            "label": "Australia"
+          }
+        ],
+        "labels": {
+          "allOffices": "All Our Offices",
+          "officesInPrefix": "Our Offices in",
+          "headOffice": "Head Office",
+          "address": "Address",
+          "phone": "Phone",
+          "email": "Email",
+          "openInMaps": "Open in Google Maps",
+          "getDirections": "Get Directions"
+        },
+        "headOfficePhoto": {
+          "src": "assets/images/contact/office-glass-hq.jpg",
+          "alt": "OASYS Corporate Office"
+        },
+        "offices": "global/contact-details.json#offices"
+      }
+    }
+  ]
+}

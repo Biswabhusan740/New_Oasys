@@ -46,7 +46,7 @@
       "dynamic": false,
       "contentFile": "pages/company/contact.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "careers",

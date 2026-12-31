@@ -4,7 +4,15 @@ import { ArrowUpRight, Building2, Clock, Mail, Phone, Radio } from "lucide-react
 import OfficeMap from "../components/contact/OfficeMap";
 import EnquiryForm from "../components/contact/EnquiryForm";
 import { getContactDetails, getPhone, getEmail, telHref, mailtoHref } from "../services/content/contactDetails";
-import contactHero4k from "../assets/images/contact/contact-hero-4k.jpg";
+import { resolveAsset } from "../assets/assetRegistry";
+import { getPageSync, getSection } from "@/services/content/pageContent";
+
+const contactPage = getPageSync("contact");
+const hero = getSection(contactPage, "contact-hero");
+const detailsIntro = getSection(contactPage, "contact-details").intro;
+const formAnchor = getSection(contactPage, "contact-enquiry").anchorId;
+const locationsAnchor = getSection(contactPage, "contact-locations").anchorId;
+const contactHero4k = resolveAsset(hero.media.src);
 
 const HEADING_FONT = { fontFamily: "Helvetica, Arial, sans-serif" };
 const EASE = [0.22, 1, 0.36, 1];
@@ -39,7 +47,7 @@ function ContactHero() {
       {/* Full-bleed 4K editorial corporate photography with scroll parallax */}
       <motion.img
         src={contactHero4k}
-        alt="OASYS specialists collaborating with a client in a sunlit meeting room"
+        alt={hero.media.alt}
         style={{ y: imgY, scale: imgScale, objectPosition: "28% center" }}
         className="pointer-events-none absolute inset-0 h-[116%] w-full object-cover will-change-transform"
       />
@@ -87,9 +95,9 @@ function ContactHero() {
               fontSize: "clamp(46px, 5.2vw, 74px)",
             }}
           >
-            Contact{" "}
+            {hero.headingLine}{" "}
             <span className="relative inline-block whitespace-nowrap">
-              Us
+                            {hero.headingAccent}
               <svg
                 aria-hidden="true"
                 viewBox="0 0 120 14"
@@ -152,7 +160,7 @@ function ContactDetailsStrip() {
           className="m-0 mx-auto max-w-2xl text-center text-[17px] leading-[1.65] text-[#3F4E5F] sm:text-[18px]"
           style={{ paddingBottom: 44 }}
         >
-          Connect with our experts to discuss your technology requirements, business challenges and partnership opportunities.
+          {detailsIntro}
         </motion.p>
 
         {/* One continuous contact panel: the phone line leads, the rest follow as a quiet list */}
@@ -290,8 +298,8 @@ const ContactPage = () => (
   >
     <ContactHero />
     <ContactDetailsStrip />
-    <EnquiryForm id="contact-form" />
-    <OfficeMap id="locations" />
+    <EnquiryForm id={formAnchor} />
+    <OfficeMap id={locationsAnchor} />
   </div>
 );
 

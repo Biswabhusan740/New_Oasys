@@ -38,6 +38,8 @@ import csrSamplesCyclone1 from "./images/csr/samples/cyclone-1.svg";
 import csrSamplesCyclone2 from "./images/csr/samples/cyclone-2.svg";
 import csrSamplesCyclone3 from "./images/csr/samples/cyclone-3.svg";
 import csrSamplesCyclone4 from "./images/csr/samples/cyclone-4.svg";
+import contactContactHero4k from "./images/contact/contact-hero-4k.jpg";
+import contactOfficeGlassHq from "./images/contact/office-glass-hq.jpg";
 import contactOfficeCommandCenter from "./images/contact/office-command-center.jpg";
 import contactOfficeInnovationLab from "./images/contact/office-innovation-lab.jpg";
 import customerSuccessGisIntelligence from "./images/customer-success/gis-intelligence.webp";
@@ -91,6 +93,8 @@ export const ASSETS = {
   "assets/images/csr/samples/cyclone-2.svg": csrSamplesCyclone2,
   "assets/images/csr/samples/cyclone-3.svg": csrSamplesCyclone3,
   "assets/images/csr/samples/cyclone-4.svg": csrSamplesCyclone4,
+  "assets/images/contact/contact-hero-4k.jpg": contactContactHero4k,
+  "assets/images/contact/office-glass-hq.jpg": contactOfficeGlassHq,
   "assets/images/contact/office-command-center.jpg": contactOfficeCommandCenter,
   "assets/images/contact/office-innovation-lab.jpg": contactOfficeInnovationLab,
   "assets/images/customer-success/gis-intelligence.webp": customerSuccessGisIntelligence,
