@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "1.0.0",
+  "heading": [
+    {
+      "text": "Let’s understand",
+      "lineBreakAfter": true
+    },
+    {
+      "text": "your "
+    },
+    {
+      "text": "requirements.",
+      "color": "#0085B5"
+    }
+  ],
+  "intro": "Tell us what you’re working on, and we’ll connect you with the right people.",
+  "image": {
+    "alt": "OASYS consultant discussing project requirements"
+  },
+  "directContact": {
+    "label": "Prefer a direct conversation?",
+    "email": "general"
+  },
+  "formTitle": "Your Details",
+  "optionalLabel": "(Optional)",
+  "fields": {
+    "firstName": {
+      "label": "First Name",
+      "placeholder": "Enter first name",
+      "required": true
+    },
+    "lastName": {
+      "label": "Last Name",
+      "placeholder": "Enter last name",
+      "required": true
+    },
+    "email": {
+      "label": "Work Email",
+      "placeholder": "you@organisation.com",
+      "required": true
+    },
+    "phone": {
+      "label": "Phone Number",
+      "placeholder": "Enter phone number",
+      "required": true
+    },
+    "company": {
+      "label": "Organisation",
+      "placeholder": "Enter organisation name",
+      "required": true
+    },
+    "role": {
+      "label": "Your Role",
+      "placeholder": "Enter designation",
+      "required": false
+    },
+    "orgType": {
+      "label": "Type of Organisation",
+      "placeholder": "Select organisation type",
+      "required": false
+    },
+    "location": {
+      "label": "City and State / Country",
+      "placeholder": "Enter your location",
+      "required": false
+    },
+    "message": {
+      "label": "Tell us about your requirement",
+      "placeholder": "Briefly describe your project, business requirements or challenges.",
+      "required": true
+    }
+  },
+  "orgTypes": [
+    "Government Department",
+    "Public Sector Undertaking (PSU)",
+    "Private Enterprise",
+    "Small & Medium Enterprise (SME)",
+    "Startup",
+    "Educational Institution",
+    "Non-Profit Organisation",
+    "Other"
+  ],
+  "interests": {
+    "label": "What are you interested in?",
+    "placeholder": "Select one or more services",
+    "clearLabel": "Clear",
+    "moreLabel": "more",
+    "options": [
+      "SAP & ERP",
+      "E-Governance",
+      "Cloud Computing",
+      "Cybersecurity",
+      "IT Infrastructure",
+      "Internet of Things (IoT)",
+      "GIS & Geospatial",
+      "Software Development",
+      "AI & Analytics",
+      "Something Else"
+    ]
+  },
+  "honeypotLabel": "Website",
+  "consent": {
+    "before": "I agree to be contacted by Oasys Tech Solutions regarding my enquiry and acknowledge the ",
+    "linkLabel": "Privacy Policy",
+    "linkHref": "/privacy-policy",
+    "after": "."
+  },
+  "validation": {
+    "firstName": "Please enter your first name",
+    "lastName": "Please enter your last name",
+    "emailRequired": "Please enter your work email",
+    "emailInvalid": "This email does not look right",
+    "phoneRequired": "Please enter a phone number",
+    "phoneInvalid": "Enter a valid phone number",
+    "company": "Please enter your organisation",
+    "messageRequired": "Please tell us a little about your requirement",
+    "messageShort": "A few more words will help us understand",
+    "consent": "Please confirm so we can contact you"
+  },
+  "submit": {
+    "label": "Send Enquiry",
+    "sendingLabel": "Sending"
+  },
+  "failure": {
+    "before": "We couldn’t submit your enquiry. Please try again or contact us at ",
+    "after": ".",
+    "email": "general"
+  },
+  "success": {
+    "heading": "Thank you for reaching out!",
+    "message": "Your enquiry has been received. Our team will get in touch with you."
+  }
+}

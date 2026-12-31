@@ -73,10 +73,50 @@ for (const f of walk(path.join(CONTENT, "collections"))) {
     ids.add(it.id); slugs.add(it.slug);
   }
 }
+const GLOBAL_SCHEMAS = {
+  "navigation.json": "navigation.schema.json",
+  "mobile-navigation.json": "navigation.schema.json",
+  "mega-menu.json": "mega-menu.schema.json",
+  "footer.json": "footer.schema.json",
+  "company-information.json": "company-information.schema.json",
+  "contact-details.json": "contact-details.schema.json",
+  "enquiry-form.json": "enquiry-form.schema.json",
+};
+const globals = {};
 for (const f of walk(path.join(CONTENT, "global"))) {
+  const name = path.basename(f);
+  if (name.startsWith("__")) continue; // test fixtures
   const g = read(f);
-  if (g?.location) validate(g, "navigation.schema.json").forEach((m) => err(f, m));
+  if (!g) continue;
+  globals[name] = g;
+  const schema = GLOBAL_SCHEMAS[name];
+  if (!schema) { err(f, "no schema registered for this global file (add it to GLOBAL_SCHEMAS in validate-content.js)"); continue; }
+  validate(g, schema).forEach((m) => err(f, m));
 }
+// Cross-file references between global files.
+const gf = (n) => path.join(CONTENT, "global", n);
+const ids = (arr) => new Set((arr || []).map((x) => x.id));
+const cd = globals["contact-details.json"], ci = globals["company-information.json"], ft = globals["footer.json"], mob = globals["mobile-navigation.json"], enq = globals["enquiry-form.json"];
+if (ft && ci) for (const sid of ft.socials) if (!ids(ci.socials).has(sid)) err(gf("footer.json"), `social "${sid}" not found in company-information.json`);
+if (ft && cd) {
+  if (!ids(cd.phones).has(ft.contact.phone)) err(gf("footer.json"), `phone "${ft.contact.phone}" not found in contact-details.json`);
+  if (!ids(cd.emails).has(ft.contact.email)) err(gf("footer.json"), `email "${ft.contact.email}" not found in contact-details.json`);
+}
+if (cd) {
+  if (!ids(cd.phones).has(cd.officeContactDefaults.phone)) err(gf("contact-details.json"), "officeContactDefaults.phone not found");
+  if (!ids(cd.emails).has(cd.officeContactDefaults.email)) err(gf("contact-details.json"), "officeContactDefaults.email not found");
+  const dup = cd.offices.map((o) => o.id).filter((x, i, a) => a.indexOf(x) !== i);
+  dup.forEach((d) => err(gf("contact-details.json"), `duplicate office id "${d}"`));
+}
+if (mob && cd) for (const so of mob.socials || []) if (so.contactRef) { const [kind, id] = so.contactRef.split("."); if (!ids(cd[kind === "email" ? "emails" : "phones"]).has(id)) err(gf("mobile-navigation.json"), `contactRef "${so.contactRef}" not found`); }
+if (enq && cd) {
+  if (!ids(cd.emails).has(enq.directContact.email)) err(gf("enquiry-form.json"), "directContact.email not found in contact-details.json");
+  if (!ids(cd.emails).has(enq.failure.email)) err(gf("enquiry-form.json"), "failure.email not found in contact-details.json");
+}
+const dupIds = (list, file, what) => list.map((x) => x.id).filter((x, i, a) => a.indexOf(x) !== i).forEach((d) => err(file, `duplicate ${what} id "${d}"`));
+for (const n of ["navigation.json", "mobile-navigation.json"]) if (globals[n]) { dupIds(globals[n].items, gf(n), "menu item"); globals[n].items.forEach((it) => dupIds(it.children || [], gf(n), `child of "${it.id}"`)); }
+if (globals["mega-menu.json"]) dupIds(globals["mega-menu.json"].cards, gf("mega-menu.json"), "card");
+if (ci) { dupIds(ci.socials, gf("company-information.json"), "social"); dupIds(ci.certifications, gf("company-information.json"), "certification"); }
 
 console.log(`validate-content: ${all.length} JSON files parsed; manifest ${manifest?.pages.length ?? 0} pages (${ready} ready, ${pending} pending extraction)`);
 if (errors.length) { console.error(`\n${errors.length} problem(s):\n - ` + errors.join("\n - ")); process.exit(1); }

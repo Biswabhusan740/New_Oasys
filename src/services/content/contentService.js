@@ -23,5 +23,13 @@ const memo = (key, load) => {
 export const getPage = (pageId) => memo(`page:${pageId}`, async () => normalizePage(pageId, await provider.getPage(pageId)));
 export const getCollection = (name) => memo(`collection:${name}`, async () => normalizeCollection(name, await provider.getCollection(name)));
 export const getGlobal = (name) => memo(`global:${name}`, async () => normalizeGlobal(name, await provider.getGlobal(name)));
+/**
+ * Synchronous read of global content (header, footer, contact details ...). Global files are bundled with the app
+ * so shared chrome renders on the first frame. A future API provider must preload them at bootstrap.
+ */
+export const getGlobalSync = (name) => {
+  if (!provider.getGlobalSync) throw new Error(`Provider "${provider.name}" cannot read global content synchronously; preload it first`);
+  return normalizeGlobal(name, provider.getGlobalSync(name));
+};
 export const getPageEntry = (pageId) => provider.getPageEntry(pageId);
 export const contentSource = provider.name;

@@ -1,0 +1,442 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Enquiry form content",
+  "description": "Editable labels, options and messages of the contact/enquiry form. Validation rules, submission payload and API calls stay in code.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "heading",
+    "intro",
+    "image",
+    "directContact",
+    "formTitle",
+    "optionalLabel",
+    "fields",
+    "orgTypes",
+    "interests",
+    "honeypotLabel",
+    "consent",
+    "validation",
+    "submit",
+    "failure",
+    "success"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "heading": {
+      "$ref": "richtext.schema.json"
+    },
+    "intro": {
+      "type": "string",
+      "minLength": 1
+    },
+    "image": {
+      "type": "object",
+      "required": [
+        "alt"
+      ],
+      "properties": {
+        "alt": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "directContact": {
+      "type": "object",
+      "required": [
+        "label",
+        "email"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "email": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "formTitle": {
+      "type": "string",
+      "minLength": 1
+    },
+    "optionalLabel": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fields": {
+      "type": "object",
+      "required": [
+        "firstName",
+        "lastName",
+        "email",
+        "phone",
+        "company",
+        "role",
+        "orgType",
+        "location",
+        "message"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "firstName": {
+          "type": "object",
+          "required": [
+            "label",
+            "placeholder",
+            "required"
+          ],
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "placeholder": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "lastName": {
+          "type": "object",
+          "required": [
+            "label",
+            "placeholder",
+            "required"
+          ],
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "placeholder": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "email": {
+          "type": "object",
+          "required": [
+            "label",
+            "placeholder",
+            "required"
+          ],
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "placeholder": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "phone": {
+          "type": "object",
+          "required": [
+            "label",
+            "placeholder",
+            "required"
+          ],
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "placeholder": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "company": {
+          "type": "object",
+          "required": [
+            "label",
+            "placeholder",
+            "required"
+          ],
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "placeholder": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "role": {
+          "type": "object",
+          "required": [
+            "label",
+            "placeholder",
+            "required"
+          ],
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "placeholder": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "orgType": {
+          "type": "object",
+          "required": [
+            "label",
+            "placeholder",
+            "required"
+          ],
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "placeholder": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "location": {
+          "type": "object",
+          "required": [
+            "label",
+            "placeholder",
+            "required"
+          ],
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "placeholder": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "message": {
+          "type": "object",
+          "required": [
+            "label",
+            "placeholder",
+            "required"
+          ],
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "placeholder": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "orgTypes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "interests": {
+      "type": "object",
+      "required": [
+        "label",
+        "placeholder",
+        "clearLabel",
+        "moreLabel",
+        "options"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "placeholder": {
+          "type": "string",
+          "minLength": 1
+        },
+        "clearLabel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "moreLabel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "options": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "honeypotLabel": {
+      "type": "string",
+      "minLength": 1
+    },
+    "consent": {
+      "type": "object",
+      "required": [
+        "before",
+        "linkLabel",
+        "linkHref",
+        "after"
+      ],
+      "properties": {
+        "before": {
+          "type": "string"
+        },
+        "linkLabel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "linkHref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "after": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "validation": {
+      "type": "object",
+      "required": [
+        "firstName",
+        "lastName",
+        "emailRequired",
+        "emailInvalid",
+        "phoneRequired",
+        "phoneInvalid",
+        "company",
+        "messageRequired",
+        "messageShort",
+        "consent"
+      ],
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "submit": {
+      "type": "object",
+      "required": [
+        "label",
+        "sendingLabel"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sendingLabel": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "failure": {
+      "type": "object",
+      "required": [
+        "before",
+        "after",
+        "email"
+      ],
+      "properties": {
+        "before": {
+          "type": "string"
+        },
+        "after": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "success": {
+      "type": "object",
+      "required": [
+        "heading",
+        "message"
+      ],
+      "properties": {
+        "heading": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

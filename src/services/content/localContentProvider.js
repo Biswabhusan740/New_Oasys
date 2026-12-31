@@ -6,7 +6,9 @@ import manifest from "@/content/manifest.json";
  */
 const pageFiles = import.meta.glob("../../content/pages/**/*.json");
 const collectionFiles = import.meta.glob("../../content/collections/*.json");
-const globalFiles = import.meta.glob("../../content/global/*.json");
+// Global content (navigation, footer, contact details ...) is needed by every page, so it is bundled eagerly.
+// That allows synchronous reads (getGlobalSync) and avoids a loading flash in the header/footer.
+const globalFiles = import.meta.glob("../../content/global/*.json", { eager: true });
 
 const pick = (files, rel) => files[`../../content/${rel}`];
 
@@ -42,9 +44,13 @@ export const localContentProvider = {
     return unwrap(await loader());
   },
 
+  getGlobalSync(name) {
+    const mod = pick(globalFiles, `global/${name}.json`);
+    if (!mod) throw new ContentNotFoundError("global", name);
+    return unwrap(mod);
+  },
+
   async getGlobal(name) {
-    const loader = pick(globalFiles, `global/${name}.json`);
-    if (!loader) throw new ContentNotFoundError("global", name);
-    return unwrap(await loader());
+    return this.getGlobalSync(name);
   },
 };

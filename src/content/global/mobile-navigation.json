@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "1.0.0",
+  "location": "MOBILE_DRAWER",
+  "items": [
+    {
+      "id": "home",
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "id": "products",
+      "label": "Products",
+      "href": "/products",
+      "children": [
+        {
+          "id": "people-o-products-people-o",
+          "label": "People O",
+          "href": "/products/people-o"
+        },
+        {
+          "id": "dravya-o-products-dravya-o",
+          "label": "Dravya O",
+          "href": "/products/dravya-o"
+        },
+        {
+          "id": "sales-o-products-sales-o",
+          "label": "Sales O",
+          "href": "/products/sales-o"
+        },
+        {
+          "id": "ino-o-products-ino-o",
+          "label": "INO-O",
+          "href": "/products/ino-o"
+        },
+        {
+          "id": "task-o-products-task-o",
+          "label": "Task-O",
+          "href": "/products/task-o"
+        },
+        {
+          "id": "meetatime-products-meetatime",
+          "label": "MeetaTime",
+          "href": "/products/meetatime"
+        },
+        {
+          "id": "vims-o-products-vims-o",
+          "label": "VIMS-O",
+          "href": "/products/vims-o"
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "label": "Services",
+      "href": "/services",
+      "children": [
+        {
+          "id": "erp-and-sap-erp-solutions",
+          "label": "ERP & SAP",
+          "href": "/erp-solutions"
+        },
+        {
+          "id": "cloud-infrastructure-cloud-computing",
+          "label": "Cloud Infrastructure",
+          "href": "/cloud-computing"
+        },
+        {
+          "id": "cyber-security-cyber-security",
+          "label": "Cyber Security",
+          "href": "/cyber-security"
+        }
+      ]
+    },
+    {
+      "id": "resources",
+      "label": "Resources",
+      "href": "/resources"
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "href": "/contact",
+      "children": [
+        {
+          "id": "contact-us-contact",
+          "label": "Contact Us",
+          "href": "/contact"
+        },
+        {
+          "id": "careers-contact-careers",
+          "label": "Careers",
+          "href": "/contact/careers"
+        }
+      ]
+    },
+    {
+      "id": "mega-menu",
+      "label": "Mega Menu",
+      "href": "#",
+      "children": [
+        {
+          "id": "cloud-operations-cloud-computing",
+          "label": "Cloud Operations",
+          "href": "/cloud-computing"
+        }
+      ]
+    }
+  ],
+  "socials": [
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/company/oasys"
+    },
+    {
+      "id": "twitter",
+      "label": "Twitter",
+      "href": "https://x.com/oasystech"
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "contactRef": "email.general"
+    }
+  ]
+}

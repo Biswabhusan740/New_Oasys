@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "1.0.0",
+  "location": "MEGA_MENU",
+  "heading": "Where would you like to go?",
+  "cta": {
+    "id": "book-strategy-call",
+    "label": "Book Strategy Call ↗"
+  },
+  "cards": [
+    {
+      "id": "about",
+      "title": "About",
+      "href": "/about",
+      "description": "Enterprise technology, engineering & scalable digital platforms",
+      "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&auto=format&fit=crop&q=60",
+      "submenu": [
+        {
+          "label": "Overview",
+          "href": "/about"
+        },
+        {
+          "label": "Leadership Management",
+          "href": "/leadership-management"
+        },
+        {
+          "label": "Award and Recognition",
+          "href": "/awards-recognition"
+        },
+        {
+          "label": "CSR",
+          "href": "/csr"
+        }
+      ]
+    },
+    {
+      "id": "enterprise-solutions",
+      "title": "Enterprise Solutions",
+      "href": "/cloud",
+      "description": "Oracle & custom ERP modernization, finance & operations",
+      "image": "https://images.unsplash.com/photo-1531973576160-7125cd663d86?w=600&auto=format&fit=crop&q=60",
+      "submenu": [
+        {
+          "label": "ERP Solutions",
+          "href": "/services/erp-solutions"
+        },
+        {
+          "label": "E-Governance",
+          "href": "/e-governance"
+        },
+        {
+          "label": "SAP",
+          "href": "/services/sap-solutions"
+        }
+      ]
+    },
+    {
+      "id": "digital-and-engineering",
+      "title": "Digital & Engineering",
+      "href": "/ai",
+      "description": "Enterprise architecture, legacy modernization & cloud platforms",
+      "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&auto=format&fit=crop&q=60",
+      "submenu": [
+        {
+          "label": "Digital Transformation",
+          "href": "/digital-transformation"
+        },
+        {
+          "label": "Product Engineering",
+          "href": "/product-engineering"
+        },
+        {
+          "label": "Software Development",
+          "href": "/software-development"
+        }
+      ]
+    },
+    {
+      "id": "cloud-and-cyber-security",
+      "title": "Cloud & Cyber Security",
+      "href": "/security",
+      "description": "Zero-trust posture, threat defense & compliance monitoring",
+      "image": "https://images.unsplash.com/photo-1510915228340-29c85a43dcfe?w=600&auto=format&fit=crop&q=60",
+      "submenu": [
+        {
+          "label": "Cyber Security",
+          "href": "/cyber-security"
+        },
+        {
+          "label": "Cloud Computing",
+          "href": "/cloud-computing"
+        },
+        {
+          "label": "IT Infrastructure",
+          "href": "/services/it-infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "products",
+      "title": "Products",
+      "href": "/products/people-o",
+      "description": "People-O HRMS, automated payroll & human capital platform",
+      "image": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&auto=format&fit=crop&q=60",
+      "submenu": [
+        {
+          "label": "People O",
+          "href": "/products/people-o"
+        },
+        {
+          "label": "Dravya O",
+          "href": "/products/dravya-o"
+        },
+        {
+          "label": "Sales O",
+          "href": "/products/sales-o"
+        },
+        {
+          "label": "INO-O",
+          "href": "/products/ino-o"
+        },
+        {
+          "label": "Task-O",
+          "href": "/products/task-o"
+        },
+        {
+          "label": "MeetaTime",
+          "href": "/products/meetatime"
+        },
+        {
+          "label": "VIMS-O",
+          "href": "/products/vims-o"
+        }
+      ]
+    },
+    {
+      "id": "technology",
+      "title": "Technology",
+      "href": "/technology",
+      "description": "Enterprise technology, engineering & scalable digital platforms",
+      "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&auto=format&fit=crop&q=60",
+      "submenu": [
+        {
+          "label": "Artificial Intelligence",
+          "href": "/services/artificial-intelligence"
+        },
+        {
+          "label": "Geospatial Solutions (GIS)",
+          "href": "/services/geospatial-solutions"
+        },
+        {
+          "label": "IoT Solutions",
+          "href": "/services/iot-solutions"
+        },
+        {
+          "label": "Technology Overview",
+          "href": "/technology"
+        }
+      ]
+    },
+    {
+      "id": "resources",
+      "title": "Resources",
+      "href": "/resources",
+      "description": "Technical insights, webinars, case studies & company news",
+      "image": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600&auto=format&fit=crop&q=60",
+      "submenu": [
+        {
+          "label": "Blog",
+          "href": "/blog"
+        },
+        {
+          "label": "Webinars",
+          "href": "/webinar"
+        },
+        {
+          "label": "Case Studies",
+          "href": "/case-studies"
+        },
+        {
+          "label": "White Papers",
+          "href": "/white-papers"
+        },
+        {
+          "label": "Press Release",
+          "href": "/press"
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "Contact",
+      "href": "/contact",
+      "description": "Connect with engineering offices, delivery centers & career opportunities",
+      "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&auto=format&fit=crop&q=60",
+      "submenu": [
+        {
+          "label": "Contact",
+          "href": "/contact"
+        },
+        {
+          "label": "Careers",
+          "href": "/contact/careers"
+        }
+      ]
+    }
+  ]
+}

@@ -26,6 +26,34 @@
       "items": {
         "$ref": "#/$defs/item"
       }
+    },
+    "socials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "href": {
+            "type": "string"
+          },
+          "contactRef": {
+            "type": "string",
+            "description": "Reference into contact-details.json, e.g. 'email.general'; resolved to a mailto:/tel: href."
+          }
+        },
+        "additionalProperties": false
+      }
     }
   },
   "additionalProperties": false,
@@ -34,12 +62,13 @@
       "type": "object",
       "required": [
         "id",
-        "label"
+        "label",
+        "href"
       ],
       "properties": {
         "id": {
           "type": "string",
-          "minLength": 1
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
         },
         "label": {
           "type": "string",

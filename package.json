@@ -12,6 +12,7 @@
     "check:assets": "node scripts/check-assets.js",
     "audit:content": "node scripts/audit-content.js",
     "test": "node --test tests/content-service.test.mjs",
+    "snapshot:ssr": "node scripts/ssr-snapshot.js",
     "validate": "npm run validate:content && npm run check:routes"
   },
   "dependencies": {

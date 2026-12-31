@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "1.0.0",
+  "location": "FOOTER",
+  "brand": {
+    "homeAriaLabel": "OASYS Home",
+    "logoAlt": "OASYS Tech Solutions"
+  },
+  "columns": [
+    {
+      "id": "solutions",
+      "title": "Solutions",
+      "links": [
+        {
+          "id": "digital-transformation",
+          "label": "Digital Transformation",
+          "href": "/digital-transformation"
+        },
+        {
+          "id": "e-governance",
+          "label": "E-Governance",
+          "href": "/e-governance"
+        },
+        {
+          "id": "erp-solutions",
+          "label": "ERP Solutions",
+          "href": "/services/erp-solutions"
+        },
+        {
+          "id": "software-development",
+          "label": "Software Development",
+          "href": "/software-development"
+        },
+        {
+          "id": "ai-and-machine-learning",
+          "label": "AI & Machine Learning",
+          "href": "/services/artificial-intelligence"
+        },
+        {
+          "id": "geospatial-solutions",
+          "label": "Geospatial Solutions",
+          "href": "/services/geospatial-solutions"
+        }
+      ]
+    },
+    {
+      "id": "industries",
+      "title": "Industries",
+      "links": [
+        {
+          "id": "government-and-public-sector",
+          "label": "Government & Public Sector",
+          "href": "/e-governance"
+        },
+        {
+          "id": "mining",
+          "label": "Mining",
+          "href": "/industries"
+        },
+        {
+          "id": "manufacturing",
+          "label": "Manufacturing",
+          "href": "/industries"
+        },
+        {
+          "id": "transport-and-logistics",
+          "label": "Transport & Logistics",
+          "href": "/industries"
+        },
+        {
+          "id": "banking-and-financial-services",
+          "label": "Banking & Financial Services",
+          "href": "/industries"
+        },
+        {
+          "id": "agriculture",
+          "label": "Agriculture",
+          "href": "/industries"
+        }
+      ]
+    },
+    {
+      "id": "company",
+      "title": "Company",
+      "links": [
+        {
+          "id": "about-oasys",
+          "label": "About Oasys",
+          "href": "/about"
+        },
+        {
+          "id": "leadership",
+          "label": "Leadership",
+          "href": "/leadership-management"
+        },
+        {
+          "id": "corporate-social-responsibility",
+          "label": "Corporate Social Responsibility",
+          "href": "/csr"
+        },
+        {
+          "id": "resources",
+          "label": "Resources",
+          "href": "/resources"
+        },
+        {
+          "id": "careers",
+          "label": "Careers",
+          "href": "/contact/careers"
+        },
+        {
+          "id": "contact-us",
+          "label": "Contact Us",
+          "href": "/contact"
+        }
+      ]
+    }
+  ],
+  "socials": [
+    "linkedin",
+    "x",
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "certificationsAriaLabel": "Certifications and affiliations",
+  "contact": {
+    "phone": "main",
+    "email": "general"
+  },
+  "cta": {
+    "id": "book-strategy-call",
+    "label": "Book a Strategy Call"
+  },
+  "copyright": "© 2026 Oasys Tech Solutions Pvt. Ltd. All rights reserved.",
+  "legalLinks": [
+    {
+      "id": "privacy-policy",
+      "label": "Privacy Policy",
+      "href": "/privacy-policy"
+    },
+    {
+      "id": "terms-of-service",
+      "label": "Terms of Service",
+      "href": "/terms-of-service"
+    },
+    {
+      "id": "404-preview",
+      "label": "404 Page",
+      "href": "/404-preview"
+    }
+  ]
+}

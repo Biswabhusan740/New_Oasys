@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "1.0.0",
+  "phones": [
+    {
+      "id": "main",
+      "label": "Call Us",
+      "display": "+91 674 230 0178",
+      "domestic": "0674-2300178",
+      "tel": "+916742300178"
+    }
+  ],
+  "emails": [
+    {
+      "id": "general",
+      "label": "General Enquiries",
+      "address": "info@oasystspl.com"
+    },
+    {
+      "id": "media",
+      "label": "Media & Communications",
+      "address": "media@oasystspl.com"
+    }
+  ],
+  "officeHours": {
+    "label": "Office Hours",
+    "days": "Monday – Saturday",
+    "hours": "9:30 AM – 6:30 PM IST"
+  },
+  "headquarters": {
+    "label": "Corporate Headquarters",
+    "value": "Bhubaneswar, Odisha, India"
+  },
+  "officeContactDefaults": {
+    "phone": "main",
+    "email": "general"
+  },
+  "offices": [
+    {
+      "id": "bhubaneswar",
+      "name": "Bhubaneswar",
+      "stateRegion": "Odisha",
+      "country": "India",
+      "group": "india",
+      "lat": 20.3086,
+      "lng": 85.8189,
+      "hq": true,
+      "address": "Block-B, Ground Floor, Fortune Tower, Near XIMB, Bhubaneswar – 751013, Khorda, Odisha, India.",
+      "mapsQuery": "Oasys Tech Solutions Private Limited, Fortune Tower, Near XIMB, Bhubaneswar 751013"
+    },
+    {
+      "id": "bengaluru",
+      "name": "Bengaluru",
+      "stateRegion": "Karnataka",
+      "country": "India",
+      "group": "india",
+      "lat": 12.9716,
+      "lng": 77.5946
+    },
+    {
+      "id": "delhi",
+      "name": "Delhi",
+      "stateRegion": "Delhi",
+      "country": "India",
+      "group": "india",
+      "lat": 28.6139,
+      "lng": 77.209
+    },
+    {
+      "id": "lucknow",
+      "name": "Lucknow",
+      "stateRegion": "Uttar Pradesh",
+      "country": "India",
+      "group": "india",
+      "lat": 26.8467,
+      "lng": 80.9462
+    },
+    {
+      "id": "guwahati",
+      "name": "Guwahati",
+      "stateRegion": "Assam",
+      "country": "India",
+      "group": "india",
+      "lat": 26.1445,
+      "lng": 91.7362
+    },
+    {
+      "id": "patna",
+      "name": "Patna",
+      "stateRegion": "Bihar",
+      "country": "India",
+      "group": "india",
+      "lat": 25.5941,
+      "lng": 85.1376
+    },
+    {
+      "id": "dehradun",
+      "name": "Dehradun",
+      "stateRegion": "Uttarakhand",
+      "country": "India",
+      "group": "india",
+      "lat": 30.3165,
+      "lng": 78.0322
+    },
+    {
+      "id": "ranchi",
+      "name": "Ranchi",
+      "stateRegion": "Jharkhand",
+      "country": "India",
+      "group": "india",
+      "lat": 23.3441,
+      "lng": 85.3096
+    },
+    {
+      "id": "lichtenburg",
+      "name": "Lichtenburg",
+      "stateRegion": "South Africa",
+      "country": "South Africa",
+      "group": "za",
+      "lat": -26.152,
+      "lng": 26.1597
+    },
+    {
+      "id": "sydney",
+      "name": "Sydney",
+      "stateRegion": "Australia",
+      "country": "Australia",
+      "group": "au",
+      "lat": -33.8688,
+      "lng": 151.2093
+    }
+  ]
+}

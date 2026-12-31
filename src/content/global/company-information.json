@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0.0",
+  "brandName": "OASYS",
+  "legalName": "Oasys Tech Solutions Pvt. Ltd.",
+  "description": "Engineering momentum for what’s next—architecting tomorrow’s digital realities with intelligence and purpose.",
+  "socials": [
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/company/oasys-tech-solutions-pvt-ltd/"
+    },
+    {
+      "id": "x",
+      "name": "X",
+      "url": "https://twitter.com/Oasystspl"
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "url": "https://www.instagram.com/oasystechsolutions/"
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook",
+      "url": "https://www.facebook.com/OasysTechSolution"
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "url": "https://www.youtube.com/@oasystechsolutionspvt.ltd.9562"
+    }
+  ],
+  "certifications": [
+    {
+      "id": "sap-partner",
+      "label": "SAP Partner",
+      "logo": "/api/v1/storage/assets/cms/20260818_154843_20260807_103047_sap.webp"
+    },
+    {
+      "id": "cmmi-svc-maturity-level-3",
+      "label": "CMMI-SVC Maturity Level 3",
+      "logo": "/api/v1/storage/assets/cms/20260818_155721_20260806_172232_cmmi.webp"
+    },
+    {
+      "id": "iso-27001",
+      "label": "ISO 27001",
+      "logo": "/api/v1/storage/assets/cms/20260818_160427_27001.webp"
+    },
+    {
+      "id": "iso-9001",
+      "label": "ISO 9001",
+      "logo": "/api/v1/storage/assets/cms/20260818_155901_20260806_172411_iso-9001.webp"
+    },
+    {
+      "id": "nasscom",
+      "label": "NASSCOM",
+      "logo": "/api/v1/storage/assets/cms/20260818_155927_20260807_103328_nasscom.webp"
+    },
+    {
+      "id": "aws",
+      "label": "AWS",
+      "logo": "/api/v1/storage/assets/cms/20260818_160009_20260807_103404_aws.webp"
+    },
+    {
+      "id": "cmmi-dev-maturity-level-5",
+      "label": "CMMI-DEV Maturity Level 5",
+      "logo": "/api/v1/storage/assets/cms/20260818_160120_cmmi-5.webp"
+    },
+    {
+      "id": "iso-20001",
+      "label": "ISO 20001",
+      "logo": "/api/v1/storage/assets/cms/20260818_160446_20001.webp"
+    },
+    {
+      "id": "iso-45001",
+      "label": "ISO 45001",
+      "logo": "/api/v1/storage/assets/cms/20260818_160703_ISO_45001.webp"
+    },
+    {
+      "id": "iso-14001",
+      "label": "ISO 14001",
+      "logo": "/api/v1/storage/assets/cms/20260818_160724_ISO_14001.webp"
+    },
+    {
+      "id": "iso-42001",
+      "label": "ISO 42001",
+      "logo": "/api/v1/storage/assets/cms/20260930_151936_ISO_42001.webp"
+    }
+  ]
+}

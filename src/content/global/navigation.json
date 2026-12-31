@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0.0",
+  "location": "TOP_NAV",
+  "items": [
+    {
+      "id": "home",
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "id": "products",
+      "label": "Products",
+      "href": "/products"
+    },
+    {
+      "id": "resources",
+      "label": "Resources",
+      "href": "/resources"
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ]
+}

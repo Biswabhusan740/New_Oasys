@@ -23,7 +23,8 @@ test("contentService resolves manifest entries and rejects unknown/pending conte
   // Every page is still 'pending' extraction in B1, so no JSON file exists yet.
   await assert.rejects(() => svc.getPage("home"), { name: "ContentNotFoundError" });
   await assert.rejects(() => svc.getCollection("blogs"), { name: "ContentNotFoundError" });
-  await assert.rejects(() => svc.getGlobal("footer"), { name: "ContentNotFoundError" });
+  await assert.rejects(() => svc.getGlobal("does-not-exist"), { name: "ContentNotFoundError" });
+  assert.equal(svc.getGlobalSync("footer").location, "FOOTER");
   assert.deepEqual(await svc.getGlobal("__test-fixture"), { ok: true });
 });
 
