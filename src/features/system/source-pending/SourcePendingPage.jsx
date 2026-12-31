@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { images } from "@/features/services/data/site";
+import { images } from "@/features/system/source-pending/site";
 import { getSection } from "@/services/content/pageContent";
 import page from "@/content/pages/system/source-pending.json";
 const content = getSection(page, "source-pending-placeholder");

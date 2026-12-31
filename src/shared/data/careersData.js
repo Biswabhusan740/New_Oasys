@@ -1,5 +1,5 @@
-import { getCollectionItems } from "../services/content/collectionContent";
-import { resolveAsset } from "../assets/assetRegistry";
+import { getCollectionItems } from "../../services/content/collectionContent";
+import { resolveAsset } from "../../assets/assetRegistry";
 const aiImg = resolveAsset("assets/images/blog/sovereign-ai-center.webp");
 const cloudImg = resolveAsset("assets/images/cybersecurity/cloud-security.jpg");
 const erpImg = resolveAsset("assets/images/customer-success/manufacturing.webp");

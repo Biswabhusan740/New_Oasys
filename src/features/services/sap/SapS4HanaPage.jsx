@@ -5,7 +5,7 @@ import { Accordion, ArrowLink, ImagePanel, Reveal, SectionHeading } from "../com
 import { getSection } from "@/services/content/pageContent";
 import page_sap_s4hana from "@/content/pages/services/sap-s4hana.json";
 import { resolveAsset } from "@/assets/assetRegistry";
-import OasysFaqSection from "@/components/common/OasysFaqSection";
+import OasysFaqSection from "@/shared/components/OasysFaqSection";
 import OasysConsultationSection from "../components/OasysConsultationSection";
 import "../enterprise.css";
 import "./sap.css";

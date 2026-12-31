@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowRight } from "lucide-react";
-import EARTH from "../assets/images/gis/earth-dots.json";
+import EARTH from "../../assets/images/gis/earth-dots.json";
 import { getSection } from "@/services/content/pageContent";
 import page_gis from "@/content/pages/services/gis.json";
 

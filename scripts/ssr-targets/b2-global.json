@@ -1,7 +1,7 @@
 [
   {
     "name": "Navbar",
-    "file": "src/components/Navbar.jsx",
+    "file": "src/shared/layout/Navbar.jsx",
     "props": {
       "open": false,
       "scrolled": false,
@@ -10,21 +10,21 @@
   },
   {
     "name": "MegaMenu",
-    "file": "src/components/MegaMenu.jsx",
+    "file": "src/shared/layout/MegaMenu.jsx",
     "props": {
       "open": true
     }
   },
   {
     "name": "MobileDrawer",
-    "file": "src/components/MobileDrawer.jsx",
+    "file": "src/shared/layout/MobileDrawer.jsx",
     "props": {
       "open": true
     }
   },
   {
     "name": "Footer",
-    "file": "src/components/Footer.jsx"
+    "file": "src/shared/layout/Footer.jsx"
   },
   {
     "name": "EnquiryForm",

@@ -1,16 +1,16 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring, useTransform } from "motion/react";
 import { Link } from "react-router-dom";
-import OasysFaqPremium from "@/components/common/OasysFaqPremium";
+import OasysFaqPremium from "@/shared/components/OasysFaqPremium";
 import OasysConsultationSection from "../components/OasysConsultationSection";
 import { ArrowRight } from "lucide-react";
 import { ImagePanel, Reveal } from "../components/ui";
 import { getSection } from "@/services/content/pageContent";
 import page_sap from "@/content/pages/services/sap.json";
 import { resolveAsset } from "@/assets/assetRegistry";
-import OasysBrandFadeCard from "@/components/common/OasysBrandFadeCard";
+import OasysBrandFadeCard from "@/shared/components/OasysBrandFadeCard";
 import SAPHero from "./components/sap-hero/SAPHero";
-import useSiena from "@/common/customHooks/useSiena";
+import useSiena from "@/shared/hooks/useSiena";
 import "./sap.css";
 
 const NAVY = "#0b1324";

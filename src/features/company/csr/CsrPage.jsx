@@ -12,7 +12,7 @@ import {
   CSR_EVENTS_ARCHIVE,
   groupPublishedCsrEventsByYear,
 } from "./data/csrData";
-import useSmoothParallaxScroll from "@/hooks/useSmoothParallaxScroll";
+import useSmoothParallaxScroll from "@/shared/hooks/useSmoothParallaxScroll";
 import RichText from "../components/RichText";
 import { getSection } from "@/services/content/pageContent";
 import page_csr from "@/content/pages/company/csr.json";

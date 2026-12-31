@@ -4,7 +4,7 @@ import { Accordion, ArrowLink, Reveal, SectionHeading } from "../components/ui";
 import { getSection } from "@/services/content/pageContent";
 import page_erp_hub from "@/content/pages/services/erp-hub.json";
 import { resolveAsset } from "@/assets/assetRegistry";
-import OasysFaqSection from "@/components/common/OasysFaqSection";
+import OasysFaqSection from "@/shared/components/OasysFaqSection";
 import OasysConsultationSection from "../components/OasysConsultationSection";
 import "../enterprise.css";
 export function NumberedRows({ items, light = false }) {

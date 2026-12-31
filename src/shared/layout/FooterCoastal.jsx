@@ -3,11 +3,11 @@ import { Link, useLocation } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, Mail, Phone } from "lucide-react";
-import oasysLogo from "../assets/images/brand_logo.png";
+import oasysLogo from "../../assets/images/brand_logo.png";
 import LazyFooterWordmark from "./LazyFooterWordmark";
-import BookStrategyCall from "../form/BookStrategyCall";
-import { getGlobalSync } from "../services/content/contentService";
-import { getPhone, getEmail } from "../services/content/contactDetails";
+import BookStrategyCall from "../components/BookStrategyCall";
+import { getGlobalSync } from "../../services/content/contentService";
+import { getPhone, getEmail } from "../../services/content/contactDetails";
 import "./FooterCoastal.css";
 
 gsap.registerPlugin(ScrollTrigger);

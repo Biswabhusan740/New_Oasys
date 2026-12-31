@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import MegaMenuCard from "./MegaMenuCard.jsx";
-import { getGlobalSync } from "../services/content/contentService";
-import BookStrategyCall from "../form/BookStrategyCall.jsx";
+import { getGlobalSync } from "../../services/content/contentService";
+import BookStrategyCall from "../components/BookStrategyCall.jsx";
 
 const COLOR_CLASSES = ["c-blue", "c-teal", "c-purple", "c-sky", "c-green", "c-violet", "c-cyan", "c-amber"];
 

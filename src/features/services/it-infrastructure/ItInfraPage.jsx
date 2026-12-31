@@ -5,7 +5,7 @@ import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 import "swiper/css/autoplay";
-import OasysFaqSection from "@/components/common/OasysFaqSection";
+import OasysFaqSection from "@/shared/components/OasysFaqSection";
 import "../components/OasysConsultationSection";
 import { getSection } from "@/services/content/pageContent";
 import "../enterprise.css";

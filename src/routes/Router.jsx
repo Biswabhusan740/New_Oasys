@@ -1,6 +1,6 @@
 import { lazy } from "react";
 import { Navigate, useLocation, useParams } from "react-router-dom";
-import WebLayOut from "../layouts/WebLayOut";
+import WebLayOut from "../shared/layouts/WebLayOut";
 import NotFoundPage from "../features/system/not-found/NotFoundPage";
 
 const LandingPage = lazy(() => import("../features/company/home/LandingPage"));

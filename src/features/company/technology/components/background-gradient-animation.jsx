@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/utilities/utils";
 
 export const BackgroundGradientAnimation = ({
   gradientBackgroundStart = "rgb(7, 12, 24)",

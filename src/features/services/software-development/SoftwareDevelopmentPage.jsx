@@ -5,7 +5,7 @@ import SoftwareDevelopmentHero from "./sections/SoftwareDevelopmentHero";
 import SoftwareChallengesSection from "./sections/SoftwareChallengesSection";
 import SoftwareDeliveryApproachSection from "./sections/SoftwareDeliveryApproachSection";
 import SoftwareIndustriesSection from "./sections/SoftwareIndustriesSection";
-import OasysFaqSection from "@/components/common/OasysFaqSection";
+import OasysFaqSection from "@/shared/components/OasysFaqSection";
 import { getSection } from "@/services/content/pageContent";
 import page_software_development from "@/content/pages/services/software-development.json";
 import { BLUE, CYAN } from "./sw.data";

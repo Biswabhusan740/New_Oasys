@@ -1,6 +1,6 @@
 import { NavLink, Link } from "react-router-dom";
-import brandLogo from "../assets/images/brand_logo.png";
-import { getGlobalSync } from "../services/content/contentService";
+import brandLogo from "../../assets/images/brand_logo.png";
+import { getGlobalSync } from "../../services/content/contentService";
 
 export default function Navbar({ open, onToggle, scrolled, navState }) {
   const navItems = getGlobalSync("navigation").items;

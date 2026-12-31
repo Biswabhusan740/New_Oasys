@@ -1,4 +1,4 @@
-import OasysFaqSection from "@/components/common/OasysFaqSection";
+import OasysFaqSection from "@/shared/components/OasysFaqSection";
 import { getSection } from "@/services/content/pageContent";
 import { MIST, erpPage } from "../erp.data";
 

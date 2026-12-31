@@ -11,7 +11,7 @@ import {
   WHITE_PAPER_TOPICS,
   WHITE_PAPERS,
 } from "../data/whitePapers";
-import useSmoothParallaxScroll from "@/hooks/useSmoothParallaxScroll";
+import useSmoothParallaxScroll from "@/shared/hooks/useSmoothParallaxScroll";
 import WhitePaperBookCover from "../components/WhitePaperBookCover";
 import { getSection } from "@/services/content/pageContent";
 import { fillText } from "@/services/content/textTemplate";

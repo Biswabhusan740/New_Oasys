@@ -4,7 +4,7 @@ import { useParams, useNavigate, Link } from "react-router-dom";
 import { CandidateService } from "@/services/candidateService";
 import {
   JOB_OPENINGS
-} from "@/data/careersData";
+} from "@/shared/data/careersData";
 import {
   ArrowLeft,
   ArrowRight,

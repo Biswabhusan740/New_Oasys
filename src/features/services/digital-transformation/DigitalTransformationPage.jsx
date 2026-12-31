@@ -3,8 +3,8 @@ import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import CrystalizedBall from "./components/CrystalizedBall";
-import AccordionGallery from "@/components/AccordionGallery";
-import OasysFaqSection from "@/components/common/OasysFaqSection";
+import AccordionGallery from "@/shared/components/AccordionGallery";
+import OasysFaqSection from "@/shared/components/OasysFaqSection";
 import { getSection } from "@/services/content/pageContent";
 import page_digital_transformation from "@/content/pages/services/digital-transformation.json";
 import { resolveAsset } from "@/assets/assetRegistry";

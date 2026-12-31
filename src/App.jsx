@@ -3,8 +3,8 @@ import { useRoutes } from "react-router-dom";
 import { Suspense } from "react";
 import { ToastContainer } from 'react-toastify';
 import AppRouter from "./routes/Router";
-import ErrorBoundary from "./common/ErrorBoundary";
-import SmoothScrollParallax from "./common/SmoothScrollParallax";
+import ErrorBoundary from "./shared/components/ErrorBoundary";
+import SmoothScrollParallax from "./shared/components/SmoothScrollParallax";
 
 export default function App() {
   const routing = useRoutes(AppRouter);

@@ -5,7 +5,7 @@ import { webinarsContent } from "../data/resourceCenter";
 import { SectionIntro } from "../components/Editorial";
 import ResourceLayout from "../components/ResourceChrome";
 import WebinarParticleHero from "../components/WebinarParticleHero";
-import useSiena from "@/common/customHooks/useSiena";
+import useSiena from "@/shared/hooks/useSiena";
 
 import { getSection } from "@/services/content/pageContent";
 import { fillText } from "@/services/content/textTemplate";

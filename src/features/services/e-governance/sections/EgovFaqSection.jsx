@@ -1,5 +1,5 @@
 import { faqs } from "../egovData";
-import OasysFaqSection from "@/components/common/OasysFaqSection";
+import OasysFaqSection from "@/shared/components/OasysFaqSection";
 import { getSection } from "@/services/content/pageContent";
 import page_e_governance from "@/content/pages/services/e-governance.json";
 

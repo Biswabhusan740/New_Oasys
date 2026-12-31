@@ -11,7 +11,7 @@ import "./assets/styles/typography.css";
 import "./assets/styles/responsive.css";
 import "./assets/styles/preloader.css";
 import store from "./store/store.js";
-import ScrollToTop from "./common/ScrollToTop.jsx";
+import ScrollToTop from "./shared/components/ScrollToTop.jsx";
 
 
 ReactDOM.createRoot(document.getElementById("root")).render(

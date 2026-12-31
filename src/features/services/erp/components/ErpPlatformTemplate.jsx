@@ -15,9 +15,9 @@ import {
 import { getSection } from "@/services/content/pageContent";
 import { resolveAsset } from "@/assets/assetRegistry";
 import { ImagePanel, Reveal } from "../../components/ui";
-import OasysFaqSection from "@/components/common/OasysFaqSection";
+import OasysFaqSection from "@/shared/components/OasysFaqSection";
 import OasysConsultationSection from "../../components/OasysConsultationSection";
-import useSiena from "@/common/customHooks/useSiena";
+import useSiena from "@/shared/hooks/useSiena";
 import "../../enterprise.css";
 
 const NAVY = "#0b1324";

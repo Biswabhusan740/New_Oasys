@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import wordmarkSrc from "../assets/images/footer/oasys-wordmark-photo.jpg";
+import wordmarkSrc from "../../assets/images/footer/oasys-wordmark-photo.jpg";
 import "./FooterRippleWordmark.css";
 
 /* ══════════════════════════════════════════════════════════════════

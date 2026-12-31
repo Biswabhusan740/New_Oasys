@@ -12,7 +12,7 @@ import {
 import Lenis from "lenis";
 import { ArrowDown } from "lucide-react";
 import { CASE_STUDIES } from "../data/caseStudies";
-import { DotGlobe } from "@/components/GisDotGlobeHero";
+import { DotGlobe } from "@/shared/components/GisDotGlobeHero";
 
 const EASE = [0.22, 1, 0.36, 1];
 

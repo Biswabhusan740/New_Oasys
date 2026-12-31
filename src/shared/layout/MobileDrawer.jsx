@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { getGlobalSync } from "../services/content/contentService";
-import { getEmail, mailtoHref } from "../services/content/contactDetails";
+import { getGlobalSync } from "../../services/content/contentService";
+import { getEmail, mailtoHref } from "../../services/content/contactDetails";
 
 export default function MobileDrawer({ open, onClose }) {
   const [openAccordionIds, setOpenAccordionIds] = useState({});

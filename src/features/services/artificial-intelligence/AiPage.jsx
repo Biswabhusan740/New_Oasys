@@ -10,7 +10,7 @@ import {
 } from "motion/react";
 import { ArrowRight, Download, Plus, Minus, CheckCircle2, Video, MessageSquare, Layers, Cpu, Monitor, X, Send, Sparkles, Activity, ChevronRight, ArrowUpRight, Lock, Server, Globe } from "lucide-react";
 import LiquidGlassHero from "./components/LiquidGlassHero";
-import OasysFaqSection from "@/components/common/OasysFaqSection";
+import OasysFaqSection from "@/shared/components/OasysFaqSection";
 import { getSection } from "@/services/content/pageContent";
 import page_artificial_intelligence from "@/content/pages/services/artificial-intelligence.json";
 import { resolveAsset } from "@/assets/assetRegistry";

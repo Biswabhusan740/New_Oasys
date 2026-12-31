@@ -1,15 +1,15 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "motion/react";
-import BookStrategyCall from "@/form/BookStrategyCall";
+import BookStrategyCall from "@/shared/components/BookStrategyCall";
 import { SalesOCockpit } from "../components/ProductCockpits";
 import ProductHero from "../components/ProductHero";
 import { resolveAsset } from "@/assets/assetRegistry";
 import { getSection } from "@/services/content/pageContent";
 import page_sales_o from "@/content/pages/products/sales-o.json";
-import ProductWorkflowFlow from "@/components/products/ProductWorkflowFlow";
-import AccordionGallery from "@/components/AccordionGallery";
-import OasysFaqSection from "@/components/common/OasysFaqSection";
-import OasysBrandFadeCard from "@/components/common/OasysBrandFadeCard";
+import ProductWorkflowFlow from "@/shared/components/ProductWorkflowFlow";
+import AccordionGallery from "@/shared/components/AccordionGallery";
+import OasysFaqSection from "@/shared/components/OasysFaqSection";
+import OasysBrandFadeCard from "@/shared/components/OasysBrandFadeCard";
 
 const page = page_sales_o;
 const hero = getSection(page, "sales-o-hero");

@@ -7,7 +7,7 @@ import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { useAnimationFrame, useReducedMotion } from "motion/react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/utilities/utils";
 
 /* -------------------------------------------------------------------------- */
 /* Isometric variant: a flat field of cubes that ripples under the pointer.   */

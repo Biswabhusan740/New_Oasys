@@ -6,7 +6,7 @@ const NAVY = "#0b1324";
 const ACCENT_BLUE = "#1657ff";
 const MIST = "#f4f7fc";
 
-import OasysFaqSection from "@/components/common/OasysFaqSection";
+import OasysFaqSection from "@/shared/components/OasysFaqSection";
 import { getSection } from "@/services/content/pageContent";
 import page_product_engineering from "@/content/pages/services/product-engineering.json";
 

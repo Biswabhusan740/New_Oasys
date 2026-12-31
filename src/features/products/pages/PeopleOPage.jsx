@@ -1,12 +1,12 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "motion/react";
-import BookStrategyCall from "@/form/BookStrategyCall";
+import BookStrategyCall from "@/shared/components/BookStrategyCall";
 import { PeopleOCockpit } from "../components/ProductCockpits";
 import PeopleOHero from "../components/PeopleOHero";
-import ProductWorkflowFlow from "@/components/products/ProductWorkflowFlow";
-import AccordionGallery from "@/components/AccordionGallery";
-import OasysFaqSection from "@/components/common/OasysFaqSection";
-import OasysBrandFadeCard from "@/components/common/OasysBrandFadeCard";
+import ProductWorkflowFlow from "@/shared/components/ProductWorkflowFlow";
+import AccordionGallery from "@/shared/components/AccordionGallery";
+import OasysFaqSection from "@/shared/components/OasysFaqSection";
+import OasysBrandFadeCard from "@/shared/components/OasysBrandFadeCard";
 import { getSection } from "@/services/content/pageContent";
 import page_people_o from "@/content/pages/products/people-o.json";
 

@@ -3,18 +3,18 @@ import { useEffect, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import { ToastContainer } from "react-toastify";
 
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
-import MegaMenu from "../components/MegaMenu";
-import MobileDrawer from "../components/MobileDrawer";
-import Preloader from "../components/Preloader";
+import Navbar from "../layout/Navbar";
+import Footer from "../layout/Footer";
+import MegaMenu from "../layout/MegaMenu";
+import MobileDrawer from "../layout/MobileDrawer";
+import Preloader from "../layout/Preloader";
 
 import useNavMenu from "../hooks/useNavMenu";
 import useScrollEffects from "../hooks/useScrollEffects";
 import useCardReveal from "../hooks/useCardReveal";
-import { getPublicMenus, getPublicMenuByLocation } from "../store/website/menuThunk";
-// import { getPublicSettingsByGroup } from "../store/website/settingsThunk";
-import { footerContent, footerList, landingPage } from "../store/website/websiteThunk";
+import { getPublicMenus, getPublicMenuByLocation } from "../../store/website/menuThunk";
+// import { getPublicSettingsByGroup } from "../../store/website/settingsThunk";
+import { footerContent, footerList, landingPage } from "../../store/website/websiteThunk";
 
 export default function WebLayOut() {
   const heroRef = useRef(null);

@@ -12,12 +12,12 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import OasysBrandFadeCard from "@/components/common/OasysBrandFadeCard";
-import ProductWorkflowFlow from "@/components/products/ProductWorkflowFlow";
-import AccordionGallery from "@/components/AccordionGallery";
-import OasysFaqSection from "@/components/common/OasysFaqSection";
+import OasysBrandFadeCard from "@/shared/components/OasysBrandFadeCard";
+import ProductWorkflowFlow from "@/shared/components/ProductWorkflowFlow";
+import AccordionGallery from "@/shared/components/AccordionGallery";
+import OasysFaqSection from "@/shared/components/OasysFaqSection";
 import OasysConsultationSection from "../../components/OasysConsultationSection";
-import useSiena from "@/common/customHooks/useSiena";
+import useSiena from "@/shared/hooks/useSiena";
 import { getSection } from "@/services/content/pageContent";
 import { resolveAsset } from "@/assets/assetRegistry";
 import "../../enterprise.css";

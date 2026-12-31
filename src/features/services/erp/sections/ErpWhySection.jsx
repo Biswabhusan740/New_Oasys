@@ -1,4 +1,4 @@
-import OasysBrandFadeCard from "@/components/common/OasysBrandFadeCard";
+import OasysBrandFadeCard from "@/shared/components/OasysBrandFadeCard";
 import { ERP_CARD_VISUALS, MIST, reasons, reasonsContent } from "../erp.data";
 import { FadeUp } from "../components/ErpFadeUp";
 

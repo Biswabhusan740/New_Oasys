@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/utilities/utils";
 
 export const ThreeDMarquee = ({ images, className }) => {
   const chunkSize = Math.ceil(images.length / 4);

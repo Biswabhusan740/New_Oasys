@@ -9,11 +9,11 @@ import {
   useTransform,
 } from "motion/react";
 import { ArrowRight, ChevronRight } from "lucide-react";
-import OasysFaqSection from "@/components/common/OasysFaqSection";
+import OasysFaqSection from "@/shared/components/OasysFaqSection";
 import OasysConsultationSection from "../components/OasysConsultationSection";
-import OasysBrandFadeCard from "@/components/common/OasysBrandFadeCard";
-import ProductWorkflowFlow from "@/components/products/ProductWorkflowFlow";
-import GisOrbitalHero from "@/components/GisDotGlobeHero";
+import OasysBrandFadeCard from "@/shared/components/OasysBrandFadeCard";
+import ProductWorkflowFlow from "@/shared/components/ProductWorkflowFlow";
+import GisOrbitalHero from "@/shared/components/GisDotGlobeHero";
 import { Reveal, SectionHeading } from "../components/ui";
 import { resolveAsset } from "@/assets/assetRegistry";
 import { getSection } from "@/services/content/pageContent";

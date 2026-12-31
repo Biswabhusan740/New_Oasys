@@ -1,4 +1,4 @@
-import OasysBrandFadeCard from "@/components/common/OasysBrandFadeCard";
+import OasysBrandFadeCard from "@/shared/components/OasysBrandFadeCard";
 import { resolveAsset } from "@/assets/assetRegistry";
 import { getSection } from "@/services/content/pageContent";
 import { page } from "../itInfra.data";

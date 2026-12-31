@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import AccordionGallery from "@/components/AccordionGallery";
+import AccordionGallery from "@/shared/components/AccordionGallery";
 import { getSection } from "@/services/content/pageContent";
 import page_software_development from "@/content/pages/services/software-development.json";
 
