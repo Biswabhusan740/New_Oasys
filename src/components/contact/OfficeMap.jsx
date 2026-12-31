@@ -9,7 +9,8 @@ import DirectionsOutlinedIcon from "@mui/icons-material/DirectionsOutlined";
 import OpenInNewOutlinedIcon from "@mui/icons-material/OpenInNewOutlined";
 import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
 import { resolveAsset } from "../../assets/assetRegistry";
-import { getPageSync, getSection } from "@/services/content/pageContent";
+import { getSection } from "@/services/content/pageContent";
+import page_contact from "@/content/pages/company/contact.json";
 import OfficeWorldMap from "./OfficeWorldMap";
 import { getContactDetails, getPhone, getEmail } from "../../services/content/contactDetails";
 import "./OfficeMap.css";
@@ -23,7 +24,7 @@ const CONTACT = getContactDetails();
 const OFFICE_PHONE = getPhone(CONTACT.officeContactDefaults.phone).display;
 const OFFICE_EMAIL = getEmail(CONTACT.officeContactDefaults.email).address;
 export const OFFICES = CONTACT.offices.map((o) => ({ ...o, phone: OFFICE_PHONE, email: OFFICE_EMAIL }));
-const locations = getSection(getPageSync("contact"), "contact-locations");
+const locations = getSection(page_contact, "contact-locations");
 const L = locations.labels;
 const hqCampusImg = resolveAsset(locations.headOfficePhoto.src);
 const COUNTRIES = locations.countries.map((c) => ({

@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "1.0.0",
+  "page": "people-o",
+  "archiveKind": "unrendered-legacy-content",
+  "warning": "HISTORICAL REFERENCE ONLY. Not imported by the frontend, not part of the content service, not served by any CMS export. Values were never displayed on the live page and are unverified (statistics, KPIs, badges, deliverables). Do not publish without content-owner approval.",
+  "records": [
+    {
+      "section": "people-o-features",
+      "recordId": "dashboard",
+      "path": ".items[0].badge",
+      "field": "badge",
+      "value": "Live HR Overview",
+      "originalSource": "inline data in src/pages/products (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/people-o.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "people-o-features",
+      "recordId": "payroll",
+      "path": ".items[1].badge",
+      "field": "badge",
+      "value": "Automated EPF / ESI / TDS",
+      "originalSource": "inline data in src/pages/products (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/people-o.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "people-o-features",
+      "recordId": "onboarding",
+      "path": ".items[2].badge",
+      "field": "badge",
+      "value": "Paperless Onboarding",
+      "originalSource": "inline data in src/pages/products (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/people-o.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "people-o-features",
+      "recordId": "attendance",
+      "path": ".items[3].badge",
+      "field": "badge",
+      "value": "Geofenced & Biometric",
+      "originalSource": "inline data in src/pages/products (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/people-o.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "people-o-features",
+      "recordId": "assets",
+      "path": ".items[4].badge",
+      "field": "badge",
+      "value": "Lifecycle Tracking",
+      "originalSource": "inline data in src/pages/products (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/people-o.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "people-o-industries",
+      "recordId": "Government Institutions",
+      "path": ".items[0].highlight",
+      "field": "highlight",
+      "value": "State Secretariats & Directorates",
+      "originalSource": "inline data in src/pages/products (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/people-o.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "people-o-industries",
+      "recordId": "Corporate Enterprises",
+      "path": ".items[1].highlight",
+      "field": "highlight",
+      "value": "Multi-Location Conglomerates",
+      "originalSource": "inline data in src/pages/products (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/people-o.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "people-o-industries",
+      "recordId": "SMEs & Small Business",
+      "path": ".items[2].highlight",
+      "field": "highlight",
+      "value": "Growing Teams & Manufacturers",
+      "originalSource": "inline data in src/pages/products (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/people-o.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "people-o-industries",
+      "recordId": "Startups & Emerging Companies",
+      "path": ".items[3].highlight",
+      "field": "highlight",
+      "value": "Fast-Growing & Remote Teams",
+      "originalSource": "inline data in src/pages/products (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/people-o.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "people-o-modules",
+      "recordId": "Appraisal Management",
+      "path": ".items[0].badge",
+      "field": "badge",
+      "value": "Performance & Growth",
+      "originalSource": "inline data in src/pages/products (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/people-o.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "people-o-modules",
+      "recordId": "Disciplinary Tracking",
+      "path": ".items[1].badge",
+      "field": "badge",
+      "value": "Workplace Compliance",
+      "originalSource": "inline data in src/pages/products (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/people-o.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "people-o-modules",
+      "recordId": "Expense Management",
+      "path": ".items[2].badge",
+      "field": "badge",
+      "value": "Expense Control",
+      "originalSource": "inline data in src/pages/products (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/people-o.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    }
+  ]
+}

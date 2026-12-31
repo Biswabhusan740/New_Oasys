@@ -1,0 +1,264 @@
+{
+  "schemaVersion": "1.0.0",
+  "page": "product-engineering",
+  "archiveKind": "unrendered-legacy-content",
+  "warning": "HISTORICAL REFERENCE ONLY. Not imported by the frontend, not part of the content service, not served by any CMS export. Values were never displayed on the live page and are unverified (statistics, KPIs, badges, deliverables). Do not publish without content-owner approval.",
+  "records": [
+    {
+      "section": "product-engineering-concept-to-production",
+      "recordId": "concept-strategy",
+      "path": ".items[0].phase",
+      "field": "phase",
+      "value": "Phase 01",
+      "originalSource": "inline data in src/pages/product-engineering (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/product-engineering.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "product-engineering-concept-to-production",
+      "recordId": "concept-strategy",
+      "path": ".items[0].duration",
+      "field": "duration",
+      "value": "Weeks 1–3",
+      "originalSource": "inline data in src/pages/product-engineering (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/product-engineering.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "product-engineering-concept-to-production",
+      "recordId": "concept-strategy",
+      "path": ".items[0].tags",
+      "field": "tags",
+      "value": [
+        "Feasibility Study",
+        "System Architecture",
+        "BOM Estimation"
+      ],
+      "originalSource": "inline data in src/pages/product-engineering (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/product-engineering.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "product-engineering-concept-to-production",
+      "recordId": "engineering-development",
+      "path": ".items[1].phase",
+      "field": "phase",
+      "value": "Phase 02",
+      "originalSource": "inline data in src/pages/product-engineering (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/product-engineering.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "product-engineering-concept-to-production",
+      "recordId": "engineering-development",
+      "path": ".items[1].duration",
+      "field": "duration",
+      "value": "Weeks 4–8",
+      "originalSource": "inline data in src/pages/product-engineering (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/product-engineering.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "product-engineering-concept-to-production",
+      "recordId": "engineering-development",
+      "path": ".items[1].tags",
+      "field": "tags",
+      "value": [
+        "Multi-Layer PCB",
+        "Edge AI SoC",
+        "Thermal Simulation"
+      ],
+      "originalSource": "inline data in src/pages/product-engineering (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/product-engineering.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "product-engineering-concept-to-production",
+      "recordId": "testing-validation",
+      "path": ".items[2].phase",
+      "field": "phase",
+      "value": "Phase 03",
+      "originalSource": "inline data in src/pages/product-engineering (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/product-engineering.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "product-engineering-concept-to-production",
+      "recordId": "testing-validation",
+      "path": ".items[2].duration",
+      "field": "duration",
+      "value": "Weeks 9–11",
+      "originalSource": "inline data in src/pages/product-engineering (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/product-engineering.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "product-engineering-concept-to-production",
+      "recordId": "testing-validation",
+      "path": ".items[2].tags",
+      "field": "tags",
+      "value": [
+        "Signal Integrity",
+        "EMI/EMC Lab",
+        "Stress Testing"
+      ],
+      "originalSource": "inline data in src/pages/product-engineering (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/product-engineering.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "product-engineering-concept-to-production",
+      "recordId": "manufacturing",
+      "path": ".items[3].phase",
+      "field": "phase",
+      "value": "Phase 04",
+      "originalSource": "inline data in src/pages/product-engineering (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/product-engineering.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "product-engineering-concept-to-production",
+      "recordId": "manufacturing",
+      "path": ".items[3].duration",
+      "field": "duration",
+      "value": "Weeks 12+",
+      "originalSource": "inline data in src/pages/product-engineering (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/product-engineering.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "product-engineering-concept-to-production",
+      "recordId": "manufacturing",
+      "path": ".items[3].tags",
+      "field": "tags",
+      "value": [
+        "DFM Optimization",
+        "SMT Assembly",
+        "Yield Control"
+      ],
+      "originalSource": "inline data in src/pages/product-engineering (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/product-engineering.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "product-engineering-industries",
+      "recordId": "tech-electronics",
+      "path": ".items[0].headline",
+      "field": "headline",
+      "value": "High-Speed Hardware & Micro-Electronics",
+      "originalSource": "inline data in src/pages/product-engineering (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/product-engineering.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "product-engineering-industries",
+      "recordId": "manufacturing-industrial",
+      "path": ".items[1].headline",
+      "field": "headline",
+      "value": "Industrial Hardware & Equipment",
+      "originalSource": "inline data in src/pages/product-engineering (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/product-engineering.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "product-engineering-industries",
+      "recordId": "consumer-products",
+      "path": ".items[2].headline",
+      "field": "headline",
+      "value": "Smart Connected Devices",
+      "originalSource": "inline data in src/pages/product-engineering (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/product-engineering.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "product-engineering-industries",
+      "recordId": "embedded-connected",
+      "path": ".items[3].headline",
+      "field": "headline",
+      "value": "Edge Computing & IoT Platforms",
+      "originalSource": "inline data in src/pages/product-engineering (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/product-engineering.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "product-engineering-industries",
+      "recordId": "engineering-product-dev",
+      "path": ".items[4].headline",
+      "field": "headline",
+      "value": "Multidisciplinary R&D & Prototyping",
+      "originalSource": "inline data in src/pages/product-engineering (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/product-engineering.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "product-engineering-industries",
+      "recordId": "automation-industrial-solutions",
+      "path": ".items[5].headline",
+      "field": "headline",
+      "value": "Smart Factory & Robotic Controls",
+      "originalSource": "inline data in src/pages/product-engineering (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/product-engineering.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "product-engineering-industries",
+      "recordId": "new-products",
+      "path": ".items[6].headline",
+      "field": "headline",
+      "value": "From Concept to Market Reality",
+      "originalSource": "inline data in src/pages/product-engineering (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/product-engineering.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "product-engineering-industries",
+      "recordId": "modernizing-products",
+      "path": ".items[7].headline",
+      "field": "headline",
+      "value": "Value Engineering & IoT Upgrades",
+      "originalSource": "inline data in src/pages/product-engineering (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/product-engineering.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    }
+  ]
+}

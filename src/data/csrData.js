@@ -1,4 +1,5 @@
-import { getPageSync, getSection } from "@/services/content/pageContent";
+import { getSection } from "@/services/content/pageContent";
+import page_csr from "@/content/pages/company/csr.json";
 import { resolveAsset } from "@/assets/assetRegistry";
 
 // Drop photographs into these folders and they appear on the page automatically
@@ -24,7 +25,7 @@ const fromFolder = (files, id, title) =>
       order: i + 1,
     }));
 
-const csr = getSection(getPageSync("csr"), "csr-stories");
+const csr = getSection(page_csr, "csr-stories");
 
 /**
  * CMS-ready CSR archive: the records live in content/pages/company/csr.json (sections[csr-stories].events).

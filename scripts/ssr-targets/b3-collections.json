@@ -365,7 +365,9 @@
       "kind": "webinar"
     },
     "route": "/webinar/:slug",
-    "url": "/webinar/4"
+    "url": "/webinar/4",
+    "expectEmpty": true,
+    "expectEmptyReason": "renders nothing by design (known conflict C20 / missing slug)"
   },
   {
     "name": "detail-webinar-5",
@@ -374,7 +376,9 @@
       "kind": "webinar"
     },
     "route": "/webinar/:slug",
-    "url": "/webinar/5"
+    "url": "/webinar/5",
+    "expectEmpty": true,
+    "expectEmptyReason": "renders nothing by design (known conflict C20 / missing slug)"
   },
   {
     "name": "detail-webinar-6",
@@ -383,7 +387,9 @@
       "kind": "webinar"
     },
     "route": "/webinar/:slug",
-    "url": "/webinar/6"
+    "url": "/webinar/6",
+    "expectEmpty": true,
+    "expectEmptyReason": "renders nothing by design (known conflict C20 / missing slug)"
   },
   {
     "name": "detail-whitepaper-how-to-scope-a-gis-field-survey",
@@ -428,7 +434,9 @@
       "kind": "blog"
     },
     "route": "/blog/:slug",
-    "url": "/blog/does-not-exist"
+    "url": "/blog/does-not-exist",
+    "expectEmpty": true,
+    "expectEmptyReason": "renders nothing by design (known conflict C20 / missing slug)"
   },
   {
     "name": "page-careers-slug-sovereign-ai-systems-architect",

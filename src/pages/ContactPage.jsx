@@ -5,9 +5,10 @@ import OfficeMap from "../components/contact/OfficeMap";
 import EnquiryForm from "../components/contact/EnquiryForm";
 import { getContactDetails, getPhone, getEmail, telHref, mailtoHref } from "../services/content/contactDetails";
 import { resolveAsset } from "../assets/assetRegistry";
-import { getPageSync, getSection } from "@/services/content/pageContent";
+import { getSection } from "@/services/content/pageContent";
+import page_contact from "@/content/pages/company/contact.json";
 
-const contactPage = getPageSync("contact");
+const contactPage = page_contact;
 const hero = getSection(contactPage, "contact-hero");
 const detailsIntro = getSection(contactPage, "contact-details").intro;
 const formAnchor = getSection(contactPage, "contact-enquiry").anchorId;

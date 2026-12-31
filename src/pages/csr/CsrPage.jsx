@@ -14,12 +14,13 @@ import {
 } from "../../data/csrData";
 import useSmoothParallaxScroll from "../../hooks/useSmoothParallaxScroll";
 import RichText from "../../components/common/RichText";
-import { getPageSync, getSection } from "@/services/content/pageContent";
+import { getSection } from "@/services/content/pageContent";
+import page_csr from "@/content/pages/company/csr.json";
 import CsrLightbox from "./CsrLightbox";
 import CsrShowcase from "./CsrShowcase";
 import "./csr.css";
 
-const csrPage = getPageSync("csr");
+const csrPage = page_csr;
 const hero = getSection(csrPage, "csr-hero");
 const invite = getSection(csrPage, "csr-invite");
 const emptyYearMessage = getSection(csrPage, "csr-stories").emptyYearMessage;

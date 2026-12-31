@@ -1,0 +1,764 @@
+{
+  "schemaVersion": "1.0.0",
+  "page": "e-governance",
+  "archiveKind": "unrendered-legacy-content",
+  "warning": "HISTORICAL REFERENCE ONLY. Not imported by the frontend, not part of the content service, not served by any CMS export. Values were never displayed on the live page and are unverified (statistics, KPIs, badges, deliverables). Do not publish without content-owner approval.",
+  "records": [
+    {
+      "section": "e-governance-interaction",
+      "recordId": "citizen",
+      "path": ".items[0].displayTitle",
+      "field": "displayTitle",
+      "value": "G2C | Citizen Engagement",
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-interaction",
+      "recordId": "citizen",
+      "path": ".items[0].badge",
+      "field": "badge",
+      "value": "Public Service",
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-interaction",
+      "recordId": "citizen",
+      "path": ".items[0].stat",
+      "field": "stat",
+      "value": "10M+ Citizens Reached",
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-interaction",
+      "recordId": "business",
+      "path": ".items[1].displayTitle",
+      "field": "displayTitle",
+      "value": "G2B | Business Solutions",
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-interaction",
+      "recordId": "business",
+      "path": ".items[1].badge",
+      "field": "badge",
+      "value": "Enterprise & Trade",
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-interaction",
+      "recordId": "business",
+      "path": ".items[1].stat",
+      "field": "stat",
+      "value": "100% Paperless Permits",
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-interaction",
+      "recordId": "employee",
+      "path": ".items[2].displayTitle",
+      "field": "displayTitle",
+      "value": "G2E | Employee Enablement",
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-interaction",
+      "recordId": "employee",
+      "path": ".items[2].badge",
+      "field": "badge",
+      "value": "Workforce Agility",
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-interaction",
+      "recordId": "employee",
+      "path": ".items[2].stat",
+      "field": "stat",
+      "value": "85% Faster Task Routing",
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-interaction",
+      "recordId": "departments",
+      "path": ".items[3].displayTitle",
+      "field": "displayTitle",
+      "value": "G2G | Interdepartmental Coordination",
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-interaction",
+      "recordId": "departments",
+      "path": ".items[3].badge",
+      "field": "badge",
+      "value": "Data Mesh & APIs",
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-interaction",
+      "recordId": "departments",
+      "path": ".items[3].stat",
+      "field": "stat",
+      "value": "Zero-Data Duplication",
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-interaction",
+      "recordId": "transparency",
+      "path": ".items[4].displayTitle",
+      "field": "displayTitle",
+      "value": "Transparent Governance",
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-interaction",
+      "recordId": "transparency",
+      "path": ".items[4].badge",
+      "field": "badge",
+      "value": "Integrity & SLAs",
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-interaction",
+      "recordId": "transparency",
+      "path": ".items[4].stat",
+      "field": "stat",
+      "value": "100% Cryptographic Audit",
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-interaction",
+      "recordId": "improvement",
+      "path": ".items[5].displayTitle",
+      "field": "displayTitle",
+      "value": "Continuous Improvement",
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-interaction",
+      "recordId": "improvement",
+      "path": ".items[5].badge",
+      "field": "badge",
+      "value": "Predictive Analytics",
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-interaction",
+      "recordId": "improvement",
+      "path": ".items[5].stat",
+      "field": "stat",
+      "value": "99.9% Uptime Governance",
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-portfolio",
+      "recordId": "bims-application",
+      "path": ".items[0].highlights",
+      "field": "highlights",
+      "value": [
+        "Real-time Fleet Tracking",
+        "Automated Licensing",
+        "Biometric Crew Logs"
+      ],
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-portfolio",
+      "recordId": "esic-scheme-automation",
+      "path": ".items[1].highlights",
+      "field": "highlights",
+      "value": [
+        "Aadhaar API Integration",
+        "Automated Claims",
+        "Paperless Hospital Flow"
+      ],
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-portfolio",
+      "recordId": "mksy-portal",
+      "path": ".items[2].highlights",
+      "field": "highlights",
+      "value": [
+        "DBT Direct Disbursement",
+        "Merit Evaluation Engine",
+        "Public Transparency Audit"
+      ],
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-portfolio",
+      "recordId": "oswan-state-cloud-network",
+      "path": ".items[3].highlights",
+      "field": "highlights",
+      "value": [
+        "30 Districts Connected",
+        "Zero-Trust Architecture",
+        "99.9% Network Uptime"
+      ],
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-portfolio",
+      "recordId": "smart-citizen-grievance-redressal",
+      "path": ".items[4].highlights",
+      "field": "highlights",
+      "value": [
+        "Omnichannel Ingestion",
+        "Automated SLA Escalation",
+        "Citizen Satisfaction Feedback"
+      ],
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-domains",
+      "recordId": "command",
+      "path": ".items[0].subTitle",
+      "field": "subTitle",
+      "value": [
+        "Unified state operations",
+        "& decision support"
+      ],
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-domains",
+      "recordId": "command",
+      "path": ".items[0].kpis",
+      "field": "kpis",
+      "value": [
+        {
+          "value": "4.2m",
+          "label": "Incident Response SLA"
+        },
+        {
+          "value": "99.98%",
+          "label": "Mission Uptime"
+        },
+        {
+          "value": "30+",
+          "label": "Civic Agencies Linked"
+        }
+      ],
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-domains",
+      "recordId": "education",
+      "path": ".items[1].subTitle",
+      "field": "subTitle",
+      "value": [
+        "Digital learning &",
+        "academic management"
+      ],
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-domains",
+      "recordId": "education",
+      "path": ".items[1].kpis",
+      "field": "kpis",
+      "value": [
+        {
+          "value": "12,000+",
+          "label": "Connected Institutions"
+        },
+        {
+          "value": "4.8M",
+          "label": "Verified Student Profiles"
+        },
+        {
+          "value": "Instant",
+          "label": "Credential Verification"
+        }
+      ],
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-domains",
+      "recordId": "healthcare",
+      "path": ".items[2].subTitle",
+      "field": "subTitle",
+      "value": [
+        "Smart hospital &",
+        "patient services"
+      ],
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-domains",
+      "recordId": "healthcare",
+      "path": ".items[2].kpis",
+      "field": "kpis",
+      "value": [
+        {
+          "value": "420+",
+          "label": "Connected District Hospitals"
+        },
+        {
+          "value": "1.8s",
+          "label": "Registry Lookup SLA"
+        },
+        {
+          "value": "99.9%",
+          "label": "Clinical Data Integrity"
+        }
+      ],
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-domains",
+      "recordId": "urban",
+      "path": ".items[3].subTitle",
+      "field": "subTitle",
+      "value": [
+        "Smart cities, municipal",
+        "& public services"
+      ],
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-domains",
+      "recordId": "urban",
+      "path": ".items[3].kpis",
+      "field": "kpis",
+      "value": [
+        {
+          "value": "3.2M+",
+          "label": "Smart Meters Connected"
+        },
+        {
+          "value": "65%",
+          "label": "Traffic Congestion SLA"
+        },
+        {
+          "value": "100%",
+          "label": "Digital Civic Services"
+        }
+      ],
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-domains",
+      "recordId": "cloud",
+      "path": ".items[4].subTitle",
+      "field": "subTitle",
+      "value": [
+        "Secure, scalable",
+        "and resilient cloud"
+      ],
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-domains",
+      "recordId": "cloud",
+      "path": ".items[4].kpis",
+      "field": "kpis",
+      "value": [
+        {
+          "value": "0ms",
+          "label": "Cross-Border Egress"
+        },
+        {
+          "value": "Tier IV",
+          "label": "Compliance Benchmark"
+        },
+        {
+          "value": "3.2x",
+          "label": "Workload Density Gain"
+        }
+      ],
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-domains",
+      "recordId": "cyber",
+      "path": ".items[5].subTitle",
+      "field": "subTitle",
+      "value": [
+        "Threat detection &",
+        "secure governance"
+      ],
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-domains",
+      "recordId": "cyber",
+      "path": ".items[5].kpis",
+      "field": "kpis",
+      "value": [
+        {
+          "value": "12ms",
+          "label": "Anomaly Detection"
+        },
+        {
+          "value": "100%",
+          "label": "Zero-Trust Verified"
+        },
+        {
+          "value": "450M+",
+          "label": "Daily Filtered Incursions"
+        }
+      ],
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-domains",
+      "recordId": "manufacturing",
+      "path": ".items[6].subTitle",
+      "field": "subTitle",
+      "value": [
+        "Industry 4.0 &",
+        "smart factory solutions"
+      ],
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-domains",
+      "recordId": "manufacturing",
+      "path": ".items[6].kpis",
+      "field": "kpis",
+      "value": [
+        {
+          "value": "42%",
+          "label": "Downtime Reduction"
+        },
+        {
+          "value": "1.4M",
+          "label": "Telemetry Events/Sec"
+        },
+        {
+          "value": "99.95%",
+          "label": "Industrial Bus Reliability"
+        }
+      ],
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-domains",
+      "recordId": "citizen",
+      "path": ".items[7].subTitle",
+      "field": "subTitle",
+      "value": [
+        "Seamless, inclusive &",
+        "accessible services"
+      ],
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-domains",
+      "recordId": "citizen",
+      "path": ".items[7].kpis",
+      "field": "kpis",
+      "value": [
+        {
+          "value": "18M+",
+          "label": "Transactions Processed"
+        },
+        {
+          "value": "88%",
+          "label": "Wait-Time Reduction"
+        },
+        {
+          "value": "240+",
+          "label": "Services Digitized"
+        }
+      ],
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-process",
+      "recordId": "discovery-and-assessment",
+      "path": ".steps[0].duration",
+      "field": "duration",
+      "value": "2–4 weeks",
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-process",
+      "recordId": "discovery-and-assessment",
+      "path": ".steps[0].deliverables",
+      "field": "deliverables",
+      "value": [
+        "Stakeholder map",
+        "As-is system audit",
+        "Policy alignment report"
+      ],
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-process",
+      "recordId": "strategy-and-design",
+      "path": ".steps[1].duration",
+      "field": "duration",
+      "value": "3–5 weeks",
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-process",
+      "recordId": "strategy-and-design",
+      "path": ".steps[1].deliverables",
+      "field": "deliverables",
+      "value": [
+        "Service blueprints",
+        "Technical architecture",
+        "Project roadmap"
+      ],
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-process",
+      "recordId": "development-and-integration",
+      "path": ".steps[2].duration",
+      "field": "duration",
+      "value": "8–24 weeks",
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-process",
+      "recordId": "development-and-integration",
+      "path": ".steps[2].deliverables",
+      "field": "deliverables",
+      "value": [
+        "Working platform increments",
+        "Integration layer",
+        "Security audit"
+      ],
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-process",
+      "recordId": "pilot-and-deployment",
+      "path": ".steps[3].duration",
+      "field": "duration",
+      "value": "4–8 weeks",
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-process",
+      "recordId": "pilot-and-deployment",
+      "path": ".steps[3].deliverables",
+      "field": "deliverables",
+      "value": [
+        "Pilot report",
+        "Training programme",
+        "Go-live sign-off"
+      ],
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-process",
+      "recordId": "support-and-improvement",
+      "path": ".steps[4].duration",
+      "field": "duration",
+      "value": "Ongoing",
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "e-governance-process",
+      "recordId": "support-and-improvement",
+      "path": ".steps[4].deliverables",
+      "field": "deliverables",
+      "value": [
+        "SLA dashboard",
+        "Monthly reports",
+        "Enhancement pipeline"
+      ],
+      "originalSource": "inline data in src/pages/egovernance (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/e-governance.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, useScroll, useTransform, useMotionValue, animate, AnimatePresence } from "motion/react";
-import { getPageSync, getSection } from "@/services/content/pageContent";
+import { getSection } from "@/services/content/pageContent";
+import page_technology from "@/content/pages/company/technology.json";
 import { TechLogo, Tech3DCardVisual, TECH_THEMES, Independent3DLogo } from "./TechLogos";
 import { BackgroundGradientAnimation } from "../../components/ui/background-gradient-animation";
 
@@ -20,7 +21,7 @@ const BORDER_LIGHT = "rgba(15, 23, 42, 0.08)";
 /* ─────────────────────────────────────────────
    TECHNOLOGY CARDS DATA (WITH REAL LOGOS & DEEP ENTERPRISE CONTEXT)
 ───────────────────────────────────────────── */
-const techPage = getPageSync("technology");
+const techPage = page_technology;
 const hero = getSection(techPage, "technology-hero");
 const phasesSection = getSection(techPage, "technology-phases");
 const stack = getSection(techPage, "technology-stack");

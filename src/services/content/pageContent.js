@@ -1,20 +1,13 @@
 /**
- * Synchronous access to page JSON (content/pages/{company,products,services}/*.json).
+ * Synchronous access to page JSON (content/pages/<category>/*.json).
  *
- * Same idea as collectionContent.js: page components are route-level lazy chunks, so importing this module from them
- * bundles the page JSON into the route chunk instead of the main bundle. Company, product and service pages are globbed;
- * widen the glob as later batches migrate other categories. A future API provider replaces these reads with
- * contentService.getPage plus loading states.
+ * Page components import their own JSON directly (e.g. `import page from "@/content/pages/services/cloud-computing.json"`)
+ * so Vite places the content in that page's own lazy route chunk: opening one page never downloads another page's content.
+ * (An earlier version aggregated every page through one eager import.meta.glob, which made every route chunk import all
+ * others; do not reintroduce that.) A future API provider replaces these reads with contentService.getPage plus loading states.
  */
-const files = import.meta.glob("../../content/pages/{company,products,services}/*.json", { eager: true, import: "default" });
 
-export function getPageSync(pageId) {
-  const hit = Object.entries(files).find(([, data]) => data.pageId === pageId);
-  if (!hit) throw new Error(`Content not found: page "${pageId}"`);
-  return hit[1];
-}
-
-/** Returns the section with the given id from a page document (or throws, so a typo cannot silently render nothing). */
+/** Returns the content object of the section with the given id (throws, so a typo cannot silently render nothing). */
 export function getSection(page, id) {
   const s = page.sections.find((x) => x.id === id);
   if (!s) throw new Error(`Section "${id}" not found in page "${page.pageId}"`);

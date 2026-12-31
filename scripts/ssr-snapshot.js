@@ -18,6 +18,11 @@ if (!files.length) {
 }
 const targets = files.flatMap((f) => JSON.parse(fs.readFileSync(path.resolve(f), "utf8")));
 const names = targets.map((t) => t.name);
+// Guard against silent false positives: a target whose route cannot match its URL renders nothing.
+const routeRx = (r) => new RegExp("^" + r.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/:[A-Za-z0-9_]+/g, "[^/]+").replace(/\*/g, ".*") + "/?$");
+for (const t of targets) {
+  if (t.route && !routeRx(t.route).test(t.url || "/")) throw new Error(`target "${t.name}": route "${t.route}" does not match url "${t.url || "/"}"`);
+}
 if (new Set(names).size !== names.length) throw new Error("duplicate target names");
 const entry = path.join(ROOT, `.ssr-snapshot-entry-${process.pid}.jsx`);
 const cfg = path.join(ROOT, `.ssr-snapshot-${process.pid}.config.mjs`);
@@ -49,6 +54,9 @@ export async function renderAll() {
 }`;
 fs.writeFileSync(entry, entrySrc);
 fs.writeFileSync(cfg, `import base from "./vite.config.js";\nimport { mergeConfig } from "vite";\nexport default mergeConfig(base, { ssr: { noExternal: true }, build: { rollupOptions: { output: { manualChunks: undefined } } } });\n`);
+const EXPECTED_EMPTY = "<!--expected-empty-->";
+const MIN_HTML = 150; // smallest legitimate snapshot is a few hundred chars
+const ERROR_MARKERS = ["Something went wrong loading this section"]; // src/common/ErrorBoundary.jsx fallback
 let code = 0;
 try {
   const r = spawnSync("npx", ["vite", "build", "-c", cfg, "--ssr", entry, "--outDir", build, "--emptyOutDir", "--logLevel", "error"], { cwd: ROOT, stdio: "inherit" });
@@ -57,9 +65,18 @@ try {
   const mod = await import(path.join(build, `.ssr-snapshot-entry-${process.pid}.js`));
   const out = await mod.renderAll();
   let failed = 0;
+  for (const n of names) if (!(n in out)) { failed++; console.log(`${n}: FAILED: no snapshot produced`); }
   for (const [k, v] of Object.entries(out)) {
     fs.writeFileSync(path.join(outDir, k + ".html"), v);
-    if (v.startsWith("FAILED")) { failed++; console.log(`${k}: ${v}`); }
+    let problem = null;
+    const tgt = targets.find((t) => t.name === k);
+    if (tgt?.expectEmpty) {
+      if (v.trim().length === 0) fs.writeFileSync(path.join(outDir, k + ".html"), EXPECTED_EMPTY);
+      else problem = "FAILED: marked expectEmpty but rendered content";
+    } else if (v.startsWith("FAILED")) problem = v;
+    else if (v.trim().length < MIN_HTML) problem = `FAILED: empty or near-empty HTML (${v.trim().length} chars)`;
+    else if (ERROR_MARKERS.some((m) => v.includes(m))) problem = "FAILED: rendered an error boundary instead of the page";
+    if (problem) { failed++; console.log(`${k}: ${problem}`); }
   }
   console.log(`snapshot: ${Object.keys(out).length} targets rendered, ${failed} failed -> ${outDir}`);
   if (failed) code = 1;

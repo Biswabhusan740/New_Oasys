@@ -1,9 +1,10 @@
 import { resolveAsset } from "../../../../assets/assetRegistry";
-import { getPageSync, getSection } from "@/services/content/pageContent";
+import { getSection } from "@/services/content/pageContent";
+import page_leadership_management from "@/content/pages/company/leadership-management.json";
 
 // Leadership copy that is not part of the CMS response (founder placeholder, fallback team, biographies, value images)
 // lives in content/pages/company/leadership-management.json (section "leadership-management-fallback").
-const fallback = getSection(getPageSync("leadership-management"), "leadership-management-fallback");
+const fallback = getSection(page_leadership_management, "leadership-management-fallback");
 
 /**
  * Leader shape (API / CMS compatible):

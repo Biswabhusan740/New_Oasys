@@ -8,9 +8,10 @@ import { NewOfferingSection } from "../components/NewOfferingSection";
 import { AuroraBackground } from "../ui/aurora-background";
 import { DeploymentJourney } from "../components/DeploymentJourney";
 import { useSelector } from "react-redux";
-import { getPageSync, getSection } from "@/services/content/pageContent";
+import { getSection } from "@/services/content/pageContent";
+import page_home from "@/content/pages/company/home.json";
 
-const heroAction = getSection(getPageSync("home"), "home-hero-actions").actions[0];
+const heroAction = getSection(page_home, "home-hero-actions").actions[0];
 
 const defaultHero = {
   headlineMain: "Institutional Technology Architecture.",

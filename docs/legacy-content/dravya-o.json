@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.0.0",
+  "page": "dravya-o",
+  "archiveKind": "unrendered-legacy-content",
+  "warning": "HISTORICAL REFERENCE ONLY. Not imported by the frontend, not part of the content service, not served by any CMS export. Values were never displayed on the live page and are unverified (statistics, KPIs, badges, deliverables). Do not publish without content-owner approval.",
+  "records": [
+    {
+      "section": "dravya-o-industries",
+      "recordId": "Manufacturing",
+      "path": ".items[0].highlight",
+      "field": "highlight",
+      "value": "Plant Floor & Production Stores",
+      "originalSource": "inline data in src/pages/products (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/dravya-o.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "dravya-o-industries",
+      "recordId": "Healthcare",
+      "path": ".items[1].highlight",
+      "field": "highlight",
+      "value": "Hospitals, Pharmacies & Clinical Stores",
+      "originalSource": "inline data in src/pages/products (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/dravya-o.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "dravya-o-industries",
+      "recordId": "Retail",
+      "path": ".items[2].highlight",
+      "field": "highlight",
+      "value": "Multi-Store & Central Distribution",
+      "originalSource": "inline data in src/pages/products (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/dravya-o.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "dravya-o-industries",
+      "recordId": "Construction",
+      "path": ".items[3].highlight",
+      "field": "highlight",
+      "value": "Job Sites, Yards & Contractors",
+      "originalSource": "inline data in src/pages/products (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/dravya-o.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "dravya-o-why-use",
+      "recordId": "Stock Auditing & Reconciliation",
+      "path": ".items[0].badge",
+      "field": "badge",
+      "value": "Accurate Counts",
+      "originalSource": "inline data in src/pages/products (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/dravya-o.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "dravya-o-why-use",
+      "recordId": "Inventory Valuation & Cost Control",
+      "path": ".items[1].badge",
+      "field": "badge",
+      "value": "Cost Control",
+      "originalSource": "inline data in src/pages/products (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/dravya-o.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "dravya-o-why-use",
+      "recordId": "Connected Systems & Mobile Access",
+      "path": ".items[2].badge",
+      "field": "badge",
+      "value": "ERP & Mobile Sync",
+      "originalSource": "inline data in src/pages/products (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/dravya-o.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    },
+    {
+      "section": "dravya-o-why-use",
+      "recordId": "Role-Based Access Control",
+      "path": ".items[3].badge",
+      "field": "badge",
+      "value": "Access & Security",
+      "originalSource": "inline data in src/pages/products (as of commit c38867b, before B5 extraction)",
+      "extractedTo": "was in src/content/pages/…/dravya-o.json during B5 integration, removed because never rendered",
+      "provenanceVerified": true,
+      "verificationStatus": "unverified-claim",
+      "publicationStatus": "not-published"
+    }
+  ]
+}

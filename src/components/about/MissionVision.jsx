@@ -1,4 +1,5 @@
-import { getPageSync, getSection } from "@/services/content/pageContent";
+import { getSection } from "@/services/content/pageContent";
+import page_about from "@/content/pages/company/about.json";
 import { useRef } from "react";
 import { gsap, maskLines, parallax, useGSAP } from "./leadershipmanagement/editorial/motion";
 import missionImg from "../../assets/images/careers/oasys-team-collaboration.jpg";
@@ -6,7 +7,7 @@ import visionImg from "../../assets/images/careers/hero-sovereign-team-wide.webp
 import "./missionVision.css";
 
 /* Draft wording, no officially approved statements exist yet: content/pages/company/about.json (section "about-mission-vision", approvalStatus "draft-pending-approval"). */
-const DEFAULT = getSection(getPageSync("about"), "about-mission-vision");
+const DEFAULT = getSection(page_about, "about-mission-vision");
 
 const ROW_STYLE = {
   mission: { img: missionImg, pos: "72% 40%" },

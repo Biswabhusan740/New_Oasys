@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { getPageSync, getSection } from "@/services/content/pageContent";
+import { getSection } from "@/services/content/pageContent";
+import page_awards from "@/content/pages/company/awards.json";
 import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "motion/react";
 import {
   Award,
@@ -26,7 +27,7 @@ import {
    • Compelling 14-Year Success Journey & Institutional Verification Vault
    ────────────────────────────────────────────────────────────────────────── */
 
-const awardsPage = getPageSync("awards");
+const awardsPage = page_awards;
 const hero = getSection(awardsPage, "awards-hero");
 const credentialsSection = getSection(awardsPage, "awards-credentials");
 const journeySection = getSection(awardsPage, "awards-journey");

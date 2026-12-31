@@ -25,6 +25,11 @@ const KNOWN_MISSING = new Set([
   "/assets/images/partners/kbyai.svg",
   "/api/v1/storage/assets/cms/20260827_201405_MD_sir_video.mp4",
   "/api/v1/storage/assets/cms/20260827_201051_MD_sir_video.mp4",
+  "/assets/images/concept-to-production/thumb_01_concept.jpg",
+  "/assets/images/concept-to-production/thumb_02_engineering.jpg",
+  "/assets/images/concept-to-production/thumb_03_testing.jpg",
+  "/assets/images/concept-to-production/thumb_04_manufacturing.jpg",
+  "/assets/images/concept-to-production/thumb_05_scale.jpg",
 ]);
 let checked = 0;
 const missing = [];

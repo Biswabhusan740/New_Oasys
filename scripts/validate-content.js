@@ -131,7 +131,28 @@ for (const n of ["navigation.json", "mobile-navigation.json"]) if (globals[n]) {
 if (globals["mega-menu.json"]) dupIds(globals["mega-menu.json"].cards, gf("mega-menu.json"), "card");
 if (ci) { dupIds(ci.socials, gf("company-information.json"), "social"); dupIds(ci.certifications, gf("company-information.json"), "certification"); }
 
+// 4. Archived legacy content (docs/legacy-content) must never reach the app, the content service or a build.
+{
+  const archive = path.join(ROOT, "docs/legacy-content");
+  if (fs.existsSync(archive)) {
+    for (const base of ["src", "public", "index.html"]) {
+      const p = path.join(ROOT, base);
+      if (!fs.existsSync(p)) continue;
+      const stack = [p];
+      while (stack.length) {
+        const cur = stack.pop();
+        const st = fs.statSync(cur);
+        if (st.isDirectory()) { for (const n of fs.readdirSync(cur)) stack.push(path.join(cur, n)); continue; }
+        if (!/\.(jsx?|json|html|css|mjs|cjs)$/.test(cur)) continue;
+        if (/legacy-content/.test(fs.readFileSync(cur, "utf8"))) err(cur, "references docs/legacy-content (archive must not be imported or served)");
+      }
+    }
+    for (const f of fs.readdirSync(archive)) if (f.endsWith(".json")) read(path.join(archive, f)); // syntax only
+  }
+}
+
 console.log(`collections: ${Object.entries(collectionCounts).map(([k, v]) => `${k}=${v}`).join(", ")}`);
 console.log(`validate-content: ${all.length} JSON files parsed; manifest ${manifest?.pages.length ?? 0} pages (${ready} ready, ${pending} pending extraction)`);
 if (errors.length) { console.error(`\n${errors.length} problem(s):\n - ` + errors.join("\n - ")); process.exit(1); }
 console.log("validate-content: OK");
+
