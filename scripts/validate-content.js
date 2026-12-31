@@ -47,6 +47,7 @@ if (manifest) {
     validate(page, schema).forEach((m) => err(file, m));
     if (page.pageId !== p.id) err(file, `pageId "${page.pageId}" != manifest id "${p.id}"`);
     if (page.category !== p.category) err(file, `category "${page.category}" != manifest category "${p.category}"`);
+    if (page.route && page.route !== p.route) err(file, `route "${page.route}" != manifest route "${p.route}"`);
     const secIds = new Set(), orders = new Set();
     for (const s of page.sections || []) {
       if (!sectionTypes.includes(s.type)) err(file, `section "${s.id}": unsupported type "${s.type}" (register it in schemas/section-types.json)`);

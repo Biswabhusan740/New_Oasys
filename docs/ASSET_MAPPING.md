@@ -10,7 +10,7 @@ How JSON refers to build-managed assets (introduced in B3).
 - Files were not moved or renamed; key = real path under `src/`. Adding an image: place it under `src/assets/images`, add an import and an entry to the registry, reference the key from JSON. `npm run check:assets` verifies: every referenced `assets/` key is registered, every registered file exists, every import has an entry, and every public path in JSON exists under `public/`.
 - Videos and documents: none are referenced by collections yet (webinar `videoUrl`s are external placeholder URLs; white-paper downloads are generated in the browser as text, see CONTENT_CONFLICTS). When page batches reference videos or PDFs they follow the same two rules (registry key for imported files, root-relative path for `public/`).
 
-## Registered assets (37)
+## Registered assets (61)
 
 | Key | Used by |
 |---|---|
@@ -61,3 +61,15 @@ How JSON refers to build-managed assets (introduced in B3).
 
 - `page-about.json` hero video and `page-leadership-management.json` hero videos exist only in the gitignored `large-media/` folder.
 - `page-landing.json` partner logo `/assets/images/partners/kbyai.svg` does not exist under `public/`.
+
+## B4 additions (24 registered assets, 61 total)
+
+| Registry keys | Used by |
+|---|---|
+| `assets/images/csr/csr-blanket-01…06.webp`, `assets/images/csr/samples/food-1…4.svg`, `cyclone-1…4.svg` | `csr.json` events (CSR page) |
+| `assets/images/contact/contact-hero-4k.jpg`, `office-glass-hq.jpg` | `contact.json` (hero, head-office photo) |
+| `assets/images/leaders/leader-1…6.webp`, `core-integrity.jpg`, `assets/images/careers/hero-sovereign-team-wide.webp` | `leadership-management.json` fallback section (placeholders, value images) |
+
+Not in JSON and still imported by components: Mission/Vision photos (`MissionVision.jsx`), Technology logos (SVG components in `TechLogos.jsx`), CSR drop-in folders (`assets/images/csr/food-distribution`, `cyclone-relief`, globbed by `csrData.js`), Awards background photos (`assets/images/awards/bg-*`, globbed). Technology card photos are external `images.unsplash.com` URLs; accreditation badges are `/api/v1/storage/assets/cms/…` public URLs.
+
+The four pre-existing missing references (About video, Leadership video and height, `partners/kbyai.svg`) are now reported from `home.json`, `about.json` and `leadership-management.json` as known warnings (`KNOWN_MISSING` in `scripts/check-assets.js`).

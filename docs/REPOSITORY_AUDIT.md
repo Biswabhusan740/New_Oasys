@@ -327,3 +327,21 @@ All counts below were measured from the repository (see `scripts/audit-content.j
 **Verification:** `npm run validate` (per-collection schemas, unique ids/slugs, featured blog, detail-template pages in manifest), `check:assets` (registry integrity), 9 unit tests, production build (main chunk +1.4 kB; collection JSON lives in route chunks: blogs 9 kB, jobs 17 kB, white-papers 13 kB), and a byte-level SSR comparison of **66 pages**: listing pages (resources, blog, case studies, press, webinars, white papers, home blog section, careers, jobs, candidate auth/wizard) and detail pages for every record (14 blogs, 12 case studies, 6 press, 6 webinars by position, 6 white papers, 3 career slugs, one unknown slug): **66 of 66 identical**.
 
 **Not verified (no browser available):** filter/search/pagination clicks, sorting after interaction, animations, responsive layout, console errors, real downloads. The filters and sort code were not modified and consume identical data.
+
+## 14. B4 update: company pages (2026-12-31)
+
+**Migrated (7 pages, one JSON each):** `home`, `about`, `leadership-management`, `contact`, `csr`, `awards`, `technology` in `src/content/pages/company/`. Manifest: 7 of 54 pages ready. `/awards-recognition` is the primary awards route (`/awards` is an alias); `/capabilities` aliases technology; `/corporate-social-responsibility` aliases csr.
+
+**Three consumption patterns:**
+
+1. *CMS-contract pages (home, about, leadership):* the CMS DTOs moved from `src/data/cms/page-{landing,about,leadership-management}.json` into the page JSON. `apiServices.js` rebuilds the three `/api/v1/pages/public/*` responses from them (`toCmsContract`), so Redux thunks and components are unchanged. Deep-equal to the old snapshots was verified before the snapshot files were removed; `apiServices.js` was their only importer.
+2. *Page JSON read directly (csr, awards, technology, contact):* components read `getPageSync(id)` (eager `pages/company/*.json` glob, so the JSON lives in the lazy route chunk).
+3. *Data adapters:* `csrData.js` and `leadership.data.js` keep their exports but read from page JSON.
+
+**Kept on purpose:** `src/data/cms/page-contact.json` (unrendered legacy contract; phone conflict C1 open), the menu/footer snapshots, `crypto-public-key.json`.
+
+**Still in code (not editorial page copy, or deferred):** CSR showcase and lightbox aria-labels and button text, Contact map zoom aria-labels, Leadership chapter component strings, Technology 3D logo components and themes, Awards background photo globs, and the dead JS fallbacks `coreValues.js`, `JourneyData.js`, `offerings.data.js`, `deployement.data.js` and the `Sevices` products array (not extracted: it would create a second source of truth; cleanup candidates D4-D8).
+
+**Removed:** `src/data/cms/page-landing.json`, `page-about.json`, `page-leadership-management.json`.
+
+**Verification limits:** SSR before/after comparison covers 73 targets. Browser, animation, responsive and console checks were not possible in this environment.

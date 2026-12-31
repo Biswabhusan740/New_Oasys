@@ -27,3 +27,48 @@ Rule applied: where two sources disagree, the value **rendered on `main` today**
 | C21 | People data duplicated | Alok Mishra, Priyanka Sen etc. appear in blog authors, webinar speakers and the unused `SPEAKERS` list with different `role` strings | Kept as three separate copies | Candidate for a shared `people` collection (not created: no consumer unifies them) |
 | C22 | Listing-page copy (titles, intros, filter labels, `MEDIA_CONTACT`, `SPEAKERS`, career domains/stats) still lives in `src/data/*.js` and `resourceCenter.js` | Page-level content | Kept in code | Moves to page JSON in B7 (see REFACTOR_PROGRESS) |
 
+
+## B4 reconciliation: company pages
+
+Rule applied: the content rendered on the site today is the source of truth. Nothing below was overwritten, merged or approved by this refactor. "Approval" means a business or content-owner decision is needed before any change.
+
+### Phone number C1: still open (`+91 674 230 0708` vs `+91 674 230 0178`)
+
+| Where | Value | Used for |
+|---|---|---|
+| `src/data/cms/page-contact.json` `contactSection.components[0]` (label "Phone") | `+91 674 230 0708` | Not rendered: `getContactPage` is never dispatched, so no page reads this file |
+| `src/content/global/contact-details.json` `phones[main]` | `+91 674 230 0178` (`tel:+916742300178`, domestic `0674-2300178`) | Contact page lead phone, Office map (every office), Footer, Mobile drawer, Enquiry form |
+| `src/pages/legal/PrivacyPolicyPage.jsx` (lines 876, 1004), `TermsPage.jsx` (line 22) | `+91 674 2300178`, `tel:+916742300178` | Hardcoded legal text, moves in B7 |
+
+Nothing in the repository says the numbers are different offices or departments, and nothing says one is a typo. The rendered site, every `tel:` link and the global record use `0178`; `0708` exists only in the unrendered snapshot. **Not changed. Approval required:** confirm which number is correct. If `0178`, delete the Phone row from the snapshot. If `0708`, update `contact-details.json` and the two legal pages.
+
+### Mission / Vision (C15): preserved as rendered, not approved
+
+| Version | Source | Status |
+|---|---|---|
+| Rendered Mission and Vision paragraphs | `about.json` section `about-mission-vision` (moved verbatim from `MissionVision.jsx` `DEFAULT`) | Code comment: "no officially approved statements exist in the project yet. Pending approval." Flagged `approvalStatus: "draft-pending-approval"` in the JSON |
+| "Leadership Vision": "Where enterprise strategy meets engineering discipline, set by leaders who build for impact." | CMS `ourStory.components[0]` in `about.json` | Read by `buildContent()` as the Leadership page vision chapter. A different statement from the rendered Vision paragraph |
+| Mission | `buildContent()` sets `mission: undefined` ("no approved Mission statement exists yet") | No statement exists |
+| `missionVision` key | Absent from the CMS About response | If the CMS adds one, `MissionVision` already prefers it over the draft |
+
+No statement was written, merged or promoted. **Approval required** from the content owner for final Mission, Vision and which Vision text the Leadership page should show.
+
+### Discrepancy register (CMS value vs rendered value)
+
+| # | Page / section | CMS value | Rendered / JSX value | Resolution | Approval? |
+|---|---|---|---|---|---|
+| D1 | Contact, whole page | `page-contact.json`: hero "Let's build what's next. Together.", "Ready when you are.", Phone 0708, "Office Hours 9:30 AM – 6:30 PM" (no days), "Global Delivery Network" globe | Rendered page: "Contact Us" hero, intro line, details strip, enquiry form, office map (all JSX + global JSON) | Rendered page kept and migrated to `contact.json`. Snapshot kept untouched as the legacy contract (unrendered) | Yes: which copy is intended |
+| D2 | Contact, office hours | Snapshot has the hours without days | `contact-details.json`: "Monday – Saturday", "9:30 AM – 6:30 PM IST" (snapshot `sub`: "Mon – Sat, 9:30 AM – 6:30 PM IST") | Rendered kept | No |
+| D3 | About hero | `videoUrl` points to `…In_house_video.mp4` (file missing); `aboutVideoHeight` is `/api/v1/storage/assets/100vh` (not a size) | Overview falls back to `/assets/video/about-hero.mp4` and `70vh` only when the CMS value is empty | Kept verbatim. Reported by `check-assets` as a known missing reference | Yes: supply or drop the video |
+| D4 | About core values | CMS: Integrity & Trust, Excellence & Innovation, Client Focus, Public Service, Teamwork & Collaboration | `data/coreValues.js` fallback: Innovation, Engineering Excellence, Customer Success, Integrity, Continuous Growth | CMS wins at runtime today; the JS fallback is dead while the CMS is present. Fallback not extracted (would create a second source) | Yes: retire the fallback or confirm wording |
+| D5 | About journey | CMS: 15 milestones 2012–2026 | `JourneyData.js` fallback (not compared entry by entry) | CMS wins today. Fallback not extracted | Yes (same as D4) |
+| D6 | About story | CMS `ourStory.title/paragraph` | `Ourstory.jsx` `DEFAULT_VALUES` and a commented-out `STORY_PARAGRAPH` | CMS wins today | No |
+| D7 | Home hero | CMS hero text | `defaultHero` in `LandingPage.jsx`: "Institutional Technology Architecture. Sovereign Engineering." (CMS: "Enterprise Technology Delivered with Purpose") | CMS wins; fallback only if CMS missing | No |
+| D8 | Home services, deployment journey, offerings | CMS `services.items` (10), `deploymentJourney.stages` (8), `offerings` (8+8) | ~240-line `products` array in `Sevices`, `deployement.data.js` (import commented out), `offerings.data.js` (partly merged) | CMS wins. Dead fallbacks are not extracted | Yes: confirm fallbacks can be deleted (cleanup candidate) |
+| D9 | Home partners | `partners[0].image` = `/assets/images/partners/kbyai.svg` (file missing) | none | Kept verbatim, known missing reference | Yes: provide the logo |
+| D10 | Leadership hero | `hero.videoUrl` and `hero.videoHeight` point to `MD_sir_video.mp4` files that do not exist (`videoHeight` holds a file path) | none | Kept verbatim, known missing references | Yes |
+| D11 | Leadership biographies | CMS cards rarely carry `biography` | `LEADER_BIOS` in `leadership.data.js`: 21 bios used as fallback | Moved verbatim to `leadership-management.json` (`leadership-management-fallback.biographies`) because they render today | Yes: confirm bios are approved |
+| D12 | Leadership placeholders | n/a | Founder placeholder bio and six "Founder Name / Team Member" placeholders (used only when the CMS returns no leaders) | Moved verbatim to the same section | Yes: placeholders should never ship |
+| D13 | Awards figures | n/a | Awards page contains specific claims ("99.8% predictability", "<0.01 / KLOC", "450,000 citizens", "Top 2% Globally", "15+ Public Portals") and two external-looking `oasystspl.com` source links | Migrated verbatim, not verified | Yes: confirm these are approved, auditable claims |
+| D14 | Technology, images | n/a | Card photos are `images.unsplash.com` URLs | Migrated verbatim | Yes: confirm licence or replace |
+| D15 | CSR | n/a | Food and Cyclone stories show sample SVG illustrations until real photographs are dropped into `assets/images/csr/*` folders | Behaviour preserved (folder drop-in still works) | Yes: real photos |

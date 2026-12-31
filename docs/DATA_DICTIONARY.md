@@ -123,3 +123,25 @@ id (= slug; added so every collection has a stable id), slug, title, topic, summ
 id (kebab, stable, used in `/contact/careers/:slug`), domainId (references the career domains, page-level, pending B7), jobCode, title, department, location, workModel, experience, employmentType, image, featured, summary, responsibilities[], requirements[], skills[]. No candidate, application or credential data is, or may be, stored here. Candidate sessions, profiles and applications remain in `candidateService.js` (browser storage; no backend exists in this repo).
 
 Backend note: `id` and `slug` are the identity fields; fields such as `dateShort`, `num`, `issue` and `dateSort` are presentation helpers that a CMS can derive from a real date. They are kept verbatim so rendering is unchanged.
+
+## Company page files (`pages/company/*.json`)
+
+All follow `page.schema.json`: `schemaVersion`, `pageId`, `slug`, `route`, `category`, `metadata.title`, optional `seo`, optional `references`, optional `cmsContract`, and `sections[]` (`id`, `type`, `order`, `enabled`, optional `cmsKey`, `content`). Section `content` is page specific on purpose. No SEO fields exist yet: the pages carry no SEO metadata in the repository, so none was invented.
+
+| File | Route | Sections (id: content) |
+|---|---|---|
+| `home.json` | `/` | CMS DTO sections `home-hero`, `home-services`, `home-deployment-journey`, `home-offerings`, `home-customer-success`, `home-blogs`, `home-partners`, `home-careers-hero` (verbatim, `cmsKey` set); `home-hero-actions`: `actions[{id,label,href}]` |
+| `about.json` | `/about` | CMS DTO: `hero`, `ourStory`, `journey` (15 `components`), `coreValues` (5 `components`); `about-mission-vision`: `heading`, `accent`, `mission`, `vision`, `rows[{key,title,alt}]`, `approvalStatus` (`draft-pending-approval`) |
+| `leadership-management.json` | `/leadership-management` | CMS DTO: `hero`, `howWeThink`, `decisionFramework`, `leadershipGallery` (leader cards), `finalCta`; `leadership-management-fallback`: `heroHeadlineFallback`, `founderPlaceholderBio`, `placeholderLeaders[{n,name,designation,category,image}]`, `biographies{name: text}`, `valueImages{title: assetKey}` |
+| `contact.json` | `/contact` | `contact-hero` (`headingLine`, `headingAccent`, `media`), `contact-details` (`intro`; phones/emails/hours come from `global/contact-details.json`), `contact-enquiry` (`anchorId`; form from `global/enquiry-form.json`), `contact-locations` (`headingLine`, `headingAccent`, `description`, `countries[{group,label}]`, `labels{}`, `headOfficePhoto`; offices from `global/contact-details.json`) |
+| `csr.json` | `/csr` | `csr-hero` (`backLink`, `displayWord`, `headingSegments` rich text, `description`, `cta`), `csr-stories` (`emptyYearMessage`, `imageDropFolders`, `events[]`: `id,title,date,dateLabel,year,location,description,images[{id,src,alt,order}],displayOrder,published,createdAt,updatedAt`), `csr-invite` (`heading`, `description`, `action`) |
+| `awards.json` | `/awards-recognition` | `awards-hero`, `awards-credentials` (`items[]`: CMMI/ISO records with `title, subtitle, tagline, description, discipline, focus, scope, dialogDesc, dialogSource (HTML), badge, badgeAlt, stats[], style{}`), `awards-journey` (`items[]` with `year, title, description, badge, stats, style{}`), `awards-citations`, `awards-notice`, `awards-cta` |
+| `technology.json` | `/technology` | `technology-hero`, `technology-phases` (`allLabel`, `items[{id,label,color}]`), `technology-stack` (`modal{}`, `items[]`: `id,label,caption,phase,img,alt,detail,frameworks,deployment,uses[],href`), `technology-cta` |
+
+Notes for the backend team:
+
+- **CMS-contract pages** (`home`, `about`, `leadership-management`): sections with `cmsKey` are the verbatim API DTO subtrees (including `status`, `displayOrder`, `titleSegments` rich text, nested `components`). `page.cmsContract.endpoint/envelope` plus those sections reproduce the legacy `/api/v1/pages/public/<name>` response exactly (deep-equal verified; `services/content/cmsContract.js`). Sections without `cmsKey` are content that was hardcoded in the frontend.
+- `style` objects in awards records and `color` in technology phases are presentation tokens (Tailwind classes, hex colours) kept with the record so the card renders unchanged. A CMS can ignore or model them as a theme enum.
+- `dialogSource` (awards) contains an HTML anchor and is rendered with `dangerouslySetInnerHTML`: it is trusted editorial content and must stay trusted if it moves to a CMS.
+- `awards-credentials.items[].badge` and `technology-stack.items[].img` are public/external URLs; `csr` and `contact` images are registry keys (`assets/…`).
+- `page-contact.json` (legacy snapshot, unrendered) remains under `src/data/cms/` as the legacy contract; see `CONTENT_CONFLICTS.md` D1 and C1.

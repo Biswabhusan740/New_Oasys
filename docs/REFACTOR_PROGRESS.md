@@ -1,6 +1,6 @@
 # Refactor progress
 
-Status values: Pending, In progress, Completed, Blocked, Verification required. A page is **Completed** only when its page JSON is consumed by the frontend. Updated at the end of B2.
+Status values: Pending, In progress, Completed, Blocked, Verification required. A page is **Completed** only when its page JSON is consumed by the frontend. Updated at the end of B4.
 
 ## Batches
 
@@ -10,6 +10,7 @@ Status values: Pending, In progress, Completed, Blocked, Verification required. 
 | B1 | Content skeleton, manifest, schemas, content service | Completed |
 | B2 | Global content (navigation, mega menu, mobile nav, footer, company info, contact details, enquiry form) | Completed (browser verification pending) |
 | B3 | Collections (blogs, case studies, press, webinars, white papers, jobs) + asset registry | Completed (browser verification pending) |
+| B4 | Company pages (home, about, leadership, contact, csr, awards, technology) | Completed for extraction and consumption; editorial conflicts open (phone C1, Mission/Vision C15, D1–D15); browser verification pending |
 | B4 | Company pages | Pending |
 | B5 | Products | Pending |
 | B6 | Services | Pending |
@@ -48,23 +49,23 @@ Content extraction: Pending unless noted. Asset/build/visual/functional statuses
 
 | Page id | Primary route | Component | Target JSON | Extraction | Component migration | Outstanding |
 |---|---|---|---|---|---|---|
-| home | / | LandingPage | content/pages/company/home.json | Pending | Pending |  |
-| about | /about | Overview | content/pages/company/about.json | Pending | Pending |  |
-| csr | /csr | CsrPage | content/pages/company/csr.json | Pending | Pending |  |
-| contact | /contact | ContactPage | content/pages/company/contact.json | In progress | In progress | Shared contact data, office list and enquiry form now from global JSON; page-specific copy and hero pending (B4) |
+| home | / | LandingPage | content/pages/company/home.json | Completed | Completed (SSR parity; browser pending) | Home hero, services, journey, offerings, case studies, blogs, partners, careers hero served from home.json through the CMS contract adapter; hero CTA from JSON |
+| about | /about | Overview | content/pages/company/about.json | Verification required (editorial conflicts open) | Completed (SSR parity; browser pending) | CMS DTO in about.json via adapter; Mission/Vision draft section (flagged draft-pending-approval). Dead JS fallbacks not extracted (D4-D6) |
+| csr | /csr | CsrPage | content/pages/company/csr.json | Completed | Completed (SSR parity; browser pending) | Events, copy and CTA from csr.json; photo drop-in folders preserved |
+| contact | /contact | ContactPage | content/pages/company/contact.json | Verification required (editorial conflicts open) | Completed (SSR parity; browser pending) | Hero, intro, locations copy and labels from contact.json; offices, phones, emails and form still global JSON. page-contact.json snapshot kept unrendered (C1, D1). Zoom/aria labels still in JSX |
 | careers | /contact/careers | CareersPage | content/pages/careers/careers.json | Pending | Pending |  |
 | jobs | /contact/careers/jobs | CareersJobsPage | content/pages/careers/jobs.json | Pending | Pending |  |
 | candidate-auth | /contact/careers/auth | CandidateAuth | content/pages/careers/candidate-auth.json | Pending | Pending |  |
 | candidate-profile | /contact/careers/onboarding | CandidateProfileWizard | content/pages/careers/candidate-profile.json | Pending | Pending |  |
-| leadership-management | /leadership-management | LeaderShipManagement | content/pages/company/leadership-management.json | Pending | Pending |  |
+| leadership-management | /leadership-management | LeaderShipManagement | content/pages/company/leadership-management.json | Verification required (editorial conflicts open) | Completed (SSR parity; browser pending) | CMS DTO in leadership-management.json via adapter; bios, placeholders and value images from JSON. Chapter UI strings in editorial components not yet extracted |
 | e-governance | /e-governance | EGovernancePage | content/pages/services/e-governance.json | Pending | Pending |  |
 | cybersecurity | /cyber-security | CyberSecurityPage | content/pages/services/cybersecurity.json | Pending | Pending |  |
 | digital-transformation | /digital-transformation | DigitalTransformationPage | content/pages/services/digital-transformation.json | Pending | Pending |  |
 | cloud-computing | /cloud-computing | CloudPage | content/pages/services/cloud-computing.json | Pending | Pending |  |
 | product-engineering | /product-engineering | ProductEngineeringPage | content/pages/services/product-engineering.json | Pending | Pending |  |
 | software-development | /software-development | SoftwareDevelopmentPage | content/pages/services/software-development.json | Pending | Pending |  |
-| technology | /technology | TechnologyPage | content/pages/company/technology.json | Pending | Pending |  |
-| awards | /awards-recognition | AwardsPage | content/pages/company/awards.json | Pending | Pending |  |
+| technology | /technology | TechnologyPage | content/pages/company/technology.json | Completed | Completed (SSR parity; browser pending) | Cards, phases, hero, modal labels and CTA from technology.json |
+| awards | /awards-recognition | AwardsPage | content/pages/company/awards.json | Completed | Completed (SSR parity; browser pending) | Credentials, journey, citations, notice, CTA and modal labels from awards.json (claims need approval, D13) |
 | services | /services | ServicesIndex | content/pages/services/index.json | Pending | Pending |  |
 | erp | /services/erp-solutions | ErpPage | content/pages/services/erp.json | Pending | Pending |  |
 | erp-hub | /services/erp-hub | ErpHubPage | content/pages/services/erp-hub.json | Pending | Pending |  |
