@@ -73,3 +73,95 @@ How JSON refers to build-managed assets (introduced in B3).
 Not in JSON and still imported by components: Mission/Vision photos (`MissionVision.jsx`), Technology logos (SVG components in `TechLogos.jsx`), CSR drop-in folders (`assets/images/csr/food-distribution`, `cyclone-relief`, globbed by `csrData.js`), Awards background photos (`assets/images/awards/bg-*`, globbed). Technology card photos are external `images.unsplash.com` URLs; accreditation badges are `/api/v1/storage/assets/cms/…` public URLs.
 
 The four pre-existing missing references (About video, Leadership video and height, `partners/kbyai.svg`) are now reported from `home.json`, `about.json` and `leadership-management.json` as known warnings (`KNOWN_MISSING` in `scripts/check-assets.js`).
+
+## B5 additions (79 registered assets, 140 total)
+
+Keys are what the page JSON stores; `resolveAsset(key)` returns the bundled URL. Source paths are the imports in `src/assets/assetRegistry.js`. Verified by `npm run check:assets` (all keys referenced by page JSON resolve; no duplicate keys).
+
+| Registry key | Source file | Consuming page JSON |
+|---|---|---|
+| `assets/images/ai-case-studies-preview.webp` | `./images/ai-case-studies-preview.webp` | artificial-intelligence |
+| `assets/images/blog/architecture-lens.webp` | `./images/blog/architecture-lens.webp` | cloud-computing (code: pages/resources/BlogPage.jsx) |
+| `assets/images/concept-to-production/thumb_01_concept.jpg` | `./images/concept-to-production/thumb_01_concept.jpg` | product-engineering |
+| `assets/images/concept-to-production/thumb_02_engineering.jpg` | `./images/concept-to-production/thumb_02_engineering.jpg` | product-engineering |
+| `assets/images/concept-to-production/thumb_03_testing.jpg` | `./images/concept-to-production/thumb_03_testing.jpg` | product-engineering |
+| `assets/images/concept-to-production/thumb_04_manufacturing.jpg` | `./images/concept-to-production/thumb_04_manufacturing.jpg` | product-engineering |
+| `assets/images/concept-to-production/thumb_05_scale.jpg` | `./images/concept-to-production/thumb_05_scale.jpg` | product-engineering |
+| `assets/images/contact/hero-campus-4k.webp` | `./images/contact/hero-campus-4k.webp` | erp (code: pages/contact/CareersPage.jsx) |
+| `assets/images/customer-success/healthcare-ai.webp` | `./images/customer-success/healthcare-ai.webp` | it-infrastructure, sap (code: components/customerSuccess/StickyCustomerSuccess.jsx) |
+| `assets/images/cybersecurity/cyber-monitoring-ai.jpg` | `./images/cybersecurity/cyber-monitoring-ai.jpg` | cybersecurity, index |
+| `assets/images/cybersecurity/industries/industry-banking.webp` | `./images/cybersecurity/industries/industry-banking.webp` | cloud-computing, cybersecurity, digital-transformation |
+| `assets/images/cybersecurity/industries/industry-education.webp` | `./images/cybersecurity/industries/industry-education.webp` | artificial-intelligence, cloud-computing, cybersecurity, digital-transformation, erp, sap |
+| `assets/images/cybersecurity/industries/industry-government.webp` | `./images/cybersecurity/industries/industry-government.webp` | cloud-computing, cybersecurity, digital-transformation |
+| `assets/images/cybersecurity/industries/industry-healthcare.webp` | `./images/cybersecurity/industries/industry-healthcare.webp` | cloud-computing, cybersecurity, digital-transformation |
+| `assets/images/cybersecurity/industries/industry-manufacturing.webp` | `./images/cybersecurity/industries/industry-manufacturing.webp` | cloud-computing, cybersecurity, digital-transformation |
+| `assets/images/cybersecurity/industries/industry-software.webp` | `./images/cybersecurity/industries/industry-software.webp` | cloud-computing, cybersecurity, digital-transformation |
+| `assets/images/cybersecurity/lifecycle-01-assessment.webp` | `./images/cybersecurity/lifecycle-01-assessment.webp` | cybersecurity |
+| `assets/images/cybersecurity/lifecycle-02-testing.webp` | `./images/cybersecurity/lifecycle-02-testing.webp` | cybersecurity |
+| `assets/images/cybersecurity/lifecycle-03-hardening.webp` | `./images/cybersecurity/lifecycle-03-hardening.webp` | cloud-computing, cybersecurity |
+| `assets/images/cybersecurity/lifecycle-04-monitoring.webp` | `./images/cybersecurity/lifecycle-04-monitoring.webp` | cybersecurity |
+| `assets/images/cybersecurity/threat-dashboard.jpg` | `./images/cybersecurity/threat-dashboard.jpg` | cloud-computing, cybersecurity |
+| `assets/images/cybersecurity/why-oasys-hq.webp` | `./images/cybersecurity/why-oasys-hq.webp` | cybersecurity, sap |
+| `assets/images/deployment/architect.webp` | `./images/deployment/architect.webp` | cloud-computing, cybersecurity, erp, sap (code: components/resources/PressMarqueeHero.jsx) |
+| `assets/images/deployment/assess.webp` | `./images/deployment/assess.webp` | cloud-computing, cybersecurity |
+| `assets/images/deployment/build.webp` | `./images/deployment/build.webp` | cybersecurity, erp, sap (code: components/resources/PressMarqueeHero.jsx) |
+| `assets/images/deployment/deploy.webp` | `./images/deployment/deploy.webp` | cloud-computing, cybersecurity, erp, sap (code: components/resources/PressMarqueeHero.jsx) |
+| `assets/images/deployment/discover.webp` | `./images/deployment/discover.webp` | cloud-computing, cybersecurity, erp, sap (code: components/resources/PressMarqueeHero.jsx) |
+| `assets/images/deployment/integrate.webp` | `./images/deployment/integrate.webp` | cloud-computing, cybersecurity, erp, sap |
+| `assets/images/deployment/optimize.webp` | `./images/deployment/optimize.webp` | cloud-computing, cybersecurity, erp, sap |
+| `assets/images/deployment/validate.webp` | `./images/deployment/validate.webp` | cloud-computing, cybersecurity, erp, sap |
+| `assets/images/erp/oracle-ai-automation.webp` | `./images/erp/oracle-ai-automation.webp` | oracle-erp |
+| `assets/images/erp/oracle-hero-3d.webp` | `./images/erp/oracle-hero-3d.webp` | oracle-erp |
+| `assets/images/erp/oracle-platforms.webp` | `./images/erp/oracle-platforms.webp` | oracle-erp |
+| `assets/images/erp/oracle-services-3d.webp` | `./images/erp/oracle-services-3d.webp` | oracle-erp |
+| `assets/images/erp/oracle-why-oasys.webp` | `./images/erp/oracle-why-oasys.webp` | oracle-erp |
+| `assets/images/gis-bento/gis-01.webp` | `./images/gis-bento/gis-01.webp` | gis (code: components/resources/PressMarqueeHero.jsx) |
+| `assets/images/gis-bento/gis-02.webp` | `./images/gis-bento/gis-02.webp` | gis (code: components/resources/PressMarqueeHero.jsx) |
+| `assets/images/gis-bento/gis-03.webp` | `./images/gis-bento/gis-03.webp` | gis (code: components/resources/PressMarqueeHero.jsx) |
+| `assets/images/gis-bento/gis-04.webp` | `./images/gis-bento/gis-04.webp` | gis (code: components/resources/PressMarqueeHero.jsx) |
+| `assets/images/gis-bento/gis-05.webp` | `./images/gis-bento/gis-05.webp` | gis (code: components/resources/PressMarqueeHero.jsx) |
+| `assets/images/gis-bento/gis-06.webp` | `./images/gis-bento/gis-06.webp` | gis (code: components/resources/PressMarqueeHero.jsx) |
+| `assets/images/gis-bento/gis-07.webp` | `./images/gis-bento/gis-07.webp` | gis |
+| `assets/images/gis-bento/gis-08.webp` | `./images/gis-bento/gis-08.webp` | gis |
+| `assets/images/gis-bento/gis-09.webp` | `./images/gis-bento/gis-09.webp` | gis |
+| `assets/images/gis-bento/gis-10.webp` | `./images/gis-bento/gis-10.webp` | gis |
+| `assets/images/infra/infra-cloud.jpg` | `./images/infra/infra-cloud.jpg` | it-infrastructure |
+| `assets/images/infra/infra-datacenter.jpg` | `./images/infra/infra-datacenter.jpg` | it-infrastructure |
+| `assets/images/infra/infra-hero.jpg` | `./images/infra/infra-hero.jpg` | it-infrastructure |
+| `assets/images/infra/infra-network.jpg` | `./images/infra/infra-network.jpg` | iot, it-infrastructure |
+| `assets/images/infra/infra-noc.jpg` | `./images/infra/infra-noc.jpg` | iot, it-infrastructure |
+| `assets/images/infra/infra-security.jpg` | `./images/infra/infra-security.jpg` | it-infrastructure |
+| `assets/images/infra/logos/aws.svg` | `./images/infra/logos/aws.svg` | iot, it-infrastructure (code: components/common/OasysConsultationSection.jsx) |
+| `assets/images/infra/logos/cisco.svg` | `./images/infra/logos/cisco.svg` | iot, it-infrastructure (code: components/common/OasysConsultationSection.jsx) |
+| `assets/images/infra/logos/dell.svg` | `./images/infra/logos/dell.svg` | iot, it-infrastructure (code: components/common/OasysConsultationSection.jsx) |
+| `assets/images/infra/logos/hp.svg` | `./images/infra/logos/hp.svg` | iot, it-infrastructure |
+| `assets/images/infra/logos/microsoft.svg` | `./images/infra/logos/microsoft.svg` | iot, it-infrastructure (code: components/common/OasysConsultationSection.jsx) |
+| `assets/images/infra/logos/odoo.svg` | `./images/infra/logos/odoo.svg` | it-infrastructure (code: components/common/OasysConsultationSection.jsx) |
+| `assets/images/infra/logos/oracle.svg` | `./images/infra/logos/oracle.svg` | iot, it-infrastructure (code: components/common/OasysConsultationSection.jsx) |
+| `assets/images/infra/logos/salesforce.svg` | `./images/infra/logos/salesforce.svg` | it-infrastructure (code: components/common/OasysConsultationSection.jsx) |
+| `assets/images/infra/logos/sap.svg` | `./images/infra/logos/sap.svg` | iot, it-infrastructure (code: components/common/OasysConsultationSection.jsx) |
+| `assets/images/infra/logos/zoho.svg` | `./images/infra/logos/zoho.svg` | it-infrastructure |
+| `assets/images/iot/iot-edge.jpg` | `./images/iot/iot-edge.jpg` | iot |
+| `assets/images/iot/iot-fleet.jpg` | `./images/iot/iot-fleet.jpg` | iot |
+| `assets/images/iot/iot-hero.jpg` | `./images/iot/iot-hero.jpg` | iot |
+| `assets/images/iot/iot-irrigation.jpg` | `./images/iot/iot-irrigation.jpg` | iot, it-infrastructure |
+| `assets/images/iot/iot-scada.jpg` | `./images/iot/iot-scada.jpg` | iot |
+| `assets/images/iot/iot-smart-city.jpg` | `./images/iot/iot-smart-city.jpg` | iot, it-infrastructure |
+| `assets/images/journey/journey-ai.jpg` | `./images/journey/journey-ai.jpg` | artificial-intelligence |
+| `assets/images/journey/journey-city.jpg` | `./images/journey/journey-city.jpg` | artificial-intelligence, erp, gis |
+| `assets/images/journey/journey-cloud.jpg` | `./images/journey/journey-cloud.jpg` | artificial-intelligence, cloud-computing, gis |
+| `assets/images/journey/journey-dashboard.jpg` | `./images/journey/journey-dashboard.jpg` | artificial-intelligence, cloud-computing, erp, gis, iot |
+| `assets/images/journey/journey-government.jpg` | `./images/journey/journey-government.jpg` | artificial-intelligence, gis |
+| `assets/images/journey/journey-office.jpg` | `./images/journey/journey-office.jpg` | gis |
+| `assets/images/products/dravya-o-laptop.webp` | `./images/products/dravya-o-laptop.webp` | dravya-o |
+| `assets/images/products/meetatime-laptop.webp` | `./images/products/meetatime-laptop.webp` | meetatime |
+| `assets/images/products/people-o-laptop.webp` | `./images/products/people-o-laptop.webp` | people-o |
+| `assets/images/products/sales-o-laptop.webp` | `./images/products/sales-o-laptop.webp` | sales-o |
+| `assets/images/products/vims-o-laptop.webp` | `./images/products/vims-o-laptop.webp` | vims-o |
+| `assets/images/why-choose-oasys-ai-bg.webp` | `./images/why-choose-oasys-ai-bg.webp` | artificial-intelligence |
+
+### B5 missing-reference status
+
+No B5 reference is unresolved except these pre-existing ones (all reported as known warnings in `KNOWN_MISSING`, none introduced by B5): About video, Leadership video and height, `partners/kbyai.svg`, and the 5 `concept-to-production/thumb_0N_*.jpg` fallback paths in `product-engineering.json` (`onError` fallback only; the files never existed under `public/`).
+
+Registry concurrency: seven agents edited the registry concurrently; final audit found 0 duplicate keys and matching import/entry counts. Registry edits now use the `@@registry-imports-end` / `@@registry-entries-end` markers.
