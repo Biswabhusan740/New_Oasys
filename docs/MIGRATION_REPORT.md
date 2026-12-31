@@ -34,3 +34,12 @@ Old to new location rules: `src/pages/<page>` to `src/features/<feature>/<page>`
 ## Retained legacy and cleanup candidates
 
 Carried to B9: dead components moved as-is (`AiPreviewCanvas`, `DigitalTransformationFaqItem`, `SoftwareFaqItem`, `GlobeHero`), the `platforms.js` stub, `egovData.js` and `GovernmentInteraction/data.js` adapters, `navLinks.js`, `megaMenuCards.js`, `CandidatePortal.jsx`, unused exports and the nine pre-existing missing asset references.
+
+## B8-B10
+
+| Commit | Change |
+|---|---|
+| `a5f7fc5` | 34 files moved to `src/shared/` and `site.js` beside its consumer |
+| `a101e23`, `958e900` | ScrollReveal/CountUp/Lit (services) and SectionReveal/Eyebrow (products) shared; identical code only |
+| `60f5182`, `7032b39`, `bbaa1ea`, `fb6ceac` | B9 cleanup commits |
+| B10 | Handover docs: README, SETUP, CMS_INTEGRATION, DESIGN_SYSTEM, BROWSER_TEST_CHECKLIST, HANDOVER, final regression numbers |

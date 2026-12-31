@@ -1,6 +1,6 @@
 # Architecture
 
-Status: B7 (feature-based modularization) complete for page and feature-only component relocation and for extraction of separate top-level components. Shell and shared components consolidate in B8. Content architecture (B2-B6) is described in `DATA_DICTIONARY.md`, `ROUTE_MAPPING.md` and `CMS_INTEGRATION` notes inside `DATA_DICTIONARY.md`.
+Status: B7-B10 complete (feature modules, shared layer, cleanup, validation). Browser verification is outstanding; see `BROWSER_TEST_CHECKLIST.md`. Content architecture (B2-B6) is described in `DATA_DICTIONARY.md`, `ROUTE_MAPPING.md` and `CMS_INTEGRATION` notes inside `DATA_DICTIONARY.md`.
 
 ## Layers
 
@@ -9,7 +9,7 @@ Status: B7 (feature-based modularization) complete for page and feature-only com
 | Content | `src/content/` | One JSON file per page (54), collections (6), global content, schemas, `manifest.json`. No executable code. |
 | Content access | `src/services/content/` | Reads content (local JSON now, API provider later). Pages import their own JSON directly and call `getSection`. |
 | Features | `src/features/<feature>/` | Pages, their sections, feature-only components, hooks, animations, data adapters and CSS. |
-| Shell and shared (to be consolidated in B8) | `src/components`, `src/common`, `src/hooks`, `src/layouts`, `src/ui`, `src/lib`, `src/utils` | Navbar, mega menu, drawer, footer, preloader, shared widgets. |
+| Shared | `src/shared/` (`layout/` header, mega menu, drawer, footer, preloader; `layouts/`; `components/`; `hooks/`; `utilities/`; `data/`) | Used by several features or by the app shell. |
 | Routing | `src/routes/Router.jsx` | The only route definition. Lazy-loads feature pages. |
 | API and state | `src/api`, `src/store`, `src/services` | Existing API clients, Redux store, candidate service. Unchanged by B7. |
 | Assets | `src/assets` | Asset registry (`assetRegistry.js`) and imported media. |
@@ -78,12 +78,19 @@ Page folders use `sections/` for page sections, `components/` for reusable piece
 
 **Moved:** 219 files via `scripts/move-files.js` (company 62, products 16, services 96, resources 30, careers/legal/system 15; git detects 209 of them as renames at its default similarity because import lines changed), with every import rewritten and checked by the commands below. **Extracted:** 108 new files from 18 oversized files (details in `MIGRATION_REPORT.md`).
 
-**Not moved (stay shared, B8):** `Navbar`, `MegaMenu`, `MobileDrawer`, `Footer*`, `Preloader`, `AccordionGallery`, `OasysFaq*`, `OasysBrandFadeCard`, `ProductWorkflowFlow`, `GisDotGlobeHero`, `careersData.js`, shared hooks, content service modules, store and API.
+**Shared (moved in B8):** the shell and every multi-feature file now live in `src/shared/`: `layout/` (Navbar, MegaMenu, MegaMenuCard, MobileDrawer, Footer family, Preloader), `layouts/WebLayOut`, `components/` (AccordionGallery, GisDotGlobeHero, OasysFaqSection and OasysFaqPremium, OasysBrandFadeCard, ProductWorkflowFlow, BookStrategyCall, ErrorBoundary, ScrollToTop, SmoothScrollParallax), `hooks/`, `utilities/`, `data/careersData.js`. The content service stays in `src/services/content`.
 
 **Deferred on purpose:** single large components whose body shares state across 400-1,400 lines (`CareersPage`, `CandidateProfileWizard`, `CareersJobsPage`, `CandidatePortal`, the bodies of `AiPage` and `DigitalTransformationPage`, `ErpVisualTemplate`, `EgovProcessSection`, `LeaderProfile`). Splitting these means threading state and refs and needs browser verification.
 
-**Known boundary exception:** `features/system/source-pending` imports `features/services/data/site.js` (image map). Baselined in `scripts/feature-boundaries.baseline.json`; resolved when `site.js` moves to shared in B8.
+**Boundary exception:** resolved in B8 (`site.js` moved next to its only consumer, `features/system/source-pending`). `scripts/feature-boundaries.baseline.json` is empty.
 
 ## Checks (all part of `npm run validate` except tests, SSR and build)
 
 `check:imports` (unresolved imports, cycles), `check:boundaries` (cross-feature imports), `check:undefined` (identifiers that are referenced but never declared). The last one caught a real defect from the component split that SSR could not see (a helper used only after mount); it was fixed in `b9e5097`.
+
+## B8 and B9 result
+
+- B8 shared layer: 34 files moved to `src/shared/`; `ScrollReveal`, `CountUp` and `Lit` shared between IoT and IT Infrastructure (identical code); `SectionReveal` and `Eyebrow` shared across the seven product pages (identical code). Other lookalike helpers were left alone because their markup, class names or props differ (`Marquee`, `ParallaxPhoto`, `SectionTitle`), and FAQ components were not merged because wording and behaviour differ per page.
+- Design foundations were deliberately not relocated (`DESIGN_SYSTEM.md`).
+- B9 cleanup: 10 unreferenced modules deleted (`navLinks.js`, `megaMenuCards.js`, `menuUtils.js`, the empty `platforms.js` stub and six unreferenced service components), 174 unused import specifiers removed, 55 unreferenced top-level declarations removed. Text-bearing removals are archived verbatim in `docs/legacy-content/dead-code-b9.json`. No dependency was added, removed or upgraded.
+- Kept on purpose: `egovData.js` and `GovernmentInteraction/data.js` (still the e-governance data adapters), `CandidatePortal.jsx` (unrouted page with its own JSON, listed in the manifest), `src/data/cms/*` (live API fallbacks and CMS contract snapshots).

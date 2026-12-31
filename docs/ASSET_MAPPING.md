@@ -181,3 +181,13 @@ Registry concurrency: seven agents edited the registry concurrently; final audit
 | `assets/images/leaders/leader-6.jpg` | `./images/leaders/leader-6.jpg` | careers |
 
 The `.jpg` leader keys are distinct files from the `.webp` leader keys already registered (the careers page used the `.jpg` files). No new missing references: the 9 pre-existing warnings are unchanged.
+
+## Missing references: actual impact (B9 investigation)
+
+| Reference | Used by | Impact |
+|---|---|---|
+| `/api/v1/storage/assets/cms/20260827_223025_In_house_video.mp4` (about) and the two `..._MD_sir_video.mp4` (leadership) | CMS DTO video URLs. The source files exist only in the gitignored `large-media/` folder; at runtime `/api/v1/storage` is proxied to the backend (`functions/api/[[path]].js`) | Works only if the backend storage holds the files. The About page falls back to `/assets/video/about-hero.mp4` only when the CMS URL is empty, not when it 404s |
+| `/assets/images/partners/kbyai.svg` | `home-partners` section of the home CMS DTO | No impact on the site: no component renders that section. It is visible to API consumers of the DTO |
+| `/assets/images/concept-to-production/thumb_0N_*.jpg` (5) | `fallbackImage` of the Product Engineering lifecycle, used only in an `onError` handler | No impact unless the primary image fails; then the fallback also 404s |
+
+No unrelated asset was substituted. The registry now holds 149 assets.

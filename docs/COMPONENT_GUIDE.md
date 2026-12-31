@@ -9,7 +9,7 @@
 | Navigation, footer, contact details, enquiry form | `src/content/global/*.json` |
 | A page's layout or sections | `src/features/<feature>/<page>/` (`<Page>.jsx`, `sections/`, `components/`) |
 | A component used by several pages of one feature | `src/features/<feature>/components/` |
-| A component used by several features, or the app shell | `src/components`, `src/common`, `src/hooks` (consolidated in B8) |
+| A component used by several features, or the app shell | `src/shared/components`, `src/shared/layout`, `src/shared/hooks`, `src/shared/utilities` |
 | Images and media | `src/assets` via `assetRegistry.js` keys in JSON |
 | Routes | `src/routes/Router.jsx`, mirrored in `src/content/manifest.json` |
 
@@ -29,6 +29,6 @@
 3. `npm run validate` (schema, routes, imports, boundaries, undefined identifiers).
 4. Add an SSR target in `scripts/ssr-targets/` for markup regression checks.
 
-## B8 candidates (not done in B7)
+## Remaining duplication (left on purpose)
 
-Duplicated helpers (`SectionReveal`, `ParallaxFrame`, `ScrollReveal`, `Lit`, `CountUp`, `Marquee` in several pages), duplicated FAQ items, legal chrome labels in both legal JSON files, `site.js` image map, and the shell components listed in `ARCHITECTURE.md`.
+`Marquee`, `ParallaxPhoto`, `SectionTitle` (IoT vs IT Infrastructure) and the FAQ item components differ in markup or class names; merging them would change rendering. Legal chrome labels are duplicated in both legal JSON files. Merge only with visual comparison.

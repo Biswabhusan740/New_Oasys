@@ -1,14 +1,14 @@
 # Regression report
 
-Automated results at the end of B7 (`95699d2`). Browser verification has not been performed in any batch.
+Automated results at the end of B10 (code unchanged since `fb6ceac`). Browser verification has not been performed in any batch.
 
 | Check | Result |
 |---|---|
 | SSR markup comparison | 106 of 106 targets identical to the B6 baseline (checked after every move batch and after the splits) |
 | Production build | succeeds (about 3.6 s) |
-| Chunks | 169 files, 4,542 kB total, initial JS 1,093 kB: identical to B6; CSS output: 25 files, byte-identical content to B6 (cascade order preserved) |
-| `check:imports` | 354 modules, 0 unresolved, 0 cycles |
-| `check:boundaries` | 1 baselined exception |
+| Bundle vs B6 | 4,542 kB total JS to 4,540 kB; initial JS 1,093 kB unchanged; CSS 25 files, identical apart from 8 utility rules used only by deleted dead code; the case-studies route no longer downloads the 266 kB GIS globe chunk |
+| `check:imports` | 342 modules, 0 unresolved, 0 cycles |
+| `check:boundaries` | 0 cross-feature imports |
 | `check:undefined` | 0 undefined identifiers (found and fixed one in B7) |
 | Content, route validation | OK, 54 of 54 manifest pages ready |
 | Asset check | OK, 9 pre-existing missing references unchanged |
