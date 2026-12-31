@@ -25,7 +25,7 @@
   },
   {
     "name": "home-blog-section",
-    "file": "src/components/BlogSec.jsx"
+    "file": "src/features/company/home/components/BlogSec.jsx"
   },
   {
     "name": "page-careers",

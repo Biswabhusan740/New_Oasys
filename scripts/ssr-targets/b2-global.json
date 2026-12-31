@@ -28,14 +28,14 @@
   },
   {
     "name": "EnquiryForm",
-    "file": "src/components/contact/EnquiryForm.jsx"
+    "file": "src/features/company/contact/components/EnquiryForm.jsx"
   },
   {
     "name": "OfficeMap",
-    "file": "src/components/contact/OfficeMap.jsx"
+    "file": "src/features/company/contact/components/OfficeMap.jsx"
   },
   {
     "name": "ContactPage",
-    "file": "src/pages/ContactPage.jsx"
+    "file": "src/features/company/contact/ContactPage.jsx"
   }
 ]
