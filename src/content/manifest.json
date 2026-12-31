@@ -194,7 +194,7 @@
       "dynamic": false,
       "contentFile": "pages/company/technology.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "awards",

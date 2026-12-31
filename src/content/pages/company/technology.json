@@ -1,0 +1,561 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "technology",
+  "slug": "technology",
+  "route": "/technology",
+  "category": "company",
+  "metadata": {
+    "title": "Technology"
+  },
+  "sections": [
+    {
+      "id": "technology-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "headingLine": "Building Reliable Platforms",
+        "headingAccent": "Powered by Proven Technologies",
+        "description": "Our core stack powers public portals, enterprise software, cloud platforms, and smart operations. Click any 3D logo to zoom in.",
+        "viewToggle": [
+          {
+            "id": "scatter",
+            "label": "3D Spatial Field"
+          },
+          {
+            "id": "grid",
+            "label": "Browse All"
+          }
+        ]
+      }
+    },
+    {
+      "id": "technology-phases",
+      "type": "features",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "allLabel": "All",
+        "items": [
+          {
+            "id": "Requirements",
+            "label": "01 Requirements",
+            "color": "#6d3bf5"
+          },
+          {
+            "id": "Architecture",
+            "label": "02 Architecture",
+            "color": "#0088c8"
+          },
+          {
+            "id": "Development",
+            "label": "03 Development",
+            "color": "#0ea5e9"
+          },
+          {
+            "id": "Cloud",
+            "label": "04 Cloud",
+            "color": "#0284c7"
+          },
+          {
+            "id": "Security",
+            "label": "05 Security",
+            "color": "#f97316"
+          },
+          {
+            "id": "Deployment",
+            "label": "06 Deployment",
+            "color": "#16a34a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "technology-stack",
+      "type": "cards",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "modal": {
+          "closeAriaLabel": "Close",
+          "deploymentLabel": "Enterprise Deployment: ",
+          "stackHeading": "Technology Stack & Tools",
+          "applicationsHeading": "Key Enterprise Applications",
+          "dismissHint": "Click outside or press Esc to close ✕"
+        },
+        "items": [
+          {
+            "id": "react",
+            "label": "React",
+            "caption": "Enterprise Frontend Applications",
+            "phase": "Development",
+            "img": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80",
+            "alt": "Developer working at a modern code editor workstation",
+            "detail": "Enterprise Frontend Development & Responsive Digital Systems",
+            "frameworks": "React 19 · Next.js · TypeScript · Redux Toolkit · Tailwind CSS",
+            "deployment": "Deployed across Odisha State Citizen Portals, People-O HRMS & Executive State Dashboards",
+            "uses": [
+              "Government Portals",
+              "ERP Systems",
+              "Dashboards",
+              "Citizen Services",
+              "Enterprise Applications"
+            ],
+            "href": "/software-development"
+          },
+          {
+            "id": "nodejs",
+            "label": "Node.js",
+            "caption": "High-Performance Backend Services",
+            "phase": "Development",
+            "img": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80",
+            "alt": "Backend API terminal with running server processes",
+            "detail": "High-Performance Backend Services & Event-Driven Microservices",
+            "frameworks": "Node.js 22 LTS · NestJS · Express · Fastify · Socket.IO",
+            "deployment": "Powers high-throughput transactional APIs, payment gateways and departmental data exchanges",
+            "uses": [
+              "REST APIs",
+              "Microservices",
+              "Real-time Applications",
+              "Integration Middleware",
+              "Enterprise Backends"
+            ],
+            "href": "/software-development"
+          },
+          {
+            "id": "python",
+            "label": "Python",
+            "caption": "Automation & Data Engineering",
+            "phase": "Development",
+            "img": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
+            "alt": "Data analytics workstation with charts and dashboards",
+            "detail": "Automation, AI/ML Pipelines & Data Engineering",
+            "frameworks": "Python 3.12 · FastAPI · Django · Pandas · PyTorch · Apache Airflow",
+            "deployment": "Automates data pipelines, reporting, and government document scanning",
+            "uses": [
+              "Data Pipelines",
+              "AI/ML Integration",
+              "Process Automation",
+              "Analytics Platforms",
+              "Scripting & ETL"
+            ],
+            "href": "/software-development"
+          },
+          {
+            "id": "java",
+            "label": "Java",
+            "caption": "Enterprise-Grade Systems",
+            "phase": "Development",
+            "img": "https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=900&q=80",
+            "alt": "Enterprise software development team at large monitors",
+            "detail": "Enterprise-Grade Application Development & Banking Kernels",
+            "frameworks": "Java 21 LTS · Spring Boot 3 · Hibernate · Quarkus · Apache Kafka",
+            "deployment": "Core backbone for public sector treasury operations, state civil registries and high-volume billing",
+            "uses": [
+              "Enterprise Systems",
+              "Banking & Finance",
+              "Government Platforms",
+              "High-Volume Processing",
+              "Legacy Modernization"
+            ],
+            "href": "/software-development"
+          },
+          {
+            "id": "dotnet",
+            "label": ".NET",
+            "caption": "Microsoft Ecosystem Solutions",
+            "phase": "Development",
+            "img": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80",
+            "alt": "Development team collaborating around large screens",
+            "detail": "Microsoft Solutions & Enterprise Workflows",
+            "frameworks": ".NET 9 · ASP.NET Core · C# · Entity Framework · Azure Hybrid",
+            "deployment": "Supports government offices, SharePoint intranets, and unified team sign-in",
+            "uses": [
+              "Enterprise Web Apps",
+              "Windows Integration",
+              "Azure Services",
+              "SharePoint",
+              "Microsoft 365"
+            ],
+            "href": "/software-development"
+          },
+          {
+            "id": "flutter",
+            "label": "Flutter",
+            "caption": "Cross-Platform Mobile Applications",
+            "phase": "Development",
+            "img": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=80",
+            "alt": "Mobile application running on a smartphone in professional setting",
+            "detail": "Cross-Platform Mobile Applications for Citizen & Field Ops",
+            "frameworks": "Flutter 3 · Dart · Riverpod · SQLite · Background Geofencing · Biometric Auth",
+            "deployment": "Powers INO-O Mobile Attendance, Sales-O Field Dispatch and State Mobile Citizen Services",
+            "uses": [
+              "iOS & Android Apps",
+              "Citizen Mobile Services",
+              "Field Operations",
+              "Enterprise Mobility",
+              "Offline-Capable Apps"
+            ],
+            "href": "/software-development"
+          },
+          {
+            "id": "aws",
+            "label": "AWS",
+            "caption": "Scalable Cloud Infrastructure",
+            "phase": "Cloud",
+            "img": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80",
+            "alt": "Modern cloud server racks in a data center",
+            "detail": "Scalable Cloud Infrastructure & Multi-Region Reliability",
+            "frameworks": "AWS EKS · EC2 · Lambda · RDS Aurora · S3 · CloudWatch · KMS",
+            "deployment": "Architected for 99.99% availability, auto-scaling traffic surges and disaster recovery failover",
+            "uses": [
+              "Cloud Migration",
+              "Serverless Architecture",
+              "Auto-Scaling",
+              "Cloud Security",
+              "Disaster Recovery"
+            ],
+            "href": "/cloud-computing"
+          },
+          {
+            "id": "azure",
+            "label": "Azure",
+            "caption": "Enterprise Cloud Platform",
+            "phase": "Cloud",
+            "img": "https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=900&q=80",
+            "alt": "Enterprise cloud platform operations center",
+            "detail": "Enterprise Cloud & Government Hosting",
+            "frameworks": "Azure AKS · Azure App Services · Entra ID · Azure SQL · Synapse Analytics",
+            "deployment": "Integrated with state data centers (SDC) for hybrid cloud compute and regulatory compliance",
+            "uses": [
+              "Azure DevOps",
+              "Active Directory",
+              "Enterprise Apps",
+              "Hybrid Cloud",
+              "Compliance & Governance"
+            ],
+            "href": "/cloud-computing"
+          },
+          {
+            "id": "docker",
+            "label": "Docker",
+            "caption": "Container-Based Deployment",
+            "phase": "Deployment",
+            "img": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=900&q=80",
+            "alt": "DevOps engineer managing containerized deployment pipelines",
+            "detail": "Container-Based Deployment & Microservices Standardization",
+            "frameworks": "Docker Engine · Compose · Multi-stage Container Builds · Distroless Runtimes",
+            "deployment": "Enforces 100% environment parity from local developer workstations to production state clouds",
+            "uses": [
+              "Microservices Containers",
+              "CI/CD Pipelines",
+              "Environment Consistency",
+              "Rapid Deployment",
+              "Cloud-Native Apps"
+            ],
+            "href": "/software-development"
+          },
+          {
+            "id": "kubernetes",
+            "label": "Kubernetes",
+            "caption": "Automated Scaling",
+            "phase": "Deployment",
+            "img": "https://images.unsplash.com/photo-1506399558188-acf5d14df81e?auto=format&fit=crop&w=900&q=80",
+            "alt": "Cloud server operations room",
+            "detail": "Automated Scaling with Zero Downtime",
+            "frameworks": "K8s · Helm 3 · Istio Service Mesh · ArgoCD · Prometheus · Grafana",
+            "deployment": "Manages self-healing distributed clusters running hundreds of microservice instances seamlessly",
+            "uses": [
+              "High-Availability Clusters",
+              "Auto-Scaling",
+              "Rolling Deployments",
+              "Multi-Cloud Ops",
+              "Service Mesh"
+            ],
+            "href": "/cloud-computing"
+          },
+          {
+            "id": "sap",
+            "label": "SAP",
+            "caption": "Business Process Transformation",
+            "phase": "Architecture",
+            "img": "https://images.unsplash.com/photo-1664382953403-fc1ac77073a0?auto=format&fit=crop&w=900&q=80",
+            "alt": "Enterprise SAP operations floor with large display screens",
+            "detail": "SAP Business Process Transformation & S/4HANA Implementation",
+            "frameworks": "SAP S/4HANA · SAP Fiori · SAP BTP · ABAP Cloud · SAP FICO / MM / SD",
+            "deployment": "Delivered for large state utilities, manufacturing conglomerates and university governance ERPs",
+            "uses": [
+              "SAP S/4HANA",
+              "SAP FICO & MM",
+              "Government ERP",
+              "University ERP",
+              "Multi-Site Rollouts"
+            ],
+            "href": "/software-development"
+          },
+          {
+            "id": "erp",
+            "label": "ERP",
+            "caption": "Integrated Business Operations",
+            "phase": "Architecture",
+            "img": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
+            "alt": "Enterprise workflow dashboard showing business analytics",
+            "detail": "Integrated Business Operations & Modern ERP Modernization",
+            "frameworks": "Oracle ERP Cloud · Odoo Enterprise · Microsoft Dynamics · Custom Enterprise Core",
+            "deployment": "Streamlines multi-department material flows, payroll, financial ledgers and vendor lifecycle",
+            "uses": [
+              "Oracle ERP",
+              "Odoo",
+              "Microsoft Dynamics",
+              "Zoho Business",
+              "Custom ERP Solutions"
+            ],
+            "href": "/software-development"
+          },
+          {
+            "id": "gis",
+            "label": "Geospatial",
+            "caption": "Location Intelligence",
+            "phase": "Requirements",
+            "img": "https://images.unsplash.com/photo-1625428354222-ce52b4227b26?auto=format&fit=crop&w=900&q=80",
+            "alt": "Satellite mapping workstation with geospatial data",
+            "detail": "Geospatial & Location Intelligence for Smart Governance",
+            "frameworks": "WebGIS · GeoServer · PostGIS · QGIS · Mapbox GL · Cesium 3D · LiDAR Analysis",
+            "deployment": "Powers land revenue cadastral maps, smart city urban utilities and state mining boundary tracking",
+            "uses": [
+              "WebGIS Platforms",
+              "LiDAR Processing",
+              "BIM Modelling",
+              "Digital Twins",
+              "Remote Sensing"
+            ],
+            "href": "/e-governance"
+          },
+          {
+            "id": "cyber",
+            "label": "Cyber Security",
+            "caption": "Enterprise Protection",
+            "phase": "Security",
+            "img": "https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?auto=format&fit=crop&w=900&q=80",
+            "alt": "Security operations center with monitoring screens",
+            "detail": "Enterprise Security, SOC Operations & Zero-Trust Architecture",
+            "frameworks": "Zero-Trust Architecture · SIEM / SOAR · Wazuh · Suricata · ISO 27001 · VAPT",
+            "deployment": "Defends critical government infrastructure, citizen data vaults and encrypted API communication",
+            "uses": [
+              "SOC Operations",
+              "Threat Detection",
+              "Compliance Frameworks",
+              "Cloud Security",
+              "Incident Response"
+            ],
+            "href": "/cyber-security"
+          },
+          {
+            "id": "iot",
+            "label": "Internet of Things",
+            "caption": "Connected Operations",
+            "phase": "Requirements",
+            "img": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=80",
+            "alt": "Industrial factory floor with connected sensors and equipment",
+            "detail": "IoT & Connected Field Operations",
+            "frameworks": "MQTT · CoAP · ESP32 · Industrial Modbus · Node-RED · TimescaleDB",
+            "deployment": "Monitors automated rural water pumps, smart energy meters, and plant equipment",
+            "uses": [
+              "Industrial Monitoring",
+              "Smart Cities",
+              "Pump Automation",
+              "RFID Systems",
+              "Sensor Dashboards"
+            ],
+            "href": "/e-governance"
+          },
+          {
+            "id": "oracle",
+            "label": "Oracle",
+            "caption": "Enterprise Database & ERP",
+            "phase": "Architecture",
+            "img": "https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=900&q=80",
+            "alt": "Enterprise database management and warehouse operations",
+            "detail": "Oracle Database & Enterprise Cloud Infrastructure",
+            "frameworks": "Oracle Database 19c/23ai · PL/SQL · Oracle Cloud Infrastructure (OCI) · RAC · Data Guard",
+            "deployment": "Built for large-scale data warehousing and automatic failover protection",
+            "uses": [
+              "Oracle ERP Cloud",
+              "Oracle Database",
+              "NetSuite",
+              "E-Business Suite",
+              "Oracle Integration"
+            ],
+            "href": "/software-development"
+          },
+          {
+            "id": "typescript",
+            "label": "TypeScript",
+            "caption": "Type-Safe Web Applications",
+            "phase": "Development",
+            "img": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80",
+            "alt": "TypeScript code workstation",
+            "detail": "Strongly Typed Frontend & Backend Codebases",
+            "frameworks": "TypeScript 5 · Strict Mode · React · Node.js · Zod Validation",
+            "deployment": "Prevents runtime bugs across large portals and enterprise dashboards",
+            "uses": [
+              "Frontend Apps",
+              "API Contracts",
+              "Design Systems",
+              "Shared Libraries"
+            ],
+            "href": "/software-development"
+          },
+          {
+            "id": "gcp",
+            "label": "Google Cloud",
+            "caption": "Cloud Platform & AI Services",
+            "phase": "Cloud",
+            "img": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80",
+            "alt": "Cloud infrastructure racks",
+            "detail": "Google Cloud GKE, Cloud Run & BigQuery Analytics",
+            "frameworks": "GKE · Cloud Run · Cloud SQL · BigQuery · IAM",
+            "deployment": "Runs scalable web apps, analytics pipelines, and multi-region APIs",
+            "uses": [
+              "Managed Kubernetes",
+              "Cloud Analytics",
+              "Multi-Cloud Hosting",
+              "Serverless APIs"
+            ],
+            "href": "/cloud-computing"
+          },
+          {
+            "id": "terraform",
+            "label": "Terraform",
+            "caption": "Infrastructure as Code",
+            "phase": "Deployment",
+            "img": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=900&q=80",
+            "alt": "Automated cloud infrastructure deployment",
+            "detail": "Repeatable Multi-Cloud Infrastructure Provisioning",
+            "frameworks": "Terraform · OpenTofu · AWS/Azure/GCP Providers · State Locking",
+            "deployment": "Automates repeatable networks, servers, and security setups across clouds",
+            "uses": [
+              "Cloud Provisioning",
+              "Disaster Recovery",
+              "Multi-Cloud IaC",
+              "Environment Parity"
+            ],
+            "href": "/cloud-computing"
+          },
+          {
+            "id": "postgresql",
+            "label": "PostgreSQL",
+            "caption": "Enterprise Relational Database",
+            "phase": "Architecture",
+            "img": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80",
+            "alt": "Database cluster server",
+            "detail": "PostgreSQL, PostGIS & pgvector Data Platforms",
+            "frameworks": "PostgreSQL 16 · TimescaleDB · PostGIS · pgvector · Streaming Replication",
+            "deployment": "Stores citizen records, geospatial maps, and AI vector embeddings reliably",
+            "uses": [
+              "Transactional Apps",
+              "Spatial GIS Data",
+              "Time-Series IoT",
+              "AI Vector Search"
+            ],
+            "href": "/software-development"
+          },
+          {
+            "id": "snowflake",
+            "label": "Snowflake",
+            "caption": "Enterprise Data Cloud",
+            "phase": "Architecture",
+            "img": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
+            "alt": "Cloud data warehouse analytics",
+            "detail": "Cloud Data Warehousing & Cross-Organization Sharing",
+            "frameworks": "Snowflake Data Cloud · Snowpipe · SQL Analytics · Role-Based Governance",
+            "deployment": "Centralizes multi-department analytics without slowing live databases",
+            "uses": [
+              "Data Warehousing",
+              "BI Reporting",
+              "Cross-Team Data",
+              "Historical Analytics"
+            ],
+            "href": "/cloud-computing"
+          },
+          {
+            "id": "powerbi",
+            "label": "Power BI",
+            "caption": "Business Intelligence & Dashboards",
+            "phase": "Architecture",
+            "img": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
+            "alt": "Executive business intelligence charts",
+            "detail": "Executive KPI Dashboards & Automated Reporting",
+            "frameworks": "Power BI · DAX · Power Query · DirectQuery · Embedded Analytics",
+            "deployment": "Turns ERP, finance, and field data into interactive leadership reports",
+            "uses": [
+              "Leadership MIS",
+              "Financial Reporting",
+              "Operations Tracking",
+              "ERP Dashboards"
+            ],
+            "href": "/digital-transformation"
+          },
+          {
+            "id": "tensorflow",
+            "label": "TensorFlow",
+            "caption": "Machine Learning & Vision",
+            "phase": "Development",
+            "img": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
+            "alt": "AI model training and inference",
+            "detail": "Production Machine Learning & Document Scanning",
+            "frameworks": "TensorFlow 2 · TFLite · TensorRT · Computer Vision · Forecasting",
+            "deployment": "Powers OCR document checks, safety camera alerts, and demand forecasting",
+            "uses": [
+              "Document OCR",
+              "Computer Vision",
+              "Edge Inference",
+              "Predictive Models"
+            ],
+            "href": "/services/ai"
+          },
+          {
+            "id": "pytorch",
+            "label": "PyTorch",
+            "caption": "Deep Learning & Private LLMs",
+            "phase": "Development",
+            "img": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80",
+            "alt": "Deep learning and LLM engineering",
+            "detail": "Custom AI Models, Speech Recognition & Fine-Tuning",
+            "frameworks": "PyTorch · vLLM · Hugging Face · CUDA · Multilingual Speech",
+            "deployment": "Trains and runs private language and voice models in Odia, Hindi, and English",
+            "uses": [
+              "Private LLMs",
+              "Voice AI",
+              "Model Fine-Tuning",
+              "Custom Vision"
+            ],
+            "href": "/services/ai"
+          }
+        ]
+      }
+    },
+    {
+      "id": "technology-cta",
+      "type": "cta",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "heading": "Ready to build with the right technology stack?",
+        "description": "Oasys matches technology to your operational requirements — not the other way around.",
+        "actions": [
+          {
+            "id": "primary",
+            "label": "Discuss Your Project →",
+            "href": "/contact"
+          },
+          {
+            "id": "secondary",
+            "label": "Explore Our Services",
+            "href": "/software-development"
+          }
+        ]
+      }
+    }
+  ]
+}
