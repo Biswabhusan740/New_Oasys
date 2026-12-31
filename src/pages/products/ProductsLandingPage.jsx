@@ -4,6 +4,10 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { SmoothScrollProductHero } from "@/components/products/SmoothScrollProductHero";
 import InteractiveSlatProductHero from "@/components/products/InteractiveSlatProductHero";
+import { getSection } from "@/services/content/pageContent";
+import page_products from "@/content/pages/products/index.json";
+
+const cta = getSection(page_products, "products-cta");
 
 export default function ProductsLandingPage() {
   const containerRef = useRef(null);
@@ -88,7 +92,7 @@ export default function ProductsLandingPage() {
               letterSpacing: "-0.03em",
             }}
           >
-            <span className="block">Ready to Launch</span>
+            <span className="block">{cta.headingLine}</span>
             <span
               className="block mt-1"
               style={{
@@ -97,7 +101,7 @@ export default function ProductsLandingPage() {
                 WebkitTextFillColor: "transparent",
               }}
             >
-              Reliable Business Software?
+              {cta.headingAccent}
             </span>
           </h2>
 
@@ -105,23 +109,22 @@ export default function ProductsLandingPage() {
             className="mt-6 text-[#475569] text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed"
             style={{ fontFamily: "var(--font-body, Calibri, 'Calibri Web', Candara, 'Segoe UI', Arial, sans-serif)" }}
           >
-            Talk directly with our technical team. We review your data needs, system connections,
-            and launch timeline under a strict NDA.
+            {cta.description}
           </p>
 
           <div className="mt-12 flex flex-wrap items-center justify-center gap-5">
             <Link
-              to="/contact"
+              to={cta.primaryCta.href}
               className="oasys-cta oasys-cta--primary"
             >
-              <span>Book a Consultation</span>
+              <span>{cta.primaryCta.label}</span>
               <span className="circle" aria-hidden="true">&rarr;</span>
             </Link>
             <Link
-              to="/services"
+              to={cta.secondaryCta.href}
               className="oasys-cta oasys-cta--secondary"
             >
-              <span>Explore Our Services</span>
+              <span>{cta.secondaryCta.label}</span>
               <span aria-hidden="true">&rarr;</span>
             </Link>
           </div>

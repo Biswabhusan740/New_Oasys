@@ -1,0 +1,337 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "vims-o",
+  "slug": "vims-o",
+  "route": "/products/vims-o",
+  "category": "products",
+  "metadata": {
+    "title": "VIMS-O"
+  },
+  "sections": [
+    {
+      "id": "vims-o-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "headline": "Capture Invoices. Pay with Confidence.",
+        "name": "Meet VIMS-O.",
+        "description": "VIMS-O is vendor invoice management and accounts payable automation software from Oasys Tech Solutions. It helps procurement and finance teams register suppliers, capture invoices, match them to purchase orders and goods receipts, and track approvals and payments.",
+        "primaryCta": {
+          "label": "Book a Demo"
+        },
+        "secondaryCta": {
+          "label": "Explore Modules",
+          "href": "#modules"
+        },
+        "capabilities": [
+          {
+            "title": "Vendor Management",
+            "desc": "Onboarding and supplier records."
+          },
+          {
+            "title": "OCR Invoice Capture",
+            "desc": "Read and validate invoices automatically."
+          },
+          {
+            "title": "PO Matching",
+            "desc": "Two-way and three-way validation."
+          },
+          {
+            "title": "Approvals & Payments",
+            "desc": "Route invoices and track payments."
+          }
+        ],
+        "image": "assets/images/products/vims-o-laptop.webp",
+        "imageAlt": "VIMS-O Fleet and Vehicle Tracking Dashboard on laptop"
+      }
+    },
+    {
+      "id": "vims-o-intro",
+      "type": "intro",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "heading": "Follow a Vendor Invoice Through VIMS-O",
+        "description": "See how an invoice moves from submission and data capture through purchase order matching, exception review and approval. Follow its status as it moves towards payment.",
+        "demoImage": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1300&auto=format&fit=crop&q=85",
+        "demoImageAlt": "VIMS-O Vendor Invoice Workflow Interface Showcase",
+        "playAriaLabel": "Watch VIMS-O Demo",
+        "playLabel": "Watch Demo",
+        "sidebarHeading": "Zero-Touch Invoice Processing",
+        "sidebarDescription": "Eliminate manual re-typing, lost paper slips, and rogue disbursements. VIMS-O automatically validates incoming invoices against signed purchase orders and warehouse receipts.",
+        "highlights": [
+          "Instant OCR extraction from PDFs and scans",
+          "Automated duplicate invoice detection",
+          "Direct ERP ledger and bank payment file creation"
+        ]
+      }
+    },
+    {
+      "id": "vims-o-features",
+      "type": "features",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "heading": "See Which Invoices Are Ready for Approval and Which Need Review",
+        "description": "From supplier onboarding and OCR data capture to 3-way matching and dynamic approval hierarchies, maintain full fiscal governance.",
+        "metricLabelPrefix": "Guaranteed AP Metric:",
+        "items": [
+          {
+            "id": "vendor-onboarding",
+            "title": "Vendor Onboarding and Supplier Records",
+            "tagline": "Register suppliers and keep vendor profiles and documents in one place. Use performance scorecards to review supplier activity over time.",
+            "points": [
+              "Digital vendor self-service onboarding portal with KYC and GST validation",
+              "Centralized contract, bank mandate, and tax certificate repository",
+              "Automated vendor risk profiling and historical fulfillment scorecards",
+              "Direct communication log linked with purchase agreements"
+            ],
+            "metricNumber": "100%",
+            "metricLabel": "Supplier Traceability",
+            "badge": "Supplier Master",
+            "img": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1200&auto=format&fit=crop&q=85"
+          },
+          {
+            "id": "ocr-processing",
+            "title": "OCR Invoice Processing",
+            "tagline": "Use optical character recognition (OCR) to extract information from submitted invoices. Validate invoice formats and process multiple submissions with bulk uploads.",
+            "points": [
+              "AI-powered multi-format invoice reading (PDF, scanned paper, image)",
+              "Automated field extraction: line items, tax numbers, PO codes, and dates",
+              "Bulk upload queue with automated duplicate invoice detection",
+              "Instant format verification preventing incomplete accounting submissions"
+            ],
+            "metricNumber": "99.5%",
+            "metricLabel": "OCR Data Extraction Accuracy",
+            "badge": "Intelligent OCR",
+            "img": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&auto=format&fit=crop&q=85"
+          },
+          {
+            "id": "po-matching",
+            "title": "Two-Way and Three-Way PO Matching",
+            "tagline": "Compare an invoice with its purchase order. For three-way matching, also check the goods receipt. Flag differences for review and handle partial purchase orders.",
+            "points": [
+              "Algorithmic two-way matching comparing invoice line items against active POs",
+              "Automated three-way matching integrating physical Goods Received Notes (GRN)",
+              "Configurable price and quantity tolerance thresholds for automated approvals",
+              "Instant discrepancy flags for partial shipments and over-billing"
+            ],
+            "metricNumber": "Zero",
+            "metricLabel": "Mismatched Invoices Disbursed",
+            "badge": "3-Way Matching",
+            "img": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&auto=format&fit=crop&q=85"
+          },
+          {
+            "id": "approval-workflows",
+            "title": "Invoice Approval Workflows",
+            "tagline": "Route invoices to the appropriate approvers using configurable role-based rules. Escalate outstanding approvals and keep vendors and finance teams informed with status updates.",
+            "points": [
+              "Role-based dynamic approval hierarchies based on spend amounts and cost centers",
+              "Automated escalation triggers preventing invoice approval bottlenecks",
+              "Real-time status tracking for internal finance teams and external suppliers",
+              "Audit-ready digital approvals with verified timestamps"
+            ],
+            "metricNumber": "4x",
+            "metricLabel": "Faster Cycle Times",
+            "badge": "Dynamic Routing",
+            "img": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&auto=format&fit=crop&q=85"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vims-o-workflow",
+      "type": "process",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "heading": "From Supplier Registration to Payment Tracking",
+        "description": "A comprehensive 5-stage accounts payable pipeline standardizing supplier transactions.",
+        "steps": [
+          {
+            "num": "01",
+            "title": "Register the Vendor",
+            "desc": "Create or update the supplier profile and collect the supporting documents.",
+            "sub": "Centralize bank details, GSTIN, PAN, and MSME certificates with zero paperwork.",
+            "img": "https://images.unsplash.com/photo-1450133064473-71024230f91b?w=1000&auto=format&fit=crop&q=85"
+          },
+          {
+            "num": "02",
+            "title": "Capture the Invoice",
+            "desc": "Accept submissions, extract invoice data with OCR and check for duplicates.",
+            "sub": "Auto-extract headers, line items, and taxes from digital files or scanned paper.",
+            "img": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1000&auto=format&fit=crop&q=85"
+          },
+          {
+            "num": "03",
+            "title": "Match and Validate",
+            "desc": "Compare the invoice with its purchase order and, where applicable, the goods received note (GRN). Flag mismatches for review.",
+            "sub": "Automated verification against approved PO quantities, prices, and warehouse receipts.",
+            "img": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1000&auto=format&fit=crop&q=85"
+          },
+          {
+            "num": "04",
+            "title": "Route for Approval",
+            "desc": "Send the invoice to the right approvers according to your finance workflow.",
+            "sub": "Contextual approval queues sent to budget owners and finance controllers.",
+            "img": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1000&auto=format&fit=crop&q=85"
+          },
+          {
+            "num": "05",
+            "title": "Track Payment and Review Outstanding Invoices",
+            "desc": "Follow invoice status and use payment advice, invoice ageing and vendor payment reports to review outstanding items.",
+            "sub": "Seamless disbursement with auto-generated payment advice and bank integration.",
+            "img": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1000&auto=format&fit=crop&q=85"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vims-o-industries",
+      "type": "cards",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "heading": "For Teams That Share Responsibility for Vendor Invoices",
+        "description": "Tailored interfaces and controls for procurement, accounts payable, and executive audit teams.",
+        "linkHref": "/contact",
+        "items": [
+          {
+            "title": "Procurement Teams",
+            "highlight": "Supplier Relationships & Sourcing",
+            "desc": "Organise supplier onboarding, keep vendor documents accessible and use scorecards to review supplier performance. Maintain complete transparency across pricing contracts and fulfillment timelines.",
+            "img": "https://images.unsplash.com/photo-1542744094-3a31f272c490?w=1000&auto=format&fit=crop&q=85"
+          },
+          {
+            "title": "Accounts Payable Teams",
+            "highlight": "Invoice Processing & Reconciliation",
+            "desc": "Capture invoices, review matching exceptions and check the approval status of each invoice. Eliminate manual data entry and resolve PO line-item discrepancies with clarity.",
+            "img": "https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=1000&auto=format&fit=crop&q=85"
+          },
+          {
+            "title": "Finance and Audit Teams",
+            "highlight": "Compliance, Cash Flow & Audit Defense",
+            "desc": "Review payment records, tax summaries and audit logs alongside the documents behind each invoice. Ensure 100% compliance with statutory TDS, GST e-invoicing, and internal fiscal controls.",
+            "img": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1000&auto=format&fit=crop&q=85"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vims-o-modules",
+      "type": "cards",
+      "order": 6,
+      "enabled": true,
+      "content": {
+        "headingPrefix": "Explore ",
+        "headingAccent": "VIMS-O",
+        "headingSuffix": " Modules",
+        "description": "Manage everyday supplier transactions through connected vendor master management, OCR capture, 3-way matching, and automated reporting.",
+        "images": [
+          "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=900&auto=format&fit=crop&q=85",
+          "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900&auto=format&fit=crop&q=85",
+          "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&auto=format&fit=crop&q=85",
+          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1000&auto=format&fit=crop&q=85",
+          "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1000&auto=format&fit=crop&q=85"
+        ],
+        "items": [
+          {
+            "title": "Vendor Management",
+            "badge": "Master Governance",
+            "desc": "Register suppliers, maintain documents and review vendor profiles, risk indicators and performance scorecards.",
+            "details": [
+              "Digital vendor onboarding and profile management",
+              "Tax, bank, and regulatory document repository",
+              "Fulfillment scorecards and risk ratings"
+            ]
+          },
+          {
+            "title": "Invoice Capture and Validation",
+            "badge": "AI Extraction",
+            "desc": "Extract invoice data using OCR, identify duplicate invoices and apply GST validation and TDS calculation where configured.",
+            "details": [
+              "Optical Character Recognition (OCR) data capture",
+              "Automated duplicate invoice detection",
+              "Real-time GSTIN validation and TDS tax calculation"
+            ]
+          },
+          {
+            "title": "PO Matching and Approvals",
+            "badge": "Reconciliation Core",
+            "desc": "Run two-way and three-way matching, review discrepancies and route invoices through role-based approvals.",
+            "details": [
+              "Automated 2-way and 3-way matching engine",
+              "Exception review console for pricing or quantity variances",
+              "Configurable multi-level approval hierarchies"
+            ]
+          },
+          {
+            "title": "Payments and Reporting",
+            "badge": "Financial Settlement",
+            "desc": "Track invoice and payment status, generate payment advice and review invoice ageing, tax summaries and supplier spend.",
+            "details": [
+              "Invoice status tracking from receipt to clearance",
+              "Automated payment advice generation",
+              "Invoice ageing, tax summaries, and supplier spend analytics"
+            ]
+          },
+          {
+            "title": "Document Management, Access & Integration",
+            "badge": "System Connectivity",
+            "desc": "Store invoices, purchase orders and GRNs with role-based access and audit logs. Discuss the ERP, accounting and bank API connections available for your setup during the demo.",
+            "details": [
+              "Encrypted vault linking Invoices, POs, and GRNs",
+              "Comprehensive tamper-proof audit trails",
+              "Seamless ERP, accounting software, and bank API connectors"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "vims-o-faq",
+      "type": "faq",
+      "order": 7,
+      "enabled": true,
+      "content": {
+        "subtitle": "Direct clarity on accounts payable automation, 3-way matching, GST/TDS validation, and ERP integrations.",
+        "items": [
+          {
+            "q": "What is VIMS-O?",
+            "a": "VIMS-O helps organisations manage suppliers and automate accounts payable tasks, from invoice capture and matching to approval and payment tracking."
+          },
+          {
+            "q": "What’s the difference between two-way and three-way invoice matching?",
+            "a": "Two-way matching compares the invoice with the purchase order. Three-way matching also compares the invoice and purchase order with the goods received note, which records what was delivered."
+          },
+          {
+            "q": "Does VIMS-O support GST invoice validation and TDS calculation?",
+            "a": "Yes. These are available as part of the invoice validation workflow. Discuss your organisation’s configuration and review requirements with Oasys during the demo."
+          },
+          {
+            "q": "Can VIMS-O flag duplicate invoices and mismatches?",
+            "a": "Yes. VIMS-O can flag duplicate invoices and differences found during PO matching so the finance team can investigate them."
+          },
+          {
+            "q": "Can VIMS-O connect to our ERP or accounting software?",
+            "a": "VIMS-O supports ERP and accounting integrations. Share the systems you use and the data you need to exchange so Oasys can review the applicable options."
+          }
+        ]
+      }
+    },
+    {
+      "id": "vims-o-cta",
+      "type": "cta",
+      "order": 8,
+      "enabled": true,
+      "content": {
+        "heading": "Walk Through Your Invoice Approval Process",
+        "description": "Bring a sample invoice workflow, including how you match purchase orders and handle exceptions. See where VIMS-O can help your team standardise the process.",
+        "primaryCta": {
+          "label": "Book a Demo"
+        }
+      }
+    }
+  ]
+}

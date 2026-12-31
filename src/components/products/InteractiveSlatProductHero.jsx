@@ -1,6 +1,10 @@
 import { Link } from "react-router-dom";
 import GeminiHydrogenBackground from "./GeminiHydrogenBackground";
 import "./interactive-slat-hero.css";
+import { getSection } from "@/services/content/pageContent";
+import page_products from "@/content/pages/products/index.json";
+
+const hero = getSection(page_products, "products-hero");
 export default function InteractiveSlatProductHero() {
   return <section className="gemini-hydrogen-hero-section">
       {
@@ -21,9 +25,9 @@ export default function InteractiveSlatProductHero() {
     /* Grand Display Headline (100% SOLID JET BLACK · NO GRADIENTS) */
   }
         <h1 className="hydrogen-hero-headline">
-          <span style={{ display: "block" }}>Sovereign Enterprise Product Suite</span>
+          <span style={{ display: "block" }}>{hero.headingLine}</span>
           <span className="hydrogen-headline-solid" style={{ display: "block", color: "var(--brand-blue, #0085B8)" }}>
-            Engineered for Institutional Scale
+            {hero.headingAccent}
           </span>
         </h1>
 
@@ -31,27 +35,27 @@ export default function InteractiveSlatProductHero() {
     /* Solid Color Subtitle */
   }
         <p className="hydrogen-hero-subtitle">
-          We engineer clean, rich, and sovereign software engines for institutional and industrial scale.
+          {hero.subtitle}
         </p>
 
         {
     /* Solid Color Descriptive Narrative */
   }
         <p className="hydrogen-hero-narrative">
-          Human capital, materials supply chain, distributed dealer networks, and vehicle telematics — modular systems unified in one platform.
+          {hero.narrative}
         </p>
 
         {
     /* Centered CTA Buttons Matching Official OASYS Primary CTA */
   }
         <div className="hydrogen-cta-cluster">
-          <a href="#product-gallery" className="btn-primary-oasys">
-            <span>Explore Product Suite</span>
+          <a href={hero.primaryCta.href} className="btn-primary-oasys">
+            <span>{hero.primaryCta.label}</span>
             <span className="circle">→</span>
           </a>
 
-          <Link to="/contact" className="btn-ghost-oasys">
-            <span>Book Technical Demo</span>
+          <Link to={hero.secondaryCta.href} className="btn-ghost-oasys">
+            <span>{hero.secondaryCta.label}</span>
             <span className="circle">↗</span>
           </Link>
         </div>

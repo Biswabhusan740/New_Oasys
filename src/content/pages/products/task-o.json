@@ -1,0 +1,323 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "task-o",
+  "slug": "task-o",
+  "route": "/products/task-o",
+  "category": "products",
+  "metadata": {
+    "title": "Task-O"
+  },
+  "sections": [
+    {
+      "id": "task-o-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "headline": "Plan Projects. Deliver on Time.",
+        "name": "Meet Task-O.",
+        "description": "Task-O is project management software from Oasys Tech Solutions. It brings task management, project schedules, resource allocation and budget tracking into one workspace so teams can see what\\u2019s due, who owns it and what needs attention.",
+        "primaryCta": {
+          "label": "Book a Demo"
+        },
+        "secondaryCta": {
+          "label": "Explore Modules",
+          "href": "#modules"
+        },
+        "capabilities": [
+          {
+            "title": "Planning & Gantt",
+            "desc": "Schedules and milestones at a glance."
+          },
+          {
+            "title": "Task Tracking",
+            "desc": "Ownership and progress for every task."
+          },
+          {
+            "title": "Resource Allocation",
+            "desc": "Assign people and workload clearly."
+          },
+          {
+            "title": "Budget & Risk",
+            "desc": "Monitor project costs and risks."
+          }
+        ]
+      }
+    },
+    {
+      "id": "task-o-intro",
+      "type": "intro",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "heading": "See a Project Take Shape in Task-O",
+        "description": "Follow a project from its first plan through delivery. See how teams set milestones, assign tasks, review a Gantt chart and check progress against the schedule and budget.",
+        "demoImage": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1300&auto=format&fit=crop&q=85",
+        "demoImageAlt": "Task-O Project Workspace Interface Showcase",
+        "playAriaLabel": "Watch Task-O Demo",
+        "playLabel": "Watch Demo",
+        "sidebarHeading": "Unified Delivery Management",
+        "sidebarDescription": "Connect high-level executive roadmaps with everyday task execution. Keep milestones, dependencies, team workloads, and budgets synchronized in one single source of truth.",
+        "highlights": [
+          "Real-time Gantt milestone dependencies",
+          "Resource workload balancing heatmaps",
+          "Integrated expenditure & delivery risk monitoring"
+        ]
+      }
+    },
+    {
+      "id": "task-o-features",
+      "type": "features",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "heading": "See How Schedules, Workloads and Costs Fit Together",
+        "description": "A comprehensive platform that ensures tasks are delivered on time, within capacity, and aligned with company budgets.",
+        "metricLabelPrefix": "Operational Metric:",
+        "items": [
+          {
+            "id": "gantt-planning",
+            "title": "Project Planning and Gantt Charts",
+            "tagline": "Create project schedules with milestones and task dependencies. Use the Gantt chart to see how one deadline affects the work that follows.",
+            "points": [
+              "Interactive Gantt timelines with visual critical-path highlights",
+              "Automated dependency cascade adjustments when schedules shift",
+              "Clear milestone markers tied to major contract deliverables",
+              "Multi-project portfolio view to align departmental roadmaps"
+            ],
+            "metricNumber": "100%",
+            "metricLabel": "Timeline Clarity",
+            "badge": "Gantt Dependencies",
+            "img": "https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=1200&auto=format&fit=crop&q=85"
+          },
+          {
+            "id": "task-tracking",
+            "title": "Task Ownership and Progress Tracking",
+            "tagline": "Assign and prioritise tasks. Use status updates and a project tracking dashboard to see what’s in progress and what needs a follow-up.",
+            "points": [
+              "Single task owners with granular co-assignee contributor roles",
+              "Kanban status boards with customizable sprint columns",
+              "Automated follow-up reminders and impending deadline alerts",
+              "Centralized project dashboard with real-time completion tracking"
+            ],
+            "metricNumber": "3x",
+            "metricLabel": "Faster Follow-ups",
+            "badge": "Accountability Matrix",
+            "img": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&auto=format&fit=crop&q=85"
+          },
+          {
+            "id": "resource-allocation",
+            "title": "Resource Allocation",
+            "tagline": "Allocate people and materials across tasks. Review workloads when schedules change or several projects need the same resources.",
+            "points": [
+              "Workload capacity heatmaps showing over- and under-allocated staff",
+              "Material inventory allocations connected directly to project tasks",
+              "Conflict detection when multiple projects request the same specialists",
+              "Dynamic re-balancing of tasks with one-click reassignments"
+            ],
+            "metricNumber": "Zero",
+            "metricLabel": "Resource Burnout",
+            "badge": "Workload Balancing",
+            "img": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1200&auto=format&fit=crop&q=85"
+          },
+          {
+            "id": "budget-risk",
+            "title": "Project Budget and Risk Management",
+            "tagline": "Estimate costs, track expenditure and flag delivery risks alongside the project plan.",
+            "points": [
+              "Pre-project cost estimation versus live actual expenditure burn",
+              "Early warning risk registries with severity and probability matrix",
+              "Automated alerts when tasks exceed budget threshold caps",
+              "Executive financial health reports ready for stakeholder review"
+            ],
+            "metricNumber": "Zero",
+            "metricLabel": "Unmonitored Cost Overruns",
+            "badge": "Budget & Risk Control",
+            "img": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&auto=format&fit=crop&q=85"
+          }
+        ]
+      }
+    },
+    {
+      "id": "task-o-workflow",
+      "type": "process",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "heading": "From Project Plan to Progress Review",
+        "description": "A structured 4-step framework ensuring every deliverable, deadline, and resource is accounted for.",
+        "steps": [
+          {
+            "num": "01",
+            "title": "Set the Schedule",
+            "desc": "Define deliverables, milestones, deadlines and dependencies.",
+            "sub": "Map project scope into connected timeline sequences and critical paths.",
+            "img": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1000&auto=format&fit=crop&q=85"
+          },
+          {
+            "num": "02",
+            "title": "Assign Work and Resources",
+            "desc": "Give tasks to an owner and allocate the people or materials needed.",
+            "sub": "Ensure every task has accountable leadership and required supplies.",
+            "img": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1000&auto=format&fit=crop&q=85"
+          },
+          {
+            "num": "03",
+            "title": "Track Delivery",
+            "desc": "Review progress on dashboards and Gantt charts. Use reminders to keep upcoming work in view.",
+            "sub": "Maintain operational momentum through real-time status updates.",
+            "img": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1000&auto=format&fit=crop&q=85"
+          },
+          {
+            "num": "04",
+            "title": "Review Costs and Risks",
+            "desc": "Compare expenditure with the budget, track risks and use reports to review how the project is progressing.",
+            "sub": "Deliver projects on time, on budget, and within contractual expectations.",
+            "img": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1000&auto=format&fit=crop&q=85"
+          }
+        ]
+      }
+    },
+    {
+      "id": "task-o-industries",
+      "type": "cards",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "heading": "Project Management for Client Work and Internal Teams",
+        "description": "Tailored workspace structures designed for consulting, marketing handoffs, engineering sprints, and remote teams.",
+        "linkHref": "/contact",
+        "items": [
+          {
+            "title": "IT and Consulting",
+            "highlight": "Client Engagements & Tech Deliverables",
+            "desc": "Track client deliverables, internal responsibilities and deadlines across several projects simultaneously. Manage scope changes, sprint cycles, and billable hour utilization from a central command hub.",
+            "img": "https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=1000&auto=format&fit=crop&q=85"
+          },
+          {
+            "title": "Marketing Teams",
+            "highlight": "Campaign Timelines & Creative Pipelines",
+            "desc": "Coordinate campaign timelines, creative handoffs and shared files. Prevent bottlenecks between copywriters, designers, and media planners with transparent stage handovers.",
+            "img": "https://images.unsplash.com/photo-1542744094-3a31f272c490?w=1000&auto=format&fit=crop&q=85"
+          },
+          {
+            "title": "Engineering Teams",
+            "highlight": "Cross-Functional Dependencies",
+            "desc": "Track work across departments, identify task dependencies and review the effect of schedule changes. Maintain technical documentation and QA checkpoints in lockstep with mechanical and software builds.",
+            "img": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=1000&auto=format&fit=crop&q=85"
+          },
+          {
+            "title": "Distributed Teams",
+            "highlight": "Asynchronous Multi-Location Collaboration",
+            "desc": "Share files and project updates in one workspace when colleagues work from different locations. Ensure remote team members have equal visibility into project milestones and priority shifts.",
+            "img": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1000&auto=format&fit=crop&q=85"
+          }
+        ]
+      }
+    },
+    {
+      "id": "task-o-modules",
+      "type": "cards",
+      "order": 6,
+      "enabled": true,
+      "content": {
+        "headingPrefix": "Explore ",
+        "headingAccent": "Task-O",
+        "headingSuffix": " Modules",
+        "description": "Manage everyday project delivery through connected planning, resource balancing, financial monitoring, and team collaboration.",
+        "images": [
+          "https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?w=900&auto=format&fit=crop&q=85",
+          "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900&auto=format&fit=crop&q=85",
+          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&auto=format&fit=crop&q=85",
+          "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=900&auto=format&fit=crop&q=85"
+        ],
+        "items": [
+          {
+            "title": "Planning and Task Management",
+            "badge": "Gantt & Kanban",
+            "desc": "Build schedules, set dependencies, prioritise tasks and track milestones.",
+            "details": [
+              "Drag-and-drop Gantt timeline with dependency links",
+              "Agile Kanban boards with custom swimlanes",
+              "Milestone checklists and automated reminder pings"
+            ]
+          },
+          {
+            "title": "Resource Management & Budgeting",
+            "badge": "Workload & Finance",
+            "desc": "Assign people and materials, estimate costs and monitor actual expenditure.",
+            "details": [
+              "Team capacity calendars and workload balancing",
+              "Material asset allocation and tracking",
+              "Live budget consumption versus estimated targets"
+            ]
+          },
+          {
+            "title": "Risk Management and Reporting",
+            "badge": "Tracking & Accountability",
+            "desc": "Review project risks, create project summaries and use dashboards to spot work that needs attention.",
+            "details": [
+              "Risk probability and impact matrix logging",
+              "Automated executive delivery summary reports",
+              "Slippage flags and bottleneck notification triggers"
+            ]
+          },
+          {
+            "title": "Team Collaboration & Workflows",
+            "badge": "Workspace Synchronicity",
+            "desc": "Use chat and file sharing to coordinate project work. Discuss workflow and integration requirements with Oasys during the demo.",
+            "details": [
+              "Contextual in-task discussion threads",
+              "Secure document repository with version controls",
+              "Integration hooks for enterprise communications"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "task-o-faq",
+      "type": "faq",
+      "order": 7,
+      "enabled": true,
+      "content": {
+        "subtitle": "Direct answers regarding Gantt dependencies, cost tracking, team scale, and third-party integrations.",
+        "items": [
+          {
+            "q": "What is Task-O?",
+            "a": "Task-O combines project planning, task management, resource allocation, budget tracking and team collaboration in one workspace."
+          },
+          {
+            "q": "Does Task-O have Gantt charts and task dependencies?",
+            "a": "Yes. Task-O supports Gantt charts, task dependencies and milestones so teams can see how work is sequenced and track progress against the plan."
+          },
+          {
+            "q": "Can I track project costs and resources in the same tool?",
+            "a": "Yes. You can allocate people and materials, estimate project budgets and track expenditure as the project progresses."
+          },
+          {
+            "q": "Is Task-O suitable for small teams and multi-team projects?",
+            "a": "Task-O is designed for teams ranging from startups and small businesses to larger organisations coordinating work across departments."
+          },
+          {
+            "q": "Can Task-O integrate with tools we already use?",
+            "a": "Task-O supports integrations and workflow customisation. Share the tools and processes you need to connect during the demo so Oasys can review the requirements."
+          }
+        ]
+      }
+    },
+    {
+      "id": "task-o-cta",
+      "type": "cta",
+      "order": 8,
+      "enabled": true,
+      "content": {
+        "heading": "Walk Through a Project with Task-O",
+        "description": "Bring a project schedule or a typical team workflow. See how Task-O can bring tasks, milestones, resources and budget decisions together.",
+        "primaryCta": {
+          "label": "Book a Demo"
+        }
+      }
+    }
+  ]
+}

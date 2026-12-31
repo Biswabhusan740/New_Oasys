@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "products",
+  "slug": "products",
+  "route": "/products",
+  "category": "products",
+  "metadata": {
+    "title": "Products"
+  },
+  "sections": [
+    {
+      "id": "products-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "headingLine": "Sovereign Enterprise Product Suite",
+        "headingAccent": "Engineered for Institutional Scale",
+        "subtitle": "We engineer clean, rich, and sovereign software engines for institutional and industrial scale.",
+        "narrative": "Human capital, materials supply chain, distributed dealer networks, and vehicle telematics — modular systems unified in one platform.",
+        "primaryCta": {
+          "label": "Explore Product Suite",
+          "href": "#product-gallery"
+        },
+        "secondaryCta": {
+          "label": "Book Technical Demo",
+          "href": "/contact"
+        }
+      }
+    },
+    {
+      "id": "products-gallery",
+      "type": "cards",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "heading": "The Sovereign Product Stack.",
+        "description": "Seven modular platforms engineered for state government, civil supply chains, and enterprise digital transformation.",
+        "centerImage": "/images/products/product-parallax-center.webp",
+        "cards": [
+          {
+            "id": "people-o",
+            "title": "People-O",
+            "metric": "1 Splash Screen · 1 Dashboard Page",
+            "href": "/products/people-o",
+            "image": "/images/products/parallax-people-o.webp",
+            "alt": "People-O splash screen and dashboard"
+          },
+          {
+            "id": "dravya-o",
+            "title": "Dravya-O",
+            "metric": "30 District Depots Monitored",
+            "href": "/products/dravya-o",
+            "image": "/images/products/parallax-dravya-o.webp",
+            "alt": "Dravya-O procurement and supply chain ERP"
+          },
+          {
+            "id": "sales-o",
+            "title": "Sales-O",
+            "metric": "12,000+ Outlets Verified",
+            "href": "/products/sales-o",
+            "image": "/images/products/parallax-sales-o.webp",
+            "alt": "Sales-O field CRM and beat tracking"
+          },
+          {
+            "id": "ino-o",
+            "title": "Ino-O",
+            "metric": "350+ Startups",
+            "href": "/products/ino-o",
+            "image": "/images/products/parallax-ino-o.webp",
+            "alt": "Ino-O startup incubation platform"
+          },
+          {
+            "id": "task-o",
+            "title": "Task-O",
+            "metric": "Workflow & SLA Management",
+            "href": "/products/task-o",
+            "image": "assets/images/cybersecurity/cyber-monitoring-ai.jpg",
+            "alt": "Task-O workflow and approvals platform"
+          },
+          {
+            "id": "meetatime",
+            "title": "MeetaTime",
+            "metric": "Scheduling & Visitor Protocol",
+            "href": "/products/meetatime",
+            "image": "/egov/images/egovernance-hero-poster.webp",
+            "alt": "MeetaTime scheduling and governance platform"
+          },
+          {
+            "id": "vims-o",
+            "title": "VIMS-O",
+            "metric": "2,400+ Vehicles",
+            "href": "/products/vims-o",
+            "image": "assets/images/cybersecurity/ai-threat-defense.jpg",
+            "alt": "VIMS-O invoice and fleet operations platform"
+          }
+        ]
+      }
+    },
+    {
+      "id": "products-cta",
+      "type": "cta",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "headingLine": "Ready to Launch",
+        "headingAccent": "Reliable Business Software?",
+        "description": "Talk directly with our technical team. We review your data needs, system connections, and launch timeline under a strict NDA.",
+        "primaryCta": {
+          "label": "Book a Consultation",
+          "href": "/contact"
+        },
+        "secondaryCta": {
+          "label": "Explore Our Services",
+          "href": "/services"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "meetatime",
+  "slug": "meetatime",
+  "route": "/products/meetatime",
+  "category": "products",
+  "metadata": {
+    "title": "MeetaTime"
+  },
+  "sections": [
+    {
+      "id": "meetatime-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "headline": "Organised Meetings. Clear Decisions.",
+        "name": "Meet MeetaTime.",
+        "description": "MeetaTime is board meeting management software from Oasys Tech Solutions. It helps meeting organisers schedule board and committee meetings, prepare agendas, share documents and keep the minutes accessible for follow-up.",
+        "primaryCta": {
+          "label": "Book a Demo"
+        },
+        "secondaryCta": {
+          "label": "Explore Modules",
+          "href": "#modules"
+        },
+        "capabilities": [
+          {
+            "title": "Meeting Scheduling",
+            "desc": "Board and committee meetings on one calendar."
+          },
+          {
+            "title": "Agenda Management",
+            "desc": "Prepare agendas and discussion points."
+          },
+          {
+            "title": "Document Sharing",
+            "desc": "Share board papers with the right people."
+          },
+          {
+            "title": "Minutes & Follow-Up",
+            "desc": "Keep decisions accessible for follow-up."
+          }
+        ],
+        "image": "assets/images/products/meetatime-laptop.webp",
+        "imageAlt": "Meet-A-Time Board and Meeting Management Dashboard on laptop"
+      }
+    },
+    {
+      "id": "meetatime-intro",
+      "type": "intro",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "heading": "See a Board Meeting Come Together",
+        "description": "Follow a meeting from scheduling through follow-up. See how an organiser adds discussion points, shares reports with members and files the minutes where authorised participants can find them.",
+        "demoImage": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1300&auto=format&fit=crop&q=85",
+        "demoImageAlt": "MeetaTime Board Meeting Platform Interface Showcase",
+        "playAriaLabel": "Watch MeetaTime Demo",
+        "playLabel": "Watch Demo",
+        "sidebarHeading": "Fiduciary Order & Clarity",
+        "sidebarDescription": "Give committee members and board secretariats one dedicated, role-governed environment where meeting notices, agenda packets, and formal minutes are accessible anytime.",
+        "highlights": [
+          "Structured agenda packets distributed before session",
+          "Real-time in-meeting minutes and resolution recording",
+          "Permanent searchable historical minutes repository"
+        ]
+      }
+    },
+    {
+      "id": "meetatime-features",
+      "type": "features",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "heading": "Give Members the Information They Need Before the Meeting",
+        "description": "Structured agenda planning, permission-controlled document distribution, and searchable minutes keep every committee aligned.",
+        "metricLabelPrefix": "Governance Metric:",
+        "items": [
+          {
+            "id": "scheduling-calendar",
+            "title": "Meeting Scheduling and Calendar",
+            "tagline": "Set the time and location and use the calendar to see upcoming board meetings and related events. Schedule recurring meetings for boards and committees that meet regularly.",
+            "points": [
+              "Executive master calendar displaying corporate board & committee dates",
+              "Automated recurrence rules for monthly, quarterly, and annual sessions",
+              "Timezone-aware scheduling with automated calendar invitation sync",
+              "Instant conflict alerts when overlapping executive meetings occur"
+            ],
+            "metricNumber": "100%",
+            "metricLabel": "Quorum Alignment",
+            "badge": "Master Calendar",
+            "img": "https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=1200&auto=format&fit=crop&q=85"
+          },
+          {
+            "id": "agenda-management",
+            "title": "Board Agenda Management",
+            "tagline": "Add agenda items and discussion points so members can see what the meeting will cover and organisers can revisit topics at a future meeting.",
+            "points": [
+              "Structured agenda outlines with estimated time allocations per topic",
+              "Presenter tagging and document attachment links for each item",
+              "Carry-over unfinished discussion points into upcoming board packs",
+              "Real-time agenda re-ordering with automatic re-numbering"
+            ],
+            "metricNumber": "Zero",
+            "metricLabel": "Omitted Discussion Points",
+            "badge": "Structured Agendas",
+            "img": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&auto=format&fit=crop&q=85"
+          },
+          {
+            "id": "document-sharing",
+            "title": "Board Document Sharing",
+            "tagline": "Upload reports, presentations and other meeting materials. Use permissions to manage who can view or edit documents and version history to keep track of updates.",
+            "points": [
+              "Secure digital board pack compilation from multiple departmental reports",
+              "Granular permission controls (Confidential, View Only, Full Board)",
+              "Audit-logged version history preventing outdated briefing papers",
+              "Encrypted digital reading environment accessible across devices"
+            ],
+            "metricNumber": "256-Bit",
+            "metricLabel": "Encrypted Document Vault",
+            "badge": "Role-Governed Sharing",
+            "img": "https://images.unsplash.com/photo-1450133064473-71024230f91b?w=1200&auto=format&fit=crop&q=85"
+          },
+          {
+            "id": "minutes-followup",
+            "title": "Meeting Minutes and Follow-Up",
+            "tagline": "Record notes and minutes during the meeting. Store them with the meeting materials and refer to previous discussion points when planning the next agenda.",
+            "points": [
+              "In-meeting note capture mapped directly against specific agenda points",
+              "Formalized minutes archival linked with historical board packs",
+              "Action item tracking with assignee notifications and delivery dates",
+              "One-click PDF export of official attested meeting minutes"
+            ],
+            "metricNumber": "1-Click",
+            "metricLabel": "Attested Minutes Archival",
+            "badge": "Minutes & Actions",
+            "img": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&auto=format&fit=crop&q=85"
+          }
+        ]
+      }
+    },
+    {
+      "id": "meetatime-workflow",
+      "type": "process",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "heading": "From Scheduling to the Next Agenda",
+        "description": "A smooth 4-step workflow that keeps secretariats and committee members aligned from invitation to follow-up.",
+        "steps": [
+          {
+            "num": "01",
+            "title": "Schedule the Meeting",
+            "desc": "Add meeting details and view the date on the calendar.",
+            "sub": "Define physical or hybrid location, attendee lists, and recurrence rules.",
+            "img": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1000&auto=format&fit=crop&q=85"
+          },
+          {
+            "num": "02",
+            "title": "Build the Agenda",
+            "desc": "List discussion points and attach the documents members need to review.",
+            "sub": "Collate executive reports, financial statements, and board briefing notes.",
+            "img": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1000&auto=format&fit=crop&q=85"
+          },
+          {
+            "num": "03",
+            "title": "Share the Materials",
+            "desc": "Give authorised participants access to the agenda, reports and presentations.",
+            "sub": "Board members receive secure access to briefing packs ahead of the meeting.",
+            "img": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1000&auto=format&fit=crop&q=85"
+          },
+          {
+            "num": "04",
+            "title": "Record Minutes and Review Outcomes",
+            "desc": "Save notes and minutes with the meeting record. Use them to revisit discussions and prepare for the next meeting.",
+            "sub": "Create permanent meeting records and carry pending items into future agendas.",
+            "img": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1000&auto=format&fit=crop&q=85"
+          }
+        ]
+      }
+    },
+    {
+      "id": "meetatime-industries",
+      "type": "cards",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "heading": "Built for Boards and Committees That Meet Regularly",
+        "description": "Structured governance workflows for corporate boards, management committees, and trusts.",
+        "linkHref": "/contact",
+        "items": [
+          {
+            "title": "Corporate Boards",
+            "highlight": "Enterprise Governance & Listed Companies",
+            "desc": "Give board members one place to see meeting dates, briefing materials and previous minutes. Maintain strict confidentiality around quarterly results, strategic acquisitions, and director resolutions.",
+            "img": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1000&auto=format&fit=crop&q=85"
+          },
+          {
+            "title": "Executive and Management Committees",
+            "highlight": "Leadership & Operational Councils",
+            "desc": "Use recurring scheduling to coordinate meetings and carry discussion points into the next agenda. Align C-suite executives around monthly operational metrics and cross-departmental initiatives.",
+            "img": "https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=1000&auto=format&fit=crop&q=85"
+          },
+          {
+            "title": "Education & Academic Committees",
+            "highlight": "Universities, Trusts & Public Bodies",
+            "desc": "Organise agendas, reports and meeting records so committee members can prepare and find past materials. Ensure compliance with academic governing bodies, statutory filings, and grant approvals.",
+            "img": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1000&auto=format&fit=crop&q=85"
+          }
+        ]
+      }
+    },
+    {
+      "id": "meetatime-modules",
+      "type": "cards",
+      "order": 6,
+      "enabled": true,
+      "content": {
+        "headingPrefix": "Explore ",
+        "headingAccent": "MeetaTime",
+        "headingSuffix": " Modules",
+        "description": "Manage everyday board and committee logistics through connected scheduling, agendas, document governance, and meeting analytics.",
+        "images": [
+          "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=900&auto=format&fit=crop&q=85",
+          "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=900&auto=format&fit=crop&q=85",
+          "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&auto=format&fit=crop&q=85",
+          "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1000&auto=format&fit=crop&q=85",
+          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1000&auto=format&fit=crop&q=85"
+        ],
+        "items": [
+          {
+            "title": "Meetings and Calendar",
+            "badge": "Scheduling Hub",
+            "desc": "Schedule one-time or recurring meetings and keep meeting details and related events in view.",
+            "details": [
+              "Master board calendar with recurrence controls",
+              "Room and hybrid meeting link integration",
+              "Automated email notifications and reminder pings"
+            ]
+          },
+          {
+            "title": "Agendas and Discussion Points",
+            "badge": "Topic Sequencing",
+            "desc": "Build an agenda, add topics and use comments to discuss agenda items and documents.",
+            "details": [
+              "Drag-and-drop agenda item sequencing",
+              "Pre-meeting commentary and discussion threads",
+              "Timekeeper guidance per agenda section"
+            ]
+          },
+          {
+            "title": "Minutes and Document Management",
+            "badge": "Records Archive",
+            "desc": "Record and store minutes, share materials and control document access.",
+            "details": [
+              "In-session minutes recording template",
+              "Encrypted document sharing with permission levels",
+              "Historical minutes library searchable by date and keyword"
+            ]
+          },
+          {
+            "title": "Appointment Booking",
+            "badge": "Executive Scheduling",
+            "desc": "Accept online appointment requests and let staff enter bookings received by phone or email.",
+            "details": [
+              "Director appointment request portal",
+              "Front desk manual booking entry support",
+              "Buffer time and availability rules"
+            ]
+          },
+          {
+            "title": "Meeting Analytics and Reporting",
+            "badge": "Governance Tracking",
+            "desc": "Review meeting outcomes and use reports to prepare for future sessions.",
+            "details": [
+              "Director attendance and quorum percentages",
+              "Resolution tracking and decision registries",
+              "Meeting cycle time and agenda completion metrics"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "meetatime-faq",
+      "type": "faq",
+      "order": 7,
+      "enabled": true,
+      "content": {
+        "subtitle": "Direct clarity on board portal access, recurring meetings, pre-meeting document access, and minutes preservation.",
+        "items": [
+          {
+            "q": "What is board meeting management software?",
+            "a": "Board meeting management software helps boards and committees organise their meetings in one place. MeetaTime brings together scheduling, agenda preparation, document sharing and minutes."
+          },
+          {
+            "q": "Can MeetaTime be used as a board portal?",
+            "a": "MeetaTime gives authorised members one place to view meeting details, agendas, documents and minutes. Access permissions can be set according to how your board shares materials."
+          },
+          {
+            "q": "Can I schedule recurring committee meetings?",
+            "a": "Yes. MeetaTime supports recurring meetings and appointments. Organisers can use the calendar to see upcoming dates."
+          },
+          {
+            "q": "Can board members access documents before a meeting?",
+            "a": "Yes. Organisers can upload reports, presentations and agendas and share them with participants. Access settings control who can view or edit documents."
+          },
+          {
+            "q": "Can we keep minutes from previous meetings?",
+            "a": "Yes. MeetaTime supports recording minutes and storing them with other meeting documents for later reference."
+          }
+        ]
+      }
+    },
+    {
+      "id": "meetatime-cta",
+      "type": "cta",
+      "order": 8,
+      "enabled": true,
+      "content": {
+        "heading": "Plan Your Next Board Meeting with MeetaTime",
+        "description": "Tell us how your board or committee schedules meetings, sends documents and records minutes today. We’ll walk through those steps in MeetaTime.",
+        "primaryCta": {
+          "label": "Book a Demo"
+        }
+      }
+    }
+  ]
+}

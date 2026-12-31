@@ -1,0 +1,380 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "people-o",
+  "slug": "people-o",
+  "route": "/products/people-o",
+  "category": "products",
+  "metadata": {
+    "title": "People-O"
+  },
+  "sections": [
+    {
+      "id": "people-o-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "headingLine": "Simplify HR. Empower People.",
+        "headingAccent": "Meet People-O.",
+        "description": "Manage your workforce, attendance and payroll in one connected platform. Simplify everyday HR operations and empower your employees.",
+        "primaryCta": {
+          "label": "Book a Free Demo"
+        },
+        "secondaryCta": {
+          "label": "Explore Modules",
+          "href": "#modules"
+        },
+        "image": "assets/images/products/people-o-laptop.webp",
+        "imageAlt": "People-O HR and Payroll Management Dashboard on laptop",
+        "capabilities": [
+          {
+            "title": "Workforce Management",
+            "desc": "Centralized employee records."
+          },
+          {
+            "title": "Attendance & Leave",
+            "desc": "Simplified time and leave tracking."
+          },
+          {
+            "title": "Payroll Management",
+            "desc": "Streamlined salary processing."
+          },
+          {
+            "title": "Employee Self-Service",
+            "desc": "Essential HR services for employees."
+          }
+        ]
+      }
+    },
+    {
+      "id": "people-o-intro",
+      "type": "intro",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "heading": "Because Your People Come First",
+        "description": "See how an all-in-one HRMS fits right into your daily workflow. Watch People-O in action.",
+        "demoImage": "https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=1300&auto=format&fit=crop&q=85",
+        "demoImageAlt": "People-O Application Interface Dashboard Showcase",
+        "playAriaLabel": "Play People-O Product Demonstration",
+        "playLabel": "Watch People-O Live Demo",
+        "sidebarHeading": "One Connected HR System",
+        "sidebarDescription": "Replace scattered tools and spreadsheets. People-O keeps every HR task—from hiring to payroll—connected and compliant.",
+        "highlights": [
+          "Live biometric attendance synced automatically",
+          "Automatic EPF, ESI, TDS, and PT tax calculations",
+          "Employee mobile app with GPS check-ins"
+        ]
+      }
+    },
+    {
+      "id": "people-o-features",
+      "type": "features",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "heading": "Everything Your HR Team Needs",
+        "description": "From live HR dashboards to accurate payroll and asset tracking, see why teams choose People-O.",
+        "keyResultLabel": "Key Result:",
+        "items": [
+          {
+            "id": "dashboard",
+            "title": "Central HR Dashboard",
+            "category": "Live HR Overview",
+            "tagline": "See team attendance, headcount, and department updates at a glance in one easy-to-use dashboard.",
+            "image": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1200&auto=format&fit=crop&q=85",
+            "points": [
+              "Live headcount and staff turnover numbers by department",
+              "Live biometric device sync across all office locations",
+              "Quickly spot overtime costs and unusual attendance patterns",
+              "One clear view for HR teams and company leaders"
+            ],
+            "metricNumber": "100%",
+            "metricLabel": "Workforce Visibility"
+          },
+          {
+            "id": "payroll",
+            "title": "Accurate Payroll Engine",
+            "category": "Tax & Payroll Automation",
+            "tagline": "Automatically calculate salaries from gross to net pay, including variable pay, bonuses, and attendance deductions in real time.",
+            "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&auto=format&fit=crop&q=85",
+            "points": [
+              "Automatic EPF, ESI, and TDS calculations with ready-to-file reports",
+              "Digital payslips employees can securely download anytime",
+              "Easy handling of allowances, bonuses, and arrears",
+              "Bank-ready RTGS/NEFT files for fast salary payouts"
+            ],
+            "metricNumber": "99.999%",
+            "metricLabel": "Payroll Accuracy"
+          },
+          {
+            "id": "onboarding",
+            "title": "Paperless Onboarding",
+            "category": "Fast New-Hire Setup",
+            "tagline": "Welcome new hires with paperless forms and guided onboarding checklists from day one.",
+            "image": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&auto=format&fit=crop&q=85",
+            "points": [
+              "Secure document upload and verification before day one",
+              "Quick laptop setup, asset assignment, and policy sign-offs",
+              "Digital offer letters with built-in e-signatures",
+              "Role-based onboarding steps from day one through 90-day check-ins"
+            ],
+            "metricNumber": "80%",
+            "metricLabel": "Time Saved in Onboarding"
+          },
+          {
+            "id": "attendance",
+            "title": "Attendance & Leave",
+            "category": "Biometric & GPS Check-In",
+            "tagline": "Track work hours accurately with biometric sync, GPS check-ins, and quick leave approvals.",
+            "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&auto=format&fit=crop&q=85",
+            "points": [
+              "Direct sync with face, fingerprint, and RFID attendance devices",
+              "Mobile GPS check-ins with selfies for field and remote teams",
+              "Multi-step approval flows for leave requests and shift changes",
+              "Leave balances that update and sync straight to payroll"
+            ],
+            "metricNumber": "Zero",
+            "metricLabel": "Time Theft & Errors"
+          },
+          {
+            "id": "assets",
+            "title": "Asset Management",
+            "category": "Company Asset Tracking",
+            "tagline": "Track every company laptop, phone, and license from purchase to return with easy audits.",
+            "image": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=85",
+            "points": [
+              "Full record of hardware serial numbers, software, and accessories",
+              "Simple handover and return checklists during onboarding and exits",
+              "Asset value tracking and faster audit checks",
+              "Warranty reminders and repair tracking in one place"
+            ],
+            "metricNumber": "100%",
+            "metricLabel": "Asset Tracking"
+          }
+        ]
+      }
+    },
+    {
+      "id": "people-o-workflow",
+      "type": "process",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "heading": "5 Simple Steps to Get Started",
+        "description": "From quick setup to automated workflows and clear reports, see how People-O simplifies HR.",
+        "steps": [
+          {
+            "num": "01",
+            "title": "Sign Up & Configure",
+            "sub": "Quick setup. Create your company profile in minutes.",
+            "desc": "Set up your company structure in minutes. Add branches, departments, job roles, tax rules (EPF, ESI, PT), and approval steps with no hassle.",
+            "action": "Company profile and approval rules ready",
+            "img": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1000&auto=format&fit=crop&q=85"
+          },
+          {
+            "num": "02",
+            "title": "Import Employee Data",
+            "sub": "Keep all HR records and teams in one place.",
+            "desc": "Upload existing employee records, ID documents, tax details, and job history safely with automatic error checks.",
+            "action": "Central employee database created",
+            "img": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1000&auto=format&fit=crop&q=85"
+          },
+          {
+            "num": "03",
+            "title": "Automate HR Workflows",
+            "sub": "Set up approvals, alerts, and reminders.",
+            "desc": "Cut down on manual follow-ups. Automate leave approvals, overtime alerts, review reminders, and tax filing deadlines.",
+            "action": "Automated approvals and reminders active",
+            "img": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1000&auto=format&fit=crop&q=85"
+          },
+          {
+            "num": "04",
+            "title": "Empower Your Team",
+            "sub": "Give employees mobile self-service.",
+            "desc": "Let employees download payslips, check in from mobile, track leave balances, and submit expense claims right from their phones.",
+            "action": "Mobile & web self-service ready",
+            "img": "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1000&auto=format&fit=crop&q=85"
+          },
+          {
+            "num": "05",
+            "title": "Track, Analyze & Grow",
+            "sub": "Monitor KPIs, run reports, and scale easily.",
+            "desc": "Turn HR data into clear insights. Create leadership reports, audit-ready filings, and retention trends as your team grows from 100 to 50,000+.",
+            "action": "Live HR reports and insights",
+            "img": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1000&auto=format&fit=crop&q=85"
+          }
+        ]
+      }
+    },
+    {
+      "id": "people-o-industries",
+      "type": "cards",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "heading": "Why Use People-O HRMS?",
+        "description": "Trusted by government offices in Bhubaneswar and growing companies across India to manage their teams with ease.",
+        "linkHref": "/contact",
+        "items": [
+          {
+            "title": "Government Institutions",
+            "desc": "Built to handle public sector rules and complex structures. Supports state civil service rules, officer seniority lists, pay commissions, and treasury audit trails.",
+            "capabilities": [
+              "Department and cadre hierarchy setup",
+              "Public sector treasury & pension support",
+              "Compliant with State Civil Service rules"
+            ],
+            "img": "https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=1000&auto=format&fit=crop&q=85"
+          },
+          {
+            "title": "Corporate Enterprises",
+            "desc": "Flexible HR workflows for multi-city teams. Run payroll across different state tax rules, manage shift schedules, and connect with SAP and Oracle.",
+            "capabilities": [
+              "Multi-branch tax and payroll consolidation",
+              "24/7 shift allowance & overtime automation",
+              "Two-way sync with SAP and Oracle"
+            ],
+            "img": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1000&auto=format&fit=crop&q=85"
+          },
+          {
+            "title": "SMEs & Small Business",
+            "desc": "Affordable HR software for growing businesses. Ditch messy spreadsheets, run monthly payroll in under an hour, and stay 100% compliant.",
+            "capabilities": [
+              "48-hour setup without heavy IT effort",
+              "Accurate EPF, ESI & TDS filings",
+              "Clear, predictable pricing"
+            ],
+            "img": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1000&auto=format&fit=crop&q=85"
+          },
+          {
+            "title": "Startups & Emerging Companies",
+            "desc": "Fast, flexible HR tools for growing teams. Speed up hiring, track ESOPs, simplify leave requests, and give remote teams a modern mobile app.",
+            "capabilities": [
+              "Fast digital onboarding with paperless files",
+              "Remote & hybrid GPS attendance check-ins",
+              "Goal-linked performance reviews"
+            ],
+            "img": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1000&auto=format&fit=crop&q=85"
+          }
+        ]
+      }
+    },
+    {
+      "id": "people-o-modules",
+      "type": "cards",
+      "order": 6,
+      "enabled": true,
+      "content": {
+        "headingPrefix": "Additional ",
+        "headingAccent": "HR",
+        "headingSuffix": " Modules",
+        "description": "Add performance reviews, workplace compliance, and expense tracking as your team grows.",
+        "images": [
+          "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1000&auto=format&fit=crop&q=85",
+          "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1000&auto=format&fit=crop&q=85",
+          "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1000&auto=format&fit=crop&q=85"
+        ],
+        "items": [
+          {
+            "title": "Appraisal Management",
+            "desc": "Run performance reviews, OKRs, and 360-degree feedback cycles to reward top performers.",
+            "details": [
+              "Ongoing feedback and goal tracking",
+              "Multi-reviewer scorecards",
+              "Pay raise and bonus planning"
+            ],
+            "accent": "from-[#0085B8]/10 to-[#00bbde]/5"
+          },
+          {
+            "title": "Disciplinary Tracking",
+            "desc": "Keep clear, confidential records for workplace conduct and grievance handling.",
+            "details": [
+              "Structured notice and inquiry logs",
+              "Private records for Internal Complaints Committee (ICC)",
+              "Audit-ready action history"
+            ],
+            "accent": "from-sky-600/10 to-blue-600/5"
+          },
+          {
+            "title": "Expense Management",
+            "desc": "Speed up travel and expense claims with mobile receipt uploads and multi-currency support.",
+            "details": [
+              "Phone receipt scanning with auto-read",
+              "Daily allowance rules and spending limits",
+              "Multi-step approvals synced to payroll"
+            ],
+            "accent": "from-[#F16a22]/10 to-[#0085B8]/5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "people-o-brochure",
+      "type": "form",
+      "order": 7,
+      "enabled": true,
+      "content": {
+        "heading": "Download the People-O Brochure",
+        "description": "Get a quick overview of People-O in one PDF. See how payroll, leave, attendance, and employee onboarding work together.",
+        "successTitle": "Brochure downloaded successfully.",
+        "successText": "Your PDF is ready. Our team is here if you have any questions or want a quick walkthrough.",
+        "emailPlaceholder": "Enter your work email",
+        "submitLabel": "Download Brochure",
+        "file": {
+          "href": "/Oasys-E-Governance-Brochure.pdf",
+          "downloadName": "People-O-HRMS-Product-Brochure.pdf"
+        },
+        "perks": [
+          "✓ Product Overview PDF",
+          "✓ Full Feature List",
+          "✓ Instant Download"
+        ]
+      }
+    },
+    {
+      "id": "people-o-faq",
+      "type": "faq",
+      "order": 8,
+      "enabled": true,
+      "content": {
+        "subtitle": "Clear answers about People-O features, payroll, attendance tracking, and onboarding.",
+        "items": [
+          {
+            "q": "What is People-O HRMS?",
+            "a": "People-O is a human resource management system from Oasys Tech Solutions. It brings recruitment, onboarding, attendance, leave, payroll, performance reviews, and expense claims into one platform."
+          },
+          {
+            "q": "How does People-O use attendance and leave data in payroll?",
+            "a": "People-O uses leave and timesheet data when processing payroll. It supports variable pay, attendance-linked deductions, and digital payslip generation."
+          },
+          {
+            "q": "Can employees apply for leave and download payslips themselves?",
+            "a": "Yes. Employees can request leave for a single day or a date range, check their attendance, and download monthly payslips. They receive an email when a leave request is approved or rejected."
+          },
+          {
+            "q": "Does People-O support biometric and location-based attendance?",
+            "a": "Yes. People-O supports biometric integration and geofencing to help HR teams verify where employees check in and out."
+          },
+          {
+            "q": "Can HR teams manage recruitment and onboarding in People-O?",
+            "a": "Yes. HR teams can post vacancies, define hiring stages, and track candidates through the built-in applicant tracking system. After hiring, they can collect documents digitally and use onboarding templates tailored to different departments."
+          }
+        ]
+      }
+    },
+    {
+      "id": "people-o-cta",
+      "type": "cta",
+      "order": 9,
+      "enabled": true,
+      "content": {
+        "heading": "Ready to Simplify Your HR?",
+        "description": "Join organizations across India using People-O to save time and run error-free payroll.",
+        "primaryCta": {
+          "label": "Schedule Free Demo"
+        }
+      }
+    }
+  ]
+}

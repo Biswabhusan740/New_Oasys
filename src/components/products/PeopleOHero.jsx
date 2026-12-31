@@ -1,27 +1,14 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ArrowRight } from "lucide-react";
-import peopleOLaptop from "../../assets/images/products/people-o-laptop.webp";
+import { resolveAsset } from "@/assets/assetRegistry";
+import { getSection } from "@/services/content/pageContent";
+import page_people_o from "@/content/pages/products/people-o.json";
 import "./people-o-hero.css";
 
-const CAPABILITIES = [
-  {
-    title: "Workforce Management",
-    desc: "Centralized employee records.",
-  },
-  {
-    title: "Attendance & Leave",
-    desc: "Simplified time and leave tracking.",
-  },
-  {
-    title: "Payroll Management",
-    desc: "Streamlined salary processing.",
-  },
-  {
-    title: "Employee Self-Service",
-    desc: "Essential HR services for employees.",
-  },
-];
+const hero = getSection(page_people_o, "people-o-hero");
+
+const CAPABILITIES = hero.capabilities;
 
 export default function PeopleOHero({ onBookDemo }) {
   const sectionRef = useRef(null);
@@ -92,9 +79,9 @@ export default function PeopleOHero({ onBookDemo }) {
                 textWrap: "balance",
               }}
             >
-              Simplify HR. Empower People.
+              {hero.headingLine}
               <br />
-              <span style={{ color: "#0085B5" }}>Meet People-O.</span>
+              <span style={{ color: "#0085B5" }}>{hero.headingAccent}</span>
             </h1>
 
             <p
@@ -105,9 +92,7 @@ export default function PeopleOHero({ onBookDemo }) {
                 lineHeight: 1.65,
               }}
             >
-              Manage your workforce, attendance and payroll in one connected
-              platform. Simplify everyday HR operations and empower your
-              employees.
+              {hero.description}
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-4 sm:gap-5">
@@ -116,15 +101,15 @@ export default function PeopleOHero({ onBookDemo }) {
                 onClick={onBookDemo}
                 className="oasys-cta oasys-cta--primary"
               >
-                <span>Book a Free Demo</span>
+                <span>{hero.primaryCta.label}</span>
                 <ArrowRight className="h-4 w-4" />
               </button>
 
               <a
-                href="#modules"
+                href={hero.secondaryCta.href}
                 className="oasys-cta oasys-cta--secondary"
               >
-                Explore Modules
+                {hero.secondaryCta.label}
               </a>
             </div>
           </div>
@@ -133,8 +118,8 @@ export default function PeopleOHero({ onBookDemo }) {
           <div ref={laptopRef} className="w-full lg:w-[54%] min-w-0">
             <div className="people-o-showcase mx-auto max-w-[700px]">
               <img
-                src={peopleOLaptop}
-                alt="People-O HR and Payroll Management Dashboard on laptop"
+                src={resolveAsset(hero.image)}
+                alt={hero.imageAlt}
                 width={1022}
                 height={619}
                 loading="eager"

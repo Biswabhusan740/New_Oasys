@@ -443,7 +443,7 @@
       "dynamic": false,
       "contentFile": "pages/products/index.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "people-o",
@@ -458,7 +458,7 @@
       "dynamic": false,
       "contentFile": "pages/products/people-o.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "dravya-o",
@@ -472,7 +472,7 @@
       "dynamic": false,
       "contentFile": "pages/products/dravya-o.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "sales-o",
@@ -486,7 +486,7 @@
       "dynamic": false,
       "contentFile": "pages/products/sales-o.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "ino-o",
@@ -500,7 +500,7 @@
       "dynamic": false,
       "contentFile": "pages/products/ino-o.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "task-o",
@@ -513,7 +513,7 @@
       "dynamic": false,
       "contentFile": "pages/products/task-o.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "meetatime",
@@ -526,7 +526,7 @@
       "dynamic": false,
       "contentFile": "pages/products/meetatime.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "vims-o",
@@ -540,7 +540,7 @@
       "dynamic": false,
       "contentFile": "pages/products/vims-o.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "resources",

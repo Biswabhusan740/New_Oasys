@@ -9,83 +9,33 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
-import taskOImage from "@/assets/images/cybersecurity/cyber-monitoring-ai.jpg";
-import vimsOImage from "@/assets/images/cybersecurity/ai-threat-defense.jpg";
+import { resolveAsset } from "@/assets/assetRegistry";
+import { getSection } from "@/services/content/pageContent";
+import page_products from "@/content/pages/products/index.json";
+
+const gallery = getSection(page_products, "products-gallery");
 
 const PRODUCT_CARD_LAYOUT = "w-full aspect-[16/9] sm:w-7/12";
 
-const PRODUCT_CARDS = [
-  {
-    src: "/images/products/parallax-people-o.webp",
-    alt: "People-O splash screen and dashboard",
-    start: -160,
-    end: 160,
-    className: `${PRODUCT_CARD_LAYOUT} sm:ml-4`,
-    title: "People-O",
-    metric: "1 Splash Screen · 1 Dashboard Page",
-    href: "/products/people-o",
-  },
-  {
-    src: "/images/products/parallax-dravya-o.webp",
-    alt: "Dravya-O procurement and supply chain ERP",
-    start: 160,
-    end: -200,
-    className: `${PRODUCT_CARD_LAYOUT} sm:mx-auto`,
-    title: "Dravya-O",
-    metric: "30 District Depots Monitored",
-    href: "/products/dravya-o",
-  },
-  {
-    src: "/images/products/parallax-sales-o.webp",
-    alt: "Sales-O field CRM and beat tracking",
-    start: -150,
-    end: 150,
-    className: `${PRODUCT_CARD_LAYOUT} sm:ml-auto sm:mr-4`,
-    title: "Sales-O",
-    metric: "12,000+ Outlets Verified",
-    href: "/products/sales-o",
-  },
-  {
-    src: "/images/products/parallax-ino-o.webp",
-    alt: "Ino-O startup incubation platform",
-    start: 0,
-    end: -220,
-    className: `${PRODUCT_CARD_LAYOUT} sm:ml-20`,
-    title: "Ino-O",
-    metric: "350+ Startups",
-    href: "/products/ino-o",
-  },
-  {
-    src: taskOImage,
-    alt: "Task-O workflow and approvals platform",
-    start: 180,
-    end: -180,
-    className: `${PRODUCT_CARD_LAYOUT} sm:ml-auto sm:mr-8`,
-    title: "Task-O",
-    metric: "Workflow & SLA Management",
-    href: "/products/task-o",
-  },
-  {
-    src: "/egov/images/egovernance-hero-poster.webp",
-    alt: "MeetaTime scheduling and governance platform",
-    start: -140,
-    end: 180,
-    className: `${PRODUCT_CARD_LAYOUT} sm:ml-4`,
-    title: "MeetaTime",
-    metric: "Scheduling & Visitor Protocol",
-    href: "/products/meetatime",
-  },
-  {
-    src: vimsOImage,
-    alt: "VIMS-O invoice and fleet operations platform",
-    start: 0,
-    end: 0,
-    className: `${PRODUCT_CARD_LAYOUT} sm:mx-auto`,
-    title: "VIMS-O",
-    metric: "2,400+ Vehicles",
-    href: "/products/vims-o",
-  },
-];
+// Presentation/animation config per card (parallax range and layout); the editorial fields come from page JSON.
+const PRODUCT_CARD_MOTION = {
+  "people-o": { start: -160, end: 160, className: `${PRODUCT_CARD_LAYOUT} sm:ml-4` },
+  "dravya-o": { start: 160, end: -200, className: `${PRODUCT_CARD_LAYOUT} sm:mx-auto` },
+  "sales-o": { start: -150, end: 150, className: `${PRODUCT_CARD_LAYOUT} sm:ml-auto sm:mr-4` },
+  "ino-o": { start: 0, end: -220, className: `${PRODUCT_CARD_LAYOUT} sm:ml-20` },
+  "task-o": { start: 180, end: -180, className: `${PRODUCT_CARD_LAYOUT} sm:ml-auto sm:mr-8` },
+  meetatime: { start: -140, end: 180, className: `${PRODUCT_CARD_LAYOUT} sm:ml-4` },
+  "vims-o": { start: 0, end: 0, className: `${PRODUCT_CARD_LAYOUT} sm:mx-auto` },
+};
+
+const PRODUCT_CARDS = gallery.cards.map((card) => ({
+  src: resolveAsset(card.image),
+  alt: card.alt,
+  ...PRODUCT_CARD_MOTION[card.id],
+  title: card.title,
+  metric: card.metric,
+  href: card.href,
+}));
 
 /* ─── Centerpiece Image with Expanding Polygon ClipPath ─── */
 const CenterImage = ({ containerRef }) => {
@@ -133,7 +83,7 @@ const CenterImage = ({ containerRef }) => {
           style={{
             backgroundSize,
             filter: backgroundFilter,
-            backgroundImage: "url(/images/products/product-parallax-center.webp)",
+            backgroundImage: `url(${gallery.centerImage})`,
             backgroundPosition: "center",
             backgroundRepeat: "no-repeat",
           }}
@@ -149,10 +99,10 @@ const CenterImage = ({ containerRef }) => {
         style={{ opacity: badgeOpacity }}
       >
         <h2 className="text-3xl md:text-6xl font-extrabold text-white tracking-tight leading-tight text-balance">
-          The Sovereign Product Stack.
+          {gallery.heading}
         </h2>
         <p className="mt-4 text-sm md:text-lg text-slate-300 font-normal max-w-xl mx-auto">
-          Seven modular platforms engineered for state government, civil supply chains, and enterprise digital transformation.
+          {gallery.description}
         </p>
       </motion.div>
     </motion.div>
