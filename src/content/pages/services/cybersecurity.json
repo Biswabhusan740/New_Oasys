@@ -1,0 +1,506 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "cybersecurity",
+  "slug": "cyber-security",
+  "route": "/cyber-security",
+  "category": "services",
+  "metadata": {
+    "title": "Cybersecurity"
+  },
+  "sections": [
+    {
+      "id": "cybersecurity-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "headingLine": "Comprehensive Cybersecurity",
+        "headingAccent": "Solutions for Your Business",
+        "description": "Protecting enterprise networks, public platforms, and core business data with proactive Zero-Trust security built for reliable protection.",
+        "video": {
+          "src": "/assets/video/cybersecurity-hero.mp4",
+          "sources": [
+            {
+              "src": "/assets/video/cybersecurity-hero.mp4",
+              "type": "video/mp4"
+            },
+            {
+              "src": "/cybersecurity-hero.mp4",
+              "type": "video/mp4"
+            }
+          ]
+        },
+        "primaryCta": {
+          "label": "Get Started",
+          "href": "/contact"
+        },
+        "secondaryCta": {
+          "label": "Learn More",
+          "href": "#strategies"
+        }
+      }
+    },
+    {
+      "id": "cybersecurity-strategies",
+      "type": "cards",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "headingPrefix": "Cutting-Edge",
+        "headingAccent": "Cybersecurity",
+        "headingSuffix": "Strategies",
+        "description": "Multi-tiered safeguards and customized intelligence frameworks engineered to outmaneuver modern threat actors, secure critical assets, and ensure zero-trust compliance.",
+        "items": [
+          {
+            "id": "strategy-01",
+            "number": "01",
+            "title": "Proactive Security Monitoring",
+            "description": "Continuous visibility across networks, applications, and endpoints with real-time threat intelligence and intelligent detection mechanisms.",
+            "image": "assets/images/cybersecurity/cyber-monitoring-ai.jpg"
+          },
+          {
+            "id": "strategy-02",
+            "number": "02",
+            "title": "Vulnerability Assessment & Penetration Testing",
+            "description": "Structured ethical hacking and vulnerability evaluations to expose hidden architectural flaws before adversaries exploit them.",
+            "image": "assets/images/deployment/assess.webp"
+          },
+          {
+            "id": "strategy-03",
+            "number": "03",
+            "title": "Incident Response & Disaster Recovery",
+            "description": "Rapid-response team isolates the threat, stops spread, and restores critical data under strict timelines.",
+            "image": "assets/images/deployment/architect.webp"
+          },
+          {
+            "id": "strategy-04",
+            "number": "04",
+            "title": "Trusted Cybersecurity Partner",
+            "description": "Deep technical governance with evolving defense practices to reduce attack surfaces, ensure regulatory compliance, and safeguard enterprise trust.",
+            "image": "assets/images/deployment/integrate.webp"
+          },
+          {
+            "id": "strategy-05",
+            "number": "05",
+            "title": "Scalable Security Solutions",
+            "description": "Future-ready cybersecurity architectures that scale elastically as your digital footprint and cloud workloads expand.",
+            "image": "assets/images/deployment/build.webp"
+          },
+          {
+            "id": "strategy-06",
+            "number": "06",
+            "title": "Strengthen Your Security with Oasys",
+            "description": "Partner with Oasys to fortify your perimeter, safeguard data, and build resilient defense postures with continuous monitoring.",
+            "image": "assets/images/deployment/optimize.webp"
+          },
+          {
+            "id": "strategy-07",
+            "number": "07",
+            "title": "Proactive Threat Hunting",
+            "description": "Machine-learning behavioural analytics correlating anomalies across all cloud, on-prem, and hybrid network endpoints.",
+            "image": "assets/images/cybersecurity/threat-dashboard.jpg"
+          },
+          {
+            "id": "strategy-08",
+            "number": "08",
+            "title": "Multi-Cloud Workload Armor",
+            "description": "Zero-downtime micro-segmentation, Terraform guardrails, and compliance policy enforcement across AWS, Azure, and Google Cloud.",
+            "image": "assets/images/cybersecurity/cloud-security.jpg"
+          },
+          {
+            "id": "strategy-09",
+            "number": "09",
+            "title": "24/7 SOC Monitoring Network",
+            "description": "Centralized log ingestion and digital forensics war room mobilization ready for sub-second threat containment.",
+            "image": "assets/images/cybersecurity/security-operations-center.jpg"
+          },
+          {
+            "id": "strategy-10",
+            "number": "10",
+            "title": "Post-Quantum Cryptography",
+            "description": "NIST-standardized lattice-based key exchange algorithms defending state secrets and long-life archives against decryption.",
+            "image": "assets/images/deployment/validate.webp"
+          },
+          {
+            "id": "strategy-11",
+            "number": "11",
+            "title": "Continuous Identity Governance",
+            "description": "Just-in-time credential access, biometric FIDO2 authentication, and automated session isolation across high-privilege domains.",
+            "image": "assets/images/deployment/deploy.webp"
+          },
+          {
+            "id": "strategy-12",
+            "number": "12",
+            "title": "Regulatory Audit Compliance",
+            "description": "Verifiable attestation dossiers guaranteeing full compliance with India's DPDP Act 2023, ISO 27001:2022, and SOC 2 Type II.",
+            "image": "assets/images/deployment/discover.webp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cybersecurity-services",
+      "type": "cards",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "headingLine": "Fortifying Your",
+        "headingAccent": "Digital Presence",
+        "description": "Comprehensive managed cyber defense across infrastructure, applications, and endpoints.",
+        "items": [
+          {
+            "id": "cloud",
+            "title": "Cloud Security",
+            "desc": "Multi-cloud workload protection, access controls, container security, automated checks, and cloud DDoS defense built for zero downtime.",
+            "image": "assets/images/cybersecurity/cloud-security.jpg"
+          },
+          {
+            "id": "app",
+            "title": "Web & Application Security",
+            "desc": "Complete VAPT (Vulnerability Assessment & Penetration Testing), secure code audits, Web Application Firewall (WAF) optimization, and proactive API threat protection.",
+            "image": "assets/images/cybersecurity/threat-dashboard.jpg"
+          },
+          {
+            "id": "endpoint",
+            "title": "Endpoint Security",
+            "desc": "Modern endpoint protection, smart threat detection, zero-day blocking, and live device compliance checks across your organization.",
+            "image": "assets/images/cybersecurity/security-operations-center.jpg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cybersecurity-process",
+      "type": "process",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "headingLine": "Our Cybersecurity Delivery",
+        "headingAccent": "Lifecycle",
+        "description": "From assessment to continuous protection.",
+        "phaseScopeLabel": "Phase Scope",
+        "complianceCard": {
+          "title": "Compliance Audit",
+          "checklist": [
+            "ISO 27001",
+            "CERT-In",
+            "DPDP",
+            "SOC 2"
+          ]
+        },
+        "cornerImage": "assets/images/cybersecurity/why-oasys-hq.webp",
+        "modal": {
+          "includesHeading": "Our Assessment Includes",
+          "deliverablesHeading": "Expected Deliverables",
+          "impactLabel": "Defense Outcome:",
+          "previousLabel": "← Previous Phase",
+          "nextLabel": "Next Phase →",
+          "cta": {
+            "label": "Initiate Phase Assessment →",
+            "href": "/contact"
+          }
+        },
+        "phases": [
+          {
+            "id": "phase-01",
+            "num": "01",
+            "label": "Assessment",
+            "title": "Risk Assessment",
+            "description": "Identify, analyze, and prioritize security risks across your digital landscape.",
+            "image": "assets/images/cybersecurity/lifecycle-01-assessment.webp",
+            "includes": [
+              "External & Internal Attack Surface Discovery",
+              "Adversary Threat Vector & Kill-Chain Modeling",
+              "Regulatory Compliance Gap Analysis (CERT-In, ISO)",
+              "Cloud Infrastructure & IAM Permission Auditing",
+              "Microsegmentation & Trust-Boundary Review"
+            ],
+            "deliverables": [
+              "Executive Cybersecurity Risk Scorecard",
+              "Prioritized CVE Vulnerability Risk Matrix",
+              "Technical Remediation & Hardening Roadmap",
+              "Attack Surface Topology Map"
+            ],
+            "impact": "Provides full visibility over exposed assets and sets an empirical baseline for defense prioritisation."
+          },
+          {
+            "id": "phase-02",
+            "num": "02",
+            "label": "Testing",
+            "title": "Security Testing",
+            "description": "Validate defenses through VAPT, vulnerability analysis, and controlled simulations.",
+            "image": "assets/images/cybersecurity/lifecycle-02-testing.webp",
+            "includes": [
+              "Black-Box, Gray-Box & White-Box Penetration Testing",
+              "OWASP Top 10 & API Security Vulnerability Testing",
+              "Static & Dynamic Code Analysis (SAST / DAST)",
+              "Privilege Escalation & Lateral Movement Validation",
+              "Social Engineering & Phishing Resilience Exercises"
+            ],
+            "deliverables": [
+              "Proof-of-Concept Exploit Demonstration Logs",
+              "CVSS v3.1 Severity Scored Bug Register",
+              "Zero-Day & Business Logic Flaw Analysis",
+              "Developer-Ready Remediation Playbooks"
+            ],
+            "impact": "Validates resilience against active zero-day attacks and stops exploitable flaws before deployment."
+          },
+          {
+            "id": "phase-03",
+            "num": "03",
+            "label": "Hardening",
+            "title": "Implementation & Hardening",
+            "description": "Deploy, configure, and strengthen systems with zero-trust security controls.",
+            "image": "assets/images/cybersecurity/lifecycle-03-hardening.webp",
+            "includes": [
+              "Zero-Trust Architecture & Micro-Segmentation Setup",
+              "IAM, PAM & Multi-Factor Authentication Lockdown",
+              "CIS Benchmark Golden Image & Host Hardening",
+              "Next-Gen Firewall (NGFW) & WAF Profile Optimization",
+              "Automated Patching & Container Runtime Defenses"
+            ],
+            "deliverables": [
+              "Zero-Trust Policy Enforcement Matrix",
+              "Hardened Server & Infrastructure Golden Configs",
+              "WAF & DDoS Mitigation Profile Rulesets",
+              "Post-Hardening Verification Attestation"
+            ],
+            "impact": "Eliminates misconfigurations and reduces lateral attacker movement risk to near-zero."
+          },
+          {
+            "id": "phase-04",
+            "num": "04",
+            "label": "Monitoring",
+            "title": "Monitoring & Incident Response",
+            "description": "24/7 threat monitoring, real-time detection, and rapid containment.",
+            "image": "assets/images/cybersecurity/lifecycle-04-monitoring.webp",
+            "includes": [
+              "24/7/365 Security Operations Center (SOC) Vigilance",
+              "Cloud-Native SIEM & XDR Alert Monitoring",
+              "AI-Powered Behavioral Anomaly & Ransomware Detection",
+              "Automated Playbook Execution & Endpoint Quarantine",
+              "Dedicated Incident Response War-Room Activation"
+            ],
+            "deliverables": [
+              "Real-Time Security Dashboard Access",
+              "Mean-Time-To-Detect (MTTD) Under 5 Minutes",
+              "Digital Forensics & Root-Cause Incident Reports",
+              "Monthly Threat Intelligence & Trend Briefings"
+            ],
+            "impact": "Sub-second automated containment halts ransomware and malicious implants before disruption occurs."
+          },
+          {
+            "id": "phase-05",
+            "num": "05",
+            "label": "Governance",
+            "title": "Compliance & Governance",
+            "description": "Ensure regulatory compliance, security audits, and continuous governance.",
+            "isComplianceDoc": true,
+            "includes": [
+              "ISO/IEC 27001:2022 Implementation & Pre-Audit",
+              "SOC 2 Type I & Type II Attestation Preparation",
+              "CERT-In Empaneled Compliance Verification",
+              "GDPR, DPDP Act 2023 & HIPAA Data Privacy Safeguards",
+              "Board-Level Cyber Risk & Governance Advisory"
+            ],
+            "deliverables": [
+              "Regulatory Audit-Ready Compliance Dossier",
+              "Formal Third-Party Attestation Certificates",
+              "Executive Board Briefing & Risk Summary",
+              "Continuous Compliance Monitoring Schedule"
+            ],
+            "impact": "Guarantees regulatory compliance, protects brand reputation, and accelerates enterprise client onboarding."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cybersecurity-why",
+      "type": "features",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "critical": {
+          "headingLines": [
+            "Why Cybersecurity",
+            "is"
+          ],
+          "headingAccent": "Critical",
+          "description": "Cyber intrusions and ransomware strikes have become systematic threats to organizational viability. The impact extends far beyond financial loss — it can disrupt public services, erode trust, and halt critical operations.",
+          "stats": [
+            {
+              "value": "68%",
+              "lines": [
+                "Rise in cyberattacks",
+                "(India, YoY)"
+              ]
+            },
+            {
+              "value": "4.2 hrs",
+              "lines": [
+                "Avg. time to",
+                "respond to a breach"
+              ]
+            },
+            {
+              "value": "₹12.7 Cr",
+              "lines": [
+                "Avg. cost of a",
+                "major data breach"
+              ]
+            }
+          ],
+          "image": "assets/images/cybersecurity/why-threat-analyst.webp",
+          "imageAlt": "Cyber Threat Operations Center",
+          "impactHeading": "The Impact Goes Beyond IT",
+          "impacts": [
+            "Service disruption & operational downtime",
+            "Regulatory non-compliance (CERT-In, DPDP)",
+            "Loss of citizen & stakeholder trust",
+            "Financial, reputational & legal risks"
+          ]
+        },
+        "choose": {
+          "headingLine": "Why Choose",
+          "headingAccent": "Oasys",
+          "description": "A CMMI DEV/5 certified government IT and enterprise transformation leader, Oasys embeds strong security governance into every system architecture we build and manage.",
+          "image": "assets/images/cybersecurity/why-oasys-hq.webp",
+          "imageAlt": "Oasys Flagship Corporate Headquarters",
+          "advantages": [
+            {
+              "title": "CMMI DEV/5 Certified",
+              "description": "Mature, globally benchmarked engineering processes with defense-grade security controls."
+            },
+            {
+              "title": "24/7 Security Operations Center (SOC)",
+              "description": "Round-the-clock threat monitoring, detection and response by certified specialists."
+            },
+            {
+              "title": "Domain Expertise",
+              "description": "Deep experience securing state portals, enterprise systems and large-scale digital workflows."
+            },
+            {
+              "title": "Rapid Incident Response",
+              "description": "Guaranteed sub-hour breach containment and swift remediation with defined SLAs."
+            },
+            {
+              "title": "Proactive Threat Intelligence",
+              "description": "Up-to-date regional threat intelligence protecting against emerging and zero-day attacks."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cybersecurity-industries",
+      "type": "cards",
+      "order": 6,
+      "enabled": true,
+      "content": {
+        "headingLine": "Industries We",
+        "headingAccent": "Serve",
+        "description": "Mission-critical cybersecurity architectures tailored to industry-specific regulatory frameworks and evolving threat landscapes.",
+        "items": [
+          {
+            "id": "government",
+            "type": "government",
+            "title": "Government",
+            "description": "Secure, compliant and resilient digital ecosystems for public services.",
+            "image": "assets/images/cybersecurity/industries/industry-government.webp"
+          },
+          {
+            "id": "banking",
+            "type": "banking",
+            "title": "Banking &\nFinancial Services",
+            "description": "Strengthen digital trust with end-to-end security and fraud resilience.",
+            "image": "assets/images/cybersecurity/industries/industry-banking.webp"
+          },
+          {
+            "id": "healthcare",
+            "type": "healthcare",
+            "title": "Healthcare",
+            "description": "Protect critical data and ensure uninterrupted, compliant care delivery.",
+            "image": "assets/images/cybersecurity/industries/industry-healthcare.webp"
+          },
+          {
+            "id": "manufacturing",
+            "type": "manufacturing",
+            "title": "Manufacturing",
+            "description": "Secure connected operations across IT, OT and supply chains.",
+            "image": "assets/images/cybersecurity/industries/industry-manufacturing.webp"
+          },
+          {
+            "id": "education",
+            "type": "education",
+            "title": "Education",
+            "description": "Enable a safe and resilient digital learning environment for institutions.",
+            "image": "assets/images/cybersecurity/industries/industry-education.webp"
+          },
+          {
+            "id": "software",
+            "type": "software",
+            "title": "IT & Software",
+            "description": "Build secure, scalable and future-ready digital products and platforms.",
+            "image": "assets/images/cybersecurity/industries/industry-software.webp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cybersecurity-faq",
+      "type": "faq",
+      "order": 7,
+      "enabled": true,
+      "content": {
+        "subtitle": "Need technical specifications for an RFP, CERT-In audit, or emergency incident triage?",
+        "searchPlaceholder": "Search VAPT, CERT-In audits, SOC monitoring, or cloud security...",
+        "items": [
+          {
+            "id": "faq-1",
+            "question": "How quickly can Oasys mobilize an incident response team during an active breach?",
+            "answer": "Our rapid response team is on standby 24/7/365. Initial triage starts within 15 minutes of an alert, with containment actions underway within 60 minutes."
+          },
+          {
+            "id": "faq-2",
+            "question": "What compliance standards and regulatory frameworks does Oasys help satisfy?",
+            "answer": "We systematically guide organizations through mandatory CERT-In cyber crisis directives, ISO/IEC 27001, SOC 2 Type II, PCI-DSS v4.0, HIPAA, and statutory DPDP (Digital Personal Data Protection) compliance with verifiable audit trails."
+          },
+          {
+            "id": "faq-3",
+            "question": "What is the difference between automated vulnerability scanning and Oasys VAPT?",
+            "answer": "Automated scanners only check for known CVE signatures. Oasys VAPT combines certified ethical red-team engineers, proprietary zero-day exploit chaining, and business logic analysis to expose complex lateral-movement vulnerabilities before adversaries can exploit them."
+          },
+          {
+            "id": "faq-4",
+            "question": "Can Oasys secure legacy on-premise infrastructure alongside multi-cloud systems?",
+            "answer": "Yes. We specialize in hybrid defense postures, implementing Zero-Trust micro-segmentation, Bastion access controls, and air-gapped OT/IT monitoring that safely bridges legacy mainframes with modern Kubernetes and multi-cloud workloads."
+          },
+          {
+            "id": "faq-5",
+            "question": "How does Oasys ensure confidentiality during penetration testing and continuous monitoring?",
+            "answer": "All audit findings, logs, and test reports are protected under strict NDAs and AES-256 encrypted storage handled solely by cleared security engineers."
+          },
+          {
+            "id": "faq-6",
+            "question": "How does Oasys ensure local data residency and privacy?",
+            "answer": "All security logs and monitoring data stay strictly within Indian borders, meeting DPDP Act privacy rules and government data residency requirements."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cybersecurity-cta",
+      "type": "cta",
+      "order": 8,
+      "enabled": true,
+      "content": {
+        "heading": "Get Started with Secure Digital Transformation",
+        "description": "Equip your organization with defense-grade security architecture, proactive threat intelligence, and 24/7 managed protection. Connect with our senior cybersecurity strategists today.",
+        "primaryCta": {
+          "label": "Contact Oasys",
+          "href": "/contact"
+        }
+      }
+    }
+  ]
+}

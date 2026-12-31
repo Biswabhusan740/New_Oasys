@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from "motion/react";
 import { useNavigate } from "react-router-dom";
 import { gsap } from "gsap";
 import GlassKeyboard from "@/components/GlassKeyboard/GlassKeyboard";
+import { getSection } from "@/services/content/pageContent";
+import page_software_development from "@/content/pages/services/software-development.json";
 
 /* ══════════════════════════════════════════════════════════════════════════
    SOFTWARE DEVELOPMENT HERO — CLEAN EXECUTIVE GLASS KEYBOARD EDITION
@@ -12,13 +14,9 @@ import GlassKeyboard from "@/components/GlassKeyboard/GlassKeyboard";
    - Interactive tactile keys with smooth mechanical travel & ripple lighting
    ══════════════════════════════════════════════════════════════════════════ */
 
-const WORDS = [
-  "Built Right.",
-  "Scalable.",
-  "Fast.",
-  "Reliable.",
-  "Delivered.",
-];
+const hero = getSection(page_software_development, "software-development-hero");
+
+const WORDS = hero.cyclingWords;
 
 function CyclingWord() {
   const [i, setI] = useState(0);
@@ -94,11 +92,11 @@ export default function SoftwareDevelopmentHero() {
   }, [mounted]);
 
   const handleStartProject = useCallback(() => {
-    navigate("/contact");
+    navigate(hero.actions[0].href);
   }, [navigate]);
 
   const handleExploreServices = useCallback(() => {
-    const el = document.getElementById("software-development-services");
+    const el = document.getElementById(hero.actions[1].scrollTargetId);
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
     } else {
@@ -242,7 +240,7 @@ export default function SoftwareDevelopmentHero() {
               textShadow: "0 4px 32px rgba(5, 9, 23, 0.95), 0 0 12px rgba(0, 0, 0, 0.8)",
             }}
           >
-            Custom Software Development
+            {hero.headingLine}
           </span>
           <span
             className="sdh-word"
@@ -257,7 +255,7 @@ export default function SoftwareDevelopmentHero() {
               textShadow: "0 4px 32px rgba(5, 9, 23, 0.95), 0 0 14px rgba(0, 0, 0, 0.85)",
             }}
           >
-            Software That Helps You Grow <CyclingWord />
+            {hero.headingAccent + " "}<CyclingWord />
           </span>
         </h1>
 
@@ -276,8 +274,7 @@ export default function SoftwareDevelopmentHero() {
             textShadow: "0 2px 20px rgba(5, 9, 23, 0.9)",
           }}
         >
-          From custom web and mobile apps to cloud platforms and AI tools — we design,
-          build, and launch dependable software that is easy to scale and built to last.
+          {hero.description}
         </p>
 
         {/* Action Buttons */}
@@ -300,7 +297,7 @@ export default function SoftwareDevelopmentHero() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.97 }}
           >
-            Start a Project
+            {hero.actions[0].label}
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
               <path
                 d="M5 12h14M13 6l6 6-6 6"
@@ -318,7 +315,7 @@ export default function SoftwareDevelopmentHero() {
             className="oasys-cta oasys-cta--secondary-inverse"
             whileTap={{ scale: 0.97 }}
           >
-            Explore Our Services
+            {hero.actions[1].label}
           </motion.button>
         </div>
       </div>

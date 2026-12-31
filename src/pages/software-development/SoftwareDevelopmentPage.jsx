@@ -6,6 +6,12 @@ import SoftwareChallengesSection from "./SoftwareChallengesSection";
 import SoftwareDeliveryApproachSection from "./SoftwareDeliveryApproachSection";
 import SoftwareIndustriesSection from "./SoftwareIndustriesSection";
 import OasysFaqSection from "../../components/common/OasysFaqSection";
+import { getSection } from "@/services/content/pageContent";
+import page_software_development from "@/content/pages/services/software-development.json";
+
+const page = page_software_development;
+const faq = getSection(page, "software-development-faq");
+const cta = getSection(page, "software-development-cta");
 
 /* ── Design tokens ─────────────────────────────────────────── */
 const BLUE = "#1657ff";
@@ -514,7 +520,7 @@ export default function SoftwareDevelopmentPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = "Software Development Services | Oasys Tech Solutions";
+    document.title = page.seo.metaTitle;
   }, []);
 
   return (
@@ -533,10 +539,10 @@ export default function SoftwareDevelopmentPage() {
 
       {/* ══ FAQ ═══════════════════════════════════════════════ */}
       <OasysFaqSection
-        faqs={faqs}
+        faqs={faq.items}
         background="#ffffff"
-        subtitle="Clear answers on custom software architecture, delivery timelines, security, and support."
-        searchPlaceholder="Search software architecture, tech stack, or delivery..."
+        subtitle={faq.subtitle}
+        searchPlaceholder={faq.searchPlaceholder}
       />
 
       {/* ══ FINAL CTA — full premium dark ═════════════════════ */}
@@ -586,7 +592,7 @@ export default function SoftwareDevelopmentPage() {
               animate={ctaInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             >
-              Build Better Software <br />
+              {cta.headingLine + " "}<br />
               <span
                 style={{
                   background: `linear-gradient(135deg, ${VIOLET}, ${BLUE}, ${CYAN})`,
@@ -594,7 +600,7 @@ export default function SoftwareDevelopmentPage() {
                   WebkitTextFillColor: "transparent",
                 }}
               >
-                for Your Business
+                {cta.headingAccent}
               </span>
             </motion.h2>
 
@@ -611,9 +617,7 @@ export default function SoftwareDevelopmentPage() {
               animate={ctaInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.55, delay: 0.2 }}
             >
-              From early planning to launch and ongoing support —
-              Oasys Tech Solutions builds reliable software that helps your business
-              run smoothly.
+              {cta.description}
             </motion.p>
 
             <motion.p
@@ -629,7 +633,7 @@ export default function SoftwareDevelopmentPage() {
               animate={ctaInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.28 }}
             >
-              Get in touch with Oasys Tech Solutions to talk through your software project.
+              {cta.secondaryDescription}
             </motion.p>
 
             <motion.div
@@ -640,7 +644,7 @@ export default function SoftwareDevelopmentPage() {
             >
               <motion.button
                 type="button"
-                onClick={() => navigate("/contact")}
+                onClick={() => navigate(cta.action.href)}
                 className="oasys-cta oasys-cta--primary"
                 whileHover={
                   reduceMotion
@@ -649,7 +653,7 @@ export default function SoftwareDevelopmentPage() {
                 }
                 whileTap={{ scale: 0.97 }}
               >
-                Talk to Oasys Tech Solutions
+                {cta.action.label}
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                   <path
                     d="M5 12h14M13 6l6 6-6 6"

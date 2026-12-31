@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
+import page_cloud_computing from "@/content/pages/services/cloud-computing.json";
 import "lenis/dist/lenis.css";
 
 /* ── Section Components ─────────────────────────────────────── */
@@ -15,7 +16,7 @@ import CloudCtaSection from "./sections/CloudCtaSection";
 export default function CloudPage() {
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = "Enterprise Cloud Computing Services | Oasys Tech Solutions";
+    document.title = page_cloud_computing.seo.metaTitle;
 
     // Initialize Lenis for luxurious, silky smooth momentum scrolling
     const lenis = new Lenis({

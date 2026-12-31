@@ -1,6 +1,10 @@
 import { useRef, useEffect } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { useNavigate } from "react-router-dom";
+import { getSection } from "@/services/content/pageContent";
+import page_cloud_computing from "@/content/pages/services/cloud-computing.json";
+
+const hero = getSection(page_cloud_computing, "cloud-computing-hero");
 
 /* ── Interactive Cloud Mesh & Particle Canvas ───────────────── */
 function CloudHeroCanvas({ reduceMotion }) {
@@ -189,7 +193,7 @@ export default function CloudHeroSection() {
           muted
           playsInline
           preload="auto"
-          src="/assets/video/cloud-computing-hero.mp4"
+          src={hero.video.src}
           style={{
             width: "100%",
             height: "100%",
@@ -200,8 +204,9 @@ export default function CloudHeroSection() {
             filter: "brightness(0.88) contrast(1.08)",
           }}
         >
-          <source src="/assets/video/cloud-computing-hero.mp4" type="video/mp4" />
-          <source src="/cloud-computing-hero.mp4" type="video/mp4" />
+          {hero.video.sources.map((source) => (
+            <source key={source.src} src={source.src} type={source.type} />
+          ))}
         </video>
       </div>
 
@@ -255,7 +260,7 @@ export default function CloudHeroSection() {
             textShadow: "0 4px 28px rgba(0, 0, 0, 0.95)",
           }}
         >
-          <span style={{ display: "block" }}>Scale Confidently in the Cloud</span>
+          <span style={{ display: "block" }}>{hero.headingLine}</span>
           <span
             style={{
               background: "linear-gradient(135deg, #e0f2fe 0%, #7dd3fc 50%, #38bdf8 100%)",
@@ -266,7 +271,7 @@ export default function CloudHeroSection() {
               filter: "drop-shadow(0 4px 20px rgba(0, 0, 0, 0.75))",
             }}
           >
-            Fast, Reliable, and Built to Grow
+            {hero.headingAccent}
           </span>
         </motion.h1>
 
@@ -285,9 +290,7 @@ export default function CloudHeroSection() {
             textShadow: "0 2px 16px rgba(0, 0, 0, 0.9)",
           }}
         >
-          Move, build, and manage your apps across AWS, Microsoft Azure, Google Cloud, or private
-          data centers. Get 99.99% uptime, lower monthly cloud bills, and fast regional
-          performance.
+          {hero.description}
         </motion.p>
 
         {/* Action Buttons */}
@@ -305,10 +308,10 @@ export default function CloudHeroSection() {
         >
           <button
             type="button"
-            onClick={() => navigate("/contact")}
+            onClick={() => navigate(hero.primaryCta.href)}
             className="oasys-cta oasys-cta--primary"
           >
-            Plan Your Cloud Move
+            {hero.primaryCta.label}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
               <path
                 d="M5 12h14M13 6l6 6-6 6"
@@ -321,10 +324,10 @@ export default function CloudHeroSection() {
           </button>
 
           <a
-            href="#architecture-console"
+            href={hero.secondaryCta.href}
             className="oasys-cta oasys-cta--secondary-inverse"
           >
-            See Cloud Setups ↓
+            {hero.secondaryCta.label}
           </a>
         </motion.div>
       </div>

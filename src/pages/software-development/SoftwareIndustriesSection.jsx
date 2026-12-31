@@ -1,5 +1,7 @@
 import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { getSection } from "@/services/content/pageContent";
+import page_software_development from "@/content/pages/services/software-development.json";
 
 /* ══════════════════════════════════════════════════════════════════════════
    COMPREHENSIVE SOFTWARE DEVELOPMENT SERVICES — 4K HIGH-DEFINITION SHOWCASE
@@ -11,92 +13,9 @@ import { motion, AnimatePresence } from "motion/react";
    • Interactive Left Nav with expandable deliverables & SLAs
    ══════════════════════════════════════════════════════════════════════════ */
 
-const SERVICES = [
-  {
-    id: "web-dev",
-    num: "01",
-    label: "Web Application Development",
-    title: "Web Application Development",
-    subtitle: "Custom Business Web Platforms",
-    desc: "Building custom web apps that simplify daily work, connect your teams, and serve your customers online.",
-    image: "/services/web-development-terminal.webp",
-    alt: "Developer workstation displaying web application development code terminal",
-    accent: "#1657ff",
-    tags: ["React 19 / Next.js", "TypeScript", "Modular Frontend", "Global Edge CDN"],
-    metric: "Sub-50ms Page Response",
-    badge: "FULL STACK WEB APPS",
-  },
-  {
-    id: "mobile-dev",
-    num: "02",
-    label: "Mobile Application Development",
-    title: "Mobile Application Development",
-    subtitle: "Native iOS & Android Apps",
-    desc: "Building reliable, easy-to-use mobile apps for iOS and Android that your customers enjoy using.",
-    image: "/services/mobile-development-iphone.webp",
-    alt: "Titanium iPhone running a custom mobile app",
-    accent: "#7c3aed",
-    tags: ["Swift / SwiftUI", "Kotlin", "Biometric Login", "Offline Sync"],
-    metric: "Smooth 60 FPS Speed",
-    badge: "NATIVE IOS & ANDROID",
-  },
-  {
-    id: "api-dev",
-    num: "03",
-    label: "API Development & Integration",
-    title: "API Development & Integration",
-    subtitle: "Fast, Reliable System Connections",
-    desc: "Building secure APIs that let your apps, websites, and business tools share data automatically.",
-    image: "/services/api-gateway-terminal.webp",
-    alt: "High-speed API gateway and connected service diagram",
-    accent: "#0ea5e9",
-    tags: ["REST & GraphQL", "gRPC", "OAuth 2.0", "Event Queues"],
-    metric: "Under 15ms Response",
-    badge: "FAST API GATEWAY",
-  },
-  {
-    id: "cloud-dev",
-    num: "04",
-    label: "Cloud-Based Development",
-    title: "Cloud-Based Development",
-    subtitle: "Scalable Cloud Software",
-    desc: "Using cloud platforms to build software that stays fast, accessible from anywhere, and ready to grow.",
-    image: "/services/cloud-infrastructure.webp",
-    alt: "Cloud server data center and container infrastructure",
-    accent: "#06b6d4",
-    tags: ["AWS / Azure / GCP", "Kubernetes", "Serverless", "Built-In Security"],
-    metric: "99.999% Cloud Uptime",
-    badge: "CLOUD-NATIVE CLUSTER",
-  },
-  {
-    id: "legacy-modernization",
-    num: "05",
-    label: "Legacy System Modernization",
-    title: "Legacy System Modernization",
-    subtitle: "System Upgrades & Cloud Migration",
-    desc: "Upgrading outdated software to improve speed, tighten security, and make future updates much easier.",
-    image: "/services/legacy-modernization.webp",
-    alt: "Older mainframe upgraded into modern modular cloud servers",
-    accent: "#f59e0b",
-    tags: ["Modular Upgrade", "Step-by-Step Migration", "Live Data Sync", "Security Hardening"],
-    metric: "Zero-Downtime Switch",
-    badge: "SYSTEM MODERNIZATION",
-  },
-  {
-    id: "maintenance-support",
-    num: "06",
-    label: "Software Maintenance & Support",
-    title: "Software Maintenance & Support",
-    subtitle: "24/7 Reliability & Updates",
-    desc: "Providing ongoing support, security patches, and regular updates so your software stays dependable.",
-    image: "/services/sre-maintenance-support.webp",
-    alt: "24/7 support operations hub with live uptime monitoring",
-    accent: "#16a34a",
-    tags: ["24/7 Monitoring", "Regular Patching", "Performance Tracking", "15-Min Response SLA"],
-    metric: "99.999% Uptime SLA",
-    badge: "24/7 SUPPORT HUB",
-  },
-];
+const showcase = getSection(page_software_development, "software-development-services");
+
+const SERVICES = showcase.items.map((item) => ({ ...item, accent: item.style.accent }));
 
 export default function SoftwareIndustriesSection() {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -162,9 +81,9 @@ export default function SoftwareIndustriesSection() {
               margin: "0 0 0.85rem 0",
             }}
           >
-            End-to-End Software{" "}
+            {showcase.headingLead}{" "}
             <span style={{ color: "#0085B8" }}>
-              Development Solutions
+              {showcase.headingAccent}
             </span>
           </h2>
 
@@ -176,8 +95,7 @@ export default function SoftwareIndustriesSection() {
               margin: 0,
             }}
           >
-            Practical software engineering built to grow with your business. Hover or click any service
-            to see how it works.
+            {showcase.description}
           </p>
         </div>
 

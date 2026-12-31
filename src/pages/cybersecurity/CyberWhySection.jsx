@@ -1,9 +1,15 @@
 import { useRef, useEffect } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 
-/* ── 4K Photorealistic Generated Enterprise Assets ──────────── */
-import analystImg from "@/assets/images/cybersecurity/why-threat-analyst.webp";
-import buildingImg from "@/assets/images/cybersecurity/why-oasys-hq.webp";
+import { getSection } from "@/services/content/pageContent";
+import page_cybersecurity from "@/content/pages/services/cybersecurity.json";
+import { resolveAsset } from "@/assets/assetRegistry";
+
+const whyContent = getSection(page_cybersecurity, "cybersecurity-why");
+const critical = whyContent.critical;
+const choose = whyContent.choose;
+const analystImg = resolveAsset(critical.image);
+const buildingImg = resolveAsset(choose.image);
 
 /* ── Bottom Dotted Wave Mesh for Left Card ─────────────────── */
 function CardDottedWaveCanvas({ reduceMotion }) {
@@ -267,36 +273,10 @@ export default function CyberWhySection() {
   const reduceMotion = useReducedMotion();
 
   /* 5 Pillars of the Oasys Advantage */
-  const oasysAdvantages = [
-    {
-      title: "CMMI DEV/5 Certified",
-      description: "Mature, globally benchmarked engineering processes with defense-grade security controls.",
-    },
-    {
-      title: "24/7 Security Operations Center (SOC)",
-      description: "Round-the-clock threat monitoring, detection and response by certified specialists.",
-    },
-    {
-      title: "Domain Expertise",
-      description: "Deep experience securing state portals, enterprise systems and large-scale digital workflows.",
-    },
-    {
-      title: "Rapid Incident Response",
-      description: "Guaranteed sub-hour breach containment and swift remediation with defined SLAs.",
-    },
-    {
-      title: "Proactive Threat Intelligence",
-      description: "Up-to-date regional threat intelligence protecting against emerging and zero-day attacks.",
-    },
-  ];
+  const oasysAdvantages = choose.advantages;
 
   /* 4 Impact Points for Left Card */
-  const impacts = [
-    "Service disruption & operational downtime",
-    "Regulatory non-compliance (CERT-In, DPDP)",
-    "Loss of citizen & stakeholder trust",
-    "Financial, reputational & legal risks",
-  ];
+  const impacts = critical.impacts;
 
   return (
     <section
@@ -367,7 +347,7 @@ export default function CyberWhySection() {
             >
               <img
                 src={analystImg}
-                alt="Cyber Threat Operations Center"
+                alt={critical.imageAlt}
                 style={{
                   position: "absolute",
                   top: 0,
@@ -411,8 +391,8 @@ export default function CyberWhySection() {
                   margin: "0 0 1.25rem 0",
                 }}
               >
-                Why Cybersecurity <br />
-                is <span style={{ color: "#38bdf8" }}>Critical</span>
+                {critical.headingLines[0] + " "}<br />
+                {critical.headingLines[1] + " "}<span style={{ color: "#38bdf8" }}>{critical.headingAccent}</span>
               </h2>
 
               {/* Description */}
@@ -425,9 +405,7 @@ export default function CyberWhySection() {
                   margin: "0 0 2.5rem 0",
                 }}
               >
-                Cyber intrusions and ransomware strikes have become systematic threats to
-                organizational viability. The impact extends far beyond financial loss — it can
-                disrupt public services, erode trust, and halt critical operations.
+                {critical.description}
               </p>
 
               {/* ── Stats Row (3 Metrics) ── */}
@@ -454,7 +432,7 @@ export default function CyberWhySection() {
                       marginBottom: "0.45rem",
                     }}
                   >
-                    68%
+                    {critical.stats[0].value}
                   </div>
                   {/* Subtle royal blue underline bar */}
                   <div
@@ -473,9 +451,9 @@ export default function CyberWhySection() {
                       lineHeight: 1.45,
                     }}
                   >
-                    Rise in cyberattacks
+                    {critical.stats[0].lines[0]}
                     <br />
-                    (India, YoY)
+                    {critical.stats[0].lines[1]}
                   </div>
                 </div>
 
@@ -492,7 +470,7 @@ export default function CyberWhySection() {
                       marginBottom: "0.45rem",
                     }}
                   >
-                    4.2 hrs
+                    {critical.stats[1].value}
                   </div>
                   <div
                     style={{
@@ -502,9 +480,9 @@ export default function CyberWhySection() {
                       marginTop: "1.25rem",
                     }}
                   >
-                    Avg. time to
+                    {critical.stats[1].lines[0]}
                     <br />
-                    respond to a breach
+                    {critical.stats[1].lines[1]}
                   </div>
                 </div>
 
@@ -521,7 +499,7 @@ export default function CyberWhySection() {
                       marginBottom: "0.45rem",
                     }}
                   >
-                    ₹12.7 Cr
+                    {critical.stats[2].value}
                   </div>
                   <div
                     style={{
@@ -531,9 +509,9 @@ export default function CyberWhySection() {
                       marginTop: "1.25rem",
                     }}
                   >
-                    Avg. cost of a
+                    {critical.stats[2].lines[0]}
                     <br />
-                    major data breach
+                    {critical.stats[2].lines[1]}
                   </div>
                 </div>
               </div>
@@ -629,7 +607,7 @@ export default function CyberWhySection() {
             >
               <img
                 src={buildingImg}
-                alt="Oasys Flagship Corporate Headquarters"
+                alt={choose.imageAlt}
                 style={{
                   position: "absolute",
                   top: 0,
@@ -673,7 +651,7 @@ export default function CyberWhySection() {
                   margin: "0 0 1.25rem 0",
                 }}
               >
-                Why Choose <span style={{ color: "#1657ff" }}>Oasys</span>
+                {choose.headingLine + " "}<span style={{ color: "#1657ff" }}>{choose.headingAccent}</span>
               </h2>
 
               {/* Intro Paragraph */}
@@ -685,9 +663,7 @@ export default function CyberWhySection() {
                   marginBottom: "2.25rem",
                 }}
               >
-                A CMMI DEV/5 certified government IT and enterprise transformation leader, Oasys
-                embeds strong security governance into every system architecture we build and
-                manage.
+                {choose.description}
               </p>
 
               {/* ── 5 Key Advantage Items with Vibrant Electric Blue Vertical Bars ── */}

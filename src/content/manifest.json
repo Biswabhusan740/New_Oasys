@@ -133,7 +133,7 @@
       "dynamic": false,
       "contentFile": "pages/services/cybersecurity.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "digital-transformation",
@@ -144,7 +144,7 @@
       "dynamic": false,
       "contentFile": "pages/services/digital-transformation.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "cloud-computing",
@@ -155,7 +155,7 @@
       "dynamic": false,
       "contentFile": "pages/services/cloud-computing.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "product-engineering",
@@ -168,7 +168,7 @@
       "dynamic": false,
       "contentFile": "pages/services/product-engineering.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "software-development",
@@ -181,7 +181,7 @@
       "dynamic": false,
       "contentFile": "pages/services/software-development.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "technology",

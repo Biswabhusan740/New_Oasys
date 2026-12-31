@@ -6,63 +6,31 @@ import * as THREE from "three";
 import EnterpriseBackground from "./EnterpriseBackground";
 import InteractiveHardwareModel from "./InteractiveHardwareModel";
 
-// Photorealistic thumbnails matching reference specifications
-import thumb01 from "../../assets/images/concept-to-production/thumb_01_concept.jpg";
-import thumb02 from "../../assets/images/concept-to-production/thumb_02_engineering.jpg";
-import thumb03 from "../../assets/images/concept-to-production/thumb_03_testing.jpg";
-import thumb04 from "../../assets/images/concept-to-production/thumb_04_manufacturing.jpg";
+import { getSection } from "@/services/content/pageContent";
+import page_product_engineering from "@/content/pages/services/product-engineering.json";
+import { resolveAsset } from "../../assets/assetRegistry";
 
-// 4 Comprehensive Engineering Process Stages
-const STAGES = [
-  {
-    num: "01",
-    phase: "Phase 01",
-    title: "Concept & Strategy",
-    duration: "Weeks 1–3",
-    desc: "Define product vision, technical architecture, and feasibility.",
-    tags: ["Feasibility Study", "System Architecture", "BOM Estimation"],
-    color: "#f97316",
-    explodeVal: 0.0,
-    thumbBg: "linear-gradient(135deg, #e2e8f0, #cbd5e1)",
-    thumb: thumb01,
-  },
-  {
-    num: "02",
-    phase: "Phase 02",
-    title: "Engineering & Development",
-    duration: "Weeks 4–8",
-    desc: "Design and build integrated hardware, multi-layer PCBs, and firmware.",
-    tags: ["Multi-Layer PCB", "Edge AI SoC", "Thermal Simulation"],
-    color: "#1657ff",
-    explodeVal: 0.55,
-    thumbBg: "linear-gradient(135deg, #dbeafe, #bfdbfe)",
-    thumb: thumb02,
-  },
-  {
-    num: "03",
-    phase: "Phase 03",
-    title: "Testing & Validation",
-    duration: "Weeks 9–11",
-    desc: "Ensure reliability, signal integrity, EMI/EMC safety, and compliance.",
-    tags: ["Signal Integrity", "EMI/EMC Lab", "Stress Testing"],
-    color: "#0ea5e9",
-    explodeVal: 0.75,
-    thumbBg: "linear-gradient(135deg, #e0f2fe, #bae6fd)",
-    thumb: thumb03,
-  },
-  {
-    num: "04",
-    phase: "Phase 04",
-    title: "Manufacturing",
-    duration: "Weeks 12+",
-    desc: "Prototype to production with quality control and supply chain management.",
-    tags: ["DFM Optimization", "SMT Assembly", "Yield Control"],
-    color: "#f97316",
-    explodeVal: 0.3,
-    thumbBg: "linear-gradient(135deg, #fff7ed, #fed7aa)",
-    thumb: thumb04,
-  },
+const concept = getSection(page_product_engineering, "product-engineering-concept-to-production");
+
+// Presentation-only stage tokens (colors, 3D explode amount, fallback thumbnail gradient), keyed by stage order
+const STAGE_STYLE = [
+  { color: "#f97316", explodeVal: 0.0, thumbBg: "linear-gradient(135deg, #e2e8f0, #cbd5e1)" },
+  { color: "#1657ff", explodeVal: 0.55, thumbBg: "linear-gradient(135deg, #dbeafe, #bfdbfe)" },
+  { color: "#0ea5e9", explodeVal: 0.75, thumbBg: "linear-gradient(135deg, #e0f2fe, #bae6fd)" },
+  { color: "#f97316", explodeVal: 0.3, thumbBg: "linear-gradient(135deg, #fff7ed, #fed7aa)" },
 ];
+
+// 4 Comprehensive Engineering Process Stages (editorial fields come from the page JSON)
+const STAGES = concept.items.map((item, i) => ({
+  num: item.num,
+  phase: item.phase,
+  title: item.title,
+  duration: item.duration,
+  desc: item.desc,
+  tags: item.tags,
+  ...STAGE_STYLE[i],
+  thumb: resolveAsset(item.thumb),
+}));
 
 const THUMB_ICONS = {
   "01": "✏️",
@@ -159,7 +127,7 @@ function ValidationOverlay({ visible }) {
               boxShadow: "0 6px 28px rgba(34, 197, 94, 0.35)",
             }}
           >
-            <CheckCircle2 size={16} /> Quality Passed
+            <CheckCircle2 size={16} /> {concept.validationBadge}
           </motion.div>
         </motion.div>
       )}
@@ -264,7 +232,7 @@ export default function ConceptToProductionSection() {
               textAlign: "center",
             }}
           >
-            From Concept to Production-Ready{" "}
+            {concept.headingLead}{" "}
             <span
               style={{
                 background: "linear-gradient(135deg, #1657ff 0%, #0ea5e9 100%)",
@@ -274,7 +242,7 @@ export default function ConceptToProductionSection() {
                 display: "inline",
               }}
             >
-              Products
+              {concept.headingAccent}
             </span>
           </h1>
 
@@ -291,8 +259,7 @@ export default function ConceptToProductionSection() {
               textAlign: "center",
             }}
           >
-            End-to-end product engineering that transforms ideas into reliable,
-            scalable, and manufacturable solutions for enterprise and industrial needs.
+            {concept.description}
           </p>
 
 
@@ -382,11 +349,11 @@ export default function ConceptToProductionSection() {
                 boxShadow: "0 2px 10px rgba(15, 23, 42, 0.04)",
               }}
             >
-              <span>DRAG TO ROTATE</span>
+              <span>{concept.interactionGuide[0]}</span>
               <span style={{ color: "#cbd5e1" }}>•</span>
-              <span>SCROLL TO ZOOM</span>
+              <span>{concept.interactionGuide[1]}</span>
               <span style={{ color: "#cbd5e1" }}>•</span>
-              <span>HOVER TO INSPECT</span>
+              <span>{concept.interactionGuide[2]}</span>
             </div>
 
             {/* Validation overlay (triggers on Stage 03) */}
@@ -428,10 +395,10 @@ export default function ConceptToProductionSection() {
                     }}
                   />
                   {hoveredLayer === "heatsink"
-                    ? "Heatsink Lid (14 Extruded Fins)"
+                    ? concept.layerLabels.heatsink
                     : hoveredLayer === "pcb"
-                    ? "PCB Motherboard (SoC + Gold Traces)"
-                    : "Base Chassis (Brushed Silver Aluminum)"}
+                    ? concept.layerLabels.pcb
+                    : concept.layerLabels.chassis}
                 </motion.div>
               )}
             </AnimatePresence>

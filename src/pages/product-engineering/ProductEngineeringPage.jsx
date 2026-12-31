@@ -8,6 +8,11 @@ import EnterpriseBackground from "./EnterpriseBackground";
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { useNavigate } from "react-router-dom";
+import { getSection } from "@/services/content/pageContent";
+import page_product_engineering from "@/content/pages/services/product-engineering.json";
+
+const page = page_product_engineering;
+const cta = getSection(page, "product-engineering-cta");
 
 const BLUE = "#1657ff";
 const CYAN = "#4fd1ff";
@@ -195,7 +200,7 @@ export default function ProductEngineeringPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = "Product Engineering Services | Oasys Tech Solutions";
+    document.title = page.seo.metaTitle;
   }, []);
 
   return (
@@ -278,8 +283,8 @@ export default function ProductEngineeringPage() {
             animate={ctaInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           >
-            Let&rsquo;s Build the{" "}
-            <span style={{ color: "#F58220" }}>Future Together</span>
+            {cta.headingLead}{" "}
+            <span style={{ color: "#F58220" }}>{cta.headingAccent}</span>
           </motion.h2>
           <motion.p
             style={{
@@ -294,8 +299,7 @@ export default function ProductEngineeringPage() {
             animate={ctaInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.55, delay: 0.2 }}
           >
-            From concept to market, Oasys Tech Solutions helps engineer products that create
-            value, support business growth, and deliver lasting results.
+            {cta.description}
           </motion.p>
           <motion.p
             style={{
@@ -310,12 +314,11 @@ export default function ProductEngineeringPage() {
             animate={ctaInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.28 }}
           >
-            Partner with Oasys Tech Solutions for reliable, practical, and market-ready
-            product engineering services.
+            {cta.secondaryDescription}
           </motion.p>
           <motion.button
             type="button"
-            onClick={() => navigate("/contact")}
+            onClick={() => navigate(cta.action.href)}
             className="oasys-cta oasys-cta--primary"
             style={{
               background: "linear-gradient(180deg, #FF9436 0%, #F58220 100%)",
@@ -327,7 +330,7 @@ export default function ProductEngineeringPage() {
             whileHover={reduceMotion ? {} : { scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
           >
-            Talk to Oasys Tech Solutions
+            {cta.action.label}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
               <path
                 d="M5 12h14M13 6l6 6-6 6"

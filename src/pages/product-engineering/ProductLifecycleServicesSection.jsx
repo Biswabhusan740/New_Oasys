@@ -11,78 +11,34 @@ import {
   ChevronRight,
   CheckCircle2,
 } from "lucide-react";
+import { getSection } from "@/services/content/pageContent";
+import page_product_engineering from "@/content/pages/services/product-engineering.json";
+import { resolveAsset } from "../../assets/assetRegistry";
 
 /* ══════════════════════════════════════════════════════════
    5 LIFECYCLE SERVICES STAGES
    Exact match to the user reference mockup
    ══════════════════════════════════════════════════════════ */
-const LIFECYCLE_STAGES = [
-  {
-    id: "01",
-    num: "01",
-    title: "Concept & Design",
-    description: "Turn rough product ideas into clear technical plans and specs.",
-    color: "#38bdf8",
-    badgeBg: "rgba(56, 189, 248, 0.15)",
-    badgeBorder: "rgba(56, 189, 248, 0.4)",
-    glowColor: "#0284c7",
-    icon: <Edit3 size={13} />,
-    image: "/product-engineering/lifecycle_01_concept.webp",
-    fallbackImage: "/assets/images/concept-to-production/thumb_01_concept.jpg",
-  },
-  {
-    id: "02",
-    num: "02",
-    title: "Engineering & Development",
-    description: "Design and build reliable hardware, firmware, and embedded systems.",
-    color: "#06b6d4",
-    badgeBg: "rgba(6, 182, 212, 0.15)",
-    badgeBorder: "rgba(6, 182, 212, 0.4)",
-    glowColor: "#0891b2",
-    icon: <Cpu size={13} />,
-    image: "/product-engineering/lifecycle_02_engineering.webp",
-    fallbackImage: "/assets/images/concept-to-production/thumb_02_engineering.jpg",
-  },
-  {
-    id: "03",
-    num: "03",
-    title: "Prototyping & Testing",
-    description: "Build working prototypes and test them for speed, safety, and durability.",
-    color: "#a855f7",
-    badgeBg: "rgba(168, 85, 247, 0.15)",
-    badgeBorder: "rgba(168, 85, 247, 0.4)",
-    glowColor: "#9333ea",
-    icon: <Layers size={13} />,
-    image: "/product-engineering/lifecycle_03_testing.webp",
-    fallbackImage: "/assets/images/concept-to-production/thumb_03_testing.jpg",
-  },
-  {
-    id: "04",
-    num: "04",
-    title: "Manufacturing Support",
-    description: "Prepare designs and factory workflows for smooth, high-quality production.",
-    color: "#fb923c",
-    badgeBg: "rgba(251, 146, 60, 0.15)",
-    badgeBorder: "rgba(251, 146, 60, 0.4)",
-    glowColor: "#ea580c",
-    icon: <Factory size={13} />,
-    image: "/product-engineering/lifecycle_04_manufacturing.webp",
-    fallbackImage: "/assets/images/concept-to-production/thumb_04_manufacturing.jpg",
-  },
-  {
-    id: "05",
-    num: "05",
-    title: "Product Lifecycle Management",
-    description: "Maintain, update, and improve your product throughout its life on the market.",
-    color: "#2dd4bf",
-    badgeBg: "rgba(45, 212, 191, 0.15)",
-    badgeBorder: "rgba(45, 212, 191, 0.4)",
-    glowColor: "#0d9488",
-    icon: <RotateCw size={13} />,
-    image: "/product-engineering/lifecycle_05_plm.webp",
-    fallbackImage: "/assets/images/concept-to-production/thumb_05_scale.jpg",
-  },
+const lifecycle = getSection(page_product_engineering, "product-engineering-lifecycle");
+
+// Presentation-only stage tokens (colors, icons), keyed by stage order
+const STAGE_STYLE = [
+  { color: "#38bdf8", badgeBg: "rgba(56, 189, 248, 0.15)", badgeBorder: "rgba(56, 189, 248, 0.4)", glowColor: "#0284c7", icon: <Edit3 size={13} /> },
+  { color: "#06b6d4", badgeBg: "rgba(6, 182, 212, 0.15)", badgeBorder: "rgba(6, 182, 212, 0.4)", glowColor: "#0891b2", icon: <Cpu size={13} /> },
+  { color: "#a855f7", badgeBg: "rgba(168, 85, 247, 0.15)", badgeBorder: "rgba(168, 85, 247, 0.4)", glowColor: "#9333ea", icon: <Layers size={13} /> },
+  { color: "#fb923c", badgeBg: "rgba(251, 146, 60, 0.15)", badgeBorder: "rgba(251, 146, 60, 0.4)", glowColor: "#ea580c", icon: <Factory size={13} /> },
+  { color: "#2dd4bf", badgeBg: "rgba(45, 212, 191, 0.15)", badgeBorder: "rgba(45, 212, 191, 0.4)", glowColor: "#0d9488", icon: <RotateCw size={13} /> },
 ];
+
+const LIFECYCLE_STAGES = lifecycle.items.map((item, i) => ({
+  id: item.num,
+  num: item.num,
+  title: item.title,
+  description: item.description,
+  ...STAGE_STYLE[i],
+  image: item.image,
+  fallbackImage: resolveAsset(item.fallbackImage),
+}));
 
 /* ══════════════════════════════════════════════════════════
    TOP-LEFT BACKGROUND CAD SCHEMATIC: ROBOTIC ARM
@@ -238,7 +194,7 @@ export default function ProductLifecycleServicesSection() {
               maxWidth: "56rem",
             }}
           >
-            Product Engineering Services <br />
+            {lifecycle.headingLine + " "}<br />
             <span
               style={{
                 background: "linear-gradient(135deg, #fb923c 0%, #f97316 100%)",
@@ -248,7 +204,7 @@ export default function ProductLifecycleServicesSection() {
                 display: "inline",
               }}
             >
-              Across the Entire Product{" "}
+              {lifecycle.headingAccentLead}{" "}
             </span>
             <span
               style={{
@@ -259,7 +215,7 @@ export default function ProductLifecycleServicesSection() {
                 display: "inline",
               }}
             >
-              Lifecycle
+              {lifecycle.headingAccentTail}
             </span>
           </motion.h2>
 
@@ -278,8 +234,7 @@ export default function ProductLifecycleServicesSection() {
               fontWeight: 500,
             }}
           >
-            End-to-end engineering expertise to transform ideas into scalable, reliable, and
-            market-ready products.
+            {lifecycle.description}
           </motion.p>
         </div>
 
@@ -549,7 +504,7 @@ export default function ProductLifecycleServicesSection() {
                 >
                   <RotateCw size={14} color="#38bdf8" strokeWidth={2.4} />
                 </motion.div>
-                <span>Continuous Improvement</span>
+                <span>{lifecycle.loopbackLabel}</span>
               </motion.div>
             </div>
           </div>

@@ -16,13 +16,11 @@ const INDUSTRY_MUI_ICONS = {
   software: CodeRoundedIcon,
 };
 
-/* ── 4K Photorealistic Enterprise Cybersecurity Images ──────── */
-import govImg from "@/assets/images/cybersecurity/industries/industry-government.webp";
-import bankImg from "@/assets/images/cybersecurity/industries/industry-banking.webp";
-import healthImg from "@/assets/images/cybersecurity/industries/industry-healthcare.webp";
-import mfgImg from "@/assets/images/cybersecurity/industries/industry-manufacturing.webp";
-import eduImg from "@/assets/images/cybersecurity/industries/industry-education.webp";
-import itImg from "@/assets/images/cybersecurity/industries/industry-software.webp";
+import { getSection } from "@/services/content/pageContent";
+import page_cybersecurity from "@/content/pages/services/cybersecurity.json";
+import { resolveAsset } from "@/assets/assetRegistry";
+
+const industriesContent = getSection(page_cybersecurity, "cybersecurity-industries");
 
 /* ── Shell Container ────────────────────────────────────────── */
 function Shell({ children, style = {} }) {
@@ -298,44 +296,7 @@ function VectorCurvesBackground() {
    CYBERSECURITY — INDUSTRIES WE SERVE DATA
    3D Procedural Animated Cyber Emblems (Zero flat 2D icons)
    ══════════════════════════════════════════════════════════════════ */
-const cyberIndustries = [
-  {
-    type: "government",
-    title: "Government",
-    description: "Secure, compliant and resilient digital ecosystems for public services.",
-    image: govImg,
-  },
-  {
-    type: "banking",
-    title: "Banking &\nFinancial Services",
-    description: "Strengthen digital trust with end-to-end security and fraud resilience.",
-    image: bankImg,
-  },
-  {
-    type: "healthcare",
-    title: "Healthcare",
-    description: "Protect critical data and ensure uninterrupted, compliant care delivery.",
-    image: healthImg,
-  },
-  {
-    type: "manufacturing",
-    title: "Manufacturing",
-    description: "Secure connected operations across IT, OT and supply chains.",
-    image: mfgImg,
-  },
-  {
-    type: "education",
-    title: "Education",
-    description: "Enable a safe and resilient digital learning environment for institutions.",
-    image: eduImg,
-  },
-  {
-    type: "software",
-    title: "IT & Software",
-    description: "Build secure, scalable and future-ready digital products and platforms.",
-    image: itImg,
-  },
-];
+const cyberIndustries = industriesContent.items.map((item) => ({ ...item, image: resolveAsset(item.image) }));
 
 /* ══════════════════════════════════════════════════════════════════
    PRECISION INDUSTRY CARD (Matches screenshot exactly)
@@ -552,7 +513,7 @@ export default function CyberIndustriesSection() {
             animate={industriesInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           >
-            Industries We <span style={{ color: "#1657ff" }}>Serve</span>
+            {industriesContent.headingLine + " "}<span style={{ color: "#1657ff" }}>{industriesContent.headingAccent}</span>
           </motion.h2>
 
           {/* Subtitle */}
@@ -568,7 +529,7 @@ export default function CyberIndustriesSection() {
             animate={industriesInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            Mission-critical cybersecurity architectures tailored to industry-specific regulatory frameworks and evolving threat landscapes.
+            {industriesContent.description}
           </motion.p>
         </div>
 

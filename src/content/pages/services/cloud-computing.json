@@ -1,0 +1,488 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "cloud-computing",
+  "slug": "cloud-computing",
+  "route": "/cloud-computing",
+  "category": "services",
+  "metadata": {
+    "title": "Enterprise Cloud Computing Services | Oasys Tech Solutions"
+  },
+  "seo": {
+    "metaTitle": "Enterprise Cloud Computing Services | Oasys Tech Solutions"
+  },
+  "sections": [
+    {
+      "id": "cloud-computing-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "headingLine": "Scale Confidently in the Cloud",
+        "headingAccent": "Fast, Reliable, and Built to Grow",
+        "description": "Move, build, and manage your apps across AWS, Microsoft Azure, Google Cloud, or private data centers. Get 99.99% uptime, lower monthly cloud bills, and fast regional performance.",
+        "video": {
+          "src": "/assets/video/cloud-computing-hero.mp4",
+          "sources": [
+            {
+              "src": "/assets/video/cloud-computing-hero.mp4",
+              "type": "video/mp4"
+            },
+            {
+              "src": "/cloud-computing-hero.mp4",
+              "type": "video/mp4"
+            }
+          ]
+        },
+        "primaryCta": {
+          "label": "Plan Your Cloud Move",
+          "href": "/contact"
+        },
+        "secondaryCta": {
+          "label": "See Cloud Setups ↓",
+          "href": "#architecture-console"
+        }
+      }
+    },
+    {
+      "id": "cloud-computing-gallery",
+      "type": "gallery",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "headingLine": "Explore Our",
+        "headingAccent": "Cloud Setups",
+        "description": "Browse ready-to-use cloud architectures built for high uptime, strong security, and lower operating costs.",
+        "previousLabel": "Previous Showcase",
+        "nextLabel": "Next Showcase",
+        "modal": {
+          "closeLabel": "Close",
+          "cta": {
+            "label": "Talk to a Cloud Engineer →",
+            "href": "/contact"
+          }
+        },
+        "items": [
+          {
+            "id": "sovereign-hybrid",
+            "title": "Dedicated Private Cloud",
+            "image": "assets/images/cybersecurity/lifecycle-03-hardening.webp",
+            "summary": "Private, isolated cloud setups built for sensitive government data and strict compliance with MeitY and DPDP Act 2023 rules.",
+            "specs": [
+              {
+                "label": "Data Protection",
+                "value": "Dedicated Key Vault (HSM)"
+              },
+              {
+                "label": "Response Speed",
+                "value": "< 8ms Regional"
+              },
+              {
+                "label": "Compliance",
+                "value": "CERT-In / ISO 27001"
+              },
+              {
+                "label": "Uptime",
+                "value": "99.999% SLA"
+              }
+            ]
+          },
+          {
+            "id": "multi-cloud-k8s",
+            "title": "Multi-Cloud Kubernetes",
+            "image": "assets/images/journey/journey-cloud.jpg",
+            "summary": "Run and scale containerized apps across AWS EKS, Azure AKS, and Google Cloud GKE with automated deployments and built-in failover.",
+            "specs": [
+              {
+                "label": "Platform",
+                "value": "Kubernetes v1.30+"
+              },
+              {
+                "label": "Networking",
+                "value": "Encrypted Service Mesh"
+              },
+              {
+                "label": "Failover",
+                "value": "Instant Auto-Reroute"
+              },
+              {
+                "label": "Security",
+                "value": "Kernel-Level Firewall"
+              }
+            ]
+          },
+          {
+            "id": "finops-engine",
+            "title": "Automated Cloud Cost Saver",
+            "image": "assets/images/contact/office-command-center.jpg",
+            "summary": "Smart cost tracking that shuts down idle servers, optimizes instance sizes, and applies cloud discounts automatically to cut your monthly bill.",
+            "specs": [
+              {
+                "label": "Avg. Savings",
+                "value": "38.4% Lower Spend"
+              },
+              {
+                "label": "Updates",
+                "value": "Always On"
+              },
+              {
+                "label": "Spend Tracking",
+                "value": "Live Usage Alerts"
+              },
+              {
+                "label": "Forecasting",
+                "value": "Smart Budget Alerts"
+              }
+            ]
+          },
+          {
+            "id": "zero-trust-cloud",
+            "title": "Zero-Trust Cloud Access",
+            "image": "assets/images/cybersecurity/cloud-security.jpg",
+            "summary": "Verify every user and device before granting access, with temporary admin permissions and strong KMS encryption for all stored data.",
+            "specs": [
+              {
+                "label": "Access Rule",
+                "value": "Verify Every Request"
+              },
+              {
+                "label": "Encryption",
+                "value": "AES-256 Standard"
+              },
+              {
+                "label": "Login",
+                "value": "MFA & Passkeys"
+              },
+              {
+                "label": "Audit Trail",
+                "value": "Tamper-Proof Logs"
+              }
+            ]
+          },
+          {
+            "id": "gpu-ai-compute",
+            "title": "High-Speed AI & GPU Clusters",
+            "image": "assets/images/contact/office-innovation-lab.jpg",
+            "summary": "Dedicated multi-GPU cloud servers built for training custom AI models, running fast inference, and handling heavy data workloads.",
+            "specs": [
+              {
+                "label": "Network Speed",
+                "value": "3.2 Tb/s High-Speed Link"
+              },
+              {
+                "label": "Storage",
+                "value": "Ultra-Fast NVMe"
+              },
+              {
+                "label": "AI Tools",
+                "value": "vLLM & TensorRT-LLM"
+              },
+              {
+                "label": "Efficiency",
+                "value": "1.12 PUE Cooling"
+              }
+            ]
+          },
+          {
+            "id": "edge-anycast",
+            "title": "Fast Edge & CDN Network",
+            "image": "assets/images/cybersecurity/security-operations-center.jpg",
+            "summary": "Serve content from locations close to your users with built-in DDoS protection, smart caching, and fast serverless functions.",
+            "specs": [
+              {
+                "label": "Network Capacity",
+                "value": "120+ Tbps Global"
+              },
+              {
+                "label": "DDoS Protection",
+                "value": "Instant Filtering"
+              },
+              {
+                "label": "Edge Apps",
+                "value": "Serverless Workers"
+              },
+              {
+                "label": "Uptime",
+                "value": "100% Route SLA"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cloud-computing-services",
+      "type": "cards",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "headingLine": "Our Cloud",
+        "headingAccent": "Services",
+        "description": "Complete cloud services designed to give your business high reliability, clear pricing, and room to grow.",
+        "items": [
+          {
+            "id": "setup-strategy",
+            "title": "Cloud Setup & Strategy",
+            "image": "assets/images/journey/journey-cloud.jpg",
+            "description": "Build a clean, secure cloud foundation across AWS, Azure, or GCP using automated Terraform templates and built-in safety rules."
+          },
+          {
+            "id": "zero-downtime-migration",
+            "title": "Zero-Downtime Migration",
+            "image": "assets/images/deployment/deploy.webp",
+            "description": "Move apps, virtual machines, and databases from your current servers to the cloud safely without interrupting daily business."
+          },
+          {
+            "id": "cost-optimization",
+            "title": "Cloud Cost Optimization",
+            "image": "assets/images/journey/journey-dashboard.jpg",
+            "description": "Stop paying for unused cloud capacity. We right-size servers, remove idle resources, and apply cloud discount plans automatically."
+          },
+          {
+            "id": "kubernetes-devops",
+            "title": "Kubernetes & DevOps",
+            "image": "assets/images/blog/architecture-lens.webp",
+            "description": "Modernize older apps into containers managed with Kubernetes (EKS / AKS / GKE) and automated CI/CD release pipelines."
+          },
+          {
+            "id": "security-compliance",
+            "title": "Cloud Security & Compliance",
+            "image": "assets/images/cybersecurity/cloud-security.jpg",
+            "description": "Keep cloud data safe with strict user access controls, AWS KMS / Azure Key Vault encryption, and continuous compliance checks."
+          },
+          {
+            "id": "managed-operations",
+            "title": "24/7 Managed Cloud Operations",
+            "image": "assets/images/blog/sovereign-ai-center.webp",
+            "description": "Round-the-clock monitoring, automated backups, security patching, and fast incident response by certified cloud engineers."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cloud-computing-migration",
+      "type": "process",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "headingLine": "How We Move You to",
+        "headingAccent": "the Cloud",
+        "description": "A clear 6-step process designed to move your systems safely with zero downtime and predictable monthly costs.",
+        "stages": [
+          {
+            "num": "01",
+            "label": "Assess",
+            "title": "Assess & Discover",
+            "image": "assets/images/deployment/discover.webp",
+            "description": "Review your current servers, apps, and databases to map dependencies and estimate exact cloud costs before moving."
+          },
+          {
+            "num": "02",
+            "label": "Architect",
+            "title": "Foundation Setup",
+            "image": "assets/images/deployment/architect.webp",
+            "description": "Set up your secure cloud accounts, private networks, user access rules, and encryption keys using Terraform."
+          },
+          {
+            "num": "03",
+            "label": "Validate",
+            "title": "Pilot & Testing",
+            "image": "assets/images/deployment/assess.webp",
+            "description": "Move a test workload first to verify speed, check reliability, and practice rollback steps before touching live systems."
+          },
+          {
+            "num": "04",
+            "label": "Cutover",
+            "title": "Zero-Downtime Move",
+            "image": "assets/images/deployment/validate.webp",
+            "description": "Sync live databases and switch user traffic smoothly to the cloud so your business stays online with zero data loss."
+          },
+          {
+            "num": "05",
+            "label": "Modernize",
+            "title": "App Modernization",
+            "image": "assets/images/deployment/integrate.webp",
+            "description": "Upgrade older applications with containers, Kubernetes (EKS / AKS), and automated CI/CD pipelines for faster updates."
+          },
+          {
+            "num": "06",
+            "label": "Optimize",
+            "title": "Cost & Ongoing Care",
+            "image": "assets/images/deployment/optimize.webp",
+            "description": "Monitor performance 24/7, resize servers as traffic changes, and trim wasted spend every month."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cloud-computing-security-finops",
+      "type": "features",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "heading": "Cloud Security & Cost Optimization",
+        "description": "Keep your cloud infrastructure protected, compliant, and cost-efficient as workloads grow.",
+        "security": {
+          "title": "Cloud Security & Compliance",
+          "image": "assets/images/cybersecurity/cloud-security.jpg",
+          "imageAlt": "Cloud security and zero-trust infrastructure",
+          "points": [
+            {
+              "title": "Strong Data Encryption",
+              "desc": "Your data is encrypted at rest with AES-256 hardware-backed keys and protected in transit with TLS 1.3."
+            },
+            {
+              "title": "Strict Access Controls",
+              "desc": "Role-based permissions, multi-factor login, and temporary access keys ensure only authorized users get in."
+            },
+            {
+              "title": "24/7 Configuration Checks",
+              "desc": "Automatic scans spot misconfigurations and container vulnerabilities early and block suspicious activity."
+            },
+            {
+              "title": "Multi-Region Backup & Recovery",
+              "desc": "Automated backups across regions recover your systems in under 30 seconds with minimal data loss."
+            }
+          ]
+        },
+        "finOps": {
+          "title": "Cloud Cost Optimization",
+          "image": "assets/images/cybersecurity/threat-dashboard.jpg",
+          "imageAlt": "Cloud cost optimization and telemetry dashboard",
+          "points": [
+            {
+              "title": "Automatic Server Sizing",
+              "desc": "We track CPU and memory usage and adjust server sizes so you never pay for unused capacity."
+            },
+            {
+              "title": "Smarter Discount Plans",
+              "desc": "Combine Reserved Instances, Savings Plans, and Spot servers to save up to 70% on compute costs."
+            },
+            {
+              "title": "Idle Resource Cleanup",
+              "desc": "Automatically shut down unused storage volumes, idle load balancers, and off-hours test environments."
+            },
+            {
+              "title": "Real-Time Spend Alerts",
+              "desc": "See costs clearly by team or project and get instant alerts if spending spikes."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cloud-computing-industries",
+      "type": "cards",
+      "order": 6,
+      "enabled": true,
+      "content": {
+        "headingLine": "Cloud Solutions by",
+        "headingAccent": "Industry",
+        "description": "Reliable cloud setups tailored to industry compliance rules, data sovereignty mandates, and extreme throughput requirements.",
+        "items": [
+          {
+            "id": "government-public-sector",
+            "title": "Government & Public Sector",
+            "description": "Compliant Indian cloud setups, data center upgrades, and reliable citizen portals.",
+            "image": "assets/images/cybersecurity/industries/industry-government.webp"
+          },
+          {
+            "id": "banking-financial-services",
+            "title": "Banking &\nFinancial Services",
+            "description": "PCI-DSS compliant banking platforms, fast transactions, and real-time fraud monitoring.",
+            "image": "assets/images/cybersecurity/industries/industry-banking.webp"
+          },
+          {
+            "id": "healthcare-life-sciences",
+            "title": "Healthcare &\nLife Sciences",
+            "description": "HIPAA-ready patient data platforms, medical device connectivity, and secure health records.",
+            "image": "assets/images/cybersecurity/industries/industry-healthcare.webp"
+          },
+          {
+            "id": "manufacturing-industry-4-0",
+            "title": "Manufacturing &\nIndustry 4.0",
+            "description": "Connected factory gateways, equipment health tracking, and real-time supply chain sync.",
+            "image": "assets/images/cybersecurity/industries/industry-manufacturing.webp"
+          },
+          {
+            "id": "education-digital-campuses",
+            "title": "Education &\nDigital Campuses",
+            "description": "Scalable online exam systems, campus portals, and research computing clusters.",
+            "image": "assets/images/cybersecurity/industries/industry-education.webp"
+          },
+          {
+            "id": "software-saas-enterprises",
+            "title": "Software &\nSaaS Enterprises",
+            "description": "Multi-region SaaS hosting, auto-scaling Kubernetes clusters, and fast edge APIs.",
+            "image": "assets/images/cybersecurity/industries/industry-software.webp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cloud-computing-faq",
+      "type": "faq",
+      "order": 7,
+      "enabled": true,
+      "content": {
+        "subtitle": "Clear answers to technical, financial, and regulatory questions surrounding enterprise cloud modernization.",
+        "searchPlaceholder": "Search cloud migration, FinOps, security, or multi-cloud...",
+        "items": [
+          {
+            "id": "faq-1",
+            "question": "How do you move systems to the cloud without downtime?",
+            "answer": "We copy your data continuously in the background and run full test cutovers beforehand. When it is time to switch, we route traffic over during a planned window with instant rollback ready—so your users see zero interruption."
+          },
+          {
+            "id": "faq-2",
+            "question": "Will we be locked into a single cloud provider?",
+            "answer": "No. We build your setup using open tools like Terraform and standard Kubernetes (EKS, AKS, GKE). That makes it easy to run across AWS, Azure, Google Cloud, or private servers without rebuilding your apps."
+          },
+          {
+            "id": "faq-3",
+            "question": "How much can we save on our monthly cloud bill?",
+            "answer": "Clients cut their annual cloud spend by an average of 38.4% within 90 days. We do this by resizing oversized servers, cleaning up unused storage, reducing data transfer fees, and applying the right Savings Plans or Reserved Instances."
+          },
+          {
+            "id": "faq-4",
+            "question": "Do you support government and India-hosted private clouds?",
+            "answer": "Yes. We work with MeitY-empaneled cloud platforms and follow India's DPDP Act 2023 rules. We set up isolated private clouds inside India with hardware security modules (HSM) to keep sensitive data in-country."
+          },
+          {
+            "id": "faq-5",
+            "question": "What disaster recovery guarantees do you offer?",
+            "answer": "Depending on your setup, we replicate data across regions or clouds so your systems can recover in under 30 seconds with less than 1 second of data loss."
+          },
+          {
+            "id": "faq-6",
+            "question": "How do you keep our cloud environment secure and compliant?",
+            "answer": "We enforce strict user access controls, encrypt all data with AES-256 keys, scan continuously for misconfigurations, and generate audit reports aligned with ISO 27001, SOC 2 Type II, and CERT-In rules."
+          },
+          {
+            "id": "faq-7",
+            "question": "Do you provide 24/7 support after migration?",
+            "answer": "Yes. Our cloud operations team monitors your systems 24/7, handles regular updates and patching, and responds to urgent issues in under 10 minutes."
+          },
+          {
+            "id": "faq-8",
+            "question": "How long does a typical cloud migration take?",
+            "answer": "Setting up a core cloud foundation and moving a pilot app usually takes 4 to 6 weeks. Larger migrations with many applications typically take 8 to 16 weeks, delivered in clear weekly stages."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cloud-computing-cta",
+      "type": "cta",
+      "order": 8,
+      "enabled": true,
+      "content": {
+        "heading": "Ready to Move or Optimize Your Cloud?",
+        "description": "Get a reliable, secure cloud setup across AWS, Azure, or GCP—with zero-downtime migration and lower monthly costs.",
+        "primaryCta": {
+          "label": "Talk to Our Cloud Team",
+          "href": "/contact"
+        }
+      }
+    }
+  ]
+}

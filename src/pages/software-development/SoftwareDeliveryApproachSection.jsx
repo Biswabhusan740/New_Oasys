@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
+import { getSection } from "@/services/content/pageContent";
+import page_software_development from "@/content/pages/services/software-development.json";
 
 /* ══════════════════════════════════════════════════════════════════════════
    SECTION 3: WHY CHOOSE OASYS — DELIVERING RELIABLE SOFTWARE SOLUTIONS
@@ -22,43 +24,9 @@ import { motion } from "motion/react";
      - Decorative dot matrix wave in background
    ══════════════════════════════════════════════════════════════════════════ */
 
-const STEPS = [
-  {
-    num: "01",
-    title: "Align & Plan",
-    desc: "Understand your business goals and plan the right software.",
-    image: "/services/challenge-requirements-team.jpg",
-    alt: "Software requirements board with sticky notes and project planning",
-  },
-  {
-    num: "02",
-    title: "Build & Integrate",
-    desc: "Write clean, scalable code and connect it with your existing tools.",
-    image: "/services/challenge-architecture-triple-monitor.jpg",
-    alt: "Developer writing clean code on a vertical monitor",
-  },
-  {
-    num: "03",
-    title: "Test & Assure",
-    desc: "Test speed, security, and reliability before anything goes live.",
-    image: "/services/challenge-test-assure.jpg",
-    alt: "Quality assurance test suite checking features, speed, and security",
-  },
-  {
-    num: "04",
-    title: "Deploy",
-    desc: "Launch smoothly with minimal downtime and zero disruption.",
-    image: "/services/cloud-infrastructure.webp",
-    alt: "Automated cloud launch with zero downtime",
-  },
-  {
-    num: "05",
-    title: "Maintain & Support",
-    desc: "Keep your software secure, updated, and running around the clock.",
-    image: "/services/challenge-maintenance-hub.webp",
-    alt: "24/7 support dashboard with live uptime monitoring",
-  },
-];
+const delivery = getSection(page_software_development, "software-development-delivery-approach");
+
+const STEPS = delivery.items;
 
 export default function SoftwareDeliveryApproachSection() {
   const [hoveredIdx, setHoveredIdx] = useState(null);
@@ -148,9 +116,9 @@ export default function SoftwareDeliveryApproachSection() {
                 margin: "0 0 1.15rem 0",
               }}
             >
-              Delivering <span style={{ color: "#1657ff" }}>Reliable</span>
+              {delivery.headingLead + " "}<span style={{ color: "#1657ff" }}>{delivery.headingAccent}</span>
               <br />
-              Software Solutions
+              {delivery.headingTail}
             </h2>
 
             {/* Subtitle Paragraph */}
@@ -162,8 +130,7 @@ export default function SoftwareDeliveryApproachSection() {
                 margin: "0 0 2.2rem 0",
               }}
             >
-              A clear, step-by-step delivery process that turns your requirements into fast,
-              secure software — and keeps it running smoothly.
+              {delivery.description}
             </p>
 
             {/* ── 3-COLUMN METRICS ROW ── */}
@@ -187,7 +154,7 @@ export default function SoftwareDeliveryApproachSection() {
                     lineHeight: 1,
                   }}
                 >
-                  10+
+                  {delivery.metrics[0].value}
                 </div>
                 <div
                   style={{
@@ -197,7 +164,7 @@ export default function SoftwareDeliveryApproachSection() {
                     marginTop: "0.4rem",
                   }}
                 >
-                  Years Experience
+                  {delivery.metrics[0].label}
                 </div>
               </div>
 
@@ -215,7 +182,7 @@ export default function SoftwareDeliveryApproachSection() {
                     lineHeight: 1,
                   }}
                 >
-                  100%
+                  {delivery.metrics[1].value}
                 </div>
                 <div
                   style={{
@@ -225,7 +192,7 @@ export default function SoftwareDeliveryApproachSection() {
                     marginTop: "0.4rem",
                   }}
                 >
-                  Lifecycle Coverage
+                  {delivery.metrics[1].label}
                 </div>
               </div>
 
@@ -243,7 +210,7 @@ export default function SoftwareDeliveryApproachSection() {
                     lineHeight: 1,
                   }}
                 >
-                  24/7
+                  {delivery.metrics[2].value}
                 </div>
                 <div
                   style={{
@@ -253,7 +220,7 @@ export default function SoftwareDeliveryApproachSection() {
                     marginTop: "0.4rem",
                   }}
                 >
-                  Support Available
+                  {delivery.metrics[2].label}
                 </div>
               </div>
             </div>
@@ -289,7 +256,7 @@ export default function SoftwareDeliveryApproachSection() {
                   letterSpacing: "-0.01em",
                 }}
               >
-                A Complete Software Journey
+                {delivery.callout.title}
               </h4>
               <p
                 style={{
@@ -299,8 +266,7 @@ export default function SoftwareDeliveryApproachSection() {
                   margin: 0,
                 }}
               >
-                From early planning to long-term support, we build software that performs well,
-                scales easily, and adapts as your business grows.
+                {delivery.callout.description}
               </p>
             </div>
           </div>
@@ -456,7 +422,7 @@ export default function SoftwareDeliveryApproachSection() {
                               paddingLeft: "0.4rem",
                             }}
                           >
-                            {["Functionality", "Performance", "Security", "Reliability"].map(
+                            {delivery.testChecklist.map(
                               (item) => (
                                 <div
                                   key={item}
@@ -526,7 +492,7 @@ export default function SoftwareDeliveryApproachSection() {
                                 marginBottom: "0.3rem",
                               }}
                             >
-                              Deploying...
+                              {delivery.deployIndicator.label}
                             </div>
                             <div
                               style={{
@@ -554,7 +520,7 @@ export default function SoftwareDeliveryApproachSection() {
                                 fontWeight: 700,
                               }}
                             >
-                              100%
+                              {delivery.deployIndicator.value}
                             </div>
                           </div>
                         </div>

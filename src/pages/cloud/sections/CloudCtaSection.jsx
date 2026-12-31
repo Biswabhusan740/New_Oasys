@@ -1,6 +1,10 @@
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { useNavigate } from "react-router-dom";
+import { getSection } from "@/services/content/pageContent";
+import page_cloud_computing from "@/content/pages/services/cloud-computing.json";
+
+const cta = getSection(page_cloud_computing, "cloud-computing-cta");
 
 export default function CloudCtaSection() {
   const ctaRef = useRef(null);
@@ -64,7 +68,7 @@ export default function CloudCtaSection() {
             margin: "0 0 1.25rem 0",
           }}
         >
-          Ready to Move or Optimize Your Cloud?
+          {cta.heading}
         </motion.h2>
 
         {/* Subtitle */}
@@ -81,14 +85,13 @@ export default function CloudCtaSection() {
             fontWeight: 400,
           }}
         >
-          Get a reliable, secure cloud setup across AWS, Azure, or GCP—with zero-downtime migration
-          and lower monthly costs.
+          {cta.description}
         </motion.p>
 
         {/* CTA Button */}
         <motion.button
           type="button"
-          onClick={() => navigate("/contact")}
+          onClick={() => navigate(cta.primaryCta.href)}
           className="oasys-cta oasys-cta--primary"
           initial={reduceMotion ? false : { opacity: 0, scale: 0.94 }}
           animate={inView ? { opacity: 1, scale: 1 } : {}}
@@ -96,7 +99,7 @@ export default function CloudCtaSection() {
           whileHover={reduceMotion ? {} : { scale: 1.05 }}
           whileTap={{ scale: 0.97 }}
         >
-          Talk to Our Cloud Team
+          {cta.primaryCta.label}
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
             <path
               d="M5 12h14M13 6l6 6-6 6"

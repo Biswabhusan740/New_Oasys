@@ -1,6 +1,10 @@
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { useNavigate } from "react-router-dom";
+import { getSection } from "@/services/content/pageContent";
+import page_cybersecurity from "@/content/pages/services/cybersecurity.json";
+
+const cta = getSection(page_cybersecurity, "cybersecurity-cta");
 
 export default function CyberCtaSection() {
   const ctaRef = useRef(null);
@@ -63,7 +67,7 @@ export default function CyberCtaSection() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.55, delay: 0.1 }}
         >
-          Get Started with Secure Digital Transformation
+          {cta.heading}
         </motion.h2>
 
         {/* Paragraph: Equip your organization with defense-grade security architecture... */}
@@ -80,15 +84,13 @@ export default function CyberCtaSection() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.2 }}
         >
-          Equip your organization with defense-grade security architecture, proactive threat
-          intelligence, and 24/7 managed protection. Connect with our senior cybersecurity strategists
-          today.
+          {cta.description}
         </motion.p>
 
         {/* Button: Contact Oasys -> */}
         <motion.button
           type="button"
-          onClick={() => navigate("/contact")}
+          onClick={() => navigate(cta.primaryCta.href)}
           className="oasys-cta oasys-cta--primary"
           initial={reduceMotion ? false : { opacity: 0, scale: 0.94 }}
           animate={inView ? { opacity: 1, scale: 1 } : {}}
@@ -96,7 +98,7 @@ export default function CyberCtaSection() {
           whileHover={reduceMotion ? {} : { scale: 1.05 }}
           whileTap={{ scale: 0.97 }}
         >
-          Contact Oasys
+          {cta.primaryCta.label}
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
             <path
               d="M5 12h14M13 6l6 6-6 6"

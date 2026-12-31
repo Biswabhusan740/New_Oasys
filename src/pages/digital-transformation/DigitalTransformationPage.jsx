@@ -5,12 +5,9 @@ import { ArrowRight } from "lucide-react";
 import CrystalizedBall from "../../components/CrystalizedBall";
 import AccordionGallery from "../../components/AccordionGallery";
 import OasysFaqSection from "../../components/common/OasysFaqSection";
-import bankImg from "../../assets/images/cybersecurity/industries/industry-banking.webp";
-import healthImg from "../../assets/images/cybersecurity/industries/industry-healthcare.webp";
-import mfgImg from "../../assets/images/cybersecurity/industries/industry-manufacturing.webp";
-import itImg from "../../assets/images/cybersecurity/industries/industry-software.webp";
-import govImg from "../../assets/images/cybersecurity/industries/industry-government.webp";
-import eduImg from "../../assets/images/cybersecurity/industries/industry-education.webp";
+import { getSection } from "@/services/content/pageContent";
+import page_digital_transformation from "@/content/pages/services/digital-transformation.json";
+import { resolveAsset } from "../../assets/assetRegistry";
 
 const BRAND_NAVY = "#0F2A45";
 const BRAND_BLUE = "#0085B8";
@@ -19,127 +16,25 @@ const TEXT_MUTED = "#475569";
 const SURFACE_MIST = "#F8FAFC";
 const BORDER_SUBTLE = "rgba(15, 42, 69, 0.08)";
 
-const TRANSFORMATION_CHALLENGES = [
-  {
-    id: "fragmented-data",
-    num: "01",
-    title: "Fragmented Data & Tools",
-    description:
-      "Departments rely on separate spreadsheets and disconnected tools, hiding real-time visibility when decisions matter.",
-    image: "/digital-transformation/bento_data_silos_v2.webp",
-    backupImage: "/digital-transformation/bento_data_silos.webp",
-  },
-  {
-    id: "legacy-systems",
-    num: "02",
-    title: "Aging Core Systems",
-    description:
-      "Legacy software slows daily work, blocks integrations with modern partners, and becomes costlier to maintain every year.",
-    image: "/digital-transformation/card_legacy.png",
-    backupImage: "/digital-transformation/bento_legacy.webp",
-  },
-  {
-    id: "security-gaps",
-    num: "03",
-    title: "Security & Compliance Gaps",
-    description:
-      "Adding new cloud tools without unified access control and audit trails exposes sensitive organizational records.",
-    image: "/digital-transformation/bento_security.webp",
-    backupImage: "/digital-transformation/card_security.png",
-  },
-  {
-    id: "adoption-friction",
-    num: "04",
-    title: "Team Adoption Friction",
-    description:
-      "Even strong software fails when new workflows disrupt how teams work instead of making daily tasks simpler.",
-    image: "/digital-transformation/bento_resistance_v2.webp",
-    backupImage: "/digital-transformation/bento_resistance.webp",
-  },
-];
+const page = page_digital_transformation;
+const hero = getSection(page, "digital-transformation-hero");
+const challenges = getSection(page, "digital-transformation-challenges");
+const pillars = getSection(page, "digital-transformation-pillars");
+const industries = getSection(page, "digital-transformation-industries");
+const faq = getSection(page, "digital-transformation-faq");
+const cta = getSection(page, "digital-transformation-cta");
 
-const TRANSFORMATION_PILLARS = [
-  {
-    id: "connect-systems",
-    step: "01",
-    title: "Connect Systems & Data",
-    description:
-      "Bring isolated databases, ERPs, and field applications together into a single, reliable source of operational truth.",
-    image: "/digital-transformation/solution_data_analysis.webp",
-  },
-  {
-    id: "automate-workflows",
-    step: "02",
-    title: "Automate Daily Workflows",
-    description:
-      "Replace manual reconciliations and slow approvals with resilient automation, connected IoT telemetry, and clean APIs.",
-    image: "/digital-transformation/solution_hero_advanced_tech.webp",
-  },
-  {
-    id: "actionable-clarity",
-    step: "03",
-    title: "Turn Data Into Decisions",
-    description:
-      "Equip leadership and operations teams with clear real-time dashboards that reveal trends early and guide confident action.",
-    image: "/digital-transformation/solution_business_intelligence.webp",
-  },
-];
+const TRANSFORMATION_CHALLENGES = challenges.items;
 
-const INDUSTRY_ITEMS = [
-  {
-    image: bankImg,
-    label: "Banking & Financial Services",
-    link: "/industries",
-  },
-  {
-    image: healthImg,
-    label: "Healthcare & Life Sciences",
-    link: "/industries",
-  },
-  {
-    image: mfgImg,
-    label: "Smart Manufacturing & IoT",
-    link: "/services/iot-solutions",
-  },
-  {
-    image: itImg,
-    label: "Technology & Software",
-    link: "/software-development",
-  },
-  {
-    image: govImg,
-    label: "Government & Public Sector",
-    link: "/e-governance",
-  },
-  {
-    image: eduImg,
-    label: "Education & Learning Systems",
-    link: "/industries",
-  },
-];
+const TRANSFORMATION_PILLARS = pillars.items;
 
-const FAQS = [
-  {
-    q: "How do we start modernizing without disrupting daily operations?",
-    a: "We phase upgrades around your live workflows—connecting existing databases first through clean APIs and migrating modules step-by-step so your teams never lose continuity.",
-  },
-  {
-    q: "Can OASYS integrate with our existing ERP, CRM, or legacy databases?",
-    a: "Yes. Most clients begin with a mix of SAP, Oracle, custom portals, and regional tools. We build structured integration layers that synchronize data reliably across all of them.",
-  },
-  {
-    q: "How long does a typical digital transformation engagement take?",
-    a: "Initial discovery and architecture alignment take 2 to 4 weeks, followed by phased production releases every 6 to 10 weeks so measurable value lands early.",
-  },
-  {
-    q: "How is sensitive organizational data protected during cloud migration?",
-    a: "Every architecture follows role-based access control, encrypted transport and storage, automated compliance logging, and strict network boundaries aligned to Indian institutional standards.",
-  },
-  {
-    q: "What happens after the new platform goes live?",
-    a: "We train your internal teams, hand over clear documentation, and provide ongoing monitoring and enhancements so adoption stays strong long after launch.",
-  },
-];
+const INDUSTRY_ITEMS = industries.items.map((item) => ({
+  image: resolveAsset(item.image),
+  label: item.label,
+  link: item.link,
+}));
+
+const FAQS = faq.items;
 
 /**
  * Full-hero particle sprinkle canvas synchronized to the CrystalizedBall center.
@@ -495,7 +390,7 @@ export default function DigitalTransformationPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = "Digital Transformation Services | OASYS Tech Solutions";
+    document.title = page.seo.metaTitle;
   }, []);
 
   return (
@@ -589,7 +484,7 @@ export default function DigitalTransformationPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               >
-                <span style={{ display: "block" }}>Modernizing Systems</span>
+                <span style={{ display: "block" }}>{hero.headingLine}</span>
                 <span
                   style={{
                     display: "block",
@@ -599,7 +494,7 @@ export default function DigitalTransformationPage() {
                     backgroundClip: "text",
                   }}
                 >
-                  for What Comes Next
+                  {hero.headingAccent}
                 </span>
               </motion.h1>
 
@@ -617,14 +512,14 @@ export default function DigitalTransformationPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.14 }}
               >
-                We replace fragmented spreadsheets, manual handoffs, and rigid legacy tools with connected digital platforms that grow smoothly with your organization.
+                {hero.description}
               </motion.p>
 
               <motion.button
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
-                  navigate("/contact");
+                  navigate(hero.actions[0].href);
                 }}
                 className="oasys-cta oasys-cta--primary"
                 initial={reduceMotion ? false : { opacity: 0, y: 14 }}
@@ -633,7 +528,7 @@ export default function DigitalTransformationPage() {
                 whileHover={reduceMotion ? {} : { scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
               >
-                <span>Start a Conversation</span>
+                <span>{hero.actions[0].label}</span>
                 <ArrowRight className="w-4 h-4" />
               </motion.button>
             </div>
@@ -722,8 +617,8 @@ export default function DigitalTransformationPage() {
                 margin: "0 0 1rem 0",
               }}
             >
-              Where Teams{" "}
-              <span style={{ color: BRAND_BLUE }}>Lose Momentum</span>
+              {challenges.headingLead}{" "}
+              <span style={{ color: BRAND_BLUE }}>{challenges.headingAccent}</span>
             </h2>
             <p
               style={{
@@ -735,7 +630,7 @@ export default function DigitalTransformationPage() {
                 margin: 0,
               }}
             >
-              Before technology can accelerate growth, organizations have to clear the everyday bottlenecks holding systems and people back.
+              {challenges.description}
             </p>
           </motion.div>
 
@@ -926,7 +821,7 @@ export default function DigitalTransformationPage() {
                 margin: "0 0 1rem 0",
               }}
             >
-              A Clear{" "}
+              {pillars.headingLead}{" "}
               <span
                 style={{
                   background: "linear-gradient(135deg, #38BDF8 0%, #0085B8 100%)",
@@ -935,9 +830,9 @@ export default function DigitalTransformationPage() {
                   backgroundClip: "text",
                 }}
               >
-                Three-Step Path
+                {pillars.headingAccent}
               </span>{" "}
-              Forward
+              {pillars.headingTail}
             </h2>
             <p
               style={{
@@ -949,7 +844,7 @@ export default function DigitalTransformationPage() {
                 margin: 0,
               }}
             >
-              Instead of disruptive overhauls, we connect what works, automate what slows you down, and give every team real-time clarity.
+              {pillars.description}
             </p>
           </motion.div>
 
@@ -1079,12 +974,12 @@ export default function DigitalTransformationPage() {
           <div style={{ display: "flex", justifyContent: "center", marginTop: "2.75rem" }}>
             <motion.button
               type="button"
-              onClick={() => navigate("/contact")}
+              onClick={() => navigate(pillars.action.href)}
               className="oasys-cta oasys-cta--primary"
               whileHover={reduceMotion ? {} : { scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
             >
-              <span>Discuss Your Transformation Roadmap</span>
+              <span>{pillars.action.label}</span>
               <ArrowRight className="w-4 h-4" />
             </motion.button>
           </div>
@@ -1123,8 +1018,8 @@ export default function DigitalTransformationPage() {
                 margin: "0 0 1rem 0",
               }}
             >
-              Built for{" "}
-              <span style={{ color: BRAND_BLUE }}>Real-World Sectors</span>
+              {industries.headingLead}{" "}
+              <span style={{ color: BRAND_BLUE }}>{industries.headingAccent}</span>
             </h2>
             <p
               style={{
@@ -1136,7 +1031,7 @@ export default function DigitalTransformationPage() {
                 margin: 0,
               }}
             >
-              Every solution adapts to the compliance rules, scale, and operational tempo of your industry.
+              {industries.description}
             </p>
           </motion.div>
 
@@ -1167,8 +1062,8 @@ export default function DigitalTransformationPage() {
       <OasysFaqSection
         faqs={FAQS}
         background={SURFACE_MIST}
-        subtitle="Answers to common questions about enterprise modernization, legacy migration, and digital transformation."
-        searchPlaceholder="Search digital transformation, legacy modernization, or governance..."
+        subtitle={faq.subtitle}
+        searchPlaceholder={faq.searchPlaceholder}
       />
 
       {/* ══ 6. FINAL CTA BAND (Brand Navy — Cohesive End Chapter) ════════════════════════════ */}
@@ -1214,8 +1109,8 @@ export default function DigitalTransformationPage() {
                 margin: "0 0 1.15rem 0",
               }}
             >
-              Build a Stronger{" "}
-              <span style={{ color: BRAND_CYAN }}>Digital Foundation</span>
+              {cta.headingLead}{" "}
+              <span style={{ color: BRAND_CYAN }}>{cta.headingAccent}</span>
             </h2>
 
             <p
@@ -1230,17 +1125,17 @@ export default function DigitalTransformationPage() {
                 marginBottom: "2.25rem",
               }}
             >
-              Start with an architecture conversation tailored to your existing systems, teams, and operational goals.
+              {cta.description}
             </p>
 
             <motion.button
               type="button"
-              onClick={() => navigate("/contact")}
+              onClick={() => navigate(cta.action.href)}
               className="oasys-cta oasys-cta--primary"
               whileHover={reduceMotion ? {} : { scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
             >
-              <span>Talk to Our Team</span>
+              <span>{cta.action.label}</span>
               <ArrowRight className="w-4 h-4" />
             </motion.button>
           </motion.div>

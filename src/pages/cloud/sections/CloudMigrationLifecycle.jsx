@@ -1,12 +1,11 @@
 import { useState, useRef } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { useNavigate } from "react-router-dom";
-import discoverImg from "../../../assets/images/deployment/discover.webp";
-import architectImg from "../../../assets/images/deployment/architect.webp";
-import assessImg from "../../../assets/images/deployment/assess.webp";
-import validateImg from "../../../assets/images/deployment/validate.webp";
-import integrateImg from "../../../assets/images/deployment/integrate.webp";
-import optimizeImg from "../../../assets/images/deployment/optimize.webp";
+import { getSection } from "@/services/content/pageContent";
+import page_cloud_computing from "@/content/pages/services/cloud-computing.json";
+import { resolveAsset } from "@/assets/assetRegistry";
+
+const migration = getSection(page_cloud_computing, "cloud-computing-migration");
 
 export default function CloudMigrationLifecycle() {
   const [activeStep, setActiveStep] = useState(0);
@@ -15,56 +14,7 @@ export default function CloudMigrationLifecycle() {
   const reduceMotion = useReducedMotion();
   const navigate = useNavigate();
 
-  const stages = [
-    {
-      num: "01",
-      label: "Assess",
-      title: "Assess & Discover",
-      image: discoverImg,
-      description:
-        "Review your current servers, apps, and databases to map dependencies and estimate exact cloud costs before moving.",
-    },
-    {
-      num: "02",
-      label: "Architect",
-      title: "Foundation Setup",
-      image: architectImg,
-      description:
-        "Set up your secure cloud accounts, private networks, user access rules, and encryption keys using Terraform.",
-    },
-    {
-      num: "03",
-      label: "Validate",
-      title: "Pilot & Testing",
-      image: assessImg,
-      description:
-        "Move a test workload first to verify speed, check reliability, and practice rollback steps before touching live systems.",
-    },
-    {
-      num: "04",
-      label: "Cutover",
-      title: "Zero-Downtime Move",
-      image: validateImg,
-      description:
-        "Sync live databases and switch user traffic smoothly to the cloud so your business stays online with zero data loss.",
-    },
-    {
-      num: "05",
-      label: "Modernize",
-      title: "App Modernization",
-      image: integrateImg,
-      description:
-        "Upgrade older applications with containers, Kubernetes (EKS / AKS), and automated CI/CD pipelines for faster updates.",
-    },
-    {
-      num: "06",
-      label: "Optimize",
-      title: "Cost & Ongoing Care",
-      image: optimizeImg,
-      description:
-        "Monitor performance 24/7, resize servers as traffic changes, and trim wasted spend every month.",
-    },
-  ];
+  const stages = migration.stages;
 
   return (
     <section
@@ -138,7 +88,7 @@ export default function CloudMigrationLifecycle() {
               margin: "0 0 1rem 0",
             }}
           >
-            How We Move You to <span style={{ color: "#1657ff" }}>the Cloud</span>
+            {migration.headingLine + " "}<span style={{ color: "#1657ff" }}>{migration.headingAccent}</span>
           </motion.h2>
 
           <motion.p
@@ -152,8 +102,7 @@ export default function CloudMigrationLifecycle() {
               margin: "0 auto",
             }}
           >
-            A clear 6-step process designed to move your systems safely with zero downtime and
-            predictable monthly costs.
+            {migration.description}
           </motion.p>
         </div>
 
@@ -252,7 +201,7 @@ export default function CloudMigrationLifecycle() {
                     }}
                   >
                     <img
-                      src={stage.image}
+                      src={resolveAsset(stage.image)}
                       alt={stage.title}
                       loading="lazy"
                       style={{

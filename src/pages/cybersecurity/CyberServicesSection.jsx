@@ -1,41 +1,14 @@
 import { useState, useRef } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 
-/* Asset imports for bundler optimization */
-import cloudSecImg from "@/assets/images/cybersecurity/cloud-security.jpg";
-import appSecImg from "@/assets/images/cybersecurity/threat-dashboard.jpg";
-import endpointSecImg from "@/assets/images/cybersecurity/security-operations-center.jpg";
+import { getSection } from "@/services/content/pageContent";
+import page_cybersecurity from "@/content/pages/services/cybersecurity.json";
+import { resolveAsset } from "@/assets/assetRegistry";
+
+const servicesContent = getSection(page_cybersecurity, "cybersecurity-services");
 
 /* ── 3 Core Capabilities Data (Clean, No Icons) ─────────────── */
-const capabilities = [
-  {
-    id: "cloud",
-    title: "Cloud Security",
-    metric: "99.99% UPTIME",
-    desc: "Multi-cloud workload protection, access controls, container security, automated checks, and cloud DDoS defense built for zero downtime.",
-    image: cloudSecImg,
-    telemetry: "CSPM • MULTI-CLOUD ACTIVE",
-    tags: ["Multi-Cloud", "CSPM", "Container Guard", "DDoS Shield"],
-  },
-  {
-    id: "app",
-    title: "Web & Application Security",
-    metric: "OWASP TOP 10 HARDENED",
-    desc: "Complete VAPT (Vulnerability Assessment & Penetration Testing), secure code audits, Web Application Firewall (WAF) optimization, and proactive API threat protection.",
-    image: appSecImg,
-    telemetry: "VAPT • ZERO DAY TRIAGE",
-    tags: ["Full VAPT", "OWASP Top 10", "WAF Rules", "API Armor"],
-  },
-  {
-    id: "endpoint",
-    title: "Endpoint Security",
-    metric: "SUB-SECOND ISOLATION",
-    desc: "Modern endpoint protection, smart threat detection, zero-day blocking, and live device compliance checks across your organization.",
-    image: endpointSecImg,
-    telemetry: "EDR/XDR • 24/7 SOC MESH",
-    tags: ["XDR / EDR", "Behavioral AI", "Zero-Day Shield", "Asset Lockdown"],
-  },
-];
+const capabilities = servicesContent.items.map((item) => ({ ...item, image: resolveAsset(item.image) }));
 
 /* ── Minimalist Clean Card (No Floating Pills, No Icons) ────── */
 function CapabilityCard({ cap, index, inView, reduceMotion }) {
@@ -287,7 +260,7 @@ export default function CyberServicesSection() {
               margin: "0 0 1.1rem",
             }}
           >
-            Fortifying Your{" "}
+            {servicesContent.headingLine}{" "}
             <span
               style={{
                 background: "linear-gradient(135deg, #ffffff 30%, #4fd1ff 100%)",
@@ -295,7 +268,7 @@ export default function CyberServicesSection() {
                 WebkitTextFillColor: "transparent",
               }}
             >
-              Digital Presence
+              {servicesContent.headingAccent}
             </span>
           </motion.h2>
 
@@ -311,7 +284,7 @@ export default function CyberServicesSection() {
               margin: 0,
             }}
           >
-            Comprehensive managed cyber defense across infrastructure, applications, and endpoints.
+            {servicesContent.description}
           </motion.p>
         </div>
 

@@ -2,6 +2,11 @@ import { useEffect, useState, useRef } from "react";
 import { motion } from "motion/react";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { getSection } from "@/services/content/pageContent";
+import page_product_engineering from "@/content/pages/services/product-engineering.json";
+
+const hero = getSection(page_product_engineering, "product-engineering-hero");
+const [exploreAction, talkAction] = hero.actions;
 
 /* ─────────────────────────────────────────────────────────
    PRODUCT ENGINEERING HERO (VIDEO BACKGROUND EDITION)
@@ -52,7 +57,7 @@ export default function ProductEngineeringHero() {
                 muted
                 playsInline
                 preload="auto"
-                poster="/product-engineering/hero_robotic_arm.webp"
+                poster={hero.media.poster}
                 onLoadedData={() => setVideoLoaded(true)}
                 style={{
                     position: "absolute",
@@ -66,7 +71,7 @@ export default function ProductEngineeringHero() {
                     transform: "scale(1.02)", // Prevents white edge artifacts
                 }}
             >
-                <source src="/product-engineering/hero_robotic_factory.mp4" type="video/mp4" />
+                <source src={hero.media.video} type={hero.media.videoType} />
             </video>
 
             {/* ── 2. LOW-OPACITY PREMIUM VIDEO OVERLAY & ATMOSPHERIC BRAND GLOW ── */}
@@ -171,7 +176,7 @@ export default function ProductEngineeringHero() {
                             "0 4px 32px rgba(0, 0, 0, 0.90), 0 0 50px rgba(22, 87, 255, 0.35)",
                     }}
                 >
-                    <span style={{ display: "block" }}>Engineering Autonomous Digital Platforms</span>
+                    <span style={{ display: "block" }}>{hero.headingLine}</span>
                     <span
                         style={{
                             display: "block",
@@ -182,7 +187,7 @@ export default function ProductEngineeringHero() {
                             WebkitTextFillColor: "transparent",
                         }}
                     >
-                        Built for a Connected, Smarter World
+                        {hero.headingAccent}
                     </span>
                 </motion.h1>
 
@@ -202,8 +207,7 @@ export default function ProductEngineeringHero() {
                         textShadow: "0 2px 16px rgba(0, 0, 0, 0.9)",
                     }}
                 >
-                    Turn ideas into scalable, reliable, and manufacturing-ready products with
-                    end-to-end engineering expertise.
+                    {hero.description}
                 </motion.p>
 
                 {/* Dual Action Buttons */}
@@ -224,16 +228,16 @@ export default function ProductEngineeringHero() {
                         type="button"
                         onClick={() => {
                             const el =
-                                document.getElementById("concept-to-production") ||
-                                document.getElementById("lifecycle-services");
+                                document.getElementById(exploreAction.scrollTargetIds[0]) ||
+                                document.getElementById(exploreAction.scrollTargetIds[1]);
                             if (el) el.scrollIntoView({ behavior: "smooth" });
-                            else navigate("/contact");
+                            else navigate(exploreAction.fallbackHref);
                         }}
                         className="oasys-cta oasys-cta--primary"
                         whileHover={{ scale: 1.04 }}
                         whileTap={{ scale: 0.97 }}
                     >
-                        <span>Explore Our Capabilities</span>
+                        <span>{exploreAction.label}</span>
                         <div
                             style={{
                                 width: 22,
@@ -252,12 +256,12 @@ export default function ProductEngineeringHero() {
                     {/* Secondary Button: "Talk to an Expert" */}
                     <motion.button
                         type="button"
-                        onClick={() => navigate("/contact")}
+                        onClick={() => navigate(talkAction.href)}
                         className="oasys-cta oasys-cta--secondary-inverse"
                         whileHover={{ scale: 1.03 }}
                         whileTap={{ scale: 0.97 }}
                     >
-                        <span>Talk to an Expert</span>
+                        <span>{talkAction.label}</span>
                         <div
                             style={{
                                 width: 20,

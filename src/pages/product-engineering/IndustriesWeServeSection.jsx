@@ -1,71 +1,11 @@
 import { motion } from "motion/react";
+import { getSection } from "@/services/content/pageContent";
+import page_product_engineering from "@/content/pages/services/product-engineering.json";
 
-const INDUSTRY_STORIES = [
-  {
-    id: "tech-electronics",
-    sector: "Technology & Electronics",
-    headline: "High-Speed Hardware & Micro-Electronics",
-    description:
-      "Multi-layer PCBs, FPGA/ASIC bring-up, and embedded firmware built for low latency and reliable enterprise performance.",
-    image: "/product-engineering/journey_02_architecture.webp"
-  },
-  {
-    id: "manufacturing-industrial",
-    sector: "Manufacturing & Industrial Products",
-    headline: "Industrial Hardware & Equipment",
-    description:
-      "Heavy-duty machinery, automated test benches, and ruggedized enclosures built to handle demanding factory environments.",
-    image: "/product-engineering/industry_02_manufacturing.webp"
-  },
-  {
-    id: "consumer-products",
-    sector: "Consumer Products",
-    headline: "Smart Connected Devices",
-    description:
-      "Turning product ideas into sleek, manufacturable devices with low power usage and reliable cloud connectivity.",
-    image: "/product-engineering/industry_05_consumer.webp"
-  },
-  {
-    id: "embedded-connected",
-    sector: "Embedded Systems & Connected Devices",
-    headline: "Edge Computing & IoT Platforms",
-    description:
-      "Connected device platforms with edge AI, BLE/Wi-Fi/Cellular/LoRaWAN wireless links, and encrypted cloud telemetry.",
-    image: "/product-engineering/journey_01_discovery.webp"
-  },
-  {
-    id: "engineering-product-dev",
-    sector: "Engineering & Product Development",
-    headline: "Multidisciplinary R&D & Prototyping",
-    description:
-      "3D CAD mechanical modeling, electrical schematics, firmware, rapid prototyping, and regulatory compliance testing.",
-    image: "/product-engineering/journey_04_testing.webp"
-  },
-  {
-    id: "automation-industrial-solutions",
-    sector: "Automation & Industrial Solutions",
-    headline: "Smart Factory & Robotic Controls",
-    description:
-      "Custom automation, robotic control systems, PLC integration, vision inspection, and real-time plant telemetry.",
-    image: "/product-engineering/hero_robotic_arm.webp"
-  },
-  {
-    id: "new-products",
-    sector: "Businesses Developing New Products",
-    headline: "From Concept to Market Reality",
-    description:
-      "Helping teams turn new ideas into working prototypes, pilot runs, and certified production hardware.",
-    image: "/product-engineering/journey_03_prototyping.webp"
-  },
-  {
-    id: "modernizing-products",
-    sector: "Organizations Modernizing Products",
-    headline: "Value Engineering & IoT Upgrades",
-    description:
-      "Upgrading legacy hardware with modern controllers, cloud connectivity, and lower bill-of-materials cost.",
-    image: "/product-engineering/lifecycle_05_plm.webp"
-  }
-];
+
+const industries = getSection(page_product_engineering, "product-engineering-industries");
+
+const INDUSTRY_STORIES = industries.items;
 
 export default function IndustriesWeServeSection() {
   return (
@@ -80,13 +20,13 @@ export default function IndustriesWeServeSection() {
             className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-[#0b1324]"
             style={{ fontFamily: "var(--font-heading)" }}
           >
-            Industries We Serve
+            {industries.heading}
           </h2>
           <p
             className="mt-4 text-base sm:text-lg leading-relaxed text-slate-600"
             style={{ fontFamily: "var(--font-body)" }}
           >
-            Product engineering solutions built for modern hardware, industrial, and connected businesses.
+            {industries.description}
           </p>
         </div>
 

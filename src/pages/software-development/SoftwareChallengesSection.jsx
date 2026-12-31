@@ -1,5 +1,7 @@
 import { motion } from "motion/react";
 import AccordionGallery from "../../components/AccordionGallery";
+import { getSection } from "@/services/content/pageContent";
+import page_software_development from "@/content/pages/services/software-development.json";
 
 /* ══════════════════════════════════════════════════════════════════════════
    SOFTWARE DEVELOPMENT CHALLENGES — GSAP ACCORDION GALLERY
@@ -10,38 +12,9 @@ import AccordionGallery from "../../components/AccordionGallery";
    • Authentic engineering workspace photographic assets
    ══════════════════════════════════════════════════════════════════════════ */
 
-const CHALLENGE_ITEMS = [
-  {
-    image: "/services/challenge-requirements-team.jpg",
-    label: "01. Understand Requirements",
-    alt: "Software development team reviewing wireframe sketches and project requirements",
-    link: "#sd-services",
-  },
-  {
-    image: "/services/challenge-cloud-tech-stack.webp",
-    label: "02. Design & Plan",
-    alt: "Cloud setup and database planning diagrams",
-    link: "/cloud-computing",
-  },
-  {
-    image: "/services/challenge-architecture-triple-monitor.jpg",
-    label: "03. Build & Integrate",
-    alt: "Developer workstation showing React and Docker code",
-    link: "#software-development-services",
-  },
-  {
-    image: "/services/challenge-test-assure.jpg",
-    label: "04. Test & Assure",
-    alt: "Automated software testing and quality checks",
-    link: "#why-choose-oasys",
-  },
-  {
-    image: "/services/challenge-maintenance-hub.webp",
-    label: "05. Launch & Maintain",
-    alt: "24/7 support and live system monitoring center",
-    link: "/contact",
-  },
-];
+const challenges = getSection(page_software_development, "software-development-challenges");
+
+const CHALLENGE_ITEMS = challenges.items;
 
 export default function SoftwareChallengesSection() {
   return (
@@ -122,7 +95,7 @@ export default function SoftwareChallengesSection() {
             color: "#ffffff",
           }}
         >
-          Solving Common{" "}
+          {challenges.headingLead}{" "}
           <span
             style={{
               background: "linear-gradient(135deg, #38bdf8 0%, #60a5fa 100%)",
@@ -132,7 +105,7 @@ export default function SoftwareChallengesSection() {
               display: "inline",
             }}
           >
-            Development Challenges
+            {challenges.headingAccent}
           </span>
         </motion.h2>
 
@@ -148,8 +121,7 @@ export default function SoftwareChallengesSection() {
             maxWidth: "680px",
           }}
         >
-          We work alongside your team to turn everyday bottlenecks and technical hurdles into
-          dependable software that grows with you.
+          {challenges.description}
         </motion.p>
       </div>
 

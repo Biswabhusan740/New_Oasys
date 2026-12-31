@@ -2,132 +2,15 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useInView, useReducedMotion } from "motion/react";
 import { useNavigate } from "react-router-dom";
 
-/* ── 4K Photorealistic Lifecycle Phase Images ────────────────── */
-import phase1Img from "@/assets/images/cybersecurity/lifecycle-01-assessment.webp";
-import phase2Img from "@/assets/images/cybersecurity/lifecycle-02-testing.webp";
-import phase3Img from "@/assets/images/cybersecurity/lifecycle-03-hardening.webp";
-import phase4Img from "@/assets/images/cybersecurity/lifecycle-04-monitoring.webp";
-import buildingCornerImg from "@/assets/images/cybersecurity/why-oasys-hq.webp";
+import { getSection } from "@/services/content/pageContent";
+import page_cybersecurity from "@/content/pages/services/cybersecurity.json";
+import { resolveAsset } from "@/assets/assetRegistry";
+
+const processContent = getSection(page_cybersecurity, "cybersecurity-process");
+const buildingCornerImg = resolveAsset(processContent.cornerImage);
 
 /* ── 5-Stage Delivery Methodology Intelligence ──────────────── */
-const phases = [
-  {
-    num: "01",
-    label: "Assessment",
-    title: "Risk Assessment",
-    description:
-      "Identify, analyze, and prioritize security risks across your digital landscape.",
-    image: phase1Img,
-    includes: [
-      "External & Internal Attack Surface Discovery",
-      "Adversary Threat Vector & Kill-Chain Modeling",
-      "Regulatory Compliance Gap Analysis (CERT-In, ISO)",
-      "Cloud Infrastructure & IAM Permission Auditing",
-      "Microsegmentation & Trust-Boundary Review",
-    ],
-    deliverables: [
-      "Executive Cybersecurity Risk Scorecard",
-      "Prioritized CVE Vulnerability Risk Matrix",
-      "Technical Remediation & Hardening Roadmap",
-      "Attack Surface Topology Map",
-    ],
-    impact:
-      "Provides full visibility over exposed assets and sets an empirical baseline for defense prioritisation.",
-  },
-  {
-    num: "02",
-    label: "Testing",
-    title: "Security Testing",
-    description:
-      "Validate defenses through VAPT, vulnerability analysis, and controlled simulations.",
-    image: phase2Img,
-    includes: [
-      "Black-Box, Gray-Box & White-Box Penetration Testing",
-      "OWASP Top 10 & API Security Vulnerability Testing",
-      "Static & Dynamic Code Analysis (SAST / DAST)",
-      "Privilege Escalation & Lateral Movement Validation",
-      "Social Engineering & Phishing Resilience Exercises",
-    ],
-    deliverables: [
-      "Proof-of-Concept Exploit Demonstration Logs",
-      "CVSS v3.1 Severity Scored Bug Register",
-      "Zero-Day & Business Logic Flaw Analysis",
-      "Developer-Ready Remediation Playbooks",
-    ],
-    impact:
-      "Validates resilience against active zero-day attacks and stops exploitable flaws before deployment.",
-  },
-  {
-    num: "03",
-    label: "Hardening",
-    title: "Implementation & Hardening",
-    description:
-      "Deploy, configure, and strengthen systems with zero-trust security controls.",
-    image: phase3Img,
-    includes: [
-      "Zero-Trust Architecture & Micro-Segmentation Setup",
-      "IAM, PAM & Multi-Factor Authentication Lockdown",
-      "CIS Benchmark Golden Image & Host Hardening",
-      "Next-Gen Firewall (NGFW) & WAF Profile Optimization",
-      "Automated Patching & Container Runtime Defenses",
-    ],
-    deliverables: [
-      "Zero-Trust Policy Enforcement Matrix",
-      "Hardened Server & Infrastructure Golden Configs",
-      "WAF & DDoS Mitigation Profile Rulesets",
-      "Post-Hardening Verification Attestation",
-    ],
-    impact:
-      "Eliminates misconfigurations and reduces lateral attacker movement risk to near-zero.",
-  },
-  {
-    num: "04",
-    label: "Monitoring",
-    title: "Monitoring & Incident Response",
-    description:
-      "24/7 threat monitoring, real-time detection, and rapid containment.",
-    image: phase4Img,
-    includes: [
-      "24/7/365 Security Operations Center (SOC) Vigilance",
-      "Cloud-Native SIEM & XDR Alert Monitoring",
-      "AI-Powered Behavioral Anomaly & Ransomware Detection",
-      "Automated Playbook Execution & Endpoint Quarantine",
-      "Dedicated Incident Response War-Room Activation",
-    ],
-    deliverables: [
-      "Real-Time Security Dashboard Access",
-      "Mean-Time-To-Detect (MTTD) Under 5 Minutes",
-      "Digital Forensics & Root-Cause Incident Reports",
-      "Monthly Threat Intelligence & Trend Briefings",
-    ],
-    impact:
-      "Sub-second automated containment halts ransomware and malicious implants before disruption occurs.",
-  },
-  {
-    num: "05",
-    label: "Governance",
-    title: "Compliance & Governance",
-    description:
-      "Ensure regulatory compliance, security audits, and continuous governance.",
-    /* Rendered with realistic Compliance Audit Checklist */
-    isComplianceDoc: true,
-    includes: [
-      "ISO/IEC 27001:2022 Implementation & Pre-Audit",
-      "SOC 2 Type I & Type II Attestation Preparation",
-      "CERT-In Empaneled Compliance Verification",
-      "GDPR, DPDP Act 2023 & HIPAA Data Privacy Safeguards",
-      "Board-Level Cyber Risk & Governance Advisory",
-    ],
-    deliverables: [
-      "Regulatory Audit-Ready Compliance Dossier",
-      "Formal Third-Party Attestation Certificates",
-      "Executive Board Briefing & Risk Summary",
-      "Continuous Compliance Monitoring Schedule",
-    ],
-    impact:
-      "Guarantees regulatory compliance, protects brand reputation, and accelerates enterprise client onboarding.",
-  },
-];
+const phases = processContent.phases.map((phase) => (phase.image ? { ...phase, image: resolveAsset(phase.image) } : phase));
 
 /* ── Realistic 4K Compliance Audit Document Card (Phase 05) ──── */
 function ComplianceAuditCardVisual() {
@@ -206,17 +89,12 @@ function ComplianceAuditCardVisual() {
             letterSpacing: "-0.01em",
           }}
         >
-          Compliance Audit
+          {processContent.complianceCard.title}
         </div>
 
         {/* Checklist */}
         <div style={{ display: "flex", flexDirection: "column", gap: "0.45rem" }}>
-          {[
-            { label: "ISO 27001", checked: true },
-            { label: "CERT-In", checked: true },
-            { label: "DPDP", checked: true },
-            { label: "SOC 2", checked: true },
-          ].map((item, idx) => (
+          {processContent.complianceCard.checklist.map((label) => ({ label, checked: true })).map((item, idx) => (
             <div
               key={idx}
               style={{
@@ -373,7 +251,7 @@ function PhaseDetailModal({ phase, phaseIndex, totalPhases, onClose, onPrev, onN
             {/* Includes list */}
             <div>
               <h4 style={{ fontSize: "0.85rem", fontWeight: 600, color: "#38bdf8", letterSpacing: "0.1em", textTransform: "uppercase", margin: "0 0 0.85rem 0", fontFamily: "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)" }}>
-                Our Assessment Includes
+                {processContent.modal.includesHeading}
               </h4>
               <div style={{ display: "flex", flexDirection: "column", gap: "0.6rem" }}>
                 {phase.includes.map((inc, i) => (
@@ -388,7 +266,7 @@ function PhaseDetailModal({ phase, phaseIndex, totalPhases, onClose, onPrev, onN
             {/* Deliverables list */}
             <div>
               <h4 style={{ fontSize: "0.85rem", fontWeight: 600, color: "#22c55e", letterSpacing: "0.1em", textTransform: "uppercase", margin: "0 0 0.85rem 0", fontFamily: "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)" }}>
-                Expected Deliverables
+                {processContent.modal.deliverablesHeading}
               </h4>
               <div style={{ display: "flex", flexDirection: "column", gap: "0.6rem" }}>
                 {phase.deliverables.map((del, i) => (
@@ -415,7 +293,7 @@ function PhaseDetailModal({ phase, phaseIndex, totalPhases, onClose, onPrev, onN
                 lineHeight: 1.6,
               }}
             >
-              <strong style={{ color: "#ffffff" }}>Defense Outcome: </strong>
+              <strong style={{ color: "#ffffff" }}>{processContent.modal.impactLabel + " "}</strong>
               {phase.impact}
             </div>
           )}
@@ -448,7 +326,7 @@ function PhaseDetailModal({ phase, phaseIndex, totalPhases, onClose, onPrev, onN
                 cursor: "pointer",
               }}
             >
-              ← Previous Phase
+              {processContent.modal.previousLabel}
             </button>
             <button
               type="button"
@@ -464,7 +342,7 @@ function PhaseDetailModal({ phase, phaseIndex, totalPhases, onClose, onPrev, onN
                 cursor: "pointer",
               }}
             >
-              Next Phase →
+              {processContent.modal.nextLabel}
             </button>
           </div>
 
@@ -473,7 +351,7 @@ function PhaseDetailModal({ phase, phaseIndex, totalPhases, onClose, onPrev, onN
             type="button"
             onClick={() => {
               onClose();
-              navigate("/contact");
+              navigate(processContent.modal.cta.href);
             }}
             style={{
               padding: "0.65rem 1.4rem",
@@ -488,7 +366,7 @@ function PhaseDetailModal({ phase, phaseIndex, totalPhases, onClose, onPrev, onN
               boxShadow: "0 8px 24px rgba(22, 87, 255, 0.4)",
             }}
           >
-            Initiate Phase Assessment →
+            {processContent.modal.cta.label}
           </button>
         </div>
       </motion.div>
@@ -646,7 +524,7 @@ export default function CyberProcessSection() {
               margin: "0 0 0.85rem 0",
             }}
           >
-            Our Cybersecurity Delivery <span style={{ color: "#1657ff" }}>Lifecycle</span>
+            {processContent.headingLine + " "}<span style={{ color: "#1657ff" }}>{processContent.headingAccent}</span>
           </motion.h2>
 
           {/* Subtitle */}
@@ -661,7 +539,7 @@ export default function CyberProcessSection() {
               fontWeight: 500,
             }}
           >
-            From assessment to continuous protection.
+            {processContent.description}
           </motion.p>
         </div>
 
@@ -868,7 +746,7 @@ export default function CyberProcessSection() {
                         setDetailModalPhase(i);
                       }}
                     >
-                      <span>Phase Scope</span>
+                      <span>{processContent.phaseScopeLabel}</span>
                       <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
                         <path
                           d="M5 12h14M13 6l6 6-6 6"

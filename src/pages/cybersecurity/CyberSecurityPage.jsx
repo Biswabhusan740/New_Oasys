@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence, useInView, useReducedMotion } from "motion/react";
 import Lenis from "lenis";
+import { getSection } from "@/services/content/pageContent";
+import page_cybersecurity from "@/content/pages/services/cybersecurity.json";
 import "lenis/dist/lenis.css";
 import CyberStrategiesSection from "./CyberStrategiesSection";
 import CyberServicesSection from "./CyberServicesSection";
@@ -10,6 +12,8 @@ import CyberWhySection from "./CyberWhySection";
 import CyberIndustriesSection from "./CyberIndustriesSection";
 import CyberFaqSection from "./CyberFaqSection";
 import CyberCtaSection from "./CyberCtaSection";
+
+const hero = getSection(page_cybersecurity, "cybersecurity-hero");
 
 export default function CyberSecurityPage() {
   const reduceMotion = useReducedMotion();
@@ -78,11 +82,12 @@ export default function CyberSecurityPage() {
             muted
             playsInline
             preload="auto"
-            src="/assets/video/cybersecurity-hero.mp4"
+            src={hero.video.src}
             className="w-full h-full object-cover scale-[1.02]"
           >
-            <source src="/assets/video/cybersecurity-hero.mp4" type="video/mp4" />
-            <source src="/cybersecurity-hero.mp4" type="video/mp4" />
+            {hero.video.sources.map((source) => (
+              <source key={source.src} src={source.src} type={source.type} />
+            ))}
           </video>
         </div>
 
@@ -126,7 +131,7 @@ export default function CyberSecurityPage() {
             }}
           >
             <span className="block whitespace-normal lg:whitespace-nowrap">
-              Comprehensive Cybersecurity
+              {hero.headingLine}
             </span>
             <span
               className="bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-500 bg-clip-text text-transparent whitespace-normal lg:whitespace-nowrap block mt-1"
@@ -135,7 +140,7 @@ export default function CyberSecurityPage() {
                 filter: "drop-shadow(0 0 25px rgba(79, 209, 255, 0.35))",
               }}
             >
-              Solutions for Your Business
+              {hero.headingAccent}
             </span>
           </h1>
 
@@ -146,16 +151,16 @@ export default function CyberSecurityPage() {
               textShadow: "0 2px 14px rgba(0, 0, 0, 0.85)",
             }}
           >
-            Protecting enterprise networks, public platforms, and core business data with proactive Zero-Trust security built for reliable protection.
+            {hero.description}
           </p>
 
           {/* Prominent, enlarged CTAs */}
           <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6">
             <Link
-              to="/contact"
+              to={hero.primaryCta.href}
               className="oasys-cta oasys-cta--primary group"
             >
-              <span>Get Started</span>
+              <span>{hero.primaryCta.label}</span>
               <svg
                 className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1"
                 viewBox="0 0 24 24"
@@ -168,10 +173,10 @@ export default function CyberSecurityPage() {
             </Link>
 
             <a
-              href="#strategies"
+              href={hero.secondaryCta.href}
               className="oasys-cta oasys-cta--secondary-inverse"
             >
-              Learn More
+              {hero.secondaryCta.label}
             </a>
           </div>
         </div>

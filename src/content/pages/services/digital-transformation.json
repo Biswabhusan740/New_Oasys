@@ -1,0 +1,220 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "digital-transformation",
+  "slug": "digital-transformation",
+  "route": "/digital-transformation",
+  "category": "services",
+  "metadata": {
+    "title": "Digital Transformation"
+  },
+  "seo": {
+    "metaTitle": "Digital Transformation Services | OASYS Tech Solutions"
+  },
+  "sections": [
+    {
+      "id": "digital-transformation-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "headingLine": "Modernizing Systems",
+        "headingAccent": "for What Comes Next",
+        "description": "We replace fragmented spreadsheets, manual handoffs, and rigid legacy tools with connected digital platforms that grow smoothly with your organization.",
+        "actions": [
+          {
+            "id": "start-conversation",
+            "label": "Start a Conversation",
+            "href": "/contact"
+          }
+        ]
+      }
+    },
+    {
+      "id": "digital-transformation-challenges",
+      "type": "cards",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "headingLead": "Where Teams",
+        "headingAccent": "Lose Momentum",
+        "description": "Before technology can accelerate growth, organizations have to clear the everyday bottlenecks holding systems and people back.",
+        "items": [
+          {
+            "id": "fragmented-data",
+            "num": "01",
+            "title": "Fragmented Data & Tools",
+            "description": "Departments rely on separate spreadsheets and disconnected tools, hiding real-time visibility when decisions matter.",
+            "image": "/digital-transformation/bento_data_silos_v2.webp",
+            "backupImage": "/digital-transformation/bento_data_silos.webp"
+          },
+          {
+            "id": "legacy-systems",
+            "num": "02",
+            "title": "Aging Core Systems",
+            "description": "Legacy software slows daily work, blocks integrations with modern partners, and becomes costlier to maintain every year.",
+            "image": "/digital-transformation/card_legacy.png",
+            "backupImage": "/digital-transformation/bento_legacy.webp"
+          },
+          {
+            "id": "security-gaps",
+            "num": "03",
+            "title": "Security & Compliance Gaps",
+            "description": "Adding new cloud tools without unified access control and audit trails exposes sensitive organizational records.",
+            "image": "/digital-transformation/bento_security.webp",
+            "backupImage": "/digital-transformation/card_security.png"
+          },
+          {
+            "id": "adoption-friction",
+            "num": "04",
+            "title": "Team Adoption Friction",
+            "description": "Even strong software fails when new workflows disrupt how teams work instead of making daily tasks simpler.",
+            "image": "/digital-transformation/bento_resistance_v2.webp",
+            "backupImage": "/digital-transformation/bento_resistance.webp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "digital-transformation-pillars",
+      "type": "process",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "headingLead": "A Clear",
+        "headingAccent": "Three-Step Path",
+        "headingTail": "Forward",
+        "description": "Instead of disruptive overhauls, we connect what works, automate what slows you down, and give every team real-time clarity.",
+        "items": [
+          {
+            "id": "connect-systems",
+            "step": "01",
+            "title": "Connect Systems & Data",
+            "description": "Bring isolated databases, ERPs, and field applications together into a single, reliable source of operational truth.",
+            "image": "/digital-transformation/solution_data_analysis.webp"
+          },
+          {
+            "id": "automate-workflows",
+            "step": "02",
+            "title": "Automate Daily Workflows",
+            "description": "Replace manual reconciliations and slow approvals with resilient automation, connected IoT telemetry, and clean APIs.",
+            "image": "/digital-transformation/solution_hero_advanced_tech.webp"
+          },
+          {
+            "id": "actionable-clarity",
+            "step": "03",
+            "title": "Turn Data Into Decisions",
+            "description": "Equip leadership and operations teams with clear real-time dashboards that reveal trends early and guide confident action.",
+            "image": "/digital-transformation/solution_business_intelligence.webp"
+          }
+        ],
+        "action": {
+          "id": "discuss-roadmap",
+          "label": "Discuss Your Transformation Roadmap",
+          "href": "/contact"
+        }
+      }
+    },
+    {
+      "id": "digital-transformation-industries",
+      "type": "gallery",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "headingLead": "Built for",
+        "headingAccent": "Real-World Sectors",
+        "description": "Every solution adapts to the compliance rules, scale, and operational tempo of your industry.",
+        "items": [
+          {
+            "id": "banking",
+            "label": "Banking & Financial Services",
+            "image": "assets/images/cybersecurity/industries/industry-banking.webp",
+            "link": "/industries"
+          },
+          {
+            "id": "healthcare",
+            "label": "Healthcare & Life Sciences",
+            "image": "assets/images/cybersecurity/industries/industry-healthcare.webp",
+            "link": "/industries"
+          },
+          {
+            "id": "manufacturing",
+            "label": "Smart Manufacturing & IoT",
+            "image": "assets/images/cybersecurity/industries/industry-manufacturing.webp",
+            "link": "/services/iot-solutions"
+          },
+          {
+            "id": "technology",
+            "label": "Technology & Software",
+            "image": "assets/images/cybersecurity/industries/industry-software.webp",
+            "link": "/software-development"
+          },
+          {
+            "id": "government",
+            "label": "Government & Public Sector",
+            "image": "assets/images/cybersecurity/industries/industry-government.webp",
+            "link": "/e-governance"
+          },
+          {
+            "id": "education",
+            "label": "Education & Learning Systems",
+            "image": "assets/images/cybersecurity/industries/industry-education.webp",
+            "link": "/industries"
+          }
+        ]
+      }
+    },
+    {
+      "id": "digital-transformation-faq",
+      "type": "faq",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "subtitle": "Answers to common questions about enterprise modernization, legacy migration, and digital transformation.",
+        "searchPlaceholder": "Search digital transformation, legacy modernization, or governance...",
+        "items": [
+          {
+            "id": "start-modernizing",
+            "q": "How do we start modernizing without disrupting daily operations?",
+            "a": "We phase upgrades around your live workflows—connecting existing databases first through clean APIs and migrating modules step-by-step so your teams never lose continuity."
+          },
+          {
+            "id": "integrate-existing",
+            "q": "Can OASYS integrate with our existing ERP, CRM, or legacy databases?",
+            "a": "Yes. Most clients begin with a mix of SAP, Oracle, custom portals, and regional tools. We build structured integration layers that synchronize data reliably across all of them."
+          },
+          {
+            "id": "engagement-duration",
+            "q": "How long does a typical digital transformation engagement take?",
+            "a": "Initial discovery and architecture alignment take 2 to 4 weeks, followed by phased production releases every 6 to 10 weeks so measurable value lands early."
+          },
+          {
+            "id": "data-protection",
+            "q": "How is sensitive organizational data protected during cloud migration?",
+            "a": "Every architecture follows role-based access control, encrypted transport and storage, automated compliance logging, and strict network boundaries aligned to Indian institutional standards."
+          },
+          {
+            "id": "after-go-live",
+            "q": "What happens after the new platform goes live?",
+            "a": "We train your internal teams, hand over clear documentation, and provide ongoing monitoring and enhancements so adoption stays strong long after launch."
+          }
+        ]
+      }
+    },
+    {
+      "id": "digital-transformation-cta",
+      "type": "cta",
+      "order": 6,
+      "enabled": true,
+      "content": {
+        "headingLead": "Build a Stronger",
+        "headingAccent": "Digital Foundation",
+        "description": "Start with an architecture conversation tailored to your existing systems, teams, and operational goals.",
+        "action": {
+          "id": "talk-to-team",
+          "label": "Talk to Our Team",
+          "href": "/contact"
+        }
+      }
+    }
+  ]
+}

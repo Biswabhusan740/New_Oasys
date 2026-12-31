@@ -1,0 +1,435 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "product-engineering",
+  "slug": "product-engineering",
+  "route": "/product-engineering",
+  "category": "services",
+  "metadata": {
+    "title": "Product Engineering"
+  },
+  "seo": {
+    "metaTitle": "Product Engineering Services | Oasys Tech Solutions"
+  },
+  "sections": [
+    {
+      "id": "product-engineering-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "headingLine": "Engineering Autonomous Digital Platforms",
+        "headingAccent": "Built for a Connected, Smarter World",
+        "description": "Turn ideas into scalable, reliable, and manufacturing-ready products with end-to-end engineering expertise.",
+        "media": {
+          "video": "/product-engineering/hero_robotic_factory.mp4",
+          "videoType": "video/mp4",
+          "poster": "/product-engineering/hero_robotic_arm.webp"
+        },
+        "actions": [
+          {
+            "id": "explore-capabilities",
+            "label": "Explore Our Capabilities",
+            "scrollTargetIds": [
+              "concept-to-production",
+              "lifecycle-services"
+            ],
+            "fallbackHref": "/contact"
+          },
+          {
+            "id": "talk-to-expert",
+            "label": "Talk to an Expert",
+            "href": "/contact"
+          }
+        ]
+      }
+    },
+    {
+      "id": "product-engineering-concept-to-production",
+      "type": "process",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "headingLead": "From Concept to Production-Ready",
+        "headingAccent": "Products",
+        "description": "End-to-end product engineering that transforms ideas into reliable, scalable, and manufacturable solutions for enterprise and industrial needs.",
+        "interactionGuide": [
+          "DRAG TO ROTATE",
+          "SCROLL TO ZOOM",
+          "HOVER TO INSPECT"
+        ],
+        "validationBadge": "Quality Passed",
+        "layerLabels": {
+          "heatsink": "Heatsink Lid (14 Extruded Fins)",
+          "pcb": "PCB Motherboard (SoC + Gold Traces)",
+          "chassis": "Base Chassis (Brushed Silver Aluminum)"
+        },
+        "hotspots": {
+          "chassis": {
+            "label": "Base Chassis",
+            "specs": [
+              "CNC-machined aluminum",
+              "4× GbE, 2× USB 3.2",
+              "MIL-grade EMI shielding"
+            ]
+          },
+          "cpu": {
+            "label": "Edge AI SoC",
+            "specs": [
+              "8-core ARM Cortex-A55",
+              "Neural Processing Unit",
+              "LPDDR5 memory stack"
+            ]
+          },
+          "heatsink": {
+            "label": "Heatsink Lid",
+            "specs": [
+              "6061-T6 anodized aluminum",
+              "14 precision-extruded fins",
+              "Fanless passive cooling"
+            ]
+          }
+        },
+        "items": [
+          {
+            "id": "concept-strategy",
+            "num": "01",
+            "title": "Concept & Strategy",
+            "desc": "Define product vision, technical architecture, and feasibility.",
+            "thumb": "assets/images/concept-to-production/thumb_01_concept.jpg"
+          },
+          {
+            "id": "engineering-development",
+            "num": "02",
+            "title": "Engineering & Development",
+            "desc": "Design and build integrated hardware, multi-layer PCBs, and firmware.",
+            "thumb": "assets/images/concept-to-production/thumb_02_engineering.jpg"
+          },
+          {
+            "id": "testing-validation",
+            "num": "03",
+            "title": "Testing & Validation",
+            "desc": "Ensure reliability, signal integrity, EMI/EMC safety, and compliance.",
+            "thumb": "assets/images/concept-to-production/thumb_03_testing.jpg"
+          },
+          {
+            "id": "manufacturing",
+            "num": "04",
+            "title": "Manufacturing",
+            "desc": "Prototype to production with quality control and supply chain management.",
+            "thumb": "assets/images/concept-to-production/thumb_04_manufacturing.jpg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "product-engineering-lifecycle",
+      "type": "cards",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "headingLine": "Product Engineering Services",
+        "headingAccentLead": "Across the Entire Product",
+        "headingAccentTail": "Lifecycle",
+        "description": "End-to-end engineering expertise to transform ideas into scalable, reliable, and market-ready products.",
+        "loopbackLabel": "Continuous Improvement",
+        "items": [
+          {
+            "id": "concept-design",
+            "num": "01",
+            "title": "Concept & Design",
+            "description": "Turn rough product ideas into clear technical plans and specs.",
+            "image": "/product-engineering/lifecycle_01_concept.webp",
+            "fallbackImage": "/assets/images/concept-to-production/thumb_01_concept.jpg"
+          },
+          {
+            "id": "engineering-development",
+            "num": "02",
+            "title": "Engineering & Development",
+            "description": "Design and build reliable hardware, firmware, and embedded systems.",
+            "image": "/product-engineering/lifecycle_02_engineering.webp",
+            "fallbackImage": "/assets/images/concept-to-production/thumb_02_engineering.jpg"
+          },
+          {
+            "id": "prototyping-testing",
+            "num": "03",
+            "title": "Prototyping & Testing",
+            "description": "Build working prototypes and test them for speed, safety, and durability.",
+            "image": "/product-engineering/lifecycle_03_testing.webp",
+            "fallbackImage": "/assets/images/concept-to-production/thumb_03_testing.jpg"
+          },
+          {
+            "id": "manufacturing-support",
+            "num": "04",
+            "title": "Manufacturing Support",
+            "description": "Prepare designs and factory workflows for smooth, high-quality production.",
+            "image": "/product-engineering/lifecycle_04_manufacturing.webp",
+            "fallbackImage": "/assets/images/concept-to-production/thumb_04_manufacturing.jpg"
+          },
+          {
+            "id": "product-lifecycle-management",
+            "num": "05",
+            "title": "Product Lifecycle Management",
+            "description": "Maintain, update, and improve your product throughout its life on the market.",
+            "image": "/product-engineering/lifecycle_05_plm.webp",
+            "fallbackImage": "/assets/images/concept-to-production/thumb_05_scale.jpg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "product-engineering-journey",
+      "type": "timeline",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "headingLead": "From Discovery to",
+        "headingAccent": "Post-Launch Support",
+        "description": "A disciplined, end-to-end engineering roadmap designed to mitigate risk, accelerate time-to-market, and deliver high-reliability hardware and embedded solutions.",
+        "labels": {
+          "sectionAria": "Product development journey",
+          "previous": "Previous stage",
+          "next": "Next stage"
+        },
+        "items": [
+          {
+            "id": "discovery-requirements",
+            "step": "01",
+            "title": "Discovery & Requirements",
+            "description": "Deep dive into product vision, architectural requirements, feasibility studies, regulatory compliance roadmap, and commercial viability.",
+            "deliverables": [
+              "Product Requirements (PRD)",
+              "Feasibility Analysis",
+              "Target BOM Estimation"
+            ],
+            "image": "/product-engineering/journey_01_discovery.webp",
+            "fallbackImage": "/product-engineering/lifecycle_01_concept.webp"
+          },
+          {
+            "id": "architecture-design",
+            "step": "02",
+            "title": "Architecture & Design",
+            "description": "Multi-layer PCB schematics, precision CAD mechanical housings, component selection, thermal modeling, and low-level firmware architecture.",
+            "deliverables": [
+              "Schematics & Routing",
+              "3D CAD Enclosure",
+              "Embedded Firmware Architecture"
+            ],
+            "image": "/product-engineering/journey_02_architecture.webp",
+            "fallbackImage": "/product-engineering/lifecycle_02_engineering.webp"
+          },
+          {
+            "id": "prototyping-bring-up",
+            "step": "03",
+            "title": "Prototyping & Bring-Up",
+            "description": "Rapid iterative fabrication of functional PCBA prototypes, SLA 3D printed mechanical enclosures, board bring-up, and functional validation.",
+            "deliverables": [
+              "Working Prototypes",
+              "PCBA Bring-Up",
+              "Thermal & Power Profiling"
+            ],
+            "image": "/product-engineering/journey_03_prototyping.webp",
+            "fallbackImage": "/product-engineering/lifecycle_03_testing.webp"
+          },
+          {
+            "id": "testing-certification",
+            "step": "04",
+            "title": "Testing & Certification",
+            "description": "Comprehensive stress screening (HALT/HASS), environmental chamber testing, and pre-compliance for FCC, CE, UL, and RoHS standards.",
+            "deliverables": [
+              "Environmental Testing",
+              "FCC / CE Certification Prep",
+              "Reliability Benchmark"
+            ],
+            "image": "/product-engineering/journey_04_testing.webp",
+            "fallbackImage": "/product-engineering/lifecycle_03_testing.webp"
+          },
+          {
+            "id": "manufacturing-launch",
+            "step": "05",
+            "title": "Manufacturing & Launch",
+            "description": "Design for Manufacturing (DFM), custom automated test jigs, supplier qualification, yield optimization, and full-scale factory pilot runs.",
+            "deliverables": [
+              "DFM / DFT Optimization",
+              "Custom Automated Test Jigs",
+              "Pilot Production Run"
+            ],
+            "image": "/product-engineering/journey_05_manufacturing.webp",
+            "fallbackImage": "/product-engineering/lifecycle_04_manufacturing.webp"
+          },
+          {
+            "id": "post-launch-plm",
+            "step": "06",
+            "title": "Post-Launch & PLM",
+            "description": "Continuous IoT device telemetry monitoring, secure over-the-air (OTA) firmware fleet updates, and long-term component lifecycle management.",
+            "deliverables": [
+              "OTA Fleet Updates",
+              "Cloud Telemetry Dashboards",
+              "Lifecycle Obsolescence Mgmt"
+            ],
+            "image": "/product-engineering/journey_06_deployment.webp",
+            "fallbackImage": "/product-engineering/lifecycle_05_plm.webp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "product-engineering-industries",
+      "type": "cards",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "heading": "Industries We Serve",
+        "description": "Product engineering solutions built for modern hardware, industrial, and connected businesses.",
+        "items": [
+          {
+            "id": "tech-electronics",
+            "sector": "Technology & Electronics",
+            "description": "Multi-layer PCBs, FPGA/ASIC bring-up, and embedded firmware built for low latency and reliable enterprise performance.",
+            "image": "/product-engineering/journey_02_architecture.webp"
+          },
+          {
+            "id": "manufacturing-industrial",
+            "sector": "Manufacturing & Industrial Products",
+            "description": "Heavy-duty machinery, automated test benches, and ruggedized enclosures built to handle demanding factory environments.",
+            "image": "/product-engineering/industry_02_manufacturing.webp"
+          },
+          {
+            "id": "consumer-products",
+            "sector": "Consumer Products",
+            "description": "Turning product ideas into sleek, manufacturable devices with low power usage and reliable cloud connectivity.",
+            "image": "/product-engineering/industry_05_consumer.webp"
+          },
+          {
+            "id": "embedded-connected",
+            "sector": "Embedded Systems & Connected Devices",
+            "description": "Connected device platforms with edge AI, BLE/Wi-Fi/Cellular/LoRaWAN wireless links, and encrypted cloud telemetry.",
+            "image": "/product-engineering/journey_01_discovery.webp"
+          },
+          {
+            "id": "engineering-product-dev",
+            "sector": "Engineering & Product Development",
+            "description": "3D CAD mechanical modeling, electrical schematics, firmware, rapid prototyping, and regulatory compliance testing.",
+            "image": "/product-engineering/journey_04_testing.webp"
+          },
+          {
+            "id": "automation-industrial-solutions",
+            "sector": "Automation & Industrial Solutions",
+            "description": "Custom automation, robotic control systems, PLC integration, vision inspection, and real-time plant telemetry.",
+            "image": "/product-engineering/hero_robotic_arm.webp"
+          },
+          {
+            "id": "new-products",
+            "sector": "Businesses Developing New Products",
+            "description": "Helping teams turn new ideas into working prototypes, pilot runs, and certified production hardware.",
+            "image": "/product-engineering/journey_03_prototyping.webp"
+          },
+          {
+            "id": "modernizing-products",
+            "sector": "Organizations Modernizing Products",
+            "description": "Upgrading legacy hardware with modern controllers, cloud connectivity, and lower bill-of-materials cost.",
+            "image": "/product-engineering/lifecycle_05_plm.webp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "product-engineering-faq",
+      "type": "faq",
+      "order": 6,
+      "enabled": true,
+      "content": {
+        "subtitle": "Technical specifications, custom hardware prototypes, IP ownership, and compliance certifications for production.",
+        "searchPlaceholder": "Search embedded systems, hardware prototypes, IP, or compliance...",
+        "items": [
+          {
+            "id": "prototype-timeline",
+            "question": "What is the typical timeline to build and validate a functional hardware prototype?",
+            "answer": "Depending on product complexity, an initial proof-of-concept (PoC) takes 2 to 4 weeks. Full custom multi-layer PCB fabrication, SLA/CNC mechanical enclosure prototyping, and initial board bring-up typically take 6 to 10 weeks.",
+            "points": [
+              "2 to 4 weeks for benchtop functional Proof-of-Concept (PoC)",
+              "6 to 10 weeks for custom multi-layer PCB layout, SMT assembly & CNC casing",
+              "Electrical, thermal boundary, and bare-metal firmware validation sprints"
+            ]
+          },
+          {
+            "id": "ip-ownership",
+            "question": "Who owns the Intellectual Property (IP), schematics, and firmware source code?",
+            "answer": "You retain 100% full legal ownership of all intellectual property. Upon delivery, Oasys transfers all design files, 3D CAD models, PCB layout Gerber files, schematics, BOM documentation, and firmware source code with zero lock-in.",
+            "points": [
+              "100% full legal assignment of all developed intellectual property",
+              "Delivery of Gerber files, Altium/KiCad schematics, and 3D STEP files",
+              "Complete bare-metal, RTOS, and Linux driver source code"
+            ]
+          },
+          {
+            "id": "dfm-factory-production",
+            "question": "How does Oasys ensure Design for Manufacturing (DFM) and seamless factory production?",
+            "answer": "We integrate DFM and DFT (Design for Testing) principles right from the architecture phase, optimizing footprints for automated assembly lines and providing engineering oversight during pilot runs.",
+            "points": [
+              "Optimization for high-speed automated pick-and-place manufacturing lines",
+              "Custom bed-of-nails test fixtures and automated flash-programming jigs",
+              "Senior engineering presence during initial factory pilot runs"
+            ]
+          },
+          {
+            "id": "regulatory-compliance",
+            "question": "Can Oasys assist with regulatory compliance and certifications (FCC, CE, UL, RoHS)?",
+            "answer": "Yes. We conduct in-house pre-compliance scans for EMC/EMI, ESD resilience, and thermal safety, and coordinate with accredited labs to achieve FCC Part 15, CE, RoHS, UL, and ISO certifications.",
+            "points": [
+              "In-house pre-compliance scans for conducted/radiated EMC and EMI emissions",
+              "ESD surge protection, environmental stress screening & thermal safety",
+              "Accredited laboratory coordination for FCC, CE, RoHS, and UL marks"
+            ]
+          },
+          {
+            "id": "component-obsolescence",
+            "question": "How do you mitigate component obsolescence and supply chain volatility?",
+            "answer": "We design hardware with multi-source footprint flexibility to avoid single-vendor dependencies, and provide rapid redesigns to replace discontinued chips while lowering overall BOM cost.",
+            "points": [
+              "Dual-footprint PCB pad layouts for multi-vendor component sourcing",
+              "Stocking coordination with franchised global silicon distributors",
+              "Rapid re-spin engineering for discontinued microcontrollers and passives"
+            ]
+          },
+          {
+            "id": "companion-apps-iot",
+            "question": "Does Oasys develop companion mobile apps and cloud IoT telemetry alongside hardware?",
+            "answer": "Yes. Alongside embedded firmware, our team builds iOS and Android companion apps, BLE/Wi-Fi/Cellular connectivity, and cloud dashboards for device monitoring.",
+            "points": [
+              "Native iOS & Android apps with secure Bluetooth Low Energy (BLE) pairing",
+              "Cellular NB-IoT, LTE-M, LoRaWAN, and Wi-Fi 6 wireless stacks",
+              "Cloud IoT dashboards on AWS/GCP with MQTT over TLS encryption"
+            ]
+          },
+          {
+            "id": "post-launch-support",
+            "question": "What post-launch engineering support and lifecycle services do you provide?",
+            "answer": "We provide Level-3 embedded engineering support, security patching, signed over-the-air (OTA) firmware fleet updates, root-cause analysis, and ongoing value engineering.",
+            "points": [
+              "Level-3 embedded systems support and continuous RTOS security patches",
+              "Cryptographically signed Over-The-Air (OTA) firmware rollout engine",
+              "Formal 8D failure analysis and field telemetry monitoring"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "product-engineering-cta",
+      "type": "cta",
+      "order": 7,
+      "enabled": true,
+      "content": {
+        "headingLead": "Let’s Build the",
+        "headingAccent": "Future Together",
+        "description": "From concept to market, Oasys Tech Solutions helps engineer products that create value, support business growth, and deliver lasting results.",
+        "secondaryDescription": "Partner with Oasys Tech Solutions for reliable, practical, and market-ready product engineering services.",
+        "action": {
+          "id": "talk-to-oasys",
+          "label": "Talk to Oasys Tech Solutions",
+          "href": "/contact"
+        }
+      }
+    }
+  ]
+}

@@ -1,13 +1,11 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 
-/* ── 4K Photorealistic Enterprise Photography ──────────────── */
-import govImg from "@/assets/images/cybersecurity/industries/industry-government.webp";
-import bankImg from "@/assets/images/cybersecurity/industries/industry-banking.webp";
-import healthImg from "@/assets/images/cybersecurity/industries/industry-healthcare.webp";
-import mfgImg from "@/assets/images/cybersecurity/industries/industry-manufacturing.webp";
-import eduImg from "@/assets/images/cybersecurity/industries/industry-education.webp";
-import itImg from "@/assets/images/cybersecurity/industries/industry-software.webp";
+import { getSection } from "@/services/content/pageContent";
+import page_cloud_computing from "@/content/pages/services/cloud-computing.json";
+import { resolveAsset } from "@/assets/assetRegistry";
+
+const industriesContent = getSection(page_cloud_computing, "cloud-computing-industries");
 
 /* ── Dotted Sine-Wave Mesh Ribbon Canvas (Bottom) ──────────── */
 function DottedWaveCanvas({ reduceMotion }) {
@@ -108,26 +106,17 @@ function DottedWaveCanvas({ reduceMotion }) {
   );
 }
 
-/* ── Industry Data ─────────────────────────────────────────── */
-const cloudIndustries = [
-  {
-    title: "Government & Public Sector",
-    description: "Compliant Indian cloud setups, data center upgrades, and reliable citizen portals.",
-    image: govImg,
-    icon: (
+/* Industry icons are presentation: keyed by the record id in cloud-computing.json. */
+const INDUSTRY_ICONS = {
+  "government-public-sector": (
       <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
         <path d="M4 32h28" stroke="#1657ff" strokeWidth="2" strokeLinecap="round" />
         <path d="M7 32V18h22v14" stroke="#1657ff" strokeWidth="1.8" />
         <path d="M12 21v8M18 21v8M24 21v8" stroke="#1657ff" strokeWidth="1.6" strokeLinecap="round" />
         <path d="M4 18l14-9 14 9H4z" stroke="#1657ff" strokeWidth="1.8" strokeLinejoin="round" />
       </svg>
-    ),
-  },
-  {
-    title: "Banking &\nFinancial Services",
-    description: "PCI-DSS compliant banking platforms, fast transactions, and real-time fraud monitoring.",
-    image: bankImg,
-    icon: (
+  ),
+  "banking-financial-services": (
       <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
         <ellipse cx="14" cy="11" rx="8" ry="3.5" stroke="#1657ff" strokeWidth="1.8" />
         <path d="M6 11v6c0 1.93 3.58 3.5 8 3.5s8-1.57 8-3.5v-6" stroke="#1657ff" strokeWidth="1.8" />
@@ -135,54 +124,39 @@ const cloudIndustries = [
         <ellipse cx="23" cy="18" rx="7" ry="3" stroke="#1657ff" strokeWidth="1.7" />
         <path d="M16 18v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6" stroke="#1657ff" strokeWidth="1.7" />
       </svg>
-    ),
-  },
-  {
-    title: "Healthcare &\nLife Sciences",
-    description: "HIPAA-ready patient data platforms, medical device connectivity, and secure health records.",
-    image: healthImg,
-    icon: (
+  ),
+  "healthcare-life-sciences": (
       <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
         <path d="M18 31s-13-8.2-13-17c0-4.4 3.6-8 8-8 3.2 0 6 1.8 7.3 4.5C21.7 7.8 24.5 6 27.7 6c4.4 0 8 3.6 8 8 0 8.8-13 17-13 17z" stroke="#1657ff" strokeWidth="1.8" strokeLinejoin="round" />
         <path d="M7.5 15.5h6l2.5-5 4 10 2.5-5h6" stroke="#1657ff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-    ),
-  },
-  {
-    title: "Manufacturing &\nIndustry 4.0",
-    description: "Connected factory gateways, equipment health tracking, and real-time supply chain sync.",
-    image: mfgImg,
-    icon: (
+  ),
+  "manufacturing-industry-4-0": (
       <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
         <path d="M5 30V15l9 5.5V15l9 5.5V9l8 5v16H5z" stroke="#1657ff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
         <path d="M10 24h3v6h-3v-6zM17 24h3v6h-3v-6zM24 24h3v6h-3v-6z" fill="#1657ff" opacity="0.65" />
       </svg>
-    ),
-  },
-  {
-    title: "Education &\nDigital Campuses",
-    description: "Scalable online exam systems, campus portals, and research computing clusters.",
-    image: eduImg,
-    icon: (
+  ),
+  "education-digital-campuses": (
       <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
         <path d="M3 14l15-7 15 7-15 7-15-7z" stroke="#1657ff" strokeWidth="1.8" strokeLinejoin="round" />
         <path d="M8 16.5v8c0 3.5 4.5 6.5 10 6.5s10-3 10-6.5v-8" stroke="#1657ff" strokeWidth="1.8" strokeLinecap="round" />
       </svg>
-    ),
-  },
-  {
-    title: "Software &\nSaaS Enterprises",
-    description: "Multi-region SaaS hosting, auto-scaling Kubernetes clusters, and fast edge APIs.",
-    image: itImg,
-    icon: (
+  ),
+  "software-saas-enterprises": (
       <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
         <path d="M12 11l-7 7 7 7" stroke="#1657ff" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
         <path d="M24 11l7 7-7 7" stroke="#1657ff" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
         <path d="M20 9l-4 18" stroke="#1657ff" strokeWidth="2" strokeLinecap="round" />
       </svg>
-    ),
-  },
-];
+  ),
+};
+
+const cloudIndustries = industriesContent.items.map((item) => ({
+  ...item,
+  image: resolveAsset(item.image),
+  icon: INDUSTRY_ICONS[item.id],
+}));
 
 /* ── Precision Industry Card ────────────────────────────────── */
 function IndustryCard({ industry, index, inView, reduceMotion }) {
@@ -379,7 +353,7 @@ export default function CloudIndustriesSection() {
               margin: "0 0 1rem 0",
             }}
           >
-            Cloud Solutions by <span style={{ color: "#1657ff" }}>Industry</span>
+            {industriesContent.headingLine + " "}<span style={{ color: "#1657ff" }}>{industriesContent.headingAccent}</span>
           </motion.h2>
 
           <motion.p
@@ -393,8 +367,7 @@ export default function CloudIndustriesSection() {
               margin: "0 auto",
             }}
           >
-            Reliable cloud setups tailored to industry compliance rules,
-            data sovereignty mandates, and extreme throughput requirements.
+            {industriesContent.description}
           </motion.p>
         </div>
 

@@ -4,6 +4,10 @@ import { OrbitControls, Html, Environment, ContactShadows } from "@react-three/d
 import { useSpring, animated } from "@react-spring/three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import * as THREE from "three";
+import { getSection } from "@/services/content/pageContent";
+import page_product_engineering from "@/content/pages/services/product-engineering.json";
+
+const { hotspots } = getSection(page_product_engineering, "product-engineering-concept-to-production");
 
 /* ── 1. Offline Local Studio Environment Map (Zero-latency specular reflections) ── */
 function LocalStudioEnvironment() {
@@ -483,12 +487,8 @@ export default function InteractiveHardwareModel({
         {ep > 0.4 && (
           <HotspotLabel
             position={[0, 0.65, 1.5]}
-            label="Base Chassis"
-            specs={[
-              "CNC-machined aluminum",
-              "4× GbE, 2× USB 3.2",
-              "MIL-grade EMI shielding",
-            ]}
+            label={hotspots.chassis.label}
+            specs={hotspots.chassis.specs}
             active={activeHotspot === "chassis"}
             onClick={() =>
               setActiveHotspot((a) => (a === "chassis" ? null : "chassis"))
@@ -612,12 +612,8 @@ export default function InteractiveHardwareModel({
         {ep > 0.4 && (
           <HotspotLabel
             position={[0.65, 0.35, 0.1]}
-            label="Edge AI SoC"
-            specs={[
-              "8-core ARM Cortex-A55",
-              "Neural Processing Unit",
-              "LPDDR5 memory stack",
-            ]}
+            label={hotspots.cpu.label}
+            specs={hotspots.cpu.specs}
             active={activeHotspot === "cpu"}
             onClick={() =>
               setActiveHotspot((a) => (a === "cpu" ? null : "cpu"))
@@ -677,12 +673,8 @@ export default function InteractiveHardwareModel({
         {ep > 0.4 && (
           <HotspotLabel
             position={[-0.5, 0.72, 0]}
-            label="Heatsink Lid"
-            specs={[
-              "6061-T6 anodized aluminum",
-              "14 precision-extruded fins",
-              "Fanless passive cooling",
-            ]}
+            label={hotspots.heatsink.label}
+            specs={hotspots.heatsink.specs}
             active={activeHotspot === "heatsink"}
             onClick={() =>
               setActiveHotspot((a) => (a === "heatsink" ? null : "heatsink"))

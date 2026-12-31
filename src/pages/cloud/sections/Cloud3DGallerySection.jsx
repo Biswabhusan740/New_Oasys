@@ -2,115 +2,16 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { useNavigate } from "react-router-dom";
 
-/* ── 4K Cloud Visual Assets ──────────────────────────────────── */
-import cloudImg from "@/assets/images/journey/journey-cloud.jpg";
-import secImg from "@/assets/images/cybersecurity/cloud-security.jpg";
-import commandImg from "@/assets/images/contact/office-command-center.jpg";
-import labImg from "@/assets/images/contact/office-innovation-lab.jpg";
-import racksImg from "@/assets/images/cybersecurity/lifecycle-03-hardening.webp";
-import socImg from "@/assets/images/cybersecurity/security-operations-center.jpg";
+import { getSection } from "@/services/content/pageContent";
+import page_cloud_computing from "@/content/pages/services/cloud-computing.json";
+import { resolveAsset } from "@/assets/assetRegistry";
+
+const gallery = getSection(page_cloud_computing, "cloud-computing-gallery");
 
 /* ══════════════════════════════════════════════════════════════════
    GALLERY ITEMS: 6 CLOUD INFRASTRUCTURE SHOWCASES
    ══════════════════════════════════════════════════════════════════ */
-const cloudShowcases = [
-  {
-    id: "sovereign-hybrid",
-    title: "Dedicated Private Cloud",
-    category: "DATA RESIDENCY",
-    metric: "ISOLATED & COMPLIANT",
-    badgeColor: "#38bdf8",
-    image: racksImg,
-    summary:
-      "Private, isolated cloud setups built for sensitive government data and strict compliance with MeitY and DPDP Act 2023 rules.",
-    specs: [
-      { label: "Data Protection", value: "Dedicated Key Vault (HSM)" },
-      { label: "Response Speed", value: "< 8ms Regional" },
-      { label: "Compliance", value: "CERT-In / ISO 27001" },
-      { label: "Uptime", value: "99.999% SLA" },
-    ],
-  },
-  {
-    id: "multi-cloud-k8s",
-    title: "Multi-Cloud Kubernetes",
-    category: "CONTAINERS",
-    metric: "ZERO-DOWNTIME",
-    badgeColor: "#1657ff",
-    image: cloudImg,
-    summary:
-      "Run and scale containerized apps across AWS EKS, Azure AKS, and Google Cloud GKE with automated deployments and built-in failover.",
-    specs: [
-      { label: "Platform", value: "Kubernetes v1.30+" },
-      { label: "Networking", value: "Encrypted Service Mesh" },
-      { label: "Failover", value: "Instant Auto-Reroute" },
-      { label: "Security", value: "Kernel-Level Firewall" },
-    ],
-  },
-  {
-    id: "finops-engine",
-    title: "Automated Cloud Cost Saver",
-    category: "COST SAVINGS",
-    metric: "-38.4% AVG. SAVINGS",
-    badgeColor: "#22c55e",
-    image: commandImg,
-    summary:
-      "Smart cost tracking that shuts down idle servers, optimizes instance sizes, and applies cloud discounts automatically to cut your monthly bill.",
-    specs: [
-      { label: "Avg. Savings", value: "38.4% Lower Spend" },
-      { label: "Updates", value: "Always On" },
-      { label: "Spend Tracking", value: "Live Usage Alerts" },
-      { label: "Forecasting", value: "Smart Budget Alerts" },
-    ],
-  },
-  {
-    id: "zero-trust-cloud",
-    title: "Zero-Trust Cloud Access",
-    category: "IDENTITY & ACCESS",
-    metric: "STRICT ACCESS CONTROL",
-    badgeColor: "#a78bfa",
-    image: secImg,
-    summary:
-      "Verify every user and device before granting access, with temporary admin permissions and strong KMS encryption for all stored data.",
-    specs: [
-      { label: "Access Rule", value: "Verify Every Request" },
-      { label: "Encryption", value: "AES-256 Standard" },
-      { label: "Login", value: "MFA & Passkeys" },
-      { label: "Audit Trail", value: "Tamper-Proof Logs" },
-    ],
-  },
-  {
-    id: "gpu-ai-compute",
-    title: "High-Speed AI & GPU Clusters",
-    category: "AI INFRASTRUCTURE",
-    metric: "HIGH-THROUGHPUT GPU",
-    badgeColor: "#f97316",
-    image: labImg,
-    summary:
-      "Dedicated multi-GPU cloud servers built for training custom AI models, running fast inference, and handling heavy data workloads.",
-    specs: [
-      { label: "Network Speed", value: "3.2 Tb/s High-Speed Link" },
-      { label: "Storage", value: "Ultra-Fast NVMe" },
-      { label: "AI Tools", value: "vLLM & TensorRT-LLM" },
-      { label: "Efficiency", value: "1.12 PUE Cooling" },
-    ],
-  },
-  {
-    id: "edge-anycast",
-    title: "Fast Edge & CDN Network",
-    category: "EDGE NETWORK",
-    metric: "< 15MS RESPONSE",
-    badgeColor: "#38bdf8",
-    image: socImg,
-    summary:
-      "Serve content from locations close to your users with built-in DDoS protection, smart caching, and fast serverless functions.",
-    specs: [
-      { label: "Network Capacity", value: "120+ Tbps Global" },
-      { label: "DDoS Protection", value: "Instant Filtering" },
-      { label: "Edge Apps", value: "Serverless Workers" },
-      { label: "Uptime", value: "100% Route SLA" },
-    ],
-  },
-];
+const cloudShowcases = gallery.items.map((item) => ({ ...item, image: resolveAsset(item.image) }));
 
 /* ══════════════════════════════════════════════════════════════════
    3D HELIX ARRANGEMENT MATH (Motion for React)
@@ -312,13 +213,13 @@ function ShowcaseDetailModal({ item, onClose }) {
                 cursor: "pointer",
               }}
             >
-              Close
+              {gallery.modal.closeLabel}
             </button>
             <button
               type="button"
               onClick={() => {
                 onClose();
-                navigate("/contact");
+                navigate(gallery.modal.cta.href);
               }}
               style={{
                 padding: "0.8rem 1.85rem",
@@ -333,7 +234,7 @@ function ShowcaseDetailModal({ item, onClose }) {
                 boxShadow: "0 8px 24px rgba(22, 87, 255, 0.4)",
               }}
             >
-              Talk to a Cloud Engineer →
+              {gallery.modal.cta.label}
             </button>
           </div>
         </div>
@@ -449,7 +350,7 @@ export default function Cloud3DGallerySection() {
               margin: "0 0 0.6rem 0",
             }}
           >
-            Explore Our <span style={{ color: "#38bdf8" }}>Cloud Setups</span>
+            {gallery.headingLine + " "}<span style={{ color: "#38bdf8" }}>{gallery.headingAccent}</span>
           </motion.h2>
 
           <motion.p
@@ -465,7 +366,7 @@ export default function Cloud3DGallerySection() {
               margin: "0 auto",
             }}
           >
-            Browse ready-to-use cloud architectures built for high uptime, strong security, and lower operating costs.
+            {gallery.description}
           </motion.p>
         </div>
 
@@ -485,7 +386,7 @@ export default function Cloud3DGallerySection() {
           <button
             type="button"
             onClick={prevItem}
-            aria-label="Previous Showcase"
+            aria-label={gallery.previousLabel}
             style={{
               position: "absolute",
               left: "clamp(0.25rem, 1.5vw, 1.25rem)",
@@ -533,7 +434,7 @@ export default function Cloud3DGallerySection() {
           <button
             type="button"
             onClick={nextItem}
-            aria-label="Next Showcase"
+            aria-label={gallery.nextLabel}
             style={{
               position: "absolute",
               right: "clamp(0.25rem, 1.5vw, 1.25rem)",

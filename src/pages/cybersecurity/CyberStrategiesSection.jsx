@@ -1,133 +1,16 @@
 import { motion, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
-/* Asset imports for enterprise cybersecurity imagery */
-import discoverImg from "@/assets/images/deployment/discover.webp";
-import assessImg from "@/assets/images/deployment/assess.webp";
-import architectImg from "@/assets/images/deployment/architect.webp";
-import buildImg from "@/assets/images/deployment/build.webp";
-import integrateImg from "@/assets/images/deployment/integrate.webp";
-import validateImg from "@/assets/images/deployment/validate.webp";
-import deployImg from "@/assets/images/deployment/deploy.webp";
-import optimizeImg from "@/assets/images/deployment/optimize.webp";
-import aiMonitoringImg from "@/assets/images/cybersecurity/cyber-monitoring-ai.jpg";
-import cloudSecImg from "@/assets/images/cybersecurity/cloud-security.jpg";
-import socImg from "@/assets/images/cybersecurity/security-operations-center.jpg";
-import threatImg from "@/assets/images/cybersecurity/threat-dashboard.jpg";
+import { getSection } from "@/services/content/pageContent";
+import page_cybersecurity from "@/content/pages/services/cybersecurity.json";
+import { resolveAsset } from "@/assets/assetRegistry";
+
+const strategiesContent = getSection(page_cybersecurity, "cybersecurity-strategies");
 
 /* ══════════════════════════════════════════════════════════════════
    STRATEGY DATA: 12 ENTERPRISE CYBERSECURITY TIERS
    ══════════════════════════════════════════════════════════════════ */
-const strategies = [
-  {
-    number: "01",
-    title: "Proactive Security Monitoring",
-    tag: "24/7 SOC",
-    tagColor: "#22c55e",
-    description:
-      "Continuous visibility across networks, applications, and endpoints with real-time threat intelligence and intelligent detection mechanisms.",
-    image: aiMonitoringImg,
-  },
-  {
-    number: "02",
-    title: "Vulnerability Assessment & Penetration Testing",
-    tag: "VAPT",
-    tagColor: "#1657ff",
-    description:
-      "Structured ethical hacking and vulnerability evaluations to expose hidden architectural flaws before adversaries exploit them.",
-    image: assessImg,
-  },
-  {
-    number: "03",
-    title: "Incident Response & Disaster Recovery",
-    tag: "RAPID TRIAGE",
-    tagColor: "#f97316",
-    description:
-      "Rapid-response team isolates the threat, stops spread, and restores critical data under strict timelines.",
-    image: architectImg,
-  },
-  {
-    number: "04",
-    title: "Trusted Cybersecurity Partner",
-    tag: "ZERO-TRUST",
-    tagColor: "#8b5cf6",
-    description:
-      "Deep technical governance with evolving defense practices to reduce attack surfaces, ensure regulatory compliance, and safeguard enterprise trust.",
-    image: integrateImg,
-  },
-  {
-    number: "05",
-    title: "Scalable Security Solutions",
-    tag: "ELASTIC DEFENSE",
-    tagColor: "#0284c7",
-    description:
-      "Future-ready cybersecurity architectures that scale elastically as your digital footprint and cloud workloads expand.",
-    image: buildImg,
-  },
-  {
-    number: "06",
-    title: "Strengthen Your Security with Oasys",
-    tag: "360° HARDENING",
-    tagColor: "#1657ff",
-    description:
-      "Partner with Oasys to fortify your perimeter, safeguard data, and build resilient defense postures with continuous monitoring.",
-    image: optimizeImg,
-  },
-  {
-    number: "07",
-    title: "Proactive Threat Hunting",
-    tag: "AI SENTRY",
-    tagColor: "#22c55e",
-    description:
-      "Machine-learning behavioural analytics correlating anomalies across all cloud, on-prem, and hybrid network endpoints.",
-    image: threatImg,
-  },
-  {
-    number: "08",
-    title: "Multi-Cloud Workload Armor",
-    tag: "CSPM SHIELD",
-    tagColor: "#1657ff",
-    description:
-      "Zero-downtime micro-segmentation, Terraform guardrails, and compliance policy enforcement across AWS, Azure, and Google Cloud.",
-    image: cloudSecImg,
-  },
-  {
-    number: "09",
-    title: "24/7 SOC Monitoring Network",
-    tag: "SIEM & XDR",
-    tagColor: "#f97316",
-    description:
-      "Centralized log ingestion and digital forensics war room mobilization ready for sub-second threat containment.",
-    image: socImg,
-  },
-  {
-    number: "10",
-    title: "Post-Quantum Cryptography",
-    tag: "QUANTUM PROOF",
-    tagColor: "#8b5cf6",
-    description:
-      "NIST-standardized lattice-based key exchange algorithms defending state secrets and long-life archives against decryption.",
-    image: validateImg,
-  },
-  {
-    number: "11",
-    title: "Continuous Identity Governance",
-    tag: "IAM / PAM",
-    tagColor: "#0284c7",
-    description:
-      "Just-in-time credential access, biometric FIDO2 authentication, and automated session isolation across high-privilege domains.",
-    image: deployImg,
-  },
-  {
-    number: "12",
-    title: "Regulatory Audit Compliance",
-    tag: "CERT-IN / DPDP",
-    tagColor: "#1657ff",
-    description:
-      "Verifiable attestation dossiers guaranteeing full compliance with India's DPDP Act 2023, ISO 27001:2022, and SOC 2 Type II.",
-    image: discoverImg,
-  },
-];
+const strategies = strategiesContent.items.map((item) => ({ ...item, image: resolveAsset(item.image) }));
 
 /* 4 Columns with 3 Cards each */
 const col1 = [strategies[0], strategies[1], strategies[2]];
@@ -380,16 +263,16 @@ export default function CyberStrategiesSection() {
             margin: "0 0 1rem",
           }}
         >
-          Cutting-Edge{" "}
+          {strategiesContent.headingPrefix}{" "}
           <span
             style={{
               color: "#1657ff",
               textShadow: "0 0 28px rgba(22, 87, 255, 0.25)",
             }}
           >
-            Cybersecurity
+            {strategiesContent.headingAccent}
           </span>{" "}
-          Strategies
+          {strategiesContent.headingSuffix}
         </motion.h2>
 
         <motion.p
@@ -405,7 +288,7 @@ export default function CyberStrategiesSection() {
             maxWidth: "42rem",
           }}
         >
-          Multi-tiered safeguards and customized intelligence frameworks engineered to outmaneuver modern threat actors, secure critical assets, and ensure zero-trust compliance.
+          {strategiesContent.description}
         </motion.p>
       </div>
 

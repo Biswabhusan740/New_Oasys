@@ -1,44 +1,13 @@
 import { ShieldCheck, TrendingDown } from "lucide-react";
-import cloudSecImg from "../../../assets/images/cybersecurity/cloud-security.jpg";
-import finOpsImg from "../../../assets/images/cybersecurity/threat-dashboard.jpg";
+import { getSection } from "@/services/content/pageContent";
+import page_cloud_computing from "@/content/pages/services/cloud-computing.json";
+import { resolveAsset } from "@/assets/assetRegistry";
 
-const securityPoints = [
-  {
-    title: "Strong Data Encryption",
-    desc: "Your data is encrypted at rest with AES-256 hardware-backed keys and protected in transit with TLS 1.3."
-  },
-  {
-    title: "Strict Access Controls",
-    desc: "Role-based permissions, multi-factor login, and temporary access keys ensure only authorized users get in."
-  },
-  {
-    title: "24/7 Configuration Checks",
-    desc: "Automatic scans spot misconfigurations and container vulnerabilities early and block suspicious activity."
-  },
-  {
-    title: "Multi-Region Backup & Recovery",
-    desc: "Automated backups across regions recover your systems in under 30 seconds with minimal data loss."
-  }
-];
-
-const finOpsPoints = [
-  {
-    title: "Automatic Server Sizing",
-    desc: "We track CPU and memory usage and adjust server sizes so you never pay for unused capacity."
-  },
-  {
-    title: "Smarter Discount Plans",
-    desc: "Combine Reserved Instances, Savings Plans, and Spot servers to save up to 70% on compute costs."
-  },
-  {
-    title: "Idle Resource Cleanup",
-    desc: "Automatically shut down unused storage volumes, idle load balancers, and off-hours test environments."
-  },
-  {
-    title: "Real-Time Spend Alerts",
-    desc: "See costs clearly by team or project and get instant alerts if spending spikes."
-  }
-];
+const secFinOps = getSection(page_cloud_computing, "cloud-computing-security-finops");
+const securityPoints = secFinOps.security.points;
+const finOpsPoints = secFinOps.finOps.points;
+const cloudSecImg = resolveAsset(secFinOps.security.image);
+const finOpsImg = resolveAsset(secFinOps.finOps.image);
 
 export default function CloudSecurityFinOpsSection() {
   return (
@@ -53,10 +22,10 @@ export default function CloudSecurityFinOpsSection() {
             className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-[#0b1324]"
             style={{ fontFamily: "var(--font-heading)" }}
           >
-            Cloud Security &amp; Cost Optimization
+            {secFinOps.heading}
           </h2>
           <p className="mt-4 text-base sm:text-lg leading-relaxed text-slate-600">
-            Keep your cloud infrastructure protected, compliant, and cost-efficient as workloads grow.
+            {secFinOps.description}
           </p>
         </div>
 
@@ -66,7 +35,7 @@ export default function CloudSecurityFinOpsSection() {
             <div className="relative h-56 overflow-hidden bg-[#0b1324]">
               <img
                 src={cloudSecImg}
-                alt="Cloud security and zero-trust infrastructure"
+                alt={secFinOps.security.imageAlt}
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 loading="lazy"
               />
@@ -79,7 +48,7 @@ export default function CloudSecurityFinOpsSection() {
                   className="text-xl sm:text-2xl font-bold text-white"
                   style={{ fontFamily: "var(--font-heading)" }}
                 >
-                  Cloud Security &amp; Compliance
+                  {secFinOps.security.title}
                 </h3>
               </div>
             </div>
@@ -106,7 +75,7 @@ export default function CloudSecurityFinOpsSection() {
             <div className="relative h-56 overflow-hidden bg-[#0b1324]">
               <img
                 src={finOpsImg}
-                alt="Cloud cost optimization and telemetry dashboard"
+                alt={secFinOps.finOps.imageAlt}
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 loading="lazy"
               />
@@ -119,7 +88,7 @@ export default function CloudSecurityFinOpsSection() {
                   className="text-xl sm:text-2xl font-bold text-white"
                   style={{ fontFamily: "var(--font-heading)" }}
                 >
-                  Cloud Cost Optimization
+                  {secFinOps.finOps.title}
                 </h3>
               </div>
             </div>

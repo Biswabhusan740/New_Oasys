@@ -1,0 +1,326 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "software-development",
+  "slug": "software-development",
+  "route": "/software-development",
+  "category": "services",
+  "metadata": {
+    "title": "Software Development"
+  },
+  "seo": {
+    "metaTitle": "Software Development Services | Oasys Tech Solutions"
+  },
+  "sections": [
+    {
+      "id": "software-development-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "headingLine": "Custom Software Development",
+        "headingAccent": "Software That Helps You Grow",
+        "cyclingWords": [
+          "Built Right.",
+          "Scalable.",
+          "Fast.",
+          "Reliable.",
+          "Delivered."
+        ],
+        "description": "From custom web and mobile apps to cloud platforms and AI tools — we design, build, and launch dependable software that is easy to scale and built to last.",
+        "actions": [
+          {
+            "id": "start-project",
+            "label": "Start a Project",
+            "href": "/contact"
+          },
+          {
+            "id": "explore-services",
+            "label": "Explore Our Services",
+            "scrollTargetId": "software-development-services"
+          }
+        ]
+      }
+    },
+    {
+      "id": "software-development-services",
+      "type": "features",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "headingLead": "End-to-End Software",
+        "headingAccent": "Development Solutions",
+        "description": "Practical software engineering built to grow with your business. Hover or click any service to see how it works.",
+        "items": [
+          {
+            "id": "web-dev",
+            "num": "01",
+            "title": "Web Application Development",
+            "desc": "Building custom web apps that simplify daily work, connect your teams, and serve your customers online.",
+            "image": "/services/web-development-terminal.webp",
+            "alt": "Developer workstation displaying web application development code terminal",
+            "style": {
+              "accent": "#1657ff"
+            }
+          },
+          {
+            "id": "mobile-dev",
+            "num": "02",
+            "title": "Mobile Application Development",
+            "desc": "Building reliable, easy-to-use mobile apps for iOS and Android that your customers enjoy using.",
+            "image": "/services/mobile-development-iphone.webp",
+            "alt": "Titanium iPhone running a custom mobile app",
+            "style": {
+              "accent": "#7c3aed"
+            }
+          },
+          {
+            "id": "api-dev",
+            "num": "03",
+            "title": "API Development & Integration",
+            "desc": "Building secure APIs that let your apps, websites, and business tools share data automatically.",
+            "image": "/services/api-gateway-terminal.webp",
+            "alt": "High-speed API gateway and connected service diagram",
+            "style": {
+              "accent": "#0ea5e9"
+            }
+          },
+          {
+            "id": "cloud-dev",
+            "num": "04",
+            "title": "Cloud-Based Development",
+            "desc": "Using cloud platforms to build software that stays fast, accessible from anywhere, and ready to grow.",
+            "image": "/services/cloud-infrastructure.webp",
+            "alt": "Cloud server data center and container infrastructure",
+            "style": {
+              "accent": "#06b6d4"
+            }
+          },
+          {
+            "id": "legacy-modernization",
+            "num": "05",
+            "title": "Legacy System Modernization",
+            "desc": "Upgrading outdated software to improve speed, tighten security, and make future updates much easier.",
+            "image": "/services/legacy-modernization.webp",
+            "alt": "Older mainframe upgraded into modern modular cloud servers",
+            "style": {
+              "accent": "#f59e0b"
+            }
+          },
+          {
+            "id": "maintenance-support",
+            "num": "06",
+            "title": "Software Maintenance & Support",
+            "desc": "Providing ongoing support, security patches, and regular updates so your software stays dependable.",
+            "image": "/services/sre-maintenance-support.webp",
+            "alt": "24/7 support operations hub with live uptime monitoring",
+            "style": {
+              "accent": "#16a34a"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "software-development-delivery-approach",
+      "type": "process",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "headingLead": "Delivering",
+        "headingAccent": "Reliable",
+        "headingTail": "Software Solutions",
+        "description": "A clear, step-by-step delivery process that turns your requirements into fast, secure software — and keeps it running smoothly.",
+        "metrics": [
+          {
+            "id": "years-experience",
+            "value": "10+",
+            "label": "Years Experience"
+          },
+          {
+            "id": "lifecycle-coverage",
+            "value": "100%",
+            "label": "Lifecycle Coverage"
+          },
+          {
+            "id": "support-available",
+            "value": "24/7",
+            "label": "Support Available"
+          }
+        ],
+        "callout": {
+          "title": "A Complete Software Journey",
+          "description": "From early planning to long-term support, we build software that performs well, scales easily, and adapts as your business grows."
+        },
+        "testChecklist": [
+          "Functionality",
+          "Performance",
+          "Security",
+          "Reliability"
+        ],
+        "deployIndicator": {
+          "label": "Deploying...",
+          "value": "100%"
+        },
+        "items": [
+          {
+            "id": "align-plan",
+            "num": "01",
+            "title": "Align & Plan",
+            "desc": "Understand your business goals and plan the right software.",
+            "image": "/services/challenge-requirements-team.jpg",
+            "alt": "Software requirements board with sticky notes and project planning"
+          },
+          {
+            "id": "build-integrate",
+            "num": "02",
+            "title": "Build & Integrate",
+            "desc": "Write clean, scalable code and connect it with your existing tools.",
+            "image": "/services/challenge-architecture-triple-monitor.jpg",
+            "alt": "Developer writing clean code on a vertical monitor"
+          },
+          {
+            "id": "test-assure",
+            "num": "03",
+            "title": "Test & Assure",
+            "desc": "Test speed, security, and reliability before anything goes live.",
+            "image": "/services/challenge-test-assure.jpg",
+            "alt": "Quality assurance test suite checking features, speed, and security"
+          },
+          {
+            "id": "deploy",
+            "num": "04",
+            "title": "Deploy",
+            "desc": "Launch smoothly with minimal downtime and zero disruption.",
+            "image": "/services/cloud-infrastructure.webp",
+            "alt": "Automated cloud launch with zero downtime"
+          },
+          {
+            "id": "maintain-support",
+            "num": "05",
+            "title": "Maintain & Support",
+            "desc": "Keep your software secure, updated, and running around the clock.",
+            "image": "/services/challenge-maintenance-hub.webp",
+            "alt": "24/7 support dashboard with live uptime monitoring"
+          }
+        ]
+      }
+    },
+    {
+      "id": "software-development-challenges",
+      "type": "gallery",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "headingLead": "Solving Common",
+        "headingAccent": "Development Challenges",
+        "description": "We work alongside your team to turn everyday bottlenecks and technical hurdles into dependable software that grows with you.",
+        "items": [
+          {
+            "id": "understand-requirements",
+            "image": "/services/challenge-requirements-team.jpg",
+            "label": "01. Understand Requirements",
+            "alt": "Software development team reviewing wireframe sketches and project requirements",
+            "link": "#sd-services"
+          },
+          {
+            "id": "design-plan",
+            "image": "/services/challenge-cloud-tech-stack.webp",
+            "label": "02. Design & Plan",
+            "alt": "Cloud setup and database planning diagrams",
+            "link": "/cloud-computing"
+          },
+          {
+            "id": "build-integrate",
+            "image": "/services/challenge-architecture-triple-monitor.jpg",
+            "label": "03. Build & Integrate",
+            "alt": "Developer workstation showing React and Docker code",
+            "link": "#software-development-services"
+          },
+          {
+            "id": "test-assure",
+            "image": "/services/challenge-test-assure.jpg",
+            "label": "04. Test & Assure",
+            "alt": "Automated software testing and quality checks",
+            "link": "#why-choose-oasys"
+          },
+          {
+            "id": "launch-maintain",
+            "image": "/services/challenge-maintenance-hub.webp",
+            "label": "05. Launch & Maintain",
+            "alt": "24/7 support and live system monitoring center",
+            "link": "/contact"
+          }
+        ]
+      }
+    },
+    {
+      "id": "software-development-faq",
+      "type": "faq",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "subtitle": "Clear answers on custom software architecture, delivery timelines, security, and support.",
+        "searchPlaceholder": "Search software architecture, tech stack, or delivery...",
+        "items": [
+          {
+            "id": "what-are-software-development-services",
+            "q": "What are software development services?",
+            "a": "Software development covers planning, building, testing, launching, and maintaining apps that run your business and serve your customers."
+          },
+          {
+            "id": "what-services-does-oasys-provide",
+            "q": "What software services does Oasys Tech Solutions provide?",
+            "a": "We build web apps, mobile apps, and APIs, develop cloud software, modernize older systems, and provide ongoing maintenance and support."
+          },
+          {
+            "id": "custom-software",
+            "q": "Can Oasys build custom software for our needs?",
+            "a": "Yes. We build custom software from the ground up to match your exact workflows, tools, and business goals."
+          },
+          {
+            "id": "mobile-applications",
+            "q": "Do you develop mobile applications?",
+            "a": "Yes. We build mobile apps for both iOS and Android that are fast, reliable, and easy to use."
+          },
+          {
+            "id": "api-development-integration",
+            "q": "What is API development and integration?",
+            "a": "APIs let your different apps and systems share data automatically and securely, so your team does not have to move information by hand."
+          },
+          {
+            "id": "modernize-older-systems",
+            "q": "Can Oasys upgrade or modernize older systems?",
+            "a": "Yes. We update older software to improve speed, tighten security, and make it easier to maintain and connect with newer tools."
+          },
+          {
+            "id": "maintenance-support",
+            "q": "Do you provide ongoing maintenance and support?",
+            "a": "Yes. After launch, we provide regular updates, bug fixes, security patches, and technical support to keep your software running smoothly."
+          },
+          {
+            "id": "entire-project",
+            "q": "Can Oasys handle the entire project from start to finish?",
+            "a": "Yes. We guide you through every step—from defining requirements and picking the tech stack to coding, testing, launch, and long-term support."
+          }
+        ]
+      }
+    },
+    {
+      "id": "software-development-cta",
+      "type": "cta",
+      "order": 6,
+      "enabled": true,
+      "content": {
+        "headingLine": "Build Better Software",
+        "headingAccent": "for Your Business",
+        "description": "From early planning to launch and ongoing support — Oasys Tech Solutions builds reliable software that helps your business run smoothly.",
+        "secondaryDescription": "Get in touch with Oasys Tech Solutions to talk through your software project.",
+        "action": {
+          "id": "talk-to-oasys",
+          "label": "Talk to Oasys Tech Solutions",
+          "href": "/contact"
+        }
+      }
+    }
+  ]
+}
