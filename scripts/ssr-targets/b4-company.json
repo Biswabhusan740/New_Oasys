@@ -1,0 +1,30 @@
+[
+  {
+    "name": "company-home",
+    "file": "src/pages/LandingPage.jsx"
+  },
+  {
+    "name": "company-about",
+    "file": "src/pages/Overview.jsx"
+  },
+  {
+    "name": "company-leadership",
+    "file": "src/pages/LeaderShipManagement.jsx"
+  },
+  {
+    "name": "company-contact-page",
+    "file": "src/pages/ContactPage.jsx"
+  },
+  {
+    "name": "company-csr",
+    "file": "src/pages/csr/CsrPage.jsx"
+  },
+  {
+    "name": "company-awards",
+    "file": "src/pages/awards/AwardsPage.jsx"
+  },
+  {
+    "name": "company-technology",
+    "file": "src/pages/technology/TechnologyPage.jsx"
+  }
+]

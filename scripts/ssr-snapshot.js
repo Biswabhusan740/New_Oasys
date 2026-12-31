@@ -30,14 +30,14 @@ import { Routes, Route } from "react-router-dom";
 import { Provider } from "react-redux";
 import store from "./src/store/store.js";
 import { getPublicMenus, getPublicMenuByLocation } from "./src/store/website/menuThunk";
-import { footerList, footerContent } from "./src/store/website/websiteThunk";
+import { footerList, footerContent, landingPage, aboutPage, leadershipManagement } from "./src/store/website/websiteThunk";
 ${uniqueFiles.map((f, i) => `import C${i} from "./${f}";`).join("\n")}
 const comps = [${uniqueFiles.map((f, i) => `C${i}`).join(", ")}];
 const targets = ${JSON.stringify(targets.map((t) => ({ ...t, ci: uniqueFiles.indexOf(t.file) })))};
 export async function renderAll() {
   // In-memory browser storage so pages that read localStorage (candidate portal) can render on the server.
   if (typeof globalThis.localStorage === "undefined") { const m = new Map(); globalThis.localStorage = { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), clear: () => m.clear() }; }
-  await Promise.all([store.dispatch(getPublicMenus()), ...["TOP_NAV", "MEGA_MENU", "MOBILE_DRAWER"].map((l) => store.dispatch(getPublicMenuByLocation(l))), store.dispatch(footerList()), store.dispatch(footerContent())]);
+  await Promise.all([store.dispatch(getPublicMenus()), ...["TOP_NAV", "MEGA_MENU", "MOBILE_DRAWER"].map((l) => store.dispatch(getPublicMenuByLocation(l))), store.dispatch(footerList()), store.dispatch(footerContent()), store.dispatch(landingPage()), store.dispatch(aboutPage()), store.dispatch(leadershipManagement())]);
   const out = {};
   for (const t of targets) {
     const C = comps[t.ci];

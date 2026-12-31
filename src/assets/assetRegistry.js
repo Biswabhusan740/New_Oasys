@@ -24,6 +24,20 @@ import caseStudiesCs09 from "./images/case-studies/cs-09.webp";
 import caseStudiesCs10 from "./images/case-studies/cs-10.webp";
 import caseStudiesCs11 from "./images/case-studies/cs-11.webp";
 import caseStudiesCs12 from "./images/case-studies/cs-12.webp";
+import csrBlanket01 from "./images/csr/csr-blanket-01.webp";
+import csrBlanket02 from "./images/csr/csr-blanket-02.webp";
+import csrBlanket03 from "./images/csr/csr-blanket-03.webp";
+import csrBlanket04 from "./images/csr/csr-blanket-04.webp";
+import csrBlanket05 from "./images/csr/csr-blanket-05.webp";
+import csrBlanket06 from "./images/csr/csr-blanket-06.webp";
+import csrSamplesFood1 from "./images/csr/samples/food-1.svg";
+import csrSamplesFood2 from "./images/csr/samples/food-2.svg";
+import csrSamplesFood3 from "./images/csr/samples/food-3.svg";
+import csrSamplesFood4 from "./images/csr/samples/food-4.svg";
+import csrSamplesCyclone1 from "./images/csr/samples/cyclone-1.svg";
+import csrSamplesCyclone2 from "./images/csr/samples/cyclone-2.svg";
+import csrSamplesCyclone3 from "./images/csr/samples/cyclone-3.svg";
+import csrSamplesCyclone4 from "./images/csr/samples/cyclone-4.svg";
 import contactOfficeCommandCenter from "./images/contact/office-command-center.jpg";
 import contactOfficeInnovationLab from "./images/contact/office-innovation-lab.jpg";
 import customerSuccessGisIntelligence from "./images/customer-success/gis-intelligence.webp";
@@ -63,6 +77,20 @@ export const ASSETS = {
   "assets/images/case-studies/cs-10.webp": caseStudiesCs10,
   "assets/images/case-studies/cs-11.webp": caseStudiesCs11,
   "assets/images/case-studies/cs-12.webp": caseStudiesCs12,
+  "assets/images/csr/csr-blanket-01.webp": csrBlanket01,
+  "assets/images/csr/csr-blanket-02.webp": csrBlanket02,
+  "assets/images/csr/csr-blanket-03.webp": csrBlanket03,
+  "assets/images/csr/csr-blanket-04.webp": csrBlanket04,
+  "assets/images/csr/csr-blanket-05.webp": csrBlanket05,
+  "assets/images/csr/csr-blanket-06.webp": csrBlanket06,
+  "assets/images/csr/samples/food-1.svg": csrSamplesFood1,
+  "assets/images/csr/samples/food-2.svg": csrSamplesFood2,
+  "assets/images/csr/samples/food-3.svg": csrSamplesFood3,
+  "assets/images/csr/samples/food-4.svg": csrSamplesFood4,
+  "assets/images/csr/samples/cyclone-1.svg": csrSamplesCyclone1,
+  "assets/images/csr/samples/cyclone-2.svg": csrSamplesCyclone2,
+  "assets/images/csr/samples/cyclone-3.svg": csrSamplesCyclone3,
+  "assets/images/csr/samples/cyclone-4.svg": csrSamplesCyclone4,
   "assets/images/contact/office-command-center.jpg": contactOfficeCommandCenter,
   "assets/images/contact/office-innovation-lab.jpg": contactOfficeInnovationLab,
   "assets/images/customer-success/gis-intelligence.webp": customerSuccessGisIntelligence,

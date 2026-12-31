@@ -35,7 +35,7 @@
       "dynamic": false,
       "contentFile": "pages/company/csr.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "contact",

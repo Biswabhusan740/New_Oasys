@@ -13,9 +13,16 @@ import {
   groupPublishedCsrEventsByYear,
 } from "../../data/csrData";
 import useSmoothParallaxScroll from "../../hooks/useSmoothParallaxScroll";
+import RichText from "../../components/common/RichText";
+import { getPageSync, getSection } from "@/services/content/pageContent";
 import CsrLightbox from "./CsrLightbox";
 import CsrShowcase from "./CsrShowcase";
 import "./csr.css";
+
+const csrPage = getPageSync("csr");
+const hero = getSection(csrPage, "csr-hero");
+const invite = getSection(csrPage, "csr-invite");
+const emptyYearMessage = getSection(csrPage, "csr-stories").emptyYearMessage;
 
 const sortedImages = (event) =>
   [...(event.images || [])].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
@@ -102,26 +109,24 @@ export default function CsrPage() {
             aria-hidden="true"
             style={reduceMotion ? {} : { x: heroWordX, y: heroWordY }}
           >
-            together
+            {hero.displayWord}
           </motion.span>
           <motion.div
             className="csr-hero__copy"
             style={reduceMotion ? {} : { y: heroCopyY }}
           >
-            <Link to="/about" className="csr-back">
-              ← About Oasys
+            <Link to={hero.backLink.href} className="csr-back">
+              {hero.backLink.label}
             </Link>
             <h1 className="csr-hero__title">
-              Giving back to the communities we <em>belong to.</em>
+              <RichText segments={hero.headingSegments} />
             </h1>
             <p className="csr-hero__lead">
-              Beyond the software we build, our people show up for the
-              neighbours around us. This is where we share what we have done
-              together, year by year.
+              {hero.description}
             </p>
             <div className="csr-hero__actions">
-              <a href="#csr-stories" className="csr-hero__cta">
-                Explore our stories <span aria-hidden="true">↓</span>
+              <a href={hero.cta.href} className="csr-hero__cta">
+                {hero.cta.label} <span aria-hidden="true">↓</span>
               </a>
               <ul className="csr-hero__stats">
                 <li><strong>{totalEvents}</strong> initiatives</li>
@@ -154,7 +159,7 @@ export default function CsrPage() {
 
           {events.length === 0 && (
             <p className="csr-empty">
-              Our stories for this year will be shared here soon.
+              {emptyYearMessage}
             </p>
           )}
 
@@ -182,13 +187,12 @@ export default function CsrPage() {
           className="csr-container csr-invite__inner"
           style={reduceMotion ? {} : { y: inviteY }}
         >
-          <h2>Have a cause we should know about?</h2>
+          <h2>{invite.heading}</h2>
           <p>
-            If you work with a community or an organisation that could use a
-            hand, we would like to hear from you.
+            {invite.description}
           </p>
-          <Link to="/contact" className="csr-invite__btn">
-            Talk to us <ArrowRight aria-hidden="true" />
+          <Link to={invite.action.href} className="csr-invite__btn">
+            {invite.action.label} <ArrowRight aria-hidden="true" />
           </Link>
         </motion.div>
       </section>
