@@ -1,11 +1,9 @@
-import { useSelector } from "react-redux";
 import { NavLink, Link } from "react-router-dom";
 import brandLogo from "../assets/images/brand_logo.png";
-import { topNavLinks } from "../data/navLinks";
-import { getMenuItemsByLocation } from "../utils/menuUtils";
+import { getGlobalSync } from "../services/content/contentService";
 
 export default function Navbar({ open, onToggle, scrolled, navState }) {
-  const navItems = topNavLinks;
+  const navItems = getGlobalSync("navigation").items;
 
   return (
    <div className={`navbar-shell ${navState}`}>

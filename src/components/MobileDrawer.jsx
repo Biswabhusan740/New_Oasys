@@ -1,14 +1,17 @@
 import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { mobileDrawerSocials, topNavLinks } from "../data/navLinks";
-import { egovSubmenu } from "../data/megaMenuCards";
-import { getMenuItemsByLocation, PEOPLE_O_SUBMENU, CONTACT_SUBMENU } from "../utils/menuUtils";
+import { getGlobalSync } from "../services/content/contentService";
+import { getEmail, mailtoHref } from "../services/content/contactDetails";
 
 export default function MobileDrawer({ open, onClose }) {
   const [openAccordionIds, setOpenAccordionIds] = useState({});
   const navigate = useNavigate();
-  const menusByLocationState = useSelector((state) => state.menu?.menusByLocation || {});
+  // Drawer items and socials come from content/global/mobile-navigation.json
+  const { items: drawerItems, socials } = getGlobalSync("mobile-navigation");
+  const mobileDrawerSocials = socials.map((social) => ({
+    label: social.label,
+    href: social.contactRef ? mailtoHref(getEmail(social.contactRef.split(".")[1])) : social.href,
+  }));
 
   const handleNav = (event, href) => {
     if (!href || href === "#") return;
@@ -19,30 +22,6 @@ export default function MobileDrawer({ open, onClose }) {
     document.body.classList.remove("menu-open");
     navigate(href);
   };
-
-  const dynamicMobileItems = getMenuItemsByLocation(menusByLocationState, [
-    "MOBILE_DRAWER",
-    "mobile_drawer",
-    "TOP_NAV"
-  ]);
-
-  const isUsingDynamicApi = dynamicMobileItems.length > 0;
-  let drawerItems = isUsingDynamicApi ? dynamicMobileItems : topNavLinks;
-
-  if (isUsingDynamicApi) {
-    drawerItems = drawerItems.filter((item) => (item.label || item.title)?.toLowerCase() !== "products");
-    const aboutIndex = drawerItems.findIndex((item) => (item.label || item.title)?.toLowerCase() === "about");
-    const productsItem = { label: "Products", href: "/products" };
-    if (aboutIndex !== -1) {
-      drawerItems = [
-        ...drawerItems.slice(0, aboutIndex + 1),
-        productsItem,
-        ...drawerItems.slice(aboutIndex + 1),
-      ];
-    } else {
-      drawerItems = [productsItem, ...drawerItems];
-    }
-  }
 
   // Reset open accordions when drawer closes
   useEffect(() => {
@@ -64,42 +43,7 @@ export default function MobileDrawer({ open, onClose }) {
         <ul className="mnd-list">
           {drawerItems.map((item, index) => {
             const itemId = item.id || `item-${index}`;
-            const isEgovItem = [item.label, item.href, item.pageSlug].some(
-              (value) => typeof value === "string" && /e[-\s]?governance/i.test(value)
-            );
-            const isProductItem = [item.label, item.href, item.pageSlug].some(
-              (value) => typeof value === "string" && /product|people-o|hrms/i.test(value)
-            );
-            const isResourceItem = [item.label, item.href, item.pageSlug].some(
-              (value) => typeof value === "string" && /resource/i.test(value)
-            );
-            const isContactItem = [item.label, item.href, item.pageSlug].some(
-              (value) => typeof value === "string" && /contact/i.test(value)
-            );
-            let children =
-              item.children?.length > 0
-                ? item.children
-                : isEgovItem
-                  ? egovSubmenu
-                  : isProductItem
-                    ? PEOPLE_O_SUBMENU
-                    : isContactItem
-                      ? CONTACT_SUBMENU
-                      : [];
-            if (isResourceItem && children.length > 0) {
-              children = children.filter(
-                (child) =>
-                  !/career|job/i.test(child.label || "") &&
-                  !/career/i.test(child.href || "")
-              );
-            }
-            if (isContactItem && children.length > 0) {
-              children = children.filter(
-                (child) =>
-                  !/open\s*(?:position|role)/i.test(child.label || "") &&
-                  !/\/careers\/jobs/i.test(child.href || "")
-              );
-            }
+            const children = item.children || [];
             const hasChildren = children.length > 0;
             const isAccordionOpen = !!openAccordionIds[itemId];
 

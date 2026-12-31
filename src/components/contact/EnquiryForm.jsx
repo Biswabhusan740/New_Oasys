@@ -3,35 +3,22 @@ import { AnimatePresence, motion, useScroll, useSpring, useTransform } from "mot
 import { Link } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { Check, ChevronDown, Loader2, X } from "lucide-react";
+import RichText from "../common/RichText";
 import { contactPage } from "../../store/website/websiteThunk";
+import { getGlobalSync } from "../../services/content/contentService";
+import { getEmail } from "../../services/content/contactDetails";
 import contactConsultImg from "../../assets/images/contact/contact-hero-4k.jpg";
 
 const EASE = [0.22, 1, 0.36, 1];
 const HEADING_FONT = { fontFamily: "Helvetica, Arial, sans-serif" };
 
-const ORG_TYPES = [
-  "Government Department",
-  "Public Sector Undertaking (PSU)",
-  "Private Enterprise",
-  "Small & Medium Enterprise (SME)",
-  "Startup",
-  "Educational Institution",
-  "Non-Profit Organisation",
-  "Other",
-];
-const SUPPORT_EMAIL = "info@oasystspl.com";
-const INTERESTS = [
-  "SAP & ERP",
-  "E-Governance",
-  "Cloud Computing",
-  "Cybersecurity",
-  "IT Infrastructure",
-  "Internet of Things (IoT)",
-  "GIS & Geospatial",
-  "Software Development",
-  "AI & Analytics",
-  "Something Else",
-];
+// Editable copy (labels, placeholders, options, messages) lives in content/global/enquiry-form.json.
+// Validation rules, state and the submission payload stay here.
+const COPY = getGlobalSync("enquiry-form");
+const SUPPORT_EMAIL = getEmail(COPY.directContact.email).address;
+const ORG_TYPES = COPY.orgTypes;
+const INTERESTS = COPY.interests.options;
+const MSG = COPY.validation;
 
 const EMPTY = {
   firstName: "",
@@ -50,17 +37,17 @@ const EMPTY = {
 
 function validate(v) {
   const e = {};
-  if (!v.firstName.trim()) e.firstName = "Please enter your first name";
-  if (!v.lastName.trim()) e.lastName = "Please enter your last name";
-  if (!v.email.trim()) e.email = "Please enter your work email";
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) e.email = "This email does not look right";
+  if (!v.firstName.trim()) e.firstName = MSG.firstName;
+  if (!v.lastName.trim()) e.lastName = MSG.lastName;
+  if (!v.email.trim()) e.email = MSG.emailRequired;
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) e.email = MSG.emailInvalid;
   const digits = v.phone.replace(/\D/g, "");
-  if (!v.phone.trim()) e.phone = "Please enter a phone number";
-  else if (digits.length < 7 || digits.length > 15 || /[^\d+\-\s()]/.test(v.phone)) e.phone = "Enter a valid phone number";
-  if (!v.company.trim()) e.company = "Please enter your organisation";
-  if (!v.message.trim()) e.message = "Please tell us a little about your requirement";
-  else if (v.message.trim().length < 10) e.message = "A few more words will help us understand";
-  if (!v.consent) e.consent = "Please confirm so we can contact you";
+  if (!v.phone.trim()) e.phone = MSG.phoneRequired;
+  else if (digits.length < 7 || digits.length > 15 || /[^\d+\-\s()]/.test(v.phone)) e.phone = MSG.phoneInvalid;
+  if (!v.company.trim()) e.company = MSG.company;
+  if (!v.message.trim()) e.message = MSG.messageRequired;
+  else if (v.message.trim().length < 10) e.message = MSG.messageShort;
+  if (!v.consent) e.consent = MSG.consent;
   return e;
 }
 
@@ -69,7 +56,7 @@ function Field({ id, label, required, error, children }) {
     <div className="min-w-0">
       <label htmlFor={id} className="block text-[14px] font-bold text-[#0F2A45]" style={{ marginBottom: 6, fontWeight: 700, fontSize: 14 }}>
         {label}
-        {required ? <span className="text-[#F58220]"> *</span> : <span className="font-normal text-[#64748B]"> (Optional)</span>}
+        {required ? <span className="text-[#F58220]"> *</span> : <span className="font-normal text-[#64748B]">{` ${COPY.optionalLabel}`}</span>}
       </label>
       {children}
       <AnimatePresence initial={false}>
@@ -114,17 +101,17 @@ function InterestsDropdown({ selected, onToggle, onClear }) {
 
   const summary =
     selected.length === 0
-      ? "Select one or more services"
+      ? COPY.interests.placeholder
       : selected.length <= 2
       ? selected.join(", ")
-      : `${selected.slice(0, 2).join(", ")} +${selected.length - 2} more`;
+      : `${selected.slice(0, 2).join(", ")} +${selected.length - 2} ${COPY.interests.moreLabel}`;
 
   return (
     <div ref={wrapRef} className="relative z-20 min-w-0">
       <div className="mb-1.5 flex items-baseline justify-between gap-2">
         <label htmlFor="cf-interests-btn" className="block text-[14px] font-bold text-[#0F2A45]">
-          What are you interested in?{" "}
-          <span className="font-normal text-[#64748B]">(Optional)</span>
+          {COPY.interests.label}{" "}
+          <span className="font-normal text-[#64748B]">{COPY.optionalLabel}</span>
         </label>
         {selected.length > 0 && (
           <button
@@ -133,7 +120,7 @@ function InterestsDropdown({ selected, onToggle, onClear }) {
             className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-[12.5px] font-bold text-[#0085B5] transition-colors hover:text-[#0F2A45]"
           >
             <X className="h-3 w-3" />
-            Clear ({selected.length})
+            {COPY.interests.clearLabel} ({selected.length})
           </button>
         )}
       </div>
@@ -317,9 +304,7 @@ export default function EnquiryForm({ id = "contact-form" }) {
             className="m-0 font-bold leading-[1.06] tracking-[-0.02em] text-[#0F2A45]"
             style={{ ...HEADING_FONT, fontSize: "clamp(34px, 3.6vw, 48px)" }}
           >
-            Let&rsquo;s understand
-            <br />
-            your <span style={{ color: "#0085B5" }}>requirements.</span>
+            <RichText segments={COPY.heading} />
           </motion.h2>
 
           <motion.p
@@ -330,7 +315,7 @@ export default function EnquiryForm({ id = "contact-form" }) {
             className="m-0 max-w-md text-[17px] leading-[1.58] text-[#475569]"
             style={{ paddingTop: 10 }}
           >
-            Tell us what you&rsquo;re working on, and we&rsquo;ll connect you with the right people.
+            {COPY.intro}
           </motion.p>
 
           {/* Slanted smooth-rounded parallelogram photo + snug orange tab + glossy table reflection */}
@@ -368,7 +353,7 @@ export default function EnquiryForm({ id = "contact-form" }) {
               >
                 <img
                   src={contactConsultImg}
-                  alt="OASYS consultant discussing project requirements"
+                  alt={COPY.image.alt}
                   className="h-full w-full object-cover"
                   style={{ objectPosition: "22% 28%" }}
                   loading="lazy"
@@ -412,7 +397,7 @@ export default function EnquiryForm({ id = "contact-form" }) {
           {/* Direct conversation callout with crisp vertical orange rule */}
           <div className="relative z-10 -mt-3 flex items-center gap-3 border-l-[3px] border-[#F58220] pl-4">
             <div>
-              <div className="text-[16px] font-bold leading-snug text-[#0F2A45]">Prefer a direct conversation?</div>
+              <div className="text-[16px] font-bold leading-snug text-[#0F2A45]">{COPY.directContact.label}</div>
               <a
                 href={`mailto:${email}`}
                 className="mt-0.5 inline-block text-[16px] font-bold no-underline transition-colors hover:opacity-75"
@@ -465,10 +450,10 @@ export default function EnquiryForm({ id = "contact-form" }) {
                     </svg>
                   </motion.div>
                   <div role="heading" aria-level={3} className="font-bold leading-tight text-[#0F2A45]" style={{ ...HEADING_FONT, fontSize: 32, paddingTop: 28 }}>
-                    Thank you for reaching out!
+                    {COPY.success.heading}
                   </div>
                   <div className="max-w-md text-[17px] leading-relaxed text-[#475569]" style={{ paddingTop: 14 }}>
-                    Your enquiry has been received. Our team will get in touch with you.
+                    {COPY.success.message}
                   </div>
                 </motion.div>
               ) : (
@@ -484,46 +469,46 @@ export default function EnquiryForm({ id = "contact-form" }) {
                   aria-describedby="cf-status"
                 >
                   <div role="heading" aria-level={3} className="font-bold text-[#0F2A45]" style={{ ...HEADING_FONT, fontSize: 21, lineHeight: 1.2 }}>
-                    Your Details
+                    {COPY.formTitle}
                   </div>
                   <div className="grid sm:grid-cols-2" style={{ gap: 14 }}>
-                    <Field id="cf-firstName" label="First Name" required error={errors.firstName}>
-                      <input id="cf-firstName" autoComplete="given-name" value={v.firstName} onChange={set("firstName")} onBlur={blur("firstName")} aria-invalid={!!errors.firstName} className={`${inputCls} ${borderOf("firstName")}`} placeholder="Enter first name" />
+                    <Field id="cf-firstName" label={COPY.fields.firstName.label} required error={errors.firstName}>
+                      <input id="cf-firstName" autoComplete="given-name" value={v.firstName} onChange={set("firstName")} onBlur={blur("firstName")} aria-invalid={!!errors.firstName} className={`${inputCls} ${borderOf("firstName")}`} placeholder={COPY.fields.firstName.placeholder} />
                     </Field>
-                    <Field id="cf-lastName" label="Last Name" required error={errors.lastName}>
-                      <input id="cf-lastName" autoComplete="family-name" value={v.lastName} onChange={set("lastName")} onBlur={blur("lastName")} aria-invalid={!!errors.lastName} className={`${inputCls} ${borderOf("lastName")}`} placeholder="Enter last name" />
-                    </Field>
-                  </div>
-
-                  <div className="grid sm:grid-cols-2" style={{ gap: 14 }}>
-                    <Field id="cf-email" label="Work Email" required error={errors.email}>
-                      <input id="cf-email" type="email" autoComplete="email" value={v.email} onChange={set("email")} onBlur={blur("email")} aria-invalid={!!errors.email} className={`${inputCls} ${borderOf("email")}`} placeholder="you@organisation.com" />
-                    </Field>
-                    <Field id="cf-phone" label="Phone Number" required error={errors.phone}>
-                      <input id="cf-phone" type="tel" autoComplete="tel" value={v.phone} onChange={set("phone")} onBlur={blur("phone")} aria-invalid={!!errors.phone} className={`${inputCls} ${borderOf("phone")}`} placeholder="Enter phone number" />
+                    <Field id="cf-lastName" label={COPY.fields.lastName.label} required error={errors.lastName}>
+                      <input id="cf-lastName" autoComplete="family-name" value={v.lastName} onChange={set("lastName")} onBlur={blur("lastName")} aria-invalid={!!errors.lastName} className={`${inputCls} ${borderOf("lastName")}`} placeholder={COPY.fields.lastName.placeholder} />
                     </Field>
                   </div>
 
                   <div className="grid sm:grid-cols-2" style={{ gap: 14 }}>
-                    <Field id="cf-company" label="Organisation" required error={errors.company}>
-                      <input id="cf-company" autoComplete="organization" value={v.company} onChange={set("company")} onBlur={blur("company")} aria-invalid={!!errors.company} className={`${inputCls} ${borderOf("company")}`} placeholder="Enter organisation name" />
+                    <Field id="cf-email" label={COPY.fields.email.label} required error={errors.email}>
+                      <input id="cf-email" type="email" autoComplete="email" value={v.email} onChange={set("email")} onBlur={blur("email")} aria-invalid={!!errors.email} className={`${inputCls} ${borderOf("email")}`} placeholder={COPY.fields.email.placeholder} />
                     </Field>
-                    <Field id="cf-role" label="Your Role">
-                      <input id="cf-role" autoComplete="organization-title" value={v.role} onChange={set("role")} className={`${inputCls} border-[#CBD5E1]/90`} placeholder="Enter designation" />
+                    <Field id="cf-phone" label={COPY.fields.phone.label} required error={errors.phone}>
+                      <input id="cf-phone" type="tel" autoComplete="tel" value={v.phone} onChange={set("phone")} onBlur={blur("phone")} aria-invalid={!!errors.phone} className={`${inputCls} ${borderOf("phone")}`} placeholder={COPY.fields.phone.placeholder} />
                     </Field>
                   </div>
 
                   <div className="grid sm:grid-cols-2" style={{ gap: 14 }}>
-                    <Field id="cf-orgType" label="Type of Organisation">
+                    <Field id="cf-company" label={COPY.fields.company.label} required error={errors.company}>
+                      <input id="cf-company" autoComplete="organization" value={v.company} onChange={set("company")} onBlur={blur("company")} aria-invalid={!!errors.company} className={`${inputCls} ${borderOf("company")}`} placeholder={COPY.fields.company.placeholder} />
+                    </Field>
+                    <Field id="cf-role" label={COPY.fields.role.label}>
+                      <input id="cf-role" autoComplete="organization-title" value={v.role} onChange={set("role")} className={`${inputCls} border-[#CBD5E1]/90`} placeholder={COPY.fields.role.placeholder} />
+                    </Field>
+                  </div>
+
+                  <div className="grid sm:grid-cols-2" style={{ gap: 14 }}>
+                    <Field id="cf-orgType" label={COPY.fields.orgType.label}>
                       <select id="cf-orgType" value={v.orgType} onChange={set("orgType")} className={`${inputCls} border-[#CBD5E1]/90 appearance-none bg-[length:16px] bg-[right_14px_center] bg-no-repeat`} style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230F2A45' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E\")", color: v.orgType ? "#0F2A45" : "#8E9CAC" }}>
-                        <option value="">Select organisation type</option>
+                        <option value="">{COPY.fields.orgType.placeholder}</option>
                         {ORG_TYPES.map((o) => (
                           <option key={o} value={o} style={{ color: "#0F2A45" }}>{o}</option>
                         ))}
                       </select>
                     </Field>
-                    <Field id="cf-location" label="City and State / Country">
-                      <input id="cf-location" autoComplete="address-level2" value={v.location} onChange={set("location")} className={`${inputCls} border-[#CBD5E1]/90`} placeholder="Enter your location" />
+                    <Field id="cf-location" label={COPY.fields.location.label}>
+                      <input id="cf-location" autoComplete="address-level2" value={v.location} onChange={set("location")} className={`${inputCls} border-[#CBD5E1]/90`} placeholder={COPY.fields.location.placeholder} />
                     </Field>
                   </div>
 
@@ -533,14 +518,14 @@ export default function EnquiryForm({ id = "contact-form" }) {
                     onClear={() => setV((s) => ({ ...s, interests: [] }))}
                   />
 
-                  <Field id="cf-message" label="Tell us about your requirement" required error={errors.message}>
-                    <textarea id="cf-message" rows={3} value={v.message} onChange={set("message")} onBlur={blur("message")} aria-invalid={!!errors.message} className={`${inputCls} ${borderOf("message")} h-auto resize-y py-2.5 leading-relaxed`} placeholder="Briefly describe your project, business requirements or challenges." />
+                  <Field id="cf-message" label={COPY.fields.message.label} required error={errors.message}>
+                    <textarea id="cf-message" rows={3} value={v.message} onChange={set("message")} onBlur={blur("message")} aria-invalid={!!errors.message} className={`${inputCls} ${borderOf("message")} h-auto resize-y py-2.5 leading-relaxed`} placeholder={COPY.fields.message.placeholder} />
                   </Field>
 
                   {/* honeypot */}
                   <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, overflow: "hidden" }}>
                     <label>
-                      Website
+                      {COPY.honeypotLabel}
                       <input tabIndex={-1} autoComplete="off" value={v.website} onChange={set("website")} />
                     </label>
                   </div>
@@ -549,11 +534,11 @@ export default function EnquiryForm({ id = "contact-form" }) {
                     <label className="cursor-pointer text-[15px] leading-relaxed text-[#475569]" style={{ display: "flex", alignItems: "flex-start", gap: 12, fontWeight: 400, margin: 0 }}>
                       <input id="cf-consent" type="checkbox" checked={v.consent} onChange={set("consent")} aria-invalid={!!errors.consent} className="mt-1 h-[18px] w-[18px] shrink-0 cursor-pointer accent-[#0085B5]" />
                       <span>
-                        I agree to be contacted by Oasys Tech Solutions regarding my enquiry and acknowledge the{" "}
-                        <Link to="/privacy-policy" className="font-bold text-[#0085B5] underline decoration-[#F58220] decoration-2 underline-offset-4">
-                          Privacy Policy
+                        {COPY.consent.before}
+                        <Link to={COPY.consent.linkHref} className="font-bold text-[#0085B5] underline decoration-[#F58220] decoration-2 underline-offset-4">
+                          {COPY.consent.linkLabel}
                         </Link>
-                        .
+                        {COPY.consent.after}
                       </span>
                     </label>
                     {errors.consent && (
@@ -566,8 +551,9 @@ export default function EnquiryForm({ id = "contact-form" }) {
                   <div id="cf-status" aria-live="polite" style={{ display: status === "failed" ? "block" : "none" }}>
                     {status === "failed" && (
                       <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl px-4 py-3 text-[15px] leading-relaxed text-[#9A3412]" style={{ background: "#FFF3E8", border: "1px solid #F9C79B" }}>
-                        We couldn&rsquo;t submit your enquiry. Please try again or contact us at{" "}
-                        <a href={`mailto:${email}`} className="font-bold text-[#0085B5]">{email}</a>.
+                        {COPY.failure.before}
+                        <a href={`mailto:${email}`} className="font-bold text-[#0085B5]">{email}</a>
+                        {COPY.failure.after}
                       </motion.div>
                     )}
                   </div>
@@ -576,7 +562,7 @@ export default function EnquiryForm({ id = "contact-form" }) {
                     <button type="submit" disabled={status === "sending"} className="oasys-cta oasys-cta--primary disabled:opacity-80">
                       <span className="inline-flex items-center gap-2">
                         {status === "sending" && <Loader2 className="h-4 w-4 animate-spin" />}
-                        {status === "sending" ? "Sending" : "Send Enquiry"}
+                        {status === "sending" ? COPY.submit.sendingLabel : COPY.submit.label}
                       </span>
                       {status !== "sending" && <span className="circle" aria-hidden="true">&rarr;</span>}
                     </button>

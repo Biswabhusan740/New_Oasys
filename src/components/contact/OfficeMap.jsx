@@ -10,130 +10,18 @@ import OpenInNewOutlinedIcon from "@mui/icons-material/OpenInNewOutlined";
 import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
 import hqCampusImg from "../../assets/images/contact/office-glass-hq.jpg";
 import OfficeWorldMap from "./OfficeWorldMap";
+import { getContactDetails, getPhone, getEmail } from "../../services/content/contactDetails";
 import "./OfficeMap.css";
 
 const EASE = [0.22, 1, 0.36, 1];
 const HEADING_FONT = { fontFamily: "Helvetica, Arial, sans-serif" };
 
-/* Real OASYS office locations across India (8), South Africa (1), and Australia (1). */
-export const OFFICES = [
-  {
-    id: "bhubaneswar",
-    name: "Bhubaneswar",
-    stateRegion: "Odisha",
-    country: "India",
-    group: "india",
-    lat: 20.3086,
-    lng: 85.8189,
-    hq: true,
-    address:
-      "Block-B, Ground Floor, Fortune Tower, Near XIMB, Bhubaneswar – 751013, Khorda, Odisha, India.",
-    phone: "+91 674 230 0178",
-    email: "info@oasystspl.com",
-    mapsQuery:
-      "Oasys Tech Solutions Private Limited, Fortune Tower, Near XIMB, Bhubaneswar 751013",
-  },
-  {
-    id: "bengaluru",
-    name: "Bengaluru",
-    stateRegion: "Karnataka",
-    country: "India",
-    group: "india",
-    lat: 12.9716,
-    lng: 77.5946,
-    phone: "+91 674 230 0178",
-    email: "info@oasystspl.com",
-  },
-  {
-    id: "delhi",
-    name: "Delhi",
-    stateRegion: "Delhi",
-    country: "India",
-    group: "india",
-    lat: 28.6139,
-    lng: 77.209,
-    phone: "+91 674 230 0178",
-    email: "info@oasystspl.com",
-  },
-  {
-    id: "lucknow",
-    name: "Lucknow",
-    stateRegion: "Uttar Pradesh",
-    country: "India",
-    group: "india",
-    lat: 26.8467,
-    lng: 80.9462,
-    phone: "+91 674 230 0178",
-    email: "info@oasystspl.com",
-  },
-  {
-    id: "guwahati",
-    name: "Guwahati",
-    stateRegion: "Assam",
-    country: "India",
-    group: "india",
-    lat: 26.1445,
-    lng: 91.7362,
-    phone: "+91 674 230 0178",
-    email: "info@oasystspl.com",
-  },
-  {
-    id: "patna",
-    name: "Patna",
-    stateRegion: "Bihar",
-    country: "India",
-    group: "india",
-    lat: 25.5941,
-    lng: 85.1376,
-    phone: "+91 674 230 0178",
-    email: "info@oasystspl.com",
-  },
-  {
-    id: "dehradun",
-    name: "Dehradun",
-    stateRegion: "Uttarakhand",
-    country: "India",
-    group: "india",
-    lat: 30.3165,
-    lng: 78.0322,
-    phone: "+91 674 230 0178",
-    email: "info@oasystspl.com",
-  },
-  {
-    id: "ranchi",
-    name: "Ranchi",
-    stateRegion: "Jharkhand",
-    country: "India",
-    group: "india",
-    lat: 23.3441,
-    lng: 85.3096,
-    phone: "+91 674 230 0178",
-    email: "info@oasystspl.com",
-  },
-  {
-    id: "lichtenburg",
-    name: "Lichtenburg",
-    stateRegion: "South Africa",
-    country: "South Africa",
-    group: "za",
-    lat: -26.152,
-    lng: 26.1597,
-    phone: "+91 674 230 0178",
-    email: "info@oasystspl.com",
-  },
-  {
-    id: "sydney",
-    name: "Sydney",
-    stateRegion: "Australia",
-    country: "Australia",
-    group: "au",
-    lat: -33.8688,
-    lng: 151.2093,
-    phone: "+91 674 230 0178",
-    email: "info@oasystspl.com",
-  },
-];
-
+/* Real OASYS office locations across India (8), South Africa (1), and Australia (1): content/global/contact-details.json.
+   Every office currently lists the main phone and general email (contactDefaults). */
+const CONTACT = getContactDetails();
+const OFFICE_PHONE = getPhone(CONTACT.officeContactDefaults.phone).display;
+const OFFICE_EMAIL = getEmail(CONTACT.officeContactDefaults.email).address;
+export const OFFICES = CONTACT.offices.map((o) => ({ ...o, phone: OFFICE_PHONE, email: OFFICE_EMAIL }));
 const COUNTRIES = [
   { group: "all", label: "Global" },
   { group: "india", label: "India" },

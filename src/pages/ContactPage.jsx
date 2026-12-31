@@ -3,18 +3,23 @@ import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowUpRight, Building2, Clock, Mail, Phone, Radio } from "lucide-react";
 import OfficeMap from "../components/contact/OfficeMap";
 import EnquiryForm from "../components/contact/EnquiryForm";
+import { getContactDetails, getPhone, getEmail, telHref, mailtoHref } from "../services/content/contactDetails";
 import contactHero4k from "../assets/images/contact/contact-hero-4k.jpg";
 
 const HEADING_FONT = { fontFamily: "Helvetica, Arial, sans-serif" };
 const EASE = [0.22, 1, 0.36, 1];
 
-/* Contact details exactly as given in the content brief. */
+/* Contact details (phone, emails, hours, HQ) come from content/global/contact-details.json; icons are presentation. */
+const contact = getContactDetails();
+const mainPhone = getPhone("main");
+const generalEmail = getEmail("general");
+const mediaEmail = getEmail("media");
 const CONTACT_ITEMS = [
-  { Icon: Phone, label: "Call Us", value: "+91 674 230 0178", href: "tel:+916742300178" },
-  { Icon: Mail, label: "General Enquiries", value: "info@oasystspl.com", href: "mailto:info@oasystspl.com" },
-  { Icon: Radio, label: "Media & Communications", value: "media@oasystspl.com", href: "mailto:media@oasystspl.com" },
-  { Icon: Clock, label: "Office Hours", value: "Monday – Saturday", sub: "9:30 AM – 6:30 PM IST" },
-  { Icon: Building2, label: "Corporate Headquarters", value: "Bhubaneswar, Odisha, India" },
+  { Icon: Phone, label: mainPhone.label, value: mainPhone.display, href: telHref(mainPhone) },
+  { Icon: Mail, label: generalEmail.label, value: generalEmail.address, href: mailtoHref(generalEmail) },
+  { Icon: Radio, label: mediaEmail.label, value: mediaEmail.address, href: mailtoHref(mediaEmail) },
+  { Icon: Clock, label: contact.officeHours.label, value: contact.officeHours.days, sub: contact.officeHours.hours },
+  { Icon: Building2, label: contact.headquarters.label, value: contact.headquarters.value },
 ];
 
 function ContactHero() {
