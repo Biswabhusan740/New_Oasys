@@ -3,7 +3,16 @@ import { useMemo, useState, useEffect, useRef } from "react";
 import { blogContent } from "../../data/resourceCenter";
 import ResourceLayout from "../../components/ResourceChrome";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import archImg from "../../assets/images/blog/architecture-lens.webp";
+import { resolveAsset } from "@/assets/assetRegistry";
+import { getSection } from "@/services/content/pageContent";
+import { fillText } from "@/services/content/textTemplate";
+import page_blog from "@/content/pages/resources/blog.json";
+
+const page = page_blog;
+const hero = getSection(page, "blog-hero");
+const stories = getSection(page, "blog-stories");
+const archive = getSection(page, "blog-archive");
+const archImg = resolveAsset("assets/images/blog/architecture-lens.webp");
 
 const formatDate = (date) =>
   new Date(date).toLocaleDateString("en", {
@@ -63,7 +72,7 @@ function ParallaxImage({ src, alt, className = "", containerClassName = "" }) {
 }
 
 export default function BlogPage() {
-  const [category, setCategory] = useState("All");
+  const [category, setCategory] = useState(archive.allCategoryLabel);
   const PAGE_SIZE = 6;
   const [currentPage, setCurrentPage] = useState(1);
   const headerRef = useRef(null);
@@ -77,7 +86,7 @@ export default function BlogPage() {
   const [isHovered, setIsHovered] = useState(false);
 
   const filteredArticles = useMemo(() => {
-    if (category === "All") return blogContent.articles;
+    if (category === archive.allCategoryLabel) return blogContent.articles;
     return blogContent.articles.filter(
       (a) => a.category.toLowerCase() === category.toLowerCase()
     );
@@ -96,43 +105,22 @@ export default function BlogPage() {
   const handlePageChange = (page) => {
     setCurrentPage(page);
     document
-      .getElementById("journal-archive")
+      .getElementById(archive.anchor)
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const lead = blogContent.featured;
 
   const carouselSlides = useMemo(
-    () => [
-      {
-        id: "slide-1",
-        title: "How Private AI Helps Route 40,000 Daily Citizen Complaints",
-        date: "18 November 2026",
-        image: archImg,
-        slug: "how-ai-is-transforming-odisha-grievance-redressal",
-      },
-      {
-        id: "slide-2",
-        title: "Running AI Models Safely Inside State Data Centers",
-        date: "18 November 2026",
-        image: lead.image.src,
-        slug: "how-ai-is-transforming-odisha-grievance-redressal",
-      },
-      {
-        id: "slide-3",
-        title: "Spotting Unauthorized Construction Quickly with Satellite Maps",
-        date: "04 November 2026",
-        image: blogContent.articles[1]?.image.src || lead.image.src,
-        slug: "cadastral-mapping-with-satellite-computer-vision",
-      },
-      {
-        id: "slide-4",
-        title: "Zero-Trust Security for AI in State Data Centers",
-        date: "28 October 2026",
-        image: blogContent.articles[0]?.image.src || lead.image.src,
-        slug: "zero-trust-architecture-for-state-data-centers",
-      },
-    ],
+    () => {
+      const slideImages = [
+        archImg,
+        lead.image.src,
+        blogContent.articles[1]?.image.src || lead.image.src,
+        blogContent.articles[0]?.image.src || lead.image.src,
+      ];
+      return stories.slides.map((slide, i) => ({ ...slide, image: slideImages[i] }));
+    },
     [lead.image.src]
   );
 
@@ -180,9 +168,9 @@ export default function BlogPage() {
                     letterSpacing: "var(--font-hero-letter-spacing, -0.035em)",
                   }}
                 >
-                  <span className="block">OASYS Engineering Blog</span>
+                  <span className="block">{hero.headline}</span>
                   <span className="block text-[#0085B8] bg-gradient-to-r from-[#0085B8] via-[#00bbde] to-[#F16a22] bg-clip-text text-transparent mt-1">
-                    Practical Notes from Live Systems
+                    {hero.accent}
                   </span>
                 </h1>
 
@@ -193,7 +181,7 @@ export default function BlogPage() {
                       "var(--font-body, Calibri, 'Calibri Web', Candara, 'Segoe UI', Arial, sans-serif)",
                   }}
                 >
-                  Simple, real-world insights from our teams building AI assistants, cloud platforms, cybersecurity defenses, and public-sector software.
+                  {hero.description}
                 </p>
               </motion.div>
 
@@ -206,7 +194,7 @@ export default function BlogPage() {
                 <div className="rounded-3xl overflow-hidden border border-slate-200/80 shadow-xl bg-white">
                   <ParallaxImage
                     src={lead.image.src}
-                    alt={lead.image.alt || "OASYS Engineering Blog"}
+                    alt={lead.image.alt || hero.imageAltFallback}
                     containerClassName="h-[280px] sm:h-[340px]"
                   />
                 </div>
@@ -226,10 +214,10 @@ export default function BlogPage() {
               transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
             >
               <div className="stories-brand-title">
-                <span className="stories-logo-mark">❖</span>
-                <span>Latest Stories</span>
+                <span className="stories-logo-mark">{stories.titleMark}</span>
+                <span>{stories.title}</span>
               </div>
-              <p>Ongoing engineering updates from our live public and enterprise deployments.</p>
+              <p>{stories.subtitle}</p>
             </motion.div>
 
             {/* Carousel Wrapper with Non-Overlapping Side Chevrons */}
@@ -283,7 +271,7 @@ export default function BlogPage() {
                         setDirection(i > slideIndex ? 1 : -1);
                         setSlideIndex(i);
                       }}
-                      aria-label={`Go to slide ${i + 1}`}
+                      aria-label={fillText(stories.slideDotAriaLabel, { n: i + 1 })}
                     />
                   ))}
                 </div>
@@ -297,7 +285,7 @@ export default function BlogPage() {
                   e.preventDefault();
                   paginate(-1);
                 }}
-                aria-label="Previous story"
+                aria-label={stories.previousAriaLabel}
               >
                 <ChevronLeft className="h-6 w-6" />
               </button>
@@ -308,7 +296,7 @@ export default function BlogPage() {
                   e.preventDefault();
                   paginate(1);
                 }}
-                aria-label="Next story"
+                aria-label={stories.nextAriaLabel}
               >
                 <ChevronRight className="h-6 w-6" />
               </button>
@@ -317,7 +305,7 @@ export default function BlogPage() {
             {/* Three Highlight Cards Below Carousel */}
             <div className="stories-trio-grid">
               <motion.a
-                href="/blog/reconciling-millions-of-academic-credentials-ocr"
+                href={stories.highlights[0].href}
                 className="stories-trio-card"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -331,14 +319,14 @@ export default function BlogPage() {
                 />
                 <div className="stories-trio-overlay">
                   <h4 className="stories-trio-title">
-                    Checking 120,000 University Marksheets with 99.4% Accuracy
+                    {stories.highlights[0].title}
                   </h4>
-                  <span className="stories-trio-date">27 Oct 2026</span>
+                  <span className="stories-trio-date">{stories.highlights[0].date}</span>
                 </div>
               </motion.a>
 
               <motion.a
-                href="/blog/defending-civic-infrastructure-threat-hunting"
+                href={stories.highlights[1].href}
                 className="stories-trio-card"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -347,19 +335,19 @@ export default function BlogPage() {
               >
                 <ParallaxImage
                   src={blogContent.articles[6]?.image.src || blogContent.articles[0]?.image.src}
-                  alt="24-hour threat monitoring across government systems"
+                  alt={stories.highlights[1].imageAlt}
                   containerClassName="absolute inset-0 w-full h-full"
                 />
                 <div className="stories-trio-overlay">
                   <h4 className="stories-trio-title">
-                    24-Hour Security Monitoring Across 2,000+ Government Systems
+                    {stories.highlights[1].title}
                   </h4>
-                  <span className="stories-trio-date">15 Sep 2026</span>
+                  <span className="stories-trio-date">{stories.highlights[1].date}</span>
                 </div>
               </motion.a>
 
               <motion.a
-                href="/blog/predictive-grain-warehouse-spoilage-telemetry"
+                href={stories.highlights[2].href}
                 className="stories-trio-card"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -368,14 +356,14 @@ export default function BlogPage() {
               >
                 <ParallaxImage
                   src={blogContent.articles[3]?.image.src}
-                  alt="Smart warehouse sensors preventing grain spoilage"
+                  alt={stories.highlights[2].imageAlt}
                   containerClassName="absolute inset-0 w-full h-full"
                 />
                 <div className="stories-trio-overlay">
                   <h4 className="stories-trio-title">
-                    Preventing Grain Spoilage with Smart Warehouse Sensors
+                    {stories.highlights[2].title}
                   </h4>
-                  <span className="stories-trio-date">19 Oct 2026</span>
+                  <span className="stories-trio-date">{stories.highlights[2].date}</span>
                 </div>
               </motion.a>
             </div>
@@ -383,11 +371,11 @@ export default function BlogPage() {
         </section>
 
         {/* ── 3. CATEGORY FILTER, BLOG ARCHIVE & NUMBERED PAGINATION ── */}
-        <section className="journal-archive-feed" id="journal-archive">
+        <section className="journal-archive-feed" id={archive.anchor}>
           <div className="publication-width">
             <div className="mb-8">
               <div className="journal-categories-bar !pt-0 !justify-start">
-                {["All", ...blogContent.categories].map((cat) => (
+                {[archive.allCategoryLabel, ...blogContent.categories].map((cat) => (
                   <button
                     key={cat}
                     type="button"
@@ -401,9 +389,9 @@ export default function BlogPage() {
             </div>
 
             <div className="archive-feed-head">
-              <h2>All Blog Articles</h2>
+              <h2>{archive.title}</h2>
               <span>
-                Page {currentPage} of {totalPages} · {filteredArticles.length} articles
+                {fillText(archive.summary, { page: currentPage, total: totalPages, count: filteredArticles.length })}
               </span>
             </div>
 
@@ -428,7 +416,7 @@ export default function BlogPage() {
                   <div className="archive-content">
                     <h4>{article.title}</h4>
                     <span className="archive-meta">
-                      {formatDate(article.publishedAt)} · {article.readingTime}
+                      {fillText(archive.articleMeta, { date: formatDate(article.publishedAt), readingTime: article.readingTime })}
                     </span>
                   </div>
                 </motion.a>
@@ -442,10 +430,10 @@ export default function BlogPage() {
                   className="pagination-btn pagination-nav-btn inline-flex items-center gap-1.5"
                   disabled={currentPage === 1}
                   onClick={() => handlePageChange(currentPage - 1)}
-                  aria-label="Previous page"
+                  aria-label={archive.pagination.previousAriaLabel}
                 >
                   <ChevronLeft className="h-4 w-4 shrink-0" />
-                  <span>Previous</span>
+                  <span>{archive.pagination.previousLabel}</span>
                 </button>
 
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
@@ -454,7 +442,7 @@ export default function BlogPage() {
                     type="button"
                     className={`pagination-btn ${pageNum === currentPage ? "active" : ""}`}
                     onClick={() => handlePageChange(pageNum)}
-                    aria-label={`Go to page ${pageNum}`}
+                    aria-label={fillText(archive.pagination.pageAriaLabel, { n: pageNum })}
                   >
                     {pageNum}
                   </button>
@@ -465,9 +453,9 @@ export default function BlogPage() {
                   className="pagination-btn pagination-nav-btn inline-flex items-center gap-1.5"
                   disabled={currentPage === totalPages}
                   onClick={() => handlePageChange(currentPage + 1)}
-                  aria-label="Next page"
+                  aria-label={archive.pagination.nextAriaLabel}
                 >
-                  <span>Next</span>
+                  <span>{archive.pagination.nextLabel}</span>
                   <ChevronRight className="h-4 w-4 shrink-0" />
                 </button>
               </div>

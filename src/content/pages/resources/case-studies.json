@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "case-studies",
+  "slug": "case-studies",
+  "route": "/case-studies",
+  "category": "resources",
+  "metadata": {
+    "title": "Case Studies"
+  },
+  "sections": [
+    {
+      "id": "case-studies-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "headlineLines": [
+          "Complex challenges,",
+          "carefully engineered."
+        ],
+        "description": "See how OASYS builds reliable software and infrastructure for government departments, hospitals, cities, and enterprises.",
+        "scrollAriaLabel": "Scroll to projects",
+        "marqueeText": "Selected work"
+      }
+    },
+    {
+      "id": "case-studies-listing",
+      "type": "collection-list",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "collection": "case-studies",
+        "anchor": "all-case-studies",
+        "heading": "Featured projects",
+        "viewToggle": {
+          "paginatedLabel": "Paginated",
+          "showAllLabel": "Show All"
+        },
+        "searchPlaceholder": "Search projects...",
+        "clearSearchAriaLabel": "Clear search",
+        "cardCursorLabel": "View",
+        "emptyState": {
+          "message": "No case studies found matching your criteria.",
+          "resetLabel": "Reset Filters"
+        },
+        "pagination": {
+          "summary": "Showing {from}–{to} of {total} Case Studies",
+          "previousLabel": "Prev",
+          "nextLabel": "Next"
+        }
+      }
+    },
+    {
+      "id": "case-studies-cta",
+      "type": "cta",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "titleLines": [
+          "Working on a",
+          "similar project?"
+        ],
+        "text": "Talk directly with our senior engineers about your goals, system size, and rollout plan.",
+        "cta": {
+          "label": "Get in touch",
+          "href": "/contact"
+        }
+      }
+    }
+  ]
+}

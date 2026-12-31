@@ -104,7 +104,7 @@ export function ScrollMarquee({ text, bordered = true }) {
 }
 
 /** Cuberto-style hero: oversized type with line-mask reveal, intro, scroll badge. */
-export function CubertoHero() {
+export function CubertoHero({ lines, description, scrollAriaLabel }) {
   const reduce = useReducedMotion();
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -124,17 +124,17 @@ export function CubertoHero() {
         style={{ background: "radial-gradient(circle, rgba(0,133,181,0.28) 0%, rgba(0,133,181,0) 70%)" }} />
       <motion.div style={reduce ? undefined : { y, opacity: o }} className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
                 <SplitLines as="h1" delay={0.1}
-          lines={["Complex challenges,", "carefully engineered."]}
+          lines={lines}
           className="m-0 font-bold text-white"
           style={{ fontFamily: "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)", fontSize: "var(--font-hero-size, clamp(2rem, 1.35rem + 2.9vw, 3.5rem))", fontWeight: "var(--font-hero-weight, 800)", lineHeight: "var(--font-hero-line-height, 1.05)", letterSpacing: "var(--font-hero-letter-spacing, -0.035em)" }} />
         <div className="mt-12 flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
           <motion.p {...fade(0.55)} className="m-0 max-w-md text-base leading-relaxed text-slate-300 sm:text-lg">
-            See how OASYS builds reliable software and infrastructure for government departments, hospitals, cities, and enterprises.
+            {description}
           </motion.p>
           <motion.button {...fade(0.7)} type="button"
             onClick={() => document.querySelector("#all-case-studies")?.scrollIntoView({ behavior: "smooth" })}
             className="group relative flex h-28 w-28 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-transparent text-white transition-colors duration-300 hover:bg-white hover:text-[#0b0e14]"
-            aria-label="Scroll to projects">
+            aria-label={scrollAriaLabel}>
             <ArrowDown className="h-6 w-6 transition-transform duration-300 group-hover:translate-y-1" />
           </motion.button>
         </div>

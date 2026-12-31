@@ -147,6 +147,15 @@ import conceptToProductionThumb02Engineering from "./images/concept-to-productio
 import conceptToProductionThumb03Testing from "./images/concept-to-production/thumb_03_testing.jpg";
 import conceptToProductionThumb04Manufacturing from "./images/concept-to-production/thumb_04_manufacturing.jpg";
 import conceptToProductionThumb05Scale from "./images/concept-to-production/thumb_05_scale.jpg";
+import egovGovernanceSummitThumb from "./images/egov/governance-summit-thumb.webp";
+import careersCareersHeroGlossy from "./images/careers/careers-hero-glossy.webp";
+import careersHeroGemini4k from "./images/careers/hero-gemini-4k.webp";
+import careersOasysTeamCollaboration from "./images/careers/oasys-team-collaboration.jpg";
+import leadersLeader1Jpg from "./images/leaders/leader-1.jpg";
+import leadersLeader2Jpg from "./images/leaders/leader-2.jpg";
+import leadersLeader3Jpg from "./images/leaders/leader-3.jpg";
+import leadersLeader4Jpg from "./images/leaders/leader-4.jpg";
+import leadersLeader6Jpg from "./images/leaders/leader-6.jpg";
 // @@registry-imports-end (insert new imports above this line)
 import whitepapersWpIot from "./images/whitepapers/wp-iot.webp";
 
@@ -291,6 +300,15 @@ export const ASSETS = {
   "assets/images/concept-to-production/thumb_03_testing.jpg": conceptToProductionThumb03Testing,
   "assets/images/concept-to-production/thumb_04_manufacturing.jpg": conceptToProductionThumb04Manufacturing,
   "assets/images/concept-to-production/thumb_05_scale.jpg": conceptToProductionThumb05Scale,
+  "assets/images/egov/governance-summit-thumb.webp": egovGovernanceSummitThumb,
+  "assets/images/careers/careers-hero-glossy.webp": careersCareersHeroGlossy,
+  "assets/images/careers/hero-gemini-4k.webp": careersHeroGemini4k,
+  "assets/images/careers/oasys-team-collaboration.jpg": careersOasysTeamCollaboration,
+  "assets/images/leaders/leader-1.jpg": leadersLeader1Jpg,
+  "assets/images/leaders/leader-2.jpg": leadersLeader2Jpg,
+  "assets/images/leaders/leader-3.jpg": leadersLeader3Jpg,
+  "assets/images/leaders/leader-4.jpg": leadersLeader4Jpg,
+  "assets/images/leaders/leader-6.jpg": leadersLeader6Jpg,
   // @@registry-entries-end (insert new entries above this line)
 };
 

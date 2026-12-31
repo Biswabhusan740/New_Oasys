@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "blog",
+  "slug": "blog",
+  "route": "/blog",
+  "category": "resources",
+  "metadata": {
+    "title": "OASYS Engineering Blog"
+  },
+  "sections": [
+    {
+      "id": "blog-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "headline": "OASYS Engineering Blog",
+        "accent": "Practical Notes from Live Systems",
+        "description": "Simple, real-world insights from our teams building AI assistants, cloud platforms, cybersecurity defenses, and public-sector software.",
+        "imageAltFallback": "OASYS Engineering Blog"
+      }
+    },
+    {
+      "id": "blog-stories",
+      "type": "collection-list",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "collection": "blogs",
+        "title": "Latest Stories",
+        "titleMark": "❖",
+        "subtitle": "Ongoing engineering updates from our live public and enterprise deployments.",
+        "slides": [
+          {
+            "id": "slide-1",
+            "title": "How Private AI Helps Route 40,000 Daily Citizen Complaints",
+            "date": "18 November 2026",
+            "slug": "how-ai-is-transforming-odisha-grievance-redressal"
+          },
+          {
+            "id": "slide-2",
+            "title": "Running AI Models Safely Inside State Data Centers",
+            "date": "18 November 2026",
+            "slug": "how-ai-is-transforming-odisha-grievance-redressal"
+          },
+          {
+            "id": "slide-3",
+            "title": "Spotting Unauthorized Construction Quickly with Satellite Maps",
+            "date": "04 November 2026",
+            "slug": "cadastral-mapping-with-satellite-computer-vision"
+          },
+          {
+            "id": "slide-4",
+            "title": "Zero-Trust Security for AI in State Data Centers",
+            "date": "28 October 2026",
+            "slug": "zero-trust-architecture-for-state-data-centers"
+          }
+        ],
+        "slideDotAriaLabel": "Go to slide {n}",
+        "previousAriaLabel": "Previous story",
+        "nextAriaLabel": "Next story",
+        "highlights": [
+          {
+            "title": "Checking 120,000 University Marksheets with 99.4% Accuracy",
+            "date": "27 Oct 2026",
+            "href": "/blog/reconciling-millions-of-academic-credentials-ocr"
+          },
+          {
+            "title": "24-Hour Security Monitoring Across 2,000+ Government Systems",
+            "date": "15 Sep 2026",
+            "href": "/blog/defending-civic-infrastructure-threat-hunting",
+            "imageAlt": "24-hour threat monitoring across government systems"
+          },
+          {
+            "title": "Preventing Grain Spoilage with Smart Warehouse Sensors",
+            "date": "19 Oct 2026",
+            "href": "/blog/predictive-grain-warehouse-spoilage-telemetry",
+            "imageAlt": "Smart warehouse sensors preventing grain spoilage"
+          }
+        ]
+      }
+    },
+    {
+      "id": "blog-archive",
+      "type": "collection-list",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "collection": "blogs",
+        "anchor": "journal-archive",
+        "allCategoryLabel": "All",
+        "title": "All Blog Articles",
+        "summary": "Page {page} of {total} · {count} articles",
+        "articleMeta": "{date} · {readingTime}",
+        "pagination": {
+          "previousLabel": "Previous",
+          "nextLabel": "Next",
+          "previousAriaLabel": "Previous page",
+          "nextAriaLabel": "Next page",
+          "pageAriaLabel": "Go to page {n}"
+        }
+      }
+    }
+  ]
+}

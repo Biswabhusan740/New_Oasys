@@ -13,7 +13,14 @@ import {
 } from "../../data/whitePapers";
 import useSmoothParallaxScroll from "../../hooks/useSmoothParallaxScroll";
 import WhitePaperBookCover from "../../components/resources/WhitePaperBookCover";
+import { getSection } from "@/services/content/pageContent";
+import { fillText } from "@/services/content/textTemplate";
+import page_white_papers from "@/content/pages/resources/white-papers.json";
 import "./whitepapers.css";
+
+const page = page_white_papers;
+const hero = getSection(page, "white-papers-hero");
+const library = getSection(page, "white-papers-library");
 
 /**
  * White Papers Hub (/white-papers)
@@ -24,7 +31,7 @@ export default function WhitePapersPage() {
   useSmoothParallaxScroll();
   const heroRef = useRef(null);
   const reduceMotion = useReducedMotion();
-  const [activeTopic, setActiveTopic] = useState("All topics");
+  const [activeTopic, setActiveTopic] = useState(library.allTopicsLabel);
   const [query, setQuery] = useState("");
   const [sortBy, setSortBy] = useState("newest");
 
@@ -46,7 +53,7 @@ export default function WhitePapersPage() {
     const q = query.trim().toLowerCase();
     let list = WHITE_PAPERS.filter((item) => {
       const topicMatch =
-        activeTopic === "All topics" || item.topic === activeTopic;
+        activeTopic === library.allTopicsLabel || item.topic === activeTopic;
       if (!topicMatch) return false;
       if (!q) return true;
       return (
@@ -91,24 +98,23 @@ export default function WhitePapersPage() {
                 <i className="wp-hero__accent-orange" />
               </span>
               <h1 className="wp-hero__title">
-                OASYS White Papers
+                {hero.headline}
                 <span className="wp-hero__title-accent">
-                  Practical guides for IT decision-makers
+                  {hero.accent}
                 </span>
               </h1>
               <p className="wp-hero__desc">
-                Compare technical options, plan implementation and decide what to
-                ask vendors before your next technology investment.
+                {hero.description}
               </p>
               <div className="wp-hero__meta">
-                <span>{WHITE_PAPERS.length} technical guides</span>
+                <span>{fillText(hero.countLabel, { count: WHITE_PAPERS.length })}</span>
                 <span className="wp-hero__dot" aria-hidden="true" />
-                <span>Written by OASYS engineering &amp; advisory teams</span>
+                <span>{hero.byline}</span>
               </div>
             </motion.div>
 
             {/* Tactile fanned stack of real clickable white paper booklets */}
-            <div className="wp-hero__fan" aria-label="Featured white papers">
+            <div className="wp-hero__fan" aria-label={hero.fanAriaLabel}>
               {featuredFan[1] && (
                 <motion.div
                   className="wp-fan-item wp-fan-item--left"
@@ -174,13 +180,13 @@ export default function WhitePapersPage() {
       </section>
 
       {/* ── Filterable White Paper Library ── */}
-      <section className="wp-library" aria-label="White paper library">
+      <section className="wp-library" aria-label={library.ariaLabel}>
         <div className="wp-container">
           <div className="wp-toolbar">
             <div className="wp-toolbar__heading">
-              <h2 className="wp-toolbar__title">All white papers</h2>
+              <h2 className="wp-toolbar__title">{library.title}</h2>
               <span className="wp-toolbar__count">
-                {filtered.length} {filtered.length === 1 ? "result" : "results"}
+                {filtered.length} {filtered.length === 1 ? library.resultLabels.one : library.resultLabels.other}
               </span>
             </div>
 
@@ -190,10 +196,10 @@ export default function WhitePapersPage() {
                 <input
                   type="search"
                   className="wp-search__input"
-                  placeholder="Search white papers"
+                  placeholder={library.searchPlaceholder}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  aria-label="Search white papers"
+                  aria-label={library.searchAriaLabel}
                 />
               </label>
 
@@ -201,11 +207,11 @@ export default function WhitePapersPage() {
                 className="wp-sort"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                aria-label="Sort white papers"
+                aria-label={library.sortAriaLabel}
               >
-                <option value="newest">Newest first</option>
-                <option value="az">Title A&ndash;Z</option>
-                <option value="pages">Most pages</option>
+                {library.sortOptions.map((option) => (
+                  <option key={option.value} value={option.value}>{option.label}</option>
+                ))}
               </select>
             </div>
           </div>
@@ -213,7 +219,7 @@ export default function WhitePapersPage() {
           <div
             className="wp-filters"
             role="tablist"
-            aria-label="Filter white papers by topic"
+            aria-label={library.filtersAriaLabel}
           >
             {WHITE_PAPER_TOPICS.map((topic) => {
               const active = topic === activeTopic;
@@ -234,20 +240,19 @@ export default function WhitePapersPage() {
 
           {filtered.length === 0 ? (
             <div className="wp-empty">
-              <h3>No matching white papers</h3>
+              <h3>{library.emptyState.title}</h3>
               <p>
-                Try clearing your search term or selecting a different topic to
-                view the full library.
+                {library.emptyState.text}
               </p>
               <button
                 type="button"
                 className="wp-filter-btn is-active"
                 onClick={() => {
-                  setActiveTopic("All topics");
+                  setActiveTopic(library.allTopicsLabel);
                   setQuery("");
                 }}
               >
-                Show all white papers
+                {library.emptyState.resetLabel}
               </button>
             </div>
           ) : (
@@ -267,7 +272,7 @@ export default function WhitePapersPage() {
                   <Link
                     to={`/white-papers/${paper.slug}`}
                     className="wp-shelf-item"
-                    aria-label={`${paper.title} — ${paper.format}, ${paper.pages} pages. View paper`}
+                    aria-label={fillText(library.cardAriaLabel, { title: paper.title, format: paper.format, pages: paper.pages })}
                   >
                     <WhitePaperBookCover
                       title={paper.title}
@@ -280,11 +285,11 @@ export default function WhitePapersPage() {
                       <span className="wp-shelf-item__meta">
                         <FileText strokeWidth={1.65} aria-hidden="true" />
                         <span>
-                          {paper.format} &middot; {paper.pages} pages
+                          {fillText(library.cardMeta, { format: paper.format, pages: paper.pages })}
                         </span>
                       </span>
                       <span className="wp-shelf-item__cta">
-                        <span>View Paper</span>
+                        <span>{library.cardCtaLabel}</span>
                         <ArrowRight strokeWidth={1.9} aria-hidden="true" />
                       </span>
                     </div>

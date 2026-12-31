@@ -7,15 +7,17 @@ import ResourceLayout from "../../components/ResourceChrome";
 import WebinarParticleHero from "../../components/WebinarParticleHero";
 import useSiena from "../../common/customHooks/useSiena";
 
-const TOPICS = [
-  "All",
-  "AI",
-  "Digital Services",
-  "Infrastructure",
-  "Security",
-  "GIS",
-  "Enterprise"
-];
+import { getSection } from "@/services/content/pageContent";
+import { fillText } from "@/services/content/textTemplate";
+import { getEmail } from "@/services/content/contactDetails";
+import page_webinars from "@/content/pages/resources/webinars.json";
+
+const page = page_webinars;
+const hero = getSection(page, "webinars-hero");
+const upcoming = getSection(page, "webinars-upcoming");
+const past = getSection(page, "webinars-past");
+
+const TOPICS = hero.topics;
 
 export default function WebinarsPage() {
   const archiveRef = useRef(null);
@@ -78,7 +80,7 @@ export default function WebinarsPage() {
       {/* ── Hero Section (Untouched) ── */}
       <WebinarParticleHero
         activeTopic={topic}
-        title="Webinars for what comes next."
+        title={hero.headline}
         topics={TOPICS}
         onTopicChange={(selectedTopic) => setTopic(selectedTopic)}
       />
@@ -87,11 +89,11 @@ export default function WebinarsPage() {
       <section
         ref={upcomingRef}
         className="resource-block publication-width upcoming-events-section"
-        id="upcoming-events"
+        id={upcoming.anchor}
       >
         <SectionIntro
-          title="Upcoming Events"
-          subtitle="Join live sessions, system walkthroughs, and Q&A with our engineering team."
+          title={upcoming.title}
+          subtitle={upcoming.subtitle}
         />
 
         {activeUpcoming ? (
@@ -136,16 +138,20 @@ export default function WebinarsPage() {
                           </p>
                           <div className="flex flex-wrap items-center justify-between gap-4">
                             <div className="stories-slide-date">
-                              {formattedDate} · {formattedTime} IST · {event.duration} · Hosted by{" "}
-                              {event.speaker.name}
+                              {fillText(upcoming.slideSummary, {
+                                date: formattedDate,
+                                time: formattedTime,
+                                duration: event.duration,
+                                speaker: event.speaker.name
+                              })}
                             </div>
                             <a
                               className="oasys-cta oasys-cta--primary !min-h-0 !py-2.5 !px-5 !text-sm"
-                              href={`mailto:info@oasystspl.com?subject=${encodeURIComponent(
-                                `Webinar registration: ${event.title}`
+                              href={`mailto:${getEmail("general").address}?subject=${encodeURIComponent(
+                                fillText(upcoming.registerSubject, { title: event.title })
                               )}`}
                             >
-                              <span>Register for Live Session</span>
+                              <span>{upcoming.registerLabel}</span>
                               <ArrowUpRight className="h-3.5 w-3.5" />
                             </a>
                           </div>
@@ -157,7 +163,7 @@ export default function WebinarsPage() {
               </div>
 
               {hasMultipleUpcoming && (
-                <div className="carousel-indicators" aria-label="Upcoming event slides">
+                <div className="carousel-indicators" aria-label={upcoming.indicatorsAriaLabel}>
                   {filteredUpcoming.map((event, idx) => (
                     <button
                       key={event.id || event.title}
@@ -167,7 +173,7 @@ export default function WebinarsPage() {
                           ? "carousel-dot active"
                           : "carousel-dot"
                       }
-                      aria-label={`Show upcoming webinar ${idx + 1}: ${event.title}`}
+                      aria-label={fillText(upcoming.dotAriaLabel, { n: idx + 1, title: event.title })}
                       onClick={() => setUpcomingSlide(idx)}
                     />
                   ))}
@@ -180,7 +186,7 @@ export default function WebinarsPage() {
                 <button
                   type="button"
                   className="carousel-nav-btn carousel-nav-prev"
-                  aria-label="Previous upcoming webinar"
+                  aria-label={upcoming.previousAriaLabel}
                   onClick={handlePrevUpcoming}
                 >
                   <ChevronLeft className="h-5 w-5" />
@@ -188,7 +194,7 @@ export default function WebinarsPage() {
                 <button
                   type="button"
                   className="carousel-nav-btn carousel-nav-next"
-                  aria-label="Next upcoming webinar"
+                  aria-label={upcoming.nextAriaLabel}
                   onClick={handleNextUpcoming}
                 >
                   <ChevronRight className="h-5 w-5" />
@@ -199,26 +205,26 @@ export default function WebinarsPage() {
         ) : (
           <div className="rounded-2xl border border-slate-200/80 bg-white/70 p-8 text-center">
             <p className="text-base text-slate-600 mb-4">
-              No upcoming webinars in {topic} right now. Browse recorded sessions below or view all topics.
+              {fillText(upcoming.emptyState.message, { topic })}
             </p>
             <button
               type="button"
               onClick={() => setTopic("All")}
               className="oasys-cta oasys-cta--primary !min-h-0 !py-2.5 !px-5 !text-sm"
             >
-              <span>Show all topics</span>
+              <span>{upcoming.emptyState.resetLabel}</span>
             </button>
           </div>
         )}
       </section>
 
       {/* ── 2. Past Events (Supports N recorded webinars) ── */}
-      <section className="webinar-archive" id="past-events">
+      <section className="webinar-archive" id={past.anchor}>
         <div className="publication-width">
           <div className="archive-heading">
             <SectionIntro
-              title="Past Events"
-              subtitle="Watch recorded sessions on demand and review key takeaways."
+              title={past.title}
+              subtitle={past.subtitle}
             />
             {!showArchive && filteredPast.length > 1 && (
               <div className="archive-controls">
@@ -228,7 +234,7 @@ export default function WebinarsPage() {
                     archiveRef.current?.scrollBy({ left: -520, behavior: "smooth" })
                   }
                 >
-                  ← Previous
+                  {past.previousLabel}
                 </button>
                 <button
                   type="button"
@@ -236,7 +242,7 @@ export default function WebinarsPage() {
                     archiveRef.current?.scrollBy({ left: 520, behavior: "smooth" })
                   }
                 >
-                  Next →
+                  {past.nextLabel}
                 </button>
               </div>
             )}
@@ -279,19 +285,19 @@ export default function WebinarsPage() {
                         <p>{event.description}</p>
 
                         <div className="past-video-speaker">
-                          <span>Led by:</span>
+                          <span>{past.speakerPrefix}</span>
                           <b>
-                            {event.speaker.name} · {event.speaker.role}
+                            {fillText(past.speakerSummary, { name: event.speaker.name, role: event.speaker.role })}
                           </b>
                         </div>
 
                         <div className="past-video-actions">
                           <a
-                            href={`/webinars/${detailIndex}#watch`}
+                            href={fillText(past.watchHref, { index: detailIndex })}
                             className="oasys-cta oasys-cta--primary !min-h-0 !py-2.5 !px-5 !text-sm flex-1 !justify-center"
                           >
                             <Play className="h-3.5 w-3.5 fill-current" />
-                            <span>Watch Recording</span>
+                            <span>{past.watchLabel}</span>
                           </a>
                         </div>
                       </div>
@@ -306,22 +312,22 @@ export default function WebinarsPage() {
                   className="view-archive-button"
                   onClick={() => setShowArchive(!showArchive)}
                 >
-                  {showArchive ? "Return to carousel" : "See all past events"}
-                  <span>{showArchive ? "\u2191" : "\u2193"}</span>
+                  {showArchive ? past.collapseLabel : past.showAllLabel}
+                  <span>{showArchive ? past.collapseIcon : past.showAllIcon}</span>
                 </button>
               )}
             </>
           ) : (
             <div className="rounded-2xl border border-slate-200/80 bg-white/70 p-8 text-center">
               <p className="text-base text-slate-600 mb-4">
-                No past webinars in {topic} yet.
+                {fillText(past.emptyState.message, { topic })}
               </p>
               <button
                 type="button"
                 onClick={() => setTopic("All")}
                 className="oasys-cta oasys-cta--primary !min-h-0 !py-2.5 !px-5 !text-sm"
               >
-                <span>Show all topics</span>
+                <span>{past.emptyState.resetLabel}</span>
               </button>
             </div>
           )}

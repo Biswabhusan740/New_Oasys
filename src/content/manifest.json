@@ -551,7 +551,7 @@
       "dynamic": false,
       "contentFile": "pages/resources/index.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "blog",
@@ -562,7 +562,7 @@
       "dynamic": false,
       "contentFile": "pages/resources/blog.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "blog-detail",
@@ -590,7 +590,7 @@
       "dynamic": false,
       "contentFile": "pages/resources/webinars.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "webinar-detail",
@@ -623,7 +623,7 @@
       "dynamic": false,
       "contentFile": "pages/resources/case-studies.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "case-study-detail",
@@ -651,7 +651,7 @@
       "dynamic": false,
       "contentFile": "pages/resources/press-releases.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "white-papers",
@@ -662,7 +662,7 @@
       "dynamic": false,
       "contentFile": "pages/resources/white-papers.json",
       "status": "active",
-      "contentStatus": "pending"
+      "contentStatus": "ready"
     },
     {
       "id": "white-paper-detail",

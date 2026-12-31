@@ -21,6 +21,15 @@ import { CASE_STUDIES, SECTORS } from "../../data/caseStudies";
 import ResourceLayout from "../../components/ResourceChrome";
 import { CubertoHero, GetInTouchCta, ScrollMarquee, SplitLines, useSmoothScroll } from "./CaseStudiesMotion";
 
+import { getSection } from "@/services/content/pageContent";
+import { fillText } from "@/services/content/textTemplate";
+import page_case_studies from "@/content/pages/resources/case-studies.json";
+
+const page = page_case_studies;
+const hero = getSection(page, "case-studies-hero");
+const listing = getSection(page, "case-studies-listing");
+const cta = getSection(page, "case-studies-cta");
+
 const ITEMS_PER_PAGE = 6;
 const SMOOTH_SPRING = { stiffness: 90, damping: 24, mass: 0.5 };
 
@@ -120,7 +129,7 @@ function CubertoCaseCard({ study, index }) {
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="pointer-events-none hidden md:flex absolute left-0 top-0 h-24 w-24 items-center justify-center rounded-full bg-white text-[#0F2A45] text-sm font-bold tracking-wide shadow-2xl"
           >
-            <span>View</span>
+            <span>{listing.cardCursorLabel}</span>
           </motion.div>
         </motion.div>
 
@@ -201,12 +210,12 @@ export default function CaseStudiesPage() {
     <ResourceLayout>
       <div className="bg-white text-[#0F2A45] min-h-screen">
         {/* ── 1. REALISTIC EDITORIAL HERO ── */}
-        <CubertoHero />
-        <ScrollMarquee text="Selected work" />
+        <CubertoHero lines={hero.headlineLines} description={hero.description} scrollAriaLabel={hero.scrollAriaLabel} />
+        <ScrollMarquee text={hero.marqueeText} />
 
         {/* ── 2. CUBERTO-STYLE STAGGERED DARK GALLERY ── */}
         <section
-          id="all-case-studies"
+          id={listing.anchor}
           ref={archiveRef}
           className="relative bg-white py-20 sm:py-24 lg:py-28"
         >
@@ -215,7 +224,7 @@ export default function CaseStudiesPage() {
             <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
               <div>
                 <SplitLines
-                  lines={["Featured projects"]}
+                  lines={[listing.heading]}
                   className="m-0 font-bold text-[#0F2A45] tracking-tight"
                   style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(2.25rem, 4.5vw, 3.75rem)", lineHeight: 1.05 }}
                 />
@@ -232,7 +241,7 @@ export default function CaseStudiesPage() {
                   }`}
                 >
                   <ListFilter className="h-3.5 w-3.5" />
-                  <span>Paginated</span>
+                  <span>{listing.viewToggle.paginatedLabel}</span>
                 </button>
                 <button
                   type="button"
@@ -244,7 +253,7 @@ export default function CaseStudiesPage() {
                   }`}
                 >
                   <Grid className="h-3.5 w-3.5" />
-                  <span>Show All</span>
+                  <span>{listing.viewToggle.showAllLabel}</span>
                 </button>
               </div>
             </div>
@@ -277,7 +286,7 @@ export default function CaseStudiesPage() {
                 <Search className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 h-4 w-4 text-[#475569]" />
                 <input
                   type="text"
-                  placeholder="Search projects..."
+                  placeholder={listing.searchPlaceholder}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   className="w-full border-0 border-b border-slate-300 bg-transparent pl-7 pr-7 py-2 text-sm text-[#0F2A45] placeholder:text-[#64748B] outline-none focus:border-[#0085B8] transition-colors"
@@ -286,7 +295,7 @@ export default function CaseStudiesPage() {
                   <button
                     type="button"
                     onClick={() => setQuery("")}
-                    aria-label="Clear search"
+                    aria-label={listing.clearSearchAriaLabel}
                     className="absolute right-0 top-1/2 -translate-y-1/2 text-[#475569] hover:text-[#0F2A45] cursor-pointer"
                   >
                     <X className="h-4 w-4" />
@@ -299,7 +308,7 @@ export default function CaseStudiesPage() {
             {filteredStudies.length === 0 && (
               <div className="py-20 text-center">
                 <p className="text-xl font-semibold text-[#475569]">
-                  No case studies found matching your criteria.
+                  {listing.emptyState.message}
                 </p>
                 <button
                   type="button"
@@ -309,7 +318,7 @@ export default function CaseStudiesPage() {
                     setActiveCategory("All");
                   }}
                 >
-                  <span>Reset Filters</span>
+                  <span>{listing.emptyState.resetLabel}</span>
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
@@ -326,9 +335,11 @@ export default function CaseStudiesPage() {
             {viewMode === "paginated" && totalPages > 1 && (
               <div className="mt-20 pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <span className="text-xs sm:text-sm text-[#475569]">
-                  Showing {(currentPage - 1) * ITEMS_PER_PAGE + 1}–
-                  {Math.min(currentPage * ITEMS_PER_PAGE, filteredStudies.length)} of{" "}
-                  {filteredStudies.length} Case Studies
+                  {fillText(listing.pagination.summary, {
+                    from: (currentPage - 1) * ITEMS_PER_PAGE + 1,
+                    to: Math.min(currentPage * ITEMS_PER_PAGE, filteredStudies.length),
+                    total: filteredStudies.length,
+                  })}
                 </span>
 
                 <div className="flex items-center gap-2">
@@ -339,7 +350,7 @@ export default function CaseStudiesPage() {
                     className="inline-flex items-center gap-1 rounded-full border border-slate-300 px-4 py-1.5 text-xs font-semibold text-[#0F2A45] transition hover:bg-[#F3F6F9] disabled:opacity-35 cursor-pointer"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
-                    <span>Prev</span>
+                    <span>{listing.pagination.previousLabel}</span>
                   </button>
 
                   {Array.from({ length: totalPages }, (_, i) => i + 1).map(
@@ -365,7 +376,7 @@ export default function CaseStudiesPage() {
                     onClick={() => handlePageChange(currentPage + 1)}
                     className="inline-flex items-center gap-1 rounded-full border border-slate-300 px-4 py-1.5 text-xs font-semibold text-[#0F2A45] transition hover:bg-[#F3F6F9] disabled:opacity-35 cursor-pointer"
                   >
-                    <span>Next</span>
+                    <span>{listing.pagination.nextLabel}</span>
                     <ChevronRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
@@ -376,10 +387,10 @@ export default function CaseStudiesPage() {
 
         {/* ── 3. GET IN TOUCH ── */}
         <GetInTouchCta
-          title={["Working on a", "similar project?"]}
-          text="Talk directly with our senior engineers about your goals, system size, and rollout plan."
-          label="Get in touch"
-          to="/contact"
+          title={cta.titleLines}
+          text={cta.text}
+          label={cta.cta.label}
+          to={cta.cta.href}
           LinkComponent={Link}
         />
       </div>

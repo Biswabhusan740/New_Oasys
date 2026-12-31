@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "resources",
+  "slug": "resources",
+  "route": "/resources",
+  "category": "resources",
+  "metadata": {
+    "title": "OASYS Resource Center"
+  },
+  "sections": [
+    {
+      "id": "resources-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "headline": "OASYS Resource Center",
+        "accent": "Blogs, Webinars, Case Studies & Press Releases"
+      }
+    },
+    {
+      "id": "resources-blogs",
+      "type": "collection-list",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "collection": "blogs",
+        "anchor": "blogs",
+        "title": "Blogs",
+        "titleFilteredPrefix": "Blogs — ",
+        "subtitle": "Practical engineering articles, system guides, and lessons learned from OASYS teams.",
+        "disciplines": [
+          "All Disciplines",
+          "E-Governance",
+          "Cloud & Infrastructure",
+          "Cybersecurity",
+          "Geospatial & GIS",
+          "Enterprise ERP"
+        ],
+        "emptyState": {
+          "message": "No blog posts match this topic yet.",
+          "ctaLabel": "Show All Blogs",
+          "ctaIcon": "↺"
+        },
+        "readLabel": "Read Blog →",
+        "viewAll": {
+          "label": "View All Blogs",
+          "href": "/blog",
+          "icon": "→"
+        }
+      }
+    },
+    {
+      "id": "resources-webinars",
+      "type": "collection-list",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "collection": "webinars",
+        "anchor": "webinars",
+        "title": "Webinars",
+        "subtitle": "Live demos and Q&A sessions hosted by OASYS engineers.",
+        "featuredId": "w002",
+        "cta": {
+          "label": "Explore Webinars",
+          "href": "/webinar",
+          "icon": "→"
+        }
+      }
+    },
+    {
+      "id": "resources-quote",
+      "type": "rich-text",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "quote": "“We don’t build software just for test labs. When a platform serves millions of citizens every day from a state data center, keeping data safe, staying online, and making sure no request is lost aren’t extra features — they’re a promise to the public.”",
+        "attribution": "— OASYS Engineering Team · Bhubaneswar & Hyderabad"
+      }
+    },
+    {
+      "id": "resources-case-studies",
+      "type": "collection-list",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "collection": "case-studies",
+        "anchor": "case-studies",
+        "title": "Case Studies",
+        "subtitle": "Real projects and proven results across government, healthcare, and business systems.",
+        "previousAriaLabel": "Previous case study",
+        "nextAriaLabel": "Next case study",
+        "readLabel": "Read Case Study",
+        "viewAll": {
+          "label": "View All Case Studies",
+          "href": "/case-studies",
+          "icon": "→"
+        }
+      }
+    },
+    {
+      "id": "resources-press",
+      "type": "collection-list",
+      "order": 6,
+      "enabled": true,
+      "content": {
+        "collection": "press-releases",
+        "anchor": "press-releases",
+        "title": "Press Releases",
+        "subtitle": "Company news, government partnerships, ISO certifications, and CMMI Level 5 milestones.",
+        "readLabel": "Read Press Release",
+        "viewAll": {
+          "label": "View All Press Releases",
+          "href": "/press",
+          "icon": "→"
+        }
+      }
+    }
+  ]
+}

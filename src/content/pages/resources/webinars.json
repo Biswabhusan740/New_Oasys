@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "webinars",
+  "slug": "webinar",
+  "route": "/webinar",
+  "category": "resources",
+  "metadata": {
+    "title": "Webinars"
+  },
+  "sections": [
+    {
+      "id": "webinars-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "headline": "Webinars for what comes next.",
+        "topics": [
+          "All",
+          "AI",
+          "Digital Services",
+          "Infrastructure",
+          "Security",
+          "GIS",
+          "Enterprise"
+        ]
+      }
+    },
+    {
+      "id": "webinars-upcoming",
+      "type": "collection-list",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "collection": "webinars",
+        "anchor": "upcoming-events",
+        "title": "Upcoming Events",
+        "subtitle": "Join live sessions, system walkthroughs, and Q&A with our engineering team.",
+        "slideSummary": "{date} · {time} IST · {duration} · Hosted by {speaker}",
+        "registerLabel": "Register for Live Session",
+        "registerSubject": "Webinar registration: {title}",
+        "indicatorsAriaLabel": "Upcoming event slides",
+        "dotAriaLabel": "Show upcoming webinar {n}: {title}",
+        "previousAriaLabel": "Previous upcoming webinar",
+        "nextAriaLabel": "Next upcoming webinar",
+        "emptyState": {
+          "message": "No upcoming webinars in {topic} right now. Browse recorded sessions below or view all topics.",
+          "resetLabel": "Show all topics"
+        }
+      }
+    },
+    {
+      "id": "webinars-past",
+      "type": "collection-list",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "collection": "webinars",
+        "anchor": "past-events",
+        "title": "Past Events",
+        "subtitle": "Watch recorded sessions on demand and review key takeaways.",
+        "previousLabel": "← Previous",
+        "nextLabel": "Next →",
+        "speakerPrefix": "Led by:",
+        "speakerSummary": "{name} · {role}",
+        "watchLabel": "Watch Recording",
+        "watchHref": "/webinars/{index}#watch",
+        "showAllLabel": "See all past events",
+        "showAllIcon": "↓",
+        "collapseLabel": "Return to carousel",
+        "collapseIcon": "↑",
+        "emptyState": {
+          "message": "No past webinars in {topic} yet.",
+          "resetLabel": "Show all topics"
+        }
+      }
+    }
+  ]
+}

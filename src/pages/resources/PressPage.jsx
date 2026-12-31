@@ -20,6 +20,15 @@ import ResourceLayout from "../../components/ResourceChrome";
 import PressMarqueeHero from "../../components/resources/PressMarqueeHero";
 import MediaCoverageBanner from "../../components/resources/MediaCoverageBanner";
 
+import { getSection } from "@/services/content/pageContent";
+import page_press from "@/content/pages/resources/press-releases.json";
+
+const page = page_press;
+const hero = getSection(page, "press-releases-hero");
+const coverage = getSection(page, "press-releases-coverage");
+const listing = getSection(page, "press-releases-listing");
+const mediaKit = getSection(page, "press-releases-media-kit");
+
 const ITEMS_PER_PAGE = 6;
 
 function formatPressDate(isoDate) {
@@ -108,21 +117,21 @@ export default function PressPage() {
     <ResourceLayout>
       {/* ── Full-Bleed 3D Marquee Hero (100% Local OASYS & Gemini News Assets) ── */}
       <PressMarqueeHero
-        titlePrimary="Press & Media"
-        titleAccent="Newsroom."
+        titlePrimary={hero.headline}
+        titleAccent={hero.accent}
       />
 
       {/* ── Diagonal Broadcast Media Coverage Banner (Real Official OASYS Logo) ── */}
       <MediaCoverageBanner
-        title="Media Coverage"
-        description="Explore how Oasys is featured across leading publications and industry platforms."
-        ctaLabel="View Coverage"
-        ctaTarget="#press-feed"
+        title={coverage.title}
+        description={coverage.description}
+        ctaLabel={coverage.cta.label}
+        ctaTarget={coverage.cta.href}
       />
 
       {/* ── Press Releases Section (Clean Surface · Zero Horizontal Lines) ── */}
       <section
-        id="press-feed"
+        id={listing.anchor}
         ref={listRef}
         className="w-full bg-[#F6F9FC] pt-10 pb-24 sm:pt-12 sm:pb-28"
       >
@@ -144,7 +153,7 @@ export default function PressPage() {
                     }`}
                     style={{ fontFamily: "var(--font-heading)" }}
                   >
-                    {item === "PRESS RELEASE" ? "Press Releases" : item}
+                    {listing.categoryLabels[item] ?? item}
                   </button>
                 );
               })}
@@ -154,14 +163,14 @@ export default function PressPage() {
               {/* Properly Padded Pill Year Selector */}
               <div className="relative">
                 <select
-                  aria-label="Filter by year"
+                  aria-label={listing.yearFilterAriaLabel}
                   value={year}
                   onChange={(e) => setYear(e.target.value)}
                   className="min-h-[44px] w-full sm:w-auto appearance-none rounded-full border-0 bg-white pl-5 pr-11 py-2.5 text-sm font-semibold text-[#0F2A45] shadow-[0_4px_14px_-6px_rgba(15,42,69,0.12)] outline-none transition hover:text-[#0085B8] focus:ring-2 focus:ring-[#0085B8]/35 cursor-pointer"
                 >
                   {availableYears.map((yr) => (
                     <option key={yr} value={yr}>
-                      {yr === "All" ? "All Years" : yr}
+                      {yr === "All" ? listing.allYearsLabel : yr}
                     </option>
                   ))}
                 </select>
@@ -181,13 +190,13 @@ export default function PressPage() {
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search announcements..."
+                  placeholder={listing.searchPlaceholder}
                   className="min-h-[44px] w-full rounded-full border-0 bg-white pl-11 pr-10 py-2.5 text-sm text-[#0F2A45] placeholder:text-[#64748B] shadow-[0_4px_14px_-6px_rgba(15,42,69,0.12)] outline-none transition focus:ring-2 focus:ring-[#0085B8]/35"
                 />
                 {query && (
                   <button
                     type="button"
-                    aria-label="Clear search"
+                    aria-label={listing.clearSearchAriaLabel}
                     onClick={() => setQuery("")}
                     className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#64748B] transition hover:bg-[#F1F5F9] hover:text-[#0F2A45] cursor-pointer border-0 bg-transparent"
                   >
@@ -291,11 +300,11 @@ export default function PressPage() {
                     "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)",
                 }}
               >
-                Latest Dispatches
+                {listing.heading}
               </h2>
               <span className="text-sm font-medium text-[#64748B]">
                 {filteredItems.length}{" "}
-                {filteredItems.length === 1 ? "report" : "reports"}
+                {filteredItems.length === 1 ? listing.countLabels.one : listing.countLabels.other}
               </span>
             </div>
           )}
@@ -307,10 +316,10 @@ export default function PressPage() {
                 className="m-0 text-xl font-semibold text-[#0F2A45]"
                 style={{ fontFamily: "var(--font-heading)" }}
               >
-                No announcements match your filters.
+                {listing.emptyState.title}
               </p>
               <p className="m-0 mt-2 text-sm text-[#64748B]">
-                Try clearing your search or selecting another year.
+                {listing.emptyState.text}
               </p>
               <button
                 type="button"
@@ -321,7 +330,7 @@ export default function PressPage() {
                 }}
                 className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#0085B8] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#006f9a] cursor-pointer border-0"
               >
-                <span>View all releases</span>
+                <span>{listing.emptyState.resetLabel}</span>
                 <ArrowRight className="h-4 w-4" />
               </button>
             </div>
@@ -407,7 +416,7 @@ export default function PressPage() {
           {totalPages > 1 && (
             <div className="mt-16 flex flex-col sm:flex-row items-center justify-between gap-4">
               <span className="text-sm text-[#64748B]">
-                Page <strong className="text-[#0F2A45]">{currentPage}</strong> of{" "}
+                {listing.pagination.pageLabel} <strong className="text-[#0F2A45]">{currentPage}</strong> {listing.pagination.ofLabel}{" "}
                 <strong className="text-[#0F2A45]">{totalPages}</strong>
               </span>
 
@@ -419,7 +428,7 @@ export default function PressPage() {
                   className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-white px-5 py-2 text-xs font-semibold text-[#0F2A45] shadow-[0_4px_14px_-6px_rgba(15,42,69,0.12)] transition hover:text-[#0085B8] disabled:opacity-40 cursor-pointer border-0"
                 >
                   <ChevronLeft className="h-4 w-4" />
-                  <span>Previous</span>
+                  <span>{listing.pagination.previousLabel}</span>
                 </button>
 
                 {Array.from({ length: totalPages }, (_, idx) => idx + 1).map(
@@ -445,7 +454,7 @@ export default function PressPage() {
                   onClick={() => handlePageChange(currentPage + 1)}
                   className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-white px-5 py-2 text-xs font-semibold text-[#0F2A45] shadow-[0_4px_14px_-6px_rgba(15,42,69,0.12)] transition hover:text-[#0085B8] disabled:opacity-40 cursor-pointer border-0"
                 >
-                  <span>Next</span>
+                  <span>{listing.pagination.nextLabel}</span>
                   <ChevronRight className="h-4 w-4" />
                 </button>
               </div>
@@ -467,7 +476,7 @@ export default function PressPage() {
                     "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)",
                 }}
               >
-                Media Inquiries &amp; Press Kit
+                {mediaKit.heading}
               </h3>
               <p className="m-0 mt-3 text-sm text-slate-300 leading-relaxed">
                 {MEDIA_CONTACT.name} — {MEDIA_CONTACT.title}

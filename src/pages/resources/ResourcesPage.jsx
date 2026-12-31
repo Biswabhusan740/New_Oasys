@@ -10,15 +10,19 @@ import { BLOG_POSTS } from "../../data/blog";
 import { CASE_STUDIES } from "../../data/caseStudies";
 import { WEBINARS } from "../../data/webinars";
 import { PRESS_RELEASES } from "../../data/pressReleases";
+import { getSection } from "@/services/content/pageContent";
+import page_resources from "@/content/pages/resources/index.json";
 
-const DISCIPLINES = [
-  "All Disciplines",
-  "E-Governance",
-  "Cloud & Infrastructure",
-  "Cybersecurity",
-  "Geospatial & GIS",
-  "Enterprise ERP"
-];
+const page = page_resources;
+const hero = getSection(page, "resources-hero");
+const blogsSec = getSection(page, "resources-blogs");
+const webinarsSec = getSection(page, "resources-webinars");
+const quoteSec = getSection(page, "resources-quote");
+const casesSec = getSection(page, "resources-case-studies");
+const pressSec = getSection(page, "resources-press");
+
+const DISCIPLINES = blogsSec.disciplines;
+const ALL_DISCIPLINES = DISCIPLINES[0];
 
 function ParallaxImage({
   src,
@@ -68,7 +72,7 @@ function ParallaxLayer({
 }
 
 export default function ResourcesPage() {
-  const [selectedDiscipline, setSelectedDiscipline] = useState("All Disciplines");
+  const [selectedDiscipline, setSelectedDiscipline] = useState(ALL_DISCIPLINES);
   const [activeCaseIndex, setActiveCaseIndex] = useState(0);
   const [slideDirection, setSlideDirection] = useState(1);
 
@@ -104,7 +108,7 @@ export default function ResourcesPage() {
     };
   }, []);
 
-  const featuredWebinar = WEBINARS.find((w) => w.id === "w002") || WEBINARS.find((w) => w.category === "Cybersecurity") || WEBINARS[0];
+  const featuredWebinar = WEBINARS.find((w) => w.id === webinarsSec.featuredId) || WEBINARS.find((w) => w.category === "Cybersecurity") || WEBINARS[0];
   const latestPress = PRESS_RELEASES && PRESS_RELEASES.length > 0 ? PRESS_RELEASES[0] : null;
   const activeCase = CASE_STUDIES[activeCaseIndex] || CASE_STUDIES[0];
 
@@ -126,7 +130,7 @@ export default function ResourcesPage() {
   });
 
   const filteredPosts = nonAiPosts.filter((post) => {
-    if (selectedDiscipline !== "All Disciplines") {
+    if (selectedDiscipline !== ALL_DISCIPLINES) {
       if (selectedDiscipline === "E-Governance") {
         const matchesGov = post.category === "E-Governance" || post.category === "Digital Transformation" || post.title.toLowerCase().includes("process control") || post.title.toLowerCase().includes("delivery");
         if (!matchesGov) return false;
@@ -153,18 +157,18 @@ export default function ResourcesPage() {
     {/* HERO SECTION */}
     <ParticleOcean3D
       title={<>
-        <span style={{ display: "block" }}>OASYS Resource Center</span>
+        <span style={{ display: "block" }}>{hero.headline}</span>
         <span style={{ display: "block" }} className="ocean-accent-brand">
-          Blogs, Webinars, Case Studies &amp; Press Releases
+          {hero.accent}
         </span>
       </>}
     />
 
     {/* SECTION 01: BLOGS */}
-    <section id="blogs" className="resource-block publication-width">
+    <section id={blogsSec.anchor} className="resource-block publication-width">
       <SectionIntro
-        title={selectedDiscipline === "All Disciplines" ? "Blogs" : `Blogs — ${selectedDiscipline}`}
-        subtitle="Practical engineering articles, system guides, and lessons learned from OASYS teams."
+        title={selectedDiscipline === ALL_DISCIPLINES ? blogsSec.title : `${blogsSec.titleFilteredPrefix}${selectedDiscipline}`}
+        subtitle={blogsSec.subtitle}
       />
 
       <div className="mb-6 flex flex-wrap gap-2">
@@ -180,15 +184,15 @@ export default function ResourcesPage() {
 
       {filteredPosts.length === 0 ? <div className="border border-[#d9dcd6] bg-white p-12 text-center rounded-xl shadow-sm">
         <p className="text-base text-[#5b6472]">
-          No blog posts match this topic yet.
+          {blogsSec.emptyState.message}
         </p>
         <button
           type="button"
           className="mt-4 btn-primary-oasys"
-          onClick={() => setSelectedDiscipline("All Disciplines")}
+          onClick={() => setSelectedDiscipline(ALL_DISCIPLINES)}
         >
-          <span>Show All Blogs</span>
-          <span className="circle">↺</span>
+          <span>{blogsSec.emptyState.ctaLabel}</span>
+          <span className="circle">{blogsSec.emptyState.ctaIcon}</span>
         </button>
       </div> : <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
         {filteredPosts.map((post, idx) => <ParallaxLayer
@@ -230,7 +234,7 @@ export default function ResourcesPage() {
                   to={`/blog/${post.slug}`}
                   className="inline-flex items-center gap-1 text-sm font-bold text-[#1657ff]"
                 >
-                  Read Blog →
+                  {blogsSec.readLabel}
                 </Link>
               </div>
             </div>
@@ -239,18 +243,18 @@ export default function ResourcesPage() {
       </div>}
 
       <div className="mt-7 flex justify-end pt-2">
-        <Link to="/blog" className="btn-ghost-oasys">
-          <span>View All Blogs</span>
-          <span className="circle">→</span>
+        <Link to={blogsSec.viewAll.href} className="btn-ghost-oasys">
+          <span>{blogsSec.viewAll.label}</span>
+          <span className="circle">{blogsSec.viewAll.icon}</span>
         </Link>
       </div>
     </section>
 
     {/* SECTION 02: WEBINARS */}
-    {featuredWebinar && <section id="webinars" className="resource-block publication-width">
+    {featuredWebinar && <section id={webinarsSec.anchor} className="resource-block publication-width">
       <SectionIntro
-        title="Webinars"
-        subtitle="Live demos and Q&A sessions hosted by OASYS engineers."
+        title={webinarsSec.title}
+        subtitle={webinarsSec.subtitle}
       />
 
       <ParallaxLayer distance={18}>
@@ -287,11 +291,11 @@ export default function ResourcesPage() {
               </div>
 
               <Link
-                to="/webinar"
+                to={webinarsSec.cta.href}
                 className="btn-primary-oasys"
               >
-                <span>Explore Webinars</span>
-                <span className="circle">→</span>
+                <span>{webinarsSec.cta.label}</span>
+                <span className="circle">{webinarsSec.cta.icon}</span>
               </Link>
             </div>
           </div>
@@ -304,22 +308,20 @@ export default function ResourcesPage() {
       <ParallaxLayer distance={20}>
         <div className="resources-quote-inner">
           <blockquote className="resources-quote-text">
-            “We don’t build software just for test labs. When a platform serves millions of citizens
-            every day from a state data center, keeping data safe, staying online, and making sure
-            no request is lost aren’t extra features — they’re a promise to the public.”
+            {quoteSec.quote}
           </blockquote>
           <cite className="resources-quote-author">
-            — OASYS Engineering Team · Bhubaneswar &amp; Hyderabad
+            {quoteSec.attribution}
           </cite>
         </div>
       </ParallaxLayer>
     </section>
 
     {/* SECTION 03: CASE STUDIES (PREMIUM BIG CARD + FADED RIGHT IMAGE + BOTH-SIDE CHEVRONS) */}
-    {activeCase && <section id="case-studies" className="resource-block publication-width">
+    {activeCase && <section id={casesSec.anchor} className="resource-block publication-width">
       <SectionIntro
-        title="Case Studies"
-        subtitle="Real projects and proven results across government, healthcare, and business systems."
+        title={casesSec.title}
+        subtitle={casesSec.subtitle}
       />
 
       <ParallaxLayer distance={18}>
@@ -327,7 +329,7 @@ export default function ResourcesPage() {
           <button
             type="button"
             onClick={handlePrevCase}
-            aria-label="Previous case study"
+            aria-label={casesSec.previousAriaLabel}
             className="flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-full border border-[#d6dce8] bg-white/95 backdrop-blur-md text-[#0b1220] shadow-[0_12px_28px_-10px_rgba(11,18,32,0.2)] transition-all duration-200 hover:border-[#1657ff] hover:bg-[#1657ff] hover:text-white hover:scale-105 cursor-pointer"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -380,7 +382,7 @@ export default function ResourcesPage() {
 
                   <div className="flex items-center justify-end border-t border-[#e5eaf3] pt-5">
                     <Link to={`/case-studies/${activeCase.slug}`} className="btn-primary-oasys">
-                      <span>Read Case Study</span>
+                      <span>{casesSec.readLabel}</span>
                       <span className="circle">→</span>
                     </Link>
                   </div>
@@ -392,7 +394,7 @@ export default function ResourcesPage() {
           <button
             type="button"
             onClick={handleNextCase}
-            aria-label="Next case study"
+            aria-label={casesSec.nextAriaLabel}
             className="flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-full border border-[#d6dce8] bg-white/95 backdrop-blur-md text-[#0b1220] shadow-[0_12px_28px_-10px_rgba(11,18,32,0.2)] transition-all duration-200 hover:border-[#1657ff] hover:bg-[#1657ff] hover:text-white hover:scale-105 cursor-pointer"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -403,18 +405,18 @@ export default function ResourcesPage() {
       </ParallaxLayer>
 
       <div className="mt-7 flex justify-end pt-2">
-        <Link to="/case-studies" className="btn-ghost-oasys">
-          <span>View All Case Studies</span>
-          <span className="circle">→</span>
+        <Link to={casesSec.viewAll.href} className="btn-ghost-oasys">
+          <span>{casesSec.viewAll.label}</span>
+          <span className="circle">{casesSec.viewAll.icon}</span>
         </Link>
       </div>
     </section>}
 
     {/* SECTION 04: PRESS RELEASES */}
-    {latestPress && <section id="press-releases" className="resource-block publication-width">
+    {latestPress && <section id={pressSec.anchor} className="resource-block publication-width">
       <SectionIntro
-        title="Press Releases"
-        subtitle="Company news, government partnerships, ISO certifications, and CMMI Level 5 milestones."
+        title={pressSec.title}
+        subtitle={pressSec.subtitle}
       />
 
       <ParallaxLayer distance={16}>
@@ -443,7 +445,7 @@ export default function ResourcesPage() {
               </div>
 
               <Link to={`/press/${latestPress.slug}`} className="btn-primary-oasys">
-                <span>Read Press Release</span>
+                <span>{pressSec.readLabel}</span>
                 <span className="circle">→</span>
               </Link>
             </div>
@@ -452,9 +454,9 @@ export default function ResourcesPage() {
       </ParallaxLayer>
 
       <div className="mt-7 flex justify-end pt-2">
-        <Link to="/press" className="btn-ghost-oasys">
-          <span>View All Press Releases</span>
-          <span className="circle">→</span>
+        <Link to={pressSec.viewAll.href} className="btn-ghost-oasys">
+          <span>{pressSec.viewAll.label}</span>
+          <span className="circle">{pressSec.viewAll.icon}</span>
         </Link>
       </div>
     </section>}

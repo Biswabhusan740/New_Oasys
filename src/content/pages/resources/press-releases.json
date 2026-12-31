@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "press-releases",
+  "slug": "press",
+  "route": "/press",
+  "category": "resources",
+  "metadata": {
+    "title": "Press & Media Newsroom"
+  },
+  "sections": [
+    {
+      "id": "press-releases-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "headline": "Press & Media",
+        "accent": "Newsroom."
+      }
+    },
+    {
+      "id": "press-releases-coverage",
+      "type": "cta",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "title": "Media Coverage",
+        "description": "Explore how Oasys is featured across leading publications and industry platforms.",
+        "cta": {
+          "label": "View Coverage",
+          "href": "#press-feed"
+        }
+      }
+    },
+    {
+      "id": "press-releases-listing",
+      "type": "collection-list",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "collection": "press-releases",
+        "anchor": "press-feed",
+        "categoryLabels": {
+          "PRESS RELEASE": "Press Releases"
+        },
+        "yearFilterAriaLabel": "Filter by year",
+        "allYearsLabel": "All Years",
+        "searchPlaceholder": "Search announcements...",
+        "clearSearchAriaLabel": "Clear search",
+        "heading": "Latest Dispatches",
+        "countLabels": {
+          "one": "report",
+          "other": "reports"
+        },
+        "emptyState": {
+          "title": "No announcements match your filters.",
+          "text": "Try clearing your search or selecting another year.",
+          "resetLabel": "View all releases"
+        },
+        "pagination": {
+          "pageLabel": "Page",
+          "ofLabel": "of",
+          "previousLabel": "Previous",
+          "nextLabel": "Next"
+        }
+      }
+    },
+    {
+      "id": "press-releases-media-kit",
+      "type": "contact-details",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "heading": "Media Inquiries & Press Kit"
+      }
+    }
+  ]
+}

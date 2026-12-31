@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "white-papers",
+  "slug": "white-papers",
+  "route": "/white-papers",
+  "category": "resources",
+  "metadata": {
+    "title": "OASYS White Papers"
+  },
+  "sections": [
+    {
+      "id": "white-papers-hero",
+      "type": "hero",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "headline": "OASYS White Papers",
+        "accent": "Practical guides for IT decision-makers",
+        "description": "Compare technical options, plan implementation and decide what to ask vendors before your next technology investment.",
+        "countLabel": "{count} technical guides",
+        "byline": "Written by OASYS engineering & advisory teams",
+        "fanAriaLabel": "Featured white papers"
+      }
+    },
+    {
+      "id": "white-papers-library",
+      "type": "collection-list",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "collection": "white-papers",
+        "ariaLabel": "White paper library",
+        "title": "All white papers",
+        "resultLabels": {
+          "one": "result",
+          "other": "results"
+        },
+        "searchPlaceholder": "Search white papers",
+        "searchAriaLabel": "Search white papers",
+        "sortAriaLabel": "Sort white papers",
+        "sortOptions": [
+          {
+            "value": "newest",
+            "label": "Newest first"
+          },
+          {
+            "value": "az",
+            "label": "Title A–Z"
+          },
+          {
+            "value": "pages",
+            "label": "Most pages"
+          }
+        ],
+        "filtersAriaLabel": "Filter white papers by topic",
+        "allTopicsLabel": "All topics",
+        "emptyState": {
+          "title": "No matching white papers",
+          "text": "Try clearing your search term or selecting a different topic to view the full library.",
+          "resetLabel": "Show all white papers"
+        },
+        "cardAriaLabel": "{title} — {format}, {pages} pages. View paper",
+        "cardMeta": "{format} · {pages} pages",
+        "cardCtaLabel": "View Paper"
+      }
+    }
+  ]
+}
