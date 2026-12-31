@@ -573,7 +573,7 @@
       "dynamic": true,
       "contentFile": "pages/resources/blog-detail.json",
       "status": "active",
-      "contentStatus": "pending",
+      "contentStatus": "ready",
       "routeProps": {
         "/blog/:slug": {
           "kind": "blog"
@@ -603,7 +603,7 @@
       "dynamic": true,
       "contentFile": "pages/resources/webinar-detail.json",
       "status": "active",
-      "contentStatus": "pending",
+      "contentStatus": "ready",
       "routeProps": {
         "/webinar/:slug": {
           "kind": "webinar"
@@ -634,7 +634,7 @@
       "dynamic": true,
       "contentFile": "pages/resources/case-study-detail.json",
       "status": "active",
-      "contentStatus": "pending",
+      "contentStatus": "ready",
       "routeProps": {
         "/case-studies/:slug": {
           "kind": "case-study"
@@ -675,7 +675,7 @@
       "dynamic": true,
       "contentFile": "pages/resources/white-paper-detail.json",
       "status": "active",
-      "contentStatus": "pending",
+      "contentStatus": "ready",
       "template": true
     },
     {
@@ -689,7 +689,7 @@
       "dynamic": true,
       "contentFile": "pages/resources/press-detail.json",
       "status": "active",
-      "contentStatus": "pending",
+      "contentStatus": "ready",
       "routeProps": {
         "/press/:slug": {
           "kind": "press"

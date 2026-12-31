@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "webinar-detail",
+  "slug": "webinar-detail",
+  "route": "/webinar/:slug",
+  "category": "resources",
+  "metadata": {
+    "title": "Webinar"
+  },
+  "sections": [
+    {
+      "id": "webinar-detail-not-found",
+      "type": "empty-state",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "redirectTo": "/resources"
+      }
+    },
+    {
+      "id": "webinar-detail-heading",
+      "type": "hero",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "backLink": {
+          "label": "← All webinars",
+          "href": "/webinars"
+        }
+      }
+    },
+    {
+      "id": "webinar-detail-video-stage",
+      "type": "intro",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "badge": "SESSION OVERVIEW",
+        "link": {
+          "label": "Read what you’ll learn ↘",
+          "href": "#article"
+        }
+      }
+    },
+    {
+      "id": "webinar-detail-sidebar",
+      "type": "features",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "title": "Session overview",
+        "links": [
+          {
+            "label": "Speaker",
+            "href": "#speaker"
+          },
+          {
+            "label": "Article",
+            "href": "#article"
+          },
+          {
+            "label": "Resources",
+            "href": "#resources"
+          }
+        ]
+      }
+    },
+    {
+      "id": "webinar-detail-resources",
+      "type": "cards",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "items": [
+          {
+            "label": "Related blog post",
+            "title": "Read the article",
+            "href": "/blog",
+            "icon": "↗"
+          },
+          {
+            "label": "More OASYS webinars",
+            "title": "Browse all sessions",
+            "href": "/webinar",
+            "icon": "↗"
+          }
+        ]
+      }
+    },
+    {
+      "id": "webinar-detail-cta",
+      "type": "cta",
+      "order": 6,
+      "enabled": true,
+      "content": {
+        "heading": "Watch more sessions from OASYS.",
+        "button": {
+          "label": "See all past events",
+          "href": "/webinars",
+          "icon": "→"
+        }
+      }
+    }
+  ]
+}

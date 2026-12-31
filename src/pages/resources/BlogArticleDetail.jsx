@@ -15,37 +15,20 @@ import { motion, useScroll } from "motion/react";
 import ResourceLayout from "../../components/ResourceChrome";
 import PostFaq from "../../components/common/PostFaq";
 import { blogContent } from "../../data/resourceCenter";
+import page from "@/content/pages/resources/blog-detail.json";
+import { getSection } from "@/services/content/pageContent";
 
-const TOC_ITEMS = [
-  { id: "overview", label: "Overview & Operational Context" },
-  { id: "architecture", label: "System Architecture & Approach" },
-  { id: "safeguards", label: "Key Engineering Safeguards" },
-  { id: "outcomes", label: "Measured Impact & Takeaways" },
-  { id: "faq", label: "Frequently Asked Questions" },
-];
-
-const SAMPLE_FAQS = [
-  {
-    q: "How long does it typically take to move this architecture into production?",
-    a: "Pilot deployments with existing data sources usually go live within 6 to 8 weeks. Full institutional rollouts—including security audits, user acceptance testing, and team training—are delivered in phased milestones over 3 to 6 months.",
-  },
-  {
-    q: "Can this integrate with legacy databases and on-premise infrastructure?",
-    a: "Yes. Every OASYS deployment is engineered to connect seamlessly with existing ERP systems, relational databases, document repositories, and state data centers through governed APIs and secure sync pipelines.",
-  },
-  {
-    q: "What security and compliance standards are enforced by default?",
-    a: "Solutions follow ISO/IEC 27001:2022 controls, role-based access control (RBAC), full encryption at rest and in transit, and tamper-evident audit logging across all user and automated system actions.",
-  },
-  {
-    q: "How do internal teams manage and scale the platform after launch?",
-    a: "Every delivery includes structured operational runbooks, administrator dashboards, automated monitoring alerts, and dedicated SLA-backed engineering support so teams can scale independently.",
-  },
-];
+const navigation = getSection(page, "blog-detail-navigation");
+const body = getSection(page, "blog-detail-body");
+const toc = getSection(page, "blog-detail-toc");
+const faq = getSection(page, "blog-detail-faq");
+const share = getSection(page, "blog-detail-share");
+const authorCopy = getSection(page, "blog-detail-author");
+const recent = getSection(page, "blog-detail-recent-posts");
 
 export default function BlogArticleDetail({ article }) {
   const { scrollYProgress } = useScroll();
-  const postFaqs = article.faqs?.length ? article.faqs : SAMPLE_FAQS;
+  const postFaqs = article.faqs?.length ? article.faqs : faq.fallbackFaqs;
   const [copied, setCopied] = useState(false);
   const [avatarError, setAvatarError] = useState(false);
 
@@ -71,8 +54,8 @@ export default function BlogArticleDetail({ article }) {
     }
   };
 
-  const authorName = article.author?.name || "OASYS Engineering Team";
-  const authorRole = article.author?.role || "Enterprise Systems & AI Practice";
+  const authorName = article.author?.name || authorCopy.fallbackName;
+  const authorRole = article.author?.role || authorCopy.fallbackRole;
   const authorInitials = authorName
     .split(" ")
     .map((n) => n[0])
@@ -89,11 +72,11 @@ export default function BlogArticleDetail({ article }) {
           {/* ── Top Back Link (aligned flush to page margin) & Centered Header ── */}
           <div className="mb-6 flex justify-start">
             <Link
-              to="/blog"
+              to={navigation.backLink.href}
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#0085B5] no-underline transition hover:text-[#F58220]"
             >
               <ArrowLeft className="h-4 w-4 shrink-0" />
-              <span>Back to Blog</span>
+              <span>{navigation.backLink.label}</span>
             </Link>
           </div>
 
@@ -161,84 +144,71 @@ export default function BlogArticleDetail({ article }) {
           <div className="mt-12 lg:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             {/* Main Content Column */}
             <div className="lg:col-span-8 space-y-12">
-              <section id="overview" className="scroll-mt-28 space-y-4">
+              <section id={body.overview.id} className="scroll-mt-28 space-y-4">
                 <h2
                   className="m-0 text-2xl sm:text-3xl text-[#0B2039]"
                   style={{ fontFamily: "var(--font-heading)", fontWeight: 600 }}
                 >
-                  Overview &amp; Operational Context
+                  {body.overview.heading}
                 </h2>
-                <p className="m-0 text-base sm:text-[17px] leading-[1.75] text-[#334155]">
-                  Modern public institutions and large enterprises handle enormous volumes of
-                  documents, service requests, and operational records every day. When legacy
-                  workflows rely on manual verification or disconnected systems, turnaround times
-                  stretch from hours to weeks and errors compound downstream.
-                </p>
-                <p className="m-0 text-base sm:text-[17px] leading-[1.75] text-[#334155]">
-                  This article outlines how OASYS engineering teams approach high-throughput,
-                  real-world deployments—balancing accuracy, auditability, and long-term
-                  maintainability inside live production environments.
-                </p>
+                {body.overview.paragraphs.map((text, idx) => (
+                  <p key={idx} className="m-0 text-base sm:text-[17px] leading-[1.75] text-[#334155]">
+                    {text}
+                  </p>
+                ))}
               </section>
 
-              <section id="architecture" className="scroll-mt-28 space-y-4">
+              <section id={body.architecture.id} className="scroll-mt-28 space-y-4">
                 <h2
                   className="m-0 text-2xl sm:text-3xl text-[#0B2039]"
                   style={{ fontFamily: "var(--font-heading)", fontWeight: 600 }}
                 >
-                  System Architecture &amp; Approach
+                  {body.architecture.heading}
                 </h2>
                 <p className="m-0 text-base sm:text-[17px] leading-[1.75] text-[#334155]">
-                  Rather than deploying fragile standalone prototypes, the platform separates
-                  ingestion, automated validation, human review, and system-of-record updates into
-                  resilient, independently observable stages.
+                  {body.architecture.paragraph}
                 </p>
                 <div className="rounded-xl border-l-4 border-[#0085B5] bg-[#F5F8FC] p-5 sm:p-6">
                   <p className="m-0 text-sm sm:text-base leading-relaxed text-[#0B2039]">
-                    <strong>Core Principle:</strong> Keep high-confidence records moving
-                    automatically while routing ambiguous edge cases directly to specialists with
-                    full context and source traceability.
+                    <strong>{body.architecture.callout.label}</strong>{` ${body.architecture.callout.text}`}
                   </p>
                 </div>
               </section>
 
-              <section id="safeguards" className="scroll-mt-28 space-y-4">
+              <section id={body.safeguards.id} className="scroll-mt-28 space-y-4">
                 <h2
                   className="m-0 text-2xl sm:text-3xl text-[#0B2039]"
                   style={{ fontFamily: "var(--font-heading)", fontWeight: 600 }}
                 >
-                  Key Engineering Safeguards
+                  {body.safeguards.heading}
                 </h2>
                 <ul className="m-0 space-y-3 pl-5 text-base sm:text-[17px] leading-[1.7] text-[#334155]">
-                  <li>Automated quality gates flagging low-resolution, incomplete, or mismatched inputs before downstream processing.</li>
-                  <li>Strict role-based access control (RBAC) and encrypted storage aligned with institutional data sovereignty requirements.</li>
-                  <li>Immutable audit trails linking every decision back to its exact source record, timestamp, and reviewer.</li>
-                  <li>Graceful rollback and human-in-the-loop escalation paths so mission-critical operations never stall.</li>
+                  {body.safeguards.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
                 </ul>
               </section>
 
-              <section id="outcomes" className="scroll-mt-28 space-y-4">
+              <section id={body.outcomes.id} className="scroll-mt-28 space-y-4">
                 <h2
                   className="m-0 text-2xl sm:text-3xl text-[#0B2039]"
                   style={{ fontFamily: "var(--font-heading)", fontWeight: 600 }}
                 >
-                  Measured Impact &amp; Takeaways
+                  {body.outcomes.heading}
                 </h2>
                 <p className="m-0 text-base sm:text-[17px] leading-[1.75] text-[#334155]">
-                  By pairing pragmatic architecture with rigorous operational testing, teams
-                  dramatically shorten processing cycles while giving leadership clear, auditable
-                  visibility into every stage of service delivery.
+                  {body.outcomes.paragraph}
                 </p>
               </section>
 
               {/* ── Post-wise FAQ: this article's own questions (falls back to the shared set) ── */}
-              <PostFaq faqs={postFaqs} ctaHref="/contact" />
+              <PostFaq faqs={postFaqs} ctaHref={faq.ctaHref} />
 
               {/* ── Social Share Bar ── */}
               <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#DCE3EB] bg-[#F7F9FC] px-6 py-4">
                 <div className="flex items-center gap-2 text-sm font-semibold text-[#0B2039]">
                   <Share2 className="h-4 w-4 text-[#0085B5]" />
-                  <span>Share this article</span>
+                  <span>{share.label}</span>
                 </div>
                 <div className="flex flex-wrap items-center gap-2.5">
                   <a
@@ -249,7 +219,7 @@ export default function BlogArticleDetail({ article }) {
                     style={{ borderRadius: "999px" }}
                   >
                     <Linkedin className="h-3.5 w-3.5 shrink-0" />
-                    <span>LinkedIn</span>
+                    <span>{share.linkedinLabel}</span>
                   </a>
                   <a
                     href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`}
@@ -259,7 +229,7 @@ export default function BlogArticleDetail({ article }) {
                     style={{ borderRadius: "999px" }}
                   >
                     <Twitter className="h-3.5 w-3.5 shrink-0" />
-                    <span>X / Twitter</span>
+                    <span>{share.twitterLabel}</span>
                   </a>
                   <button
                     type="button"
@@ -268,7 +238,7 @@ export default function BlogArticleDetail({ article }) {
                     style={{ borderRadius: "999px" }}
                   >
                     {copied ? <Check className="h-3.5 w-3.5 shrink-0" /> : <Copy className="h-3.5 w-3.5 shrink-0" />}
-                    <span>{copied ? "Copied!" : "Copy Link"}</span>
+                    <span>{copied ? share.copiedLabel : share.copyLabel}</span>
                   </button>
                 </div>
               </div>
@@ -291,7 +261,7 @@ export default function BlogArticleDetail({ article }) {
                 )}
                 <div>
                   <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0085B5]">
-                    Written by
+                    {authorCopy.writtenByLabel}
                   </span>
                   <h3
                     className="m-0 mt-0.5 text-lg font-semibold text-[#0B2039]"
@@ -301,8 +271,7 @@ export default function BlogArticleDetail({ article }) {
                   </h3>
                   <p className="m-0 mt-0.5 text-xs font-medium text-[#64748B]">{authorRole}</p>
                   <p className="m-0 mt-2 text-sm leading-relaxed text-[#475569]">
-                    Engineering practical, secure, and scalable digital platforms for public
-                    institutions, universities, and enterprise organizations across India.
+                    {authorCopy.bio}
                   </p>
                 </div>
               </div>
@@ -316,10 +285,10 @@ export default function BlogArticleDetail({ article }) {
                   className="m-0 mb-4 text-sm font-semibold uppercase tracking-[0.12em] text-[#0B2039]"
                   style={{ fontFamily: "var(--font-heading)" }}
                 >
-                  Table of Contents
+                  {toc.heading}
                 </h3>
-                <nav aria-label="Table of contents" className="space-y-1.5">
-                  {TOC_ITEMS.map((item, idx) => (
+                <nav aria-label={toc.ariaLabel} className="space-y-1.5">
+                  {toc.items.map((item, idx) => (
                     <a
                       key={item.id}
                       href={`#${item.id}`}
@@ -340,7 +309,7 @@ export default function BlogArticleDetail({ article }) {
                   className="m-0 mb-4 text-sm font-semibold uppercase tracking-[0.12em] text-[#0B2039]"
                   style={{ fontFamily: "var(--font-heading)" }}
                 >
-                  Recent Posts
+                  {recent.heading}
                 </h3>
                 <div className="space-y-4">
                   {recentPosts.map((post) => (

@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "blog-detail",
+  "slug": "blog-detail",
+  "route": "/blog/:slug",
+  "category": "resources",
+  "metadata": {
+    "title": "Blog article"
+  },
+  "sections": [
+    {
+      "id": "blog-detail-not-found",
+      "type": "empty-state",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "redirectTo": "/resources"
+      }
+    },
+    {
+      "id": "blog-detail-navigation",
+      "type": "hero",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "backLink": {
+          "label": "Back to Blog",
+          "href": "/blog"
+        }
+      }
+    },
+    {
+      "id": "blog-detail-body",
+      "type": "rich-text",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "overview": {
+          "id": "overview",
+          "heading": "Overview & Operational Context",
+          "paragraphs": [
+            "Modern public institutions and large enterprises handle enormous volumes of documents, service requests, and operational records every day. When legacy workflows rely on manual verification or disconnected systems, turnaround times stretch from hours to weeks and errors compound downstream.",
+            "This article outlines how OASYS engineering teams approach high-throughput, real-world deployments—balancing accuracy, auditability, and long-term maintainability inside live production environments."
+          ]
+        },
+        "architecture": {
+          "id": "architecture",
+          "heading": "System Architecture & Approach",
+          "paragraph": "Rather than deploying fragile standalone prototypes, the platform separates ingestion, automated validation, human review, and system-of-record updates into resilient, independently observable stages.",
+          "callout": {
+            "label": "Core Principle:",
+            "text": "Keep high-confidence records moving automatically while routing ambiguous edge cases directly to specialists with full context and source traceability."
+          }
+        },
+        "safeguards": {
+          "id": "safeguards",
+          "heading": "Key Engineering Safeguards",
+          "items": [
+            "Automated quality gates flagging low-resolution, incomplete, or mismatched inputs before downstream processing.",
+            "Strict role-based access control (RBAC) and encrypted storage aligned with institutional data sovereignty requirements.",
+            "Immutable audit trails linking every decision back to its exact source record, timestamp, and reviewer.",
+            "Graceful rollback and human-in-the-loop escalation paths so mission-critical operations never stall."
+          ]
+        },
+        "outcomes": {
+          "id": "outcomes",
+          "heading": "Measured Impact & Takeaways",
+          "paragraph": "By pairing pragmatic architecture with rigorous operational testing, teams dramatically shorten processing cycles while giving leadership clear, auditable visibility into every stage of service delivery."
+        }
+      }
+    },
+    {
+      "id": "blog-detail-toc",
+      "type": "features",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "heading": "Table of Contents",
+        "ariaLabel": "Table of contents",
+        "items": [
+          {
+            "id": "overview",
+            "label": "Overview & Operational Context"
+          },
+          {
+            "id": "architecture",
+            "label": "System Architecture & Approach"
+          },
+          {
+            "id": "safeguards",
+            "label": "Key Engineering Safeguards"
+          },
+          {
+            "id": "outcomes",
+            "label": "Measured Impact & Takeaways"
+          },
+          {
+            "id": "faq",
+            "label": "Frequently Asked Questions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "blog-detail-faq",
+      "type": "faq",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "ctaHref": "/contact",
+        "fallbackFaqs": [
+          {
+            "q": "How long does it typically take to move this architecture into production?",
+            "a": "Pilot deployments with existing data sources usually go live within 6 to 8 weeks. Full institutional rollouts—including security audits, user acceptance testing, and team training—are delivered in phased milestones over 3 to 6 months."
+          },
+          {
+            "q": "Can this integrate with legacy databases and on-premise infrastructure?",
+            "a": "Yes. Every OASYS deployment is engineered to connect seamlessly with existing ERP systems, relational databases, document repositories, and state data centers through governed APIs and secure sync pipelines."
+          },
+          {
+            "q": "What security and compliance standards are enforced by default?",
+            "a": "Solutions follow ISO/IEC 27001:2022 controls, role-based access control (RBAC), full encryption at rest and in transit, and tamper-evident audit logging across all user and automated system actions."
+          },
+          {
+            "q": "How do internal teams manage and scale the platform after launch?",
+            "a": "Every delivery includes structured operational runbooks, administrator dashboards, automated monitoring alerts, and dedicated SLA-backed engineering support so teams can scale independently."
+          }
+        ]
+      }
+    },
+    {
+      "id": "blog-detail-share",
+      "type": "cta",
+      "order": 6,
+      "enabled": true,
+      "content": {
+        "label": "Share this article",
+        "linkedinLabel": "LinkedIn",
+        "twitterLabel": "X / Twitter",
+        "copyLabel": "Copy Link",
+        "copiedLabel": "Copied!"
+      }
+    },
+    {
+      "id": "blog-detail-author",
+      "type": "people",
+      "order": 7,
+      "enabled": true,
+      "content": {
+        "writtenByLabel": "Written by",
+        "fallbackName": "OASYS Engineering Team",
+        "fallbackRole": "Enterprise Systems & AI Practice",
+        "bio": "Engineering practical, secure, and scalable digital platforms for public institutions, universities, and enterprise organizations across India."
+      }
+    },
+    {
+      "id": "blog-detail-recent-posts",
+      "type": "collection-list",
+      "order": 8,
+      "enabled": true,
+      "content": {
+        "heading": "Recent Posts"
+      }
+    }
+  ]
+}

@@ -3,25 +3,29 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { CASE_STUDIES } from "../../data/caseStudies";
+import page from "@/content/pages/resources/case-study-detail.json";
+import { getSection } from "@/services/content/pageContent";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
+
+const heroCopy = getSection(page, "case-study-detail-hero");
 
 /**
  * Reusable hero for every case study detail page.
  * Timeline: masked heading lines -> image mask expansion -> description -> project info.
  * All copy and imagery come from the study data; nothing is hardcoded per project.
  */
-export default function CaseStudyHero({ slug, title, summary, client, sector, image, backHref = "/case-studies" }) {
+export default function CaseStudyHero({ slug, title, summary, client, sector, image, backHref = heroCopy.backLink.href }) {
   const root = useRef(null);
   // Raw record carries category, hero stat and position hints that the resource-center mapper drops.
   const raw = CASE_STUDIES.find((s) => s.slug === slug) || {};
   const category = raw.category || sector;
 
   const info = [
-    ["Client", client],
-    ["Industry", sector],
-    ["Solution", category],
-    raw.heroStat ? ["Key result", `${raw.heroStat} ${raw.heroStatLabel || ""}`.trim()] : null,
+    [heroCopy.infoLabels.client, client],
+    [heroCopy.infoLabels.industry, sector],
+    [heroCopy.infoLabels.solution, category],
+    raw.heroStat ? [heroCopy.infoLabels.keyResult, `${raw.heroStat} ${raw.heroStatLabel || ""}`.trim()] : null,
   ].filter((x) => x && x[1]);
 
   useLayoutEffect(() => {
@@ -116,7 +120,7 @@ export default function CaseStudyHero({ slug, title, summary, client, sector, im
 
   return (
     <header ref={root} className="cs-hero">
-      <a className="cs-hero__back" href={backHref}>{"\u2190 All case studies"}</a>
+      <a className="cs-hero__back" href={backHref}>{heroCopy.backLink.label}</a>
       <h1 className="cs-hero__title">{title}</h1>
       {summary && <p data-desc className="cs-hero__desc">{summary}</p>}
       <div data-img-mask className="cs-hero__image">

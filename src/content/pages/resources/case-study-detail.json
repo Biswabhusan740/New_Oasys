@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "case-study-detail",
+  "slug": "case-study-detail",
+  "route": "/case-studies/:slug",
+  "category": "resources",
+  "metadata": {
+    "title": "Case study"
+  },
+  "sections": [
+    {
+      "id": "case-study-detail-not-found",
+      "type": "empty-state",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "redirectTo": "/resources"
+      }
+    },
+    {
+      "id": "case-study-detail-hero",
+      "type": "hero",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "backLink": {
+          "label": "← All case studies",
+          "href": "/case-studies"
+        },
+        "infoLabels": {
+          "client": "Client",
+          "industry": "Industry",
+          "solution": "Solution",
+          "keyResult": "Key result"
+        }
+      }
+    },
+    {
+      "id": "case-study-detail-body",
+      "type": "rich-text",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "context": {
+          "id": "context",
+          "heading": "Client"
+        },
+        "approach": {
+          "id": "approach",
+          "heading": "The approach"
+        },
+        "outcome": {
+          "id": "learning",
+          "heading": "Outcome"
+        }
+      }
+    },
+    {
+      "id": "case-study-detail-next-project",
+      "type": "cta",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "marqueeText": "Next project",
+        "ariaLabelPrefix": "Next project: "
+      }
+    }
+  ]
+}

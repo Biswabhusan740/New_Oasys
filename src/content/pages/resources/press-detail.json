@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "press-detail",
+  "slug": "press-detail",
+  "route": "/press/:slug",
+  "category": "resources",
+  "metadata": {
+    "title": "Press release"
+  },
+  "sections": [
+    {
+      "id": "press-detail-not-found",
+      "type": "empty-state",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "redirectTo": "/resources"
+      }
+    },
+    {
+      "id": "press-detail-navigation",
+      "type": "hero",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "backLink": {
+          "label": "Back to press releases",
+          "href": "/press"
+        }
+      }
+    },
+    {
+      "id": "press-detail-thumbnail",
+      "type": "gallery",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "image": "assets/images/egov/governance-summit-thumb.webp",
+        "decorativeWord": "blog",
+        "keywordRules": [
+          {
+            "match": [
+              "governance",
+              "odisha"
+            ],
+            "keyword": "governance"
+          },
+          {
+            "match": [
+              "iso",
+              "security"
+            ],
+            "keyword": "security"
+          },
+          {
+            "match": [
+              "osrtc",
+              "fleet"
+            ],
+            "keyword": "mobility"
+          },
+          {
+            "match": [
+              "cmmi"
+            ],
+            "keyword": "excellence"
+          },
+          {
+            "match": [
+              "ouat",
+              "campus"
+            ],
+            "keyword": "education"
+          },
+          {
+            "match": [
+              "cto",
+              "leadership"
+            ],
+            "keyword": "leadership"
+          }
+        ],
+        "defaultKeyword": "milestone"
+      }
+    },
+    {
+      "id": "press-detail-meta",
+      "type": "contact-details",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "publishedLabel": "Published",
+        "readingTimeLabel": "Reading Time",
+        "pressContactLabel": "Press Contact",
+        "defaultReadTime": "2 min read"
+      }
+    },
+    {
+      "id": "press-detail-recent-releases",
+      "type": "collection-list",
+      "order": 5,
+      "enabled": true,
+      "content": {
+        "heading": "Recent Press Releases",
+        "viewAll": {
+          "label": "View all announcements",
+          "href": "/press"
+        },
+        "readAriaPrefix": "Read "
+      }
+    }
+  ]
+}

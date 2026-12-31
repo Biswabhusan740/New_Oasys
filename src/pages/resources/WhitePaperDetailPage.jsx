@@ -18,7 +18,14 @@ import {
 import { getWhitePaperBySlug } from "../../data/whitePapers";
 import useSmoothParallaxScroll from "../../hooks/useSmoothParallaxScroll";
 import WhitePaperBookCover from "../../components/resources/WhitePaperBookCover";
+import page from "@/content/pages/resources/white-paper-detail.json";
+import { getSection } from "@/services/content/pageContent";
 import "./whitepapers.css";
+
+const notFound = getSection(page, "white-paper-detail-not-found");
+const article = getSection(page, "white-paper-detail-article");
+const download = getSection(page, "white-paper-detail-download");
+const shareCopy = getSection(page, "white-paper-detail-share");
 
 /**
  * White Paper Detail Sub-Page (/white-papers/:slug)
@@ -47,7 +54,7 @@ export default function WhitePaperDetailPage() {
   const [downloaded, setDownloaded] = useState(false);
 
   if (!paper) {
-    return <Navigate to="/white-papers" replace />;
+    return <Navigate to={notFound.redirectTo} replace />;
   }
 
   const shareUrl =
@@ -67,9 +74,9 @@ export default function WhitePaperDetailPage() {
 
   const handleDownload = () => {
     const lines = [
-      `OASYS TECH SOLUTIONS — WHITE PAPER`,
-      `Title: ${paper.title}`,
-      `${paper.format} · ${paper.pages} pages · ${paper.fileSize}`,
+      download.summaryFile.header,
+      `${download.summaryFile.titlePrefix}${paper.title}`,
+      `${paper.format}${download.metaSeparator}${paper.pages}${download.metaPagesSuffix} ${paper.fileSize}`,
       "",
       paper.deck,
       "",
@@ -118,7 +125,7 @@ export default function WhitePaperDetailPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.62, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             >
-              <h2>About this white paper</h2>
+              <h2>{article.aboutHeading}</h2>
               {paper.leadParagraphs.map((para, i) => (
                 <p key={i}>{para}</p>
               ))}
@@ -133,9 +140,9 @@ export default function WhitePaperDetailPage() {
               ))}
 
               <div className="wpd-back-wrap">
-                <Link to="/white-papers" className="wpd-back-link">
+                <Link to={article.backLink.href} className="wpd-back-link">
                   <ArrowLeft size={17} strokeWidth={1.85} aria-hidden="true" />
-                  <span>Back to all white papers</span>
+                  <span>{article.backLink.label}</span>
                 </Link>
               </div>
             </motion.article>
@@ -143,7 +150,7 @@ export default function WhitePaperDetailPage() {
             {/* Independent floating book — zero card box, zero eyebrow */}
             <motion.aside
               className="wpd-sidebar wpd-sidebar--bare"
-              aria-label="Download white paper"
+              aria-label={download.ariaLabel}
               initial={reduceMotion ? false : { opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
@@ -164,7 +171,7 @@ export default function WhitePaperDetailPage() {
               <div className="wpd-dl-meta">
                 <FileText size={14} strokeWidth={1.65} aria-hidden="true" />
                 <span>
-                  {paper.format} &middot; {paper.pages} pages &middot;{" "}
+                  {paper.format}{download.metaSeparator}{paper.pages}{download.metaPagesSuffix}{" "}
                   {paper.fileSize}
                 </span>
               </div>
@@ -177,23 +184,23 @@ export default function WhitePaperDetailPage() {
                 {downloaded ? (
                   <>
                     <Check size={17} strokeWidth={2} aria-hidden="true" />
-                    <span>Summary downloaded</span>
+                    <span>{download.downloadedLabel}</span>
                   </>
                 ) : (
                   <>
                     <Download size={17} strokeWidth={1.85} aria-hidden="true" />
-                    <span>Download white paper</span>
+                    <span>{download.downloadLabel}</span>
                   </>
                 )}
               </button>
 
               <div className="wpd-share">
-                <span>Share this paper</span>
+                <span>{shareCopy.label}</span>
                 <button
                   type="button"
                   className="wpd-share-btn"
-                  aria-label="Copy link to this white paper"
-                  title={copied ? "Link copied" : "Copy link"}
+                  aria-label={shareCopy.copyAriaLabel}
+                  title={copied ? shareCopy.copiedTitle : shareCopy.copyTitle}
                   onClick={handleCopyLink}
                 >
                   {copied ? (
@@ -207,7 +214,7 @@ export default function WhitePaperDetailPage() {
                     paper.title
                   )}&body=${encodeURIComponent(shareUrl)}`}
                   className="wpd-share-btn"
-                  aria-label="Share this white paper via email"
+                  aria-label={shareCopy.emailAriaLabel}
                 >
                   <Mail size={15} strokeWidth={1.75} aria-hidden="true" />
                 </a>

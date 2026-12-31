@@ -12,7 +12,9 @@ import {
   Play,
 } from "lucide-react";
 import ResourceLayout from "../../components/ResourceChrome";
-import darkSummitThumb from "../../assets/images/egov/governance-summit-thumb.webp";
+import { resolveAsset } from "@/assets/assetRegistry";
+import page from "@/content/pages/resources/press-detail.json";
+import { getSection } from "@/services/content/pageContent";
 import { MEDIA_CONTACT, PRESS_RELEASES } from "../../data/pressReleases";
 
 function formatPressDate(isoDate) {
@@ -25,15 +27,16 @@ function formatPressDate(isoDate) {
   });
 }
 
+const navigation = getSection(page, "press-detail-navigation");
+const thumbnail = getSection(page, "press-detail-thumbnail");
+const metaCopy = getSection(page, "press-detail-meta");
+const recentCopy = getSection(page, "press-detail-recent-releases");
+const darkSummitThumb = resolveAsset(thumbnail.image);
+
 function getEditorialKeyword(slug = "") {
   const s = slug.toLowerCase();
-  if (s.includes("governance") || s.includes("odisha")) return "governance";
-  if (s.includes("iso") || s.includes("security")) return "security";
-  if (s.includes("osrtc") || s.includes("fleet")) return "mobility";
-  if (s.includes("cmmi")) return "excellence";
-  if (s.includes("ouat") || s.includes("campus")) return "education";
-  if (s.includes("cto") || s.includes("leadership")) return "leadership";
-  return "milestone";
+  const rule = thumbnail.keywordRules.find((r) => r.match.some((m) => s.includes(m)));
+  return rule ? rule.keyword : thumbnail.defaultKeyword;
 }
 
 // Pages that show only hero + cinematic showcase (no article body / recent releases)
@@ -78,12 +81,12 @@ export default function PressReleaseDetail({ release, allReleases }) {
         const meta = metaBySlug.get(item.slug);
         return {
           ...item,
-          readTime: meta?.readTime ?? "2 min read",
+          readTime: meta?.readTime ?? metaCopy.defaultReadTime,
         };
       });
   }, [allReleases, release.slug]);
 
-  const readTime = releaseMeta?.readTime ?? "2 min read";
+  const readTime = releaseMeta?.readTime ?? metaCopy.defaultReadTime;
 
   const paragraphs = useMemo(
     () =>
@@ -112,11 +115,11 @@ export default function PressReleaseDetail({ release, allReleases }) {
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
           {/* Clean Back Pill */}
           <Link
-            to="/press"
+            to={navigation.backLink.href}
             className="inline-flex items-center gap-2 rounded-full bg-white/80 backdrop-blur-sm px-5 py-2.5 text-sm font-semibold text-[#0F2A45] no-underline shadow-[0_6px_18px_-8px_rgba(0,133,184,0.28)] ring-1 ring-[#0085B8]/15 transition hover:bg-white hover:text-[#0085B8]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Back to press releases</span>
+            <span>{navigation.backLink.label}</span>
           </Link>
 
           {/* Prominent Brand-Guideline Headline (Zero Eyebrows, Uncluttered) */}
@@ -174,7 +177,7 @@ export default function PressReleaseDetail({ release, allReleases }) {
                   "linear-gradient(to bottom, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.68) 65%, rgba(0,0,0,0.22) 100%)",
               }}
             >
-              {["b", "l", "o", "g"].map((letter) => (
+              {[...thumbnail.decorativeWord].map((letter) => (
                 <span
                   key={letter}
                   className="block font-semibold uppercase leading-[0.88] tracking-tight"
@@ -253,7 +256,7 @@ export default function PressReleaseDetail({ release, allReleases }) {
             <aside className="lg:col-span-3 lg:sticky lg:top-28 self-start space-y-8">
               <div>
                 <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0085B8]">
-                  Published
+                  {metaCopy.publishedLabel}
                 </div>
                 <div className="mt-1.5 text-[15px] font-medium text-[#0F2A45]">
                   {formatPressDate(release.publishedAt)}
@@ -262,7 +265,7 @@ export default function PressReleaseDetail({ release, allReleases }) {
 
               <div>
                 <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0085B8]">
-                  Reading Time
+                  {metaCopy.readingTimeLabel}
                 </div>
                 <div className="mt-1.5 text-[15px] font-medium text-[#0F2A45]">
                   {readTime}
@@ -271,7 +274,7 @@ export default function PressReleaseDetail({ release, allReleases }) {
 
               <div>
                 <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0085B8]">
-                  Press Contact
+                  {metaCopy.pressContactLabel}
                 </div>
                 <div className="mt-2 text-sm font-semibold text-[#0F2A45]">
                   {MEDIA_CONTACT.name}
@@ -353,13 +356,13 @@ export default function PressReleaseDetail({ release, allReleases }) {
                     "var(--font-heading, 'Helvetica Neue', Helvetica, Arial, sans-serif)",
                 }}
               >
-                Recent Press Releases
+                {recentCopy.heading}
               </h2>
               <Link
-                to="/press"
+                to={recentCopy.viewAll.href}
                 className="inline-flex w-fit items-center gap-2 rounded-full bg-[#0085B8] px-6 py-3 text-sm font-semibold text-white no-underline shadow-[0_10px_24px_-8px_rgba(0,133,184,0.5)] transition hover:-translate-y-0.5 hover:bg-[#006f9a]"
               >
-                <span>View all announcements</span>
+                <span>{recentCopy.viewAll.label}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
@@ -417,7 +420,7 @@ export default function PressReleaseDetail({ release, allReleases }) {
                       </span>
                       <Link
                         to={`/press/${item.slug}`}
-                        aria-label={`Read ${item.title}`}
+                        aria-label={`${recentCopy.readAriaPrefix}${item.title}`}
                         className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF5FA] text-[#0085B8] no-underline transition-all duration-300 group-hover:bg-[#0F2A45] group-hover:!text-[#F58220] hover:!text-[#F58220]"
                       >
                         <ArrowUpRight className="h-4 w-4 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:!text-[#F58220]" />

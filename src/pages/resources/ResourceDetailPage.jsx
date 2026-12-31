@@ -13,6 +13,27 @@ import { EditorialImage, Reveal, TextLink } from "../../components/Editorial";
 import ResourceLayout from "../../components/ResourceChrome";
 import BlogArticleDetail from "./BlogArticleDetail";
 import PressReleaseDetail from "./PressReleaseDetail";
+import blogPage from "@/content/pages/resources/blog-detail.json";
+import pressPage from "@/content/pages/resources/press-detail.json";
+import webinarPage from "@/content/pages/resources/webinar-detail.json";
+import caseStudyPage from "@/content/pages/resources/case-study-detail.json";
+import { getSection } from "@/services/content/pageContent";
+
+const notFoundRedirects = {
+  blog: getSection(blogPage, "blog-detail-not-found").redirectTo,
+  press: getSection(pressPage, "press-detail-not-found").redirectTo,
+  webinar: getSection(webinarPage, "webinar-detail-not-found").redirectTo,
+  "case-study": getSection(caseStudyPage, "case-study-detail-not-found").redirectTo
+};
+// Career job detail has no template page in the manifest; it keeps the Resource Center fallback.
+const defaultNotFoundRedirect = "/resources";
+const webinarHeading = getSection(webinarPage, "webinar-detail-heading");
+const webinarStage = getSection(webinarPage, "webinar-detail-video-stage");
+const webinarSidebar = getSection(webinarPage, "webinar-detail-sidebar");
+const webinarResources = getSection(webinarPage, "webinar-detail-resources");
+const webinarCta = getSection(webinarPage, "webinar-detail-cta");
+const caseBody = getSection(caseStudyPage, "case-study-detail-body");
+const caseNext = getSection(caseStudyPage, "case-study-detail-next-project");
 export default function ResourceDetailPage({
   kind,
   slug: providedSlug
@@ -28,7 +49,7 @@ export default function ResourceDetailPage({
   const job = kind === "career" ? careersContent.jobs.find((item) => item.id === slug) : void 0;
   const webinar = kind === "webinar" ? webinarsContent.past[Math.max(0, Number(slug) - 1)] : void 0;
   if (!article && !study && !release && !job && !webinar) {
-    return <Navigate to="/resources" replace />;
+    return <Navigate to={notFoundRedirects[kind] ?? defaultNotFoundRedirect} replace />;
   }
   const title = article?.title ?? study?.title ?? release?.title ?? job?.title ?? webinar?.title ?? "Resource";
   const summary = article?.excerpt ?? study?.summary ?? release?.summary ?? job?.summary ?? webinar?.description ?? "";
@@ -82,8 +103,8 @@ export default function ResourceDetailPage({
     return <ResourceLayout>
         <motion.div className="reading-progress" style={{ scaleX: scrollYProgress }} />
         <article className="webinar-detail">
-          <a className="detail-back" href="/webinars">
-            ← All webinars
+          <a className="detail-back" href={webinarHeading.backLink.href}>
+            {webinarHeading.backLink.label}
           </a>
           <div className="webinar-detail-heading">
             <div>
@@ -103,16 +124,16 @@ export default function ResourceDetailPage({
           <section className="webinar-video-stage" id="watch">
             <img src={webinar.image.src} alt={webinar.image.alt} />
             <div>
-              <span>SESSION OVERVIEW</span>
-              <a href="#article">Read what you’ll learn ↘</a>
+              <span>{webinarStage.badge}</span>
+              <a href={webinarStage.link.href}>{webinarStage.link.label}</a>
             </div>
           </section>
           <div className="webinar-detail-grid">
             <aside>
-              <span>Session overview</span>
-              <a href="#speaker">Speaker</a>
-              <a href="#article">Article</a>
-              <a href="#resources">Resources</a>
+              <span>{webinarSidebar.title}</span>
+              {webinarSidebar.links.map((link) => (
+                <a key={link.href} href={link.href}>{link.label}</a>
+              ))}
             </aside>
             <div>
               <section className="webinar-summary" id="article">
@@ -123,25 +144,22 @@ export default function ResourceDetailPage({
                 <p>{webinar.speaker.role}</p>
               </section>
               <section className="webinar-resources" id="resources">
-                <a href="/blog">
-                  <span>Related blog post</span>
-                  <b>Read the article</b>
-                  <i>↗</i>
-                </a>
-                <a href="/webinar">
-                  <span>More OASYS webinars</span>
-                  <b>Browse all sessions</b>
-                  <i>↗</i>
-                </a>
+                {webinarResources.items.map((item) => (
+                  <a key={item.href} href={item.href}>
+                    <span>{item.label}</span>
+                    <b>{item.title}</b>
+                    <i>{item.icon}</i>
+                  </a>
+                ))}
               </section>
             </div>
           </div>
         </article>
         <section className="single-cta publication-width">
-          <h2>Watch more sessions from OASYS.</h2>
-          <a href="/webinars" className="btn-primary-oasys">
-            <span>See all past events</span>
-            <span className="circle">→</span>
+          <h2>{webinarCta.heading}</h2>
+          <a href={webinarCta.button.href} className="btn-primary-oasys">
+            <span>{webinarCta.button.label}</span>
+            <span className="circle">{webinarCta.button.icon}</span>
           </a>
         </section>
       </ResourceLayout>;
@@ -178,20 +196,20 @@ export default function ResourceDetailPage({
         {study && <div className="article-layout">
             <div className="article-copy">
               <Reveal>
-                <section id="context">
-                  <h2>Client</h2>
+                <section id={caseBody.context.id}>
+                  <h2>{caseBody.context.heading}</h2>
                   <p>{study.client}</p>
                 </section>
               </Reveal>
               <Reveal>
-                <section id="approach">
-                  <h2>The approach</h2>
+                <section id={caseBody.approach.id}>
+                  <h2>{caseBody.approach.heading}</h2>
                   <p>{study.approach}</p>
                 </section>
               </Reveal>
               <Reveal>
-                <section id="learning">
-                  <h2>Outcome</h2>
+                <section id={caseBody.outcome.id}>
+                  <h2>{caseBody.outcome.heading}</h2>
                   <p>{study.outcome}</p>
                 </section>
               </Reveal>
@@ -206,8 +224,8 @@ export default function ResourceDetailPage({
         const i = all.findIndex((item) => item.slug === slug);
         const next = all[(i + 1) % all.length];
         if (!next || next.slug === slug) return null;
-        return <a href={`/case-studies/${next.slug}`} className="next-project" aria-label={`Next project: ${next.title}`}>
-            <ScrollMarquee text="Next project" bordered={false} />
+        return <a href={`/case-studies/${next.slug}`} className="next-project" aria-label={`${caseNext.ariaLabelPrefix}${next.title}`}>
+            <ScrollMarquee text={caseNext.marqueeText} bordered={false} />
             <span className="next-project__title">{next.title}<b aria-hidden="true">{"\u2197"}</b></span>
           </a>;
       })() : <section className="single-cta publication-width">

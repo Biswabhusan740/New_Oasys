@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0.0",
+  "pageId": "white-paper-detail",
+  "slug": "white-paper-detail",
+  "route": "/white-papers/:slug",
+  "category": "resources",
+  "metadata": {
+    "title": "White paper"
+  },
+  "sections": [
+    {
+      "id": "white-paper-detail-not-found",
+      "type": "empty-state",
+      "order": 1,
+      "enabled": true,
+      "content": {
+        "redirectTo": "/white-papers"
+      }
+    },
+    {
+      "id": "white-paper-detail-article",
+      "type": "rich-text",
+      "order": 2,
+      "enabled": true,
+      "content": {
+        "aboutHeading": "About this white paper",
+        "backLink": {
+          "label": "Back to all white papers",
+          "href": "/white-papers"
+        }
+      }
+    },
+    {
+      "id": "white-paper-detail-download",
+      "type": "cta",
+      "order": 3,
+      "enabled": true,
+      "content": {
+        "ariaLabel": "Download white paper",
+        "metaSeparator": " · ",
+        "metaPagesSuffix": " pages ·",
+        "downloadLabel": "Download white paper",
+        "downloadedLabel": "Summary downloaded",
+        "summaryFile": {
+          "header": "OASYS TECH SOLUTIONS — WHITE PAPER",
+          "titlePrefix": "Title: ",
+          "pagesSuffix": " pages ·"
+        }
+      }
+    },
+    {
+      "id": "white-paper-detail-share",
+      "type": "cta",
+      "order": 4,
+      "enabled": true,
+      "content": {
+        "label": "Share this paper",
+        "copyAriaLabel": "Copy link to this white paper",
+        "copyTitle": "Copy link",
+        "copiedTitle": "Link copied",
+        "emailAriaLabel": "Share this white paper via email"
+      }
+    }
+  ]
+}
