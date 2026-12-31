@@ -10,11 +10,12 @@
     "validate:content": "node scripts/validate-content.js",
     "check:routes": "node scripts/check-routes.js",
     "check:assets": "node scripts/check-assets.js",
+    "check:imports": "node scripts/check-imports.js",
     "audit:content": "node scripts/audit-content.js",
     "test": "node --test tests/content-service.test.mjs tests/collections.test.mjs tests/cms-contract.test.mjs",
     "snapshot:ssr": "node scripts/ssr-snapshot.js",
     "snapshot:compare": "node scripts/ssr-compare.js",
-    "validate": "npm run validate:content && npm run check:routes"
+    "validate": "npm run validate:content && npm run check:routes && npm run check:imports"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
