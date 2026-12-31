@@ -3,10 +3,10 @@ import { useNavigate } from "react-router-dom";
 import {
   ArrowRight,
 } from "lucide-react";
+import { FONT_HEADING, FONT_BODY } from "./services/services.constants";
+import { StaticBackground } from "./services/StaticBackground";
+import { ProductTab } from "./services/ProductTab";
 
-/* ─── Design tokens ──────────────────────────────────────────────── */
-const FONT_HEADING = "'Helvetica Neue', Helvetica, Arial, sans-serif";
-const FONT_BODY = "Calibri, 'Calibri Web', Georgia, serif";
 
 /* ─── 10 Core Services as defined in Oasys Brand Design System ──── */
 const products = [
@@ -162,65 +162,7 @@ const products = [
   },
 ];
 
-/* ─── Static premium background ─────────────────────────────────── */
-function StaticBackground() {
-  return (
-    <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(180deg, #F7F9FC 0%, #EEF2F8 55%, #F7F9FC 100%)",
-        }}
-      />
-      <div
-        className="absolute"
-        style={{
-          top: "-10%",
-          left: "-8%",
-          width: 560,
-          height: 560,
-          background:
-            "radial-gradient(circle, rgba(37,99,235,0.10) 0%, transparent 70%)",
-          filter: "blur(60px)",
-        }}
-      />
-      <div
-        className="absolute"
-        style={{
-          bottom: "-15%",
-          right: "-10%",
-          width: 640,
-          height: 640,
-          background:
-            "radial-gradient(circle, rgba(37,99,235,0.07) 0%, transparent 70%)",
-          filter: "blur(70px)",
-        }}
-      />
-    </div>
-  );
-}
 
-/* ─── Product tab ────────────────────────────────────────────────── */
-function ProductTab({ product, isActive, onClick }) {
-  return (
-    <button
-      onClick={onClick}
-      className="flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold transition-all duration-300 cursor-pointer"
-      style={{
-        fontFamily: FONT_HEADING,
-        background: isActive ? "var(--color-blue-dark, #0085B8)" : "#ffffff",
-        color: isActive ? "#FFFFFF" : "var(--color-navy-dark, #0F2A45)",
-        border: isActive
-          ? "1px solid var(--color-blue-dark, #0085B8)"
-          : "1px solid rgba(0, 133, 184, 0.2)",
-        boxShadow: isActive ? "0 6px 20px rgba(0, 133, 184, 0.35)" : "none",
-      }}
-    >
-      {product.label}
-    </button>
-  );
-}
 
 export const getServiceHref = (product) => {
   if (!product) return "/services";
