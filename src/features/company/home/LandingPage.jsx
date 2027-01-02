@@ -6,6 +6,7 @@ import BlogSec from "./components/BlogSec";
 import StickyCustomerSuccess from "./components/customerSuccess/StickyCustomerSuccess";
 import { NewOfferingSection } from "./components/NewOfferingSection";
 import { AuroraBackground } from "./components/aurora-background";
+import HomeTrustShowcase from "./components/HomeTrustShowcase";
 import { DeploymentJourney } from "./components/DeploymentJourney";
 import { useSelector } from "react-redux";
 import { getSection } from "@/services/content/pageContent";
@@ -71,6 +72,7 @@ const LandingPage = () => {
           <NewOfferingSection data={LandingData?.offerings} />
         </AuroraBackground>
       )}
+      <HomeTrustShowcase />
       {LandingData?.customerSuccess && (
         <StickyCustomerSuccess data={LandingData?.customerSuccess} />
       )}

@@ -35,17 +35,24 @@ export function Credentials() {
   return (
     <section className="relative overflow-hidden pb-14 pt-8 lg:pb-16" style={{ background: "linear-gradient(180deg,#ffffff 0%,#EAF3FA 30%,#EAF3FA 78%,#F4F9FE 100%)" }}>
       <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-6 h-60 w-[60%] -translate-x-1/2" style={{ background: "radial-gradient(closest-side at 50% 50%, rgba(245,130,32,0.08), rgba(245,130,32,0) 100%)" }} />
+
+      {/* Line 1: Technology Partners */}
       <div className="relative mx-auto max-w-7xl px-6 pt-14 lg:px-8">
-        <SectionTitle
-          center
-          mb={44}
-          sub={partnersContent.description}
-        >
-          {`${partnersContent.headingLine} `}<span className="text-[#0085B5]">{partnersContent.headingAccent}</span>
+        <SectionTitle center mb={32} sub={partnersContent.description}>
+          Technology <span className="text-[#0085B5]">Partners</span>
         </SectionTitle>
       </div>
-      <div className="relative flex flex-col gap-10">
+      <div className="relative">
         <Marquee duration={50} repeat={2}>{PARTNERS.map((p) => <PartnerLogo key={p.name} p={p} />)}</Marquee>
+      </div>
+
+      {/* Line 2: Certifications */}
+      <div className="relative mx-auto max-w-7xl px-6 lg:px-8" style={{ marginTop: 48 }}>
+        <SectionTitle center mb={32}>
+          <span className="text-[#0085B5]">Certifications</span>
+        </SectionTitle>
+      </div>
+      <div className="relative">
         <Marquee reverse duration={50} repeat={2}>{CREDENTIALS.map((c) => <CredentialLogo key={c.code} c={c} />)}</Marquee>
       </div>
     </section>

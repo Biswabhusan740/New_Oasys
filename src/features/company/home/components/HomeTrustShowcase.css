@@ -1,0 +1,124 @@
+@keyframes hts-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.hts-section {
+  position: relative;
+  overflow-x: clip;
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+.hts-band-orgs {
+  position: relative;
+  padding: clamp(48px, 5.5vw, 72px) 0 clamp(32px, 4vw, 48px);
+  background: linear-gradient(180deg, #f5f9fd 0%, #ffffff 34%, #ffffff 100%);
+}
+
+.hts-band-creds {
+  position: relative;
+  padding: clamp(32px, 4vw, 48px) 0 clamp(48px, 5.5vw, 72px);
+  background: linear-gradient(180deg, #ffffff 0%, #eaf3fa 32%, #eaf3fa 78%, #f4f9fe 100%);
+}
+
+.hts-glow-blue {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 72%;
+  height: 190px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    closest-side at 50% 50%,
+    rgba(0, 133, 181, 0.1),
+    rgba(0, 133, 181, 0) 100%
+  );
+}
+
+.hts-glow-orange {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  width: 60%;
+  height: 220px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    closest-side at 50% 50%,
+    rgba(245, 130, 32, 0.08),
+    rgba(245, 130, 32, 0) 100%
+  );
+}
+
+.hts-heading {
+  margin: 0;
+  font-family: Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-size: clamp(28px, 3.2vw, 42px);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: #0b2039;
+  text-align: center;
+}
+
+.hts-heading span {
+  color: #0085b5;
+}
+
+.hts-subheading {
+  margin: 0;
+  font-family: Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  color: #0b2039;
+  text-align: center;
+}
+
+.hts-subheading span {
+  color: #0085b5;
+}
+
+.hts-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+
+.hts-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: hts-marquee 56s linear infinite;
+}
+
+.hts-marquee__track.is-reverse {
+  animation-direction: reverse;
+}
+
+.hts-marquee:hover .hts-marquee__track {
+  animation-play-state: paused;
+}
+
+.hts-logo-card {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
+}
+
+.hts-logo-card:hover {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hts-marquee__track {
+    animation: none;
+  }
+  .hts-marquee {
+    overflow-x: auto;
+  }
+}
