@@ -59,13 +59,13 @@ const LandingPage = () => {
           </Link>
         </div>
       </Hero>
+      {LandingData?.deploymentJourney && (
+        <DeploymentJourney data={LandingData?.deploymentJourney} />
+      )}
       {LandingData?.services ? (
         <Services data={LandingData?.services} />
       ) : (
         <Services />
-      )}
-      {LandingData?.deploymentJourney && (
-        <DeploymentJourney data={LandingData?.deploymentJourney} />
       )}
       {LandingData?.offerings && (
         <AuroraBackground>

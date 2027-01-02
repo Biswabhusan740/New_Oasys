@@ -1,9 +1,4 @@
-import {
-  motion,
-  useMotionValueEvent,
-  useScroll,
-  useTransform,
-} from "motion/react";
+import { motion } from "motion/react";
 
 import {
   createRef,
@@ -24,7 +19,6 @@ import {
 // const STAGE_COUNT = DEPLOYMENT_STAGES.length;
 
 import {
-  JOURNEY_SCROLL_HEIGHT,
   JOURNEY_START,
   JOURNEY_END,
   clamp,
@@ -186,44 +180,6 @@ export function DeploymentJourney({data}) {
     height: 0,
   });
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-
-    offset: [
-      "start start",
-      "end end",
-    ],
-  });
-
-  const headerOpacity = useTransform(
-    scrollYProgress,
-    [0, 0.05, 0.12],
-    [1, 1, 0.5],
-  );
-
-  const headerY = useTransform(
-    scrollYProgress,
-    [0, 0.12],
-    [0, -8],
-  );
-
-  useMotionValueEvent(
-    scrollYProgress,
-    "change",
-    (latest) => {
-      const nextIndex = getStageIndexFromProgress(
-        clamp(latest, 0, 1),
-        data?.stages?.length
-      );
-
-      setActiveIndex((current) =>
-        current === nextIndex
-          ? current
-          : nextIndex,
-      );
-    },
-  );
-
   /* =======================================================
      ACTIVE DATA
      ======================================================= */
@@ -380,9 +336,6 @@ export function DeploymentJourney({data}) {
     <section
       ref={sectionRef}
       id="how-we-deliver"
-      style={{
-        height: `${JOURNEY_SCROLL_HEIGHT}vh`,
-      }}
       className="
         relative
         w-full
@@ -395,8 +348,7 @@ export function DeploymentJourney({data}) {
 
       <div
         className="
-          sticky
-          top-0
+          relative
           h-screen
           min-h-[700px]
           w-full
@@ -408,10 +360,6 @@ export function DeploymentJourney({data}) {
         <JourneyBackground />
 
         <motion.header
-                  style={{
-                    opacity: headerOpacity,
-                    y: headerY,
-                  }}
                   className="
                     relative
                     left-1/2
